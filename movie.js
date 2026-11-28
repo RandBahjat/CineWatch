@@ -68,7 +68,7 @@ let FEATURED_TITLES = [
   "Blade Runner 2099",
   "The Oddyssey",
   "Model Citizen",
-  "The Dog Stars",
+  "Spider-Man: Brand New Day",
   "By Any Means",
   "A Dog's Perfect Christmas",
   "Dragon Ball Super: Beerus",
