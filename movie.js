@@ -65,9 +65,9 @@ try {
 let FEATURED_TITLES = [
   "Focker In-Law",
   "I Play Rocky",
+  "Blade Runner 2099",
   "The Oddyssey",
   "Model Citizen",
-  "Blade Runner 2099",
   "The Dog Stars",
   "By Any Means",
   "A Dog's Perfect Christmas",
