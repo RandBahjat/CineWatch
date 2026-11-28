@@ -671,6 +671,8 @@ var state = {
   animeFilter: "all",
   actorsPage: 1,
   actorsFilter: "all",
+  actorsSort: "popular",
+  actorsLetter: "",
   actorsSearch: "",
   selectedActor: null,
   searchFilter: "all",
