@@ -3430,7 +3430,22 @@ function _performSwitchView(viewName) {
           mainContent.style.transition = '';
         }, 300);
       }, 150); // Give translation engine 150ms to translate before fading back in
+    } else if (viewName !== "details") {
+      // Ensure mainContent is visible when switching away from details (openDetailsModal fades it to opacity 0)
+      mainContent.classList.remove("hidden");
+      mainContent.style.transition = "opacity 0.25s ease-in-out";
+      mainContent.style.opacity = "1";
     }
+  }
+
+  if (viewName !== "details") {
+    const detailsSectionEl = document.getElementById("detailsSection");
+    if (detailsSectionEl) {
+      detailsSectionEl.style.opacity = "";
+      detailsSectionEl.classList.remove("trailer-bg-active");
+    }
+    const heroBannerEl = document.getElementById("heroBanner");
+    if (heroBannerEl) heroBannerEl.style.opacity = "1";
   }
 
   // 4K Ultra HD Showcase View
