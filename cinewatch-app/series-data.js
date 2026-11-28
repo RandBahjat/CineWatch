@@ -198,7 +198,7 @@ window._SERIES_DATA = [
     duration: "1 Season",
     genres: ["Sci-Fi", "Action", "Drama", "Mystery", "Thriller"],
     poster: "https://static.tvmaze.com/uploads/images/original_untouched/653/1634189.jpg",
-    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/646/1615182.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/uOlIq21Rx0Sl7y39b1znTfQYGb7.jpg",
     videoUrl: "171802",
     trailerUrl: "https://www.youtube.com/watch?v=1d4x_eSdqNc",
     overview: "Fifty years after the events of Blade Runner 2049, Los Angeles has been reborn, just not by humanity. Cora, a fugitive in a final bid to stop running, takes on one last identity: a Blade Runner. Forced to partner with Olwen, a Replicant days from dying, she hunts down a runaway hiding a truth that could collapse their fragile city.",
