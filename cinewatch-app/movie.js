@@ -3242,7 +3242,7 @@ function renderActorsSection() {
           openActorProfile(card.dataset.actor, true);
         };
       });
-      hydrateActorPhotos(grid);
+      hydrateActorPhotos(grid, !!query);
     }
   }
 
