@@ -2896,6 +2896,7 @@ function hydrateActorPhotos(rootEl, priority = false) {
   if (!rootEl) return;
   const seen = new Map();
   rootEl.querySelectorAll("img[data-actor-photo-key]").forEach((img) => {
+    if (priority) img.loading = "eager";
     img.onload = () => img.classList.add("is-loaded");
     img.onerror = () => img.classList.remove("is-loaded");
     if (img.getAttribute("src")) {
