@@ -2536,7 +2536,7 @@ function render4kSection() {
 // ==========================================
 // ACTORS DIRECTORY & PORTRAIT PHOTO CACHE
 // ==========================================
-const ACTOR_PHOTO_STORAGE_KEY = "cw_actor_photos_v1";
+const ACTOR_PHOTO_STORAGE_KEY = "cw_actor_photos_v2";
 const ACTOR_PHOTO_CACHE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 const ACTOR_PHOTO_MISS_TTL_MS = 24 * 60 * 60 * 1000;
 const ACTORS_PAGE_SIZE = 24;
