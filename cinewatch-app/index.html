@@ -2848,24 +2848,22 @@
 
     <!-- Report / Contact Issue Modal -->
     <div class="modal-overlay hidden" id="reportModal">
-        <div class="modal-card auth-modal-card" style="padding-bottom: 2rem;">
-            <div class="bg"></div>
-            <div class="blob"></div>
-            <div class="blob blob2"></div>
-            <button class="modal-close-btn" id="closeReportBtn">&times;</button>
+        <div class="modal-card report-modal-card" onclick="event.stopPropagation()">
+            <button class="modal-close-btn report-close-btn" id="closeReportBtn" type="button" aria-label="Close report dialog">&times;</button>
             
-            <div class="auth-modal-body">
-                <div class="auth-header">
-                    <div class="auth-logo" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
-                        Report an Issue
+            <div class="report-modal-body">
+                <div class="report-header">
+                    <div class="report-badge-icon" aria-hidden="true">
+                        <ion-icon name="flag-outline"></ion-icon>
                     </div>
-                    <p class="auth-subtitle">Encountered a problem or have feedback? Let us know below.</p>
+                    <h2 class="report-title">Report an Issue</h2>
+                    <p class="report-subtitle">Encountered a problem or have feedback? Let us know below.</p>
                 </div>
                 <div id="reportSuccessAlert" class="report-success-box" style="display: none;">
                     <ion-icon name="checkmark-circle" style="font-size: 1.25rem; flex-shrink: 0; color: #10b981;"></ion-icon>
                     <span id="reportSuccessText">Report sent successfully! We will look into it.</span>
                 </div>
-                <form id="reportForm" class="auth-form" novalidate>
+                <form id="reportForm" class="report-form" novalidate>
                     <div class="form-group">
                         <label for="reportEmail">Email Address</label>
                         <div class="input-with-icon">
@@ -2882,9 +2880,9 @@
                     </div>
                     <div class="form-group">
                         <label for="reportMessage">Description / Details</label>
-                        <textarea id="reportMessage" class="form-control" rows="4" placeholder="Describe the issue or feedback in detail..." style="resize: vertical; padding-left: 1rem;" required></textarea>
+                        <textarea id="reportMessage" class="form-control report-textarea" rows="4" placeholder="Describe the issue or feedback in detail..." required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary btn-block report-submit-btn">
                         <ion-icon name="paper-plane-outline"></ion-icon> <span id="submitReportText">Submit Report</span>
                     </button>
                 </form>
