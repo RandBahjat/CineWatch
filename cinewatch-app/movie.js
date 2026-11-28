@@ -2672,6 +2672,75 @@ function applyActorPhotoToDom(actorKey, url) {
   });
 }
 
+async function fetchWikiRestActorPhoto(cleanSearchName) {
+  const baseSlug = cleanSearchName.replace(/\s+/g, "_");
+  const slugs = [baseSlug, `${baseSlug}_(actor)`, `${baseSlug}_(actress)`];
+  const actorDescRe = /actor|actress|filmmaker|voice|comedian|performer|singer|director|stunt|celebrity|television/i;
+
+  for (let i = 0; i < slugs.length; i++) {
+    try {
+      const res = await fetch(
+        `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slugs[i])}`
+      );
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data?.type === "disambiguation" || !data?.thumbnail?.source) continue;
+      const src = data.thumbnail.source;
+      if (/\.svg(\?|$)/i.test(src)) continue;
+      const desc = data.description || "";
+      if (i === 0 && desc && !actorDescRe.test(desc)) continue;
+      if (i > 0 && !actorDescRe.test(desc)) continue;
+      return src;
+    } catch (e) {}
+  }
+  return "";
+}
+
+async function fetchNewestCommonsSoloPortrait(cleanSearchName) {
+  const words = normalizeActorKey(cleanSearchName)
+    .split(" ")
+    .filter((w) => w.length >= 2);
+  if (words.length === 0) return "";
+  try {
+    const query = `"${cleanSearchName}" (2024 OR 2025 OR 2026) filetype:bitmap`;
+    const res = await fetch(
+      `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrsort=relevance&gsrlimit=8&prop=imageinfo&iiprop=url|timestamp|extmetadata|dimensions&iiurlwidth=450&format=json&origin=*`
+    );
+    if (!res.ok) return "";
+    const data = await res.json();
+    const pages = Object.values(data?.query?.pages || {});
+    const rejectTitleRe = /\b(and|with|cast|crew|group|panel|poster|logo|signature|autograph|19\d\d|200\d|201\d|2020|2021|2022|2023)\b|&|,\s+|\s+y\s+|\s+et\s+|\.(webm|ogv|svg|gif)$/i;
+
+    const candidates = pages
+      .map((p) => {
+        const ii = p?.imageinfo?.[0];
+        if (!ii?.thumburl) return null;
+        const w = ii.width || 0;
+        const h = ii.height || 0;
+        if (w < 260 || h < 260 || w > h * 1.1) return null;
+
+        const rawTitle = p.title || "";
+        if (rejectTitleRe.test(rawTitle)) return null;
+        const normTitle = normalizeActorKey(rawTitle.replace(/[_.-]+/g, " "));
+        if (!words.every((wPart) => normTitle.includes(wPart))) return null;
+
+        const dto = String(ii.extmetadata?.DateTimeOriginal?.value || "")
+          .replace(/<[^>]+>/g, "")
+          .trim();
+        const yearMatch = dto.match(/^(202[4-6])/) || rawTitle.match(/\b(202[4-6])\b/);
+        const year = yearMatch ? parseInt(yearMatch[1], 10) : 0;
+        if (year < 2024) return null;
+
+        return { year, url: ii.thumburl };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.year - a.year);
+
+    return candidates[0]?.url || "";
+  } catch (e) {}
+  return "";
+}
+
 async function fetchActorPhotoFromApis(name) {
   const cleanSearchName = String(name || "")
     .replace(/\([^)]*\)/g, " ")
@@ -2679,24 +2748,25 @@ async function fetchActorPhotoFromApis(name) {
     .replace(/\s+/g, " ")
     .trim() || String(name || "").trim();
   const targetKey = normalizeActorKey(cleanSearchName);
-  try {
-    const res = await fetch(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(cleanSearchName)}`);
-    if (res.ok) {
-      const list = await res.json();
-      if (Array.isArray(list)) {
-        const exact = list.find((item) => {
-          const pName = normalizeActorKey(item?.person?.name);
-          return pName === targetKey && (item?.person?.image?.medium || item?.person?.image?.original);
-        });
-        const imgUrl = exact?.person?.image?.medium || exact?.person?.image?.original;
-        if (imgUrl) return imgUrl;
-      }
-    }
-  } catch (e) {}
 
+  // 1. Prioritize Wikipedia's curated current infobox portrait (2024-2026 press & event photos)
+  const restUrl = await fetchWikiRestActorPhoto(cleanSearchName);
+  if (restUrl) {
+    const isAlreadyFresh = /(?:202[4-6]|PhilipRomano|Philip_Romano)/i.test(restUrl);
+    if (isAlreadyFresh) return restUrl;
+    // Upgrade older Wikipedia photos when Commons has a verified 2024-2026 solo camera portrait
+    const newerUrl = await fetchNewestCommonsSoloPortrait(cleanSearchName);
+    return newerUrl || restUrl;
+  }
+
+  // 2. Try verified 2024-2026 solo portrait from Wikimedia Commons
+  const commonsUrl = await fetchNewestCommonsSoloPortrait(cleanSearchName);
+  if (commonsUrl) return commonsUrl;
+
+  // 3. Wikipedia search fallback for non-canonical page titles
   try {
     const wikiRes = await fetch(
-      `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanSearchName)}&gsrlimit=4&prop=pageimages|description&piprop=thumbnail&pithumbsize=400&format=json&origin=*`
+      `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanSearchName + " actor")}&gsrlimit=4&prop=pageimages|description&piprop=thumbnail&pithumbsize=400&format=json&origin=*`
     );
     if (wikiRes.ok) {
       const data = await wikiRes.json();
@@ -2727,18 +2797,19 @@ async function fetchActorPhotoFromApis(name) {
     }
   } catch (e) {}
 
+  // 4. TVMaze people search fallback (especially helpful for anime voice actors & TV cast)
   try {
-    const fallbackRes = await fetch(
-      `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanSearchName + " actor")}&gsrlimit=2&prop=pageimages|description&piprop=thumbnail&pithumbsize=400&format=json&origin=*`
-    );
-    if (fallbackRes.ok) {
-      const data = await fallbackRes.json();
-      const pages = Object.values(data?.query?.pages || {});
-      pages.sort((a, b) => (a.index || 99) - (b.index || 99));
-      const match = pages.find(
-        (p) => p.thumbnail?.source && !/\.svg(\?|$)/i.test(p.thumbnail.source)
-      );
-      if (match?.thumbnail?.source) return match.thumbnail.source;
+    const res = await fetch(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(cleanSearchName)}`);
+    if (res.ok) {
+      const list = await res.json();
+      if (Array.isArray(list)) {
+        const exact = list.find((item) => {
+          const pName = normalizeActorKey(item?.person?.name);
+          return pName === targetKey && (item?.person?.image?.medium || item?.person?.image?.original);
+        });
+        const imgUrl = exact?.person?.image?.medium || exact?.person?.image?.original;
+        if (imgUrl) return imgUrl;
+      }
     }
   } catch (e) {}
 
@@ -2746,7 +2817,7 @@ async function fetchActorPhotoFromApis(name) {
 }
 
 function drainActorPhotoQueue() {
-  while (actorPhotoActiveCount < 4 && actorPhotoQueue.length > 0) {
+  while (actorPhotoActiveCount < 3 && actorPhotoQueue.length > 0) {
     const { name, key, resolve } = actorPhotoQueue.shift();
     actorPhotoActiveCount++;
     fetchActorPhotoFromApis(name)
@@ -2761,8 +2832,10 @@ function drainActorPhotoQueue() {
       })
       .finally(() => {
         actorPhotoInFlight.delete(key);
-        actorPhotoActiveCount--;
-        drainActorPhotoQueue();
+        setTimeout(() => {
+          actorPhotoActiveCount--;
+          drainActorPhotoQueue();
+        }, 60);
       });
   }
 }
