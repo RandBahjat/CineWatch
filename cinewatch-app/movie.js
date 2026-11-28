@@ -2961,8 +2961,21 @@ function buildActorsDirectory() {
       if (!entry.titleIds.has(movie.id)) {
         entry.titleIds.add(movie.id);
         entry.titles.push(movie);
-        const isAnime = !!(movie.isAnime || movie.genres?.includes("Anime"));
-        const isSeries = movie.isSeries === true || movie.type === "series" || movie.type === "tv";
+        const isAnime = Boolean(
+          movie.isAnime ||
+          String(movie.type || "").toLowerCase() === "anime" ||
+          (Array.isArray(movie.genres) && movie.genres.some((g) => String(g).toLowerCase() === "anime"))
+        );
+        const typeLower = String(movie.type || "").toLowerCase();
+        const isSeries =
+          !isAnime &&
+          Boolean(
+            movie.isSeries === true ||
+            typeLower === "tv show" ||
+            typeLower === "series" ||
+            typeLower === "tv" ||
+            (Array.isArray(movie.seasons) && movie.seasons.length > 0)
+          );
         if (isAnime) entry.animeCount++;
         else if (isSeries) entry.seriesCount++;
         else entry.movieCount++;
