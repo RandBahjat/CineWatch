@@ -10511,6 +10511,11 @@ body.rtl-layout .details-cast-list {
   direction: rtl;
 }
 
+body.rtl-layout #detailsCastContainer {
+  margin-right: 0;
+  margin-left: auto;
+}
+
 body.rtl-layout .details-back-btn {
   z-index: 99999;
 }
