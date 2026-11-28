@@ -2666,6 +2666,7 @@ function saveActorPhotoStore(key, url) {
 
 function getCachedActorPhoto(name) {
   const key = normalizeActorKey(name);
+  if (LATEST_ACTOR_PORTRAITS[key]) return LATEST_ACTOR_PORTRAITS[key];
   const store = getActorPhotoStore();
   const entry = store[key];
   if (!entry || typeof entry !== "object") return undefined;
@@ -2719,9 +2720,9 @@ async function fetchNewestCommonsSoloPortrait(cleanSearchName) {
     .filter((w) => w.length >= 2);
   if (words.length === 0) return "";
   try {
-    const query = `"${cleanSearchName}" (2024 OR 2025 OR 2026) filetype:bitmap`;
+    const query = `"${cleanSearchName}" filetype:bitmap`;
     const res = await fetch(
-      `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrsort=relevance&gsrlimit=8&prop=imageinfo&iiprop=url|timestamp|extmetadata|dimensions&iiurlwidth=450&format=json&origin=*`
+      `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrsort=create_timestamp_desc&gsrlimit=12&prop=imageinfo&iiprop=url|timestamp|extmetadata|dimensions&iiurlwidth=450&format=json&origin=*`
     );
     if (!res.ok) return "";
     const data = await res.json();
