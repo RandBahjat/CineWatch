@@ -2536,10 +2536,26 @@ function render4kSection() {
 // ==========================================
 // ACTORS DIRECTORY & PORTRAIT PHOTO CACHE
 // ==========================================
-const ACTOR_PHOTO_STORAGE_KEY = "cw_actor_photos_v2";
+const ACTOR_PHOTO_STORAGE_KEY = "cw_actor_photos_v3";
 const ACTOR_PHOTO_CACHE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 const ACTOR_PHOTO_MISS_TTL_MS = 24 * 60 * 60 * 1000;
 const ACTORS_PAGE_SIZE = 24;
+const LATEST_ACTOR_PORTRAITS = {
+  "tom holland": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TomHolland-byPhilipRomano.jpg/330px-TomHolland-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "zendaya": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Zendaya-byPhilipRomano.jpg/330px-Zendaya-byPhilipRomano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "jacob batalon": "https://m.media-amazon.com/images/M/MV5BZjU5ZjQwMWEtOWM5OS00ODJmLThiZTMtODhkNTc2MWI3MWZjXkEyXkFqcGc@._V1_UX400_.jpg",
+  "jon bernthal": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/JonBernthal-byPhilipRomano2.jpg/330px-JonBernthal-byPhilipRomano2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "tramell tillman": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Tramel_Tillman_at_the_2025_Cannes_Film_Festival_05.jpg/330px-Tramel_Tillman_at_the_2025_Cannes_Film_Festival_05.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "michael mando": "https://m.media-amazon.com/images/M/MV5BYWU4NjNmYzItNjhhYS00Zjc2LTg2OWMtYjM0NGQ3YmUyOWU1XkEyXkFqcGc@._V1_UX400_.jpg",
+  "mark ruffalo": "https://m.media-amazon.com/images/M/MV5BM2JiYzA0ZGItNmFhYy00MjIyLWEwN2QtMzRmNDUyNjNiZjBiXkEyXkFqcGc@._V1_UX400_.jpg",
+  "matt damon": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/MattDamon-byPhilipRomano2.jpg/330px-MattDamon-byPhilipRomano2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "anne hathaway": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Anne_Hathaway_at_98th_Oscars_02.png/500px-Anne_Hathaway_at_98th_Oscars_02.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "robert pattinson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Robert_Pattinson_at_Berlinale_2025.jpg/500px-Robert_Pattinson_at_Berlinale_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "jason momoa": "https://m.media-amazon.com/images/M/MV5BOTBhMTQxZWMtYTE5ZC00NTk4LWEyYjItZTc0Nzg5YjZkMDI1XkEyXkFqcGc@._V1_UX400_.jpg",
+  "brittany snow": "https://m.media-amazon.com/images/M/MV5BNjE1MDkzNjUtMDQ5Mi00MzE1LWJkYWUtNzY5ZTQwZDZlODJlXkEyXkFqcGc@._V1_CR169,1,1015,1523_.jpg",
+  "tom cruise": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/330px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "chris evans": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Chris_Evans_at_the_2025_Toronto_International_Film_Festival_%28cropped%29.jpg/330px-Chris_Evans_at_the_2025_Toronto_International_Film_Festival_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+};
 const ACTOR_AVATAR_GRADIENTS = [
   "linear-gradient(135deg, #b91c1c, #7f1d1d)",
   "linear-gradient(135deg, #1d4ed8, #1e3a8a)",
