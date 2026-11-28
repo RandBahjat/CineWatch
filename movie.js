@@ -508,6 +508,27 @@ function find4kByIdOrTitle(identifier) {
 }
 window.find4kByIdOrTitle = find4kByIdOrTitle;
 
+function titleEditDistance(a, b, maxDist = 2) {
+  const m = a.length;
+  const n = b.length;
+  if (Math.abs(m - n) > maxDist) return maxDist + 1;
+  const prev = new Array(n + 1);
+  const curr = new Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    curr[0] = i;
+    let rowMin = curr[0];
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      if (curr[j] < rowMin) rowMin = curr[j];
+    }
+    if (rowMin > maxDist) return maxDist + 1;
+    for (let j = 0; j <= n; j++) prev[j] = curr[j];
+  }
+  return prev[n];
+}
+
 function getMoviesFromList(list, filterFn) {
   if (!Array.isArray(list) || !Array.isArray(MOVIES)) return [];
   const results = [];
@@ -516,6 +537,7 @@ function getMoviesFromList(list, filterFn) {
   for (let i = 0; i < list.length; i++) {
     const query = list[i];
     const parsed = parseTitleQuery(query);
+    if (!parsed) continue;
     let match = MOVIES.find(m => {
       const id = m.id || (m.title + '-' + (m.year || ''));
       if (seenIds.has(id)) return false;
@@ -529,6 +551,23 @@ function getMoviesFromList(list, filterFn) {
         if (seenIds.has(id)) return false;
         return matchMediaTitle(m, parsed);
       });
+    }
+    // Second fallback: forgive minor spelling typos (1-2 chars) in curated list entries
+    if (!match && parsed.normFull && parsed.normFull.length >= 5) {
+      let bestDist = 3;
+      for (let j = 0; j < MOVIES.length; j++) {
+        const m = MOVIES[j];
+        const id = m.id || (m.title + '-' + (m.year || ''));
+        if (seenIds.has(id)) continue;
+        const candNorm = m._normTitle || normalizeTitleLookupStr(m.title);
+        if (!candNorm) continue;
+        const d = titleEditDistance(parsed.normFull, candNorm, 2);
+        if (d < bestDist) {
+          bestDist = d;
+          match = m;
+          if (d === 1 && (!filterFn || filterFn(m))) break;
+        }
+      }
     }
     if (match) {
       const id = match.id || (match.title + '-' + (match.year || ''));
