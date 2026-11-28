@@ -1260,7 +1260,11 @@ setTimeout(() => {
 }, 3000);
 
 function getFeaturedMovies() {
-  const fromList = getMoviesFromList(FEATURED_TITLES);
+  const activeFeatured =
+    Array.isArray(window.FEATURED_TITLES) && window.FEATURED_TITLES.length > 0
+      ? window.FEATURED_TITLES
+      : FEATURED_TITLES;
+  const fromList = getMoviesFromList(activeFeatured);
   if (fromList && fromList.length > 0) {
     return fromList;
   }
@@ -1271,26 +1275,32 @@ function setupHeroBanner() {
   const featured = getFeaturedMovies();
   if (featured.length === 0) return;
 
+  if (state.currentHeroIndex >= featured.length) {
+    state.currentHeroIndex = 0;
+  }
+
   const dotsContainer = document.getElementById("heroDots");
-  dotsContainer.innerHTML = featured
-    .map(
-      (m, idx) =>
-        `<div class="dot ${idx === 0 ? "active" : ""}" data-index="${idx}"></div>`,
-    )
-    .join("");
+  if (dotsContainer) {
+    dotsContainer.innerHTML = featured
+      .map(
+        (m, idx) =>
+          `<div class="dot ${idx === state.currentHeroIndex ? "active" : ""}" data-index="${idx}"></div>`,
+      )
+      .join("");
 
-  dotsContainer.addEventListener("click", (e) => {
-    if (e.target.classList.contains("dot")) {
-      const idx = parseInt(e.target.dataset.index, 10);
-      state.currentHeroIndex = idx;
-      updateHeroBanner();
-      startHeroAutoplay(); // Reset timer on click
-    }
-  });
+    dotsContainer.onclick = (e) => {
+      if (e.target.classList.contains("dot")) {
+        const idx = parseInt(e.target.dataset.index, 10);
+        state.currentHeroIndex = idx;
+        updateHeroBanner();
+        startHeroAutoplay(); // Reset timer on click
+      }
+    };
+  }
 
-  // Slide Counter interactive navigation
+  // Slide Counter interactive navigation (always rebuild cleanly when setupHeroBanner runs)
   const counterContainer = document.getElementById("heroSlideCounter");
-  if (counterContainer && !document.getElementById("heroDotTrack")) {
+  if (counterContainer) {
     counterContainer.innerHTML = `
       <button class="hero-counter-btn prev" id="heroPrevBtn" aria-label="Previous Slide">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
@@ -1312,13 +1322,13 @@ function setupHeroBanner() {
           allDots[state.currentHeroIndex].classList.add("active");
         }
       });
-      dotTrack.addEventListener("click", (e) => {
+      dotTrack.onclick = (e) => {
         const dot = e.target.closest(".hdot");
         if (!dot) return;
         state.currentHeroIndex = parseInt(dot.dataset.idx, 10);
         updateHeroBanner();
         startHeroAutoplay();
-      });
+      };
     }
   }
 
