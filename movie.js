@@ -67,7 +67,7 @@ let FEATURED_TITLES = [
   "I Play Rocky",
   "The Oddyssey",
   "Model Citizen",
-  "Campus Drivers",
+  "Blade Runner 2099",
   "The Dog Stars",
   "By Any Means",
   "A Dog's Perfect Christmas",
@@ -7929,7 +7929,8 @@ function bindEventListeners() {
 
   function renderSearchItemHtml(m, idx, reason = '') {
     const typeLabel = m.type || (m.seasons ? 'TV Show' : 'Movie');
-    const reasonHtml = reason ? `<span class="search-match-tag">${escapeSearchHtml(reason)}</span>` : '';
+    const cleanReason = reason && !/^(Cast:|Cast match|Director:)/i.test(reason) ? reason : '';
+    const reasonHtml = cleanReason ? `<span class="search-match-tag">${escapeSearchHtml(cleanReason)}</span>` : '';
     return `
       <div class="search-item" data-id="${escapeSearchHtml(m.id)}" style="animation-delay: ${idx * 28}ms">
         <img src="${m.poster || m.backdrop}" alt="${escapeSearchHtml(m.title)}" loading="lazy">
