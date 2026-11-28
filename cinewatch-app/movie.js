@@ -2681,12 +2681,55 @@ function getCachedActorPhoto(name) {
   return entry.u || "";
 }
 
+async function fetchTvmazeActorPhoto(name) {
+  const cleanSearchName = String(name || "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim() || String(name || "").trim();
+  const targetKey = normalizeActorKey(cleanSearchName);
+  if (!targetKey) return "";
+  try {
+    const res = await fetch(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(cleanSearchName)}`);
+    if (res.ok) {
+      const list = await res.json();
+      if (Array.isArray(list)) {
+        const exact = list.find((item) => {
+          const pName = normalizeActorKey(item?.person?.name);
+          return pName === targetKey && (item?.person?.image?.medium || item?.person?.image?.original);
+        });
+        const imgUrl = exact?.person?.image?.medium || exact?.person?.image?.original;
+        if (imgUrl) return imgUrl;
+      }
+    }
+  } catch (e) {}
+  return "";
+}
+
+function attachActorImgHandlers(img, actorName, actorKey) {
+  if (!img) return;
+  img.onload = () => img.classList.add("is-loaded");
+  img.onerror = () => {
+    img.classList.remove("is-loaded");
+    if (img.dataset.fallbackTried) return;
+    img.dataset.fallbackTried = "1";
+    const nameToTry = actorName || img.getAttribute("alt") || "";
+    const keyToSave = actorKey || img.dataset.actorPhotoKey || "";
+    if (!nameToTry) return;
+    fetchTvmazeActorPhoto(nameToTry).then((fallbackUrl) => {
+      if (fallbackUrl && img.getAttribute("src") !== fallbackUrl) {
+        if (keyToSave) saveActorPhotoStore(keyToSave, fallbackUrl);
+        img.src = fallbackUrl;
+      }
+    });
+  };
+}
+
 function applyActorPhotoToDom(actorKey, url) {
   if (!url) return;
   document.querySelectorAll('img[data-actor-photo-key]').forEach((img) => {
     if (img.dataset.actorPhotoKey === actorKey && img.getAttribute("src") !== url) {
-      img.onload = () => img.classList.add("is-loaded");
-      img.onerror = () => img.classList.remove("is-loaded");
+      attachActorImgHandlers(img, img.getAttribute("alt"), actorKey);
       img.src = url;
     }
   });
