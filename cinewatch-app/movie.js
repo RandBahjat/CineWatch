@@ -2622,6 +2622,7 @@ function getActorPhotoStore() {
   if (actorPhotoMemCache) return actorPhotoMemCache;
   actorPhotoMemCache = {};
   try {
+    localStorage.removeItem("cw_actor_photos_v1");
     const raw = localStorage.getItem(ACTOR_PHOTO_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
