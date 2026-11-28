@@ -7799,18 +7799,21 @@ function bindEventListeners() {
       }
     }
 
-    // 3. Cast / Director exact or full core-token match
-    if (score === 0 && q.length >= 3) {
-      const director = String(movie.director || '').toLowerCase();
-      const castArr = Array.isArray(movie.cast) ? movie.cast : (movie.cast ? [String(movie.cast)] : []);
-      const castList = castArr.join(', ').toLowerCase();
-      if (director && (director.includes(q) || (effectiveTokens.length > 0 && effectiveTokens.every(t => tokenizeSearch(director).includes(t))))) {
+    // 3. Cast / Director whole-word or 4+ char prefix match (without showing actor pills below results)
+    if (score === 0 && effectiveTokens.length > 0 && q.length >= 3) {
+      const matchesCreditPerson = (personName) => {
+        const words = tokenizeSearch(personName);
+        if (words.length === 0) return false;
+        return effectiveTokens.every((t) =>
+          words.some((w) => w === t || (t.length >= 4 && w.startsWith(t)))
+        );
+      };
+      const directors = parseCastNames(movie.director);
+      const castPeople = parseCastNames(movie.cast);
+      if (directors.some(matchesCreditPerson)) {
         score = 210;
-        matchReason = `Director: ${movie.director}`;
-      } else if (castList && (castList.includes(q) || (effectiveTokens.length > 0 && effectiveTokens.every(t => tokenizeSearch(castList).includes(t))))) {
+      } else if (castPeople.some(matchesCreditPerson)) {
         score = 200;
-        const matchedActor = castArr.find(a => String(a).toLowerCase().includes(q) || effectiveTokens.every(t => String(a).toLowerCase().includes(t)));
-        matchReason = matchedActor ? `Cast: ${matchedActor}` : 'Cast match';
       }
     }
 
