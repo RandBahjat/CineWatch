@@ -4664,7 +4664,7 @@ function openDetailsModal(movieId, from4k = null) {
             openActorProfile(btn.dataset.actor, true);
           };
         });
-        hydrateActorPhotos(castText);
+        hydrateActorPhotos(castText, true);
         castContainer.classList.remove("hidden");
       } else {
         castText.innerHTML = "";
