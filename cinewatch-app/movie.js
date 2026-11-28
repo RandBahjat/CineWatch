@@ -297,21 +297,46 @@ function setOverviewElement(el, info) {
 
 // High-speed title query memoization cache
 const _titleQueryCache = new Map();
+function normalizeTitleLookupStr(s) {
+  return String(s || '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’'`]/g, '')
+    .replace(/&/g, ' and ')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .replace(/\bwhispher\b/g, 'whisper')
+    .replace(/\boddyssey\b/g, 'odyssey');
+}
+
 function parseTitleQuery(query) {
   if (!query) return null;
   const q = String(query).trim().toLowerCase();
   let cached = _titleQueryCache.get(q);
   if (cached) return cached;
 
-  const yearMatch = q.match(/(?:^|[^\d])(19\d\d|20\d\d)(?:[^\d]|$)/);
-  const queryYear = yearMatch ? yearMatch[1] : null;
-  const cleanQueryTitle = q
-    .replace(/\s*[\(\[\{]?\s*(19\d\d|20\d\d)\s*[\)\]\}]?\s*/g, ' ')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
-    .replace(/whispher/g, 'whisper');
+  const normFull = normalizeTitleLookupStr(q);
+  let queryYear = null;
+  let strippedTitle = q;
 
-  cached = { q, queryYear, normQuery: cleanQueryTitle };
+  // Only treat trailing parenthesized years or trailing realistic release years (1920..2035) as year filters;
+  // keep numbers like "2099" in "Blade Runner 2099" in normFull so numbered titles always match cleanly.
+  const bracketYear = q.match(/\s*[\(\[\{]\s*(19[2-9]\d|20[0-3]\d)\s*[\)\]\}]\s*$/);
+  if (bracketYear) {
+    queryYear = bracketYear[1];
+    strippedTitle = q.slice(0, bracketYear.index).trim();
+  } else {
+    const trailingYear = q.match(/^(.+?)\s+(19[2-9]\d|20[0-3]\d)\s*$/);
+    if (trailingYear) {
+      queryYear = trailingYear[2];
+      strippedTitle = trailingYear[1].trim();
+    }
+  }
+
+  const normQuery = normalizeTitleLookupStr(strippedTitle) || normFull;
+  cached = { q, queryYear, normQuery, normFull };
   _titleQueryCache.set(q, cached);
   return cached;
 }
@@ -320,14 +345,17 @@ function matchMediaTitle(item, query) {
   if (!item || !query) return false;
   const parsed = typeof query === 'object' && query.normQuery !== undefined ? query : parseTitleQuery(query);
   if (!parsed) return false;
-  const { q, queryYear, normQuery } = parsed;
+  const { q, queryYear, normQuery, normFull } = parsed;
 
   const itemId = item._normId || (item.id ? String(item.id).trim().toLowerCase() : '');
   if (itemId && itemId === q) return true;
 
   const itemYear = item._yearStr || (item.year ? String(item.year).trim() : '');
-  const normItem = item._normTitle || String(item.title || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/whispher/g, 'whisper');
-  const normItemBase = item._normBase || String(item.title || '').trim().toLowerCase().replace(/\s*\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/whispher/g, 'whisper');
+  const normItem = item._normTitle || normalizeTitleLookupStr(item.title);
+  const normItemBase = item._normBase || normalizeTitleLookupStr(String(item.title || '').replace(/\s*\([^)]*\)/g, ' '));
+
+  // Always check full unstripped title first so titles like "Blade Runner 2099", "1917", or "Wonder Woman 1984" match directly
+  if (normFull && (normFull === normItem || (normItemBase && normFull === normItemBase))) return true;
 
   if (queryYear) {
     if ((normQuery === normItem || (normItemBase && normQuery === normItemBase)) && itemYear === queryYear) return true;
