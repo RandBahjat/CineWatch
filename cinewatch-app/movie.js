@@ -3019,32 +3019,38 @@ function updateActorsSectionLabels(lang) {
   const copy = {
     en: {
       title: "Actors",
-      searchPlaceholder: "Search actors or titles...",
+      searchPlaceholder: "Search actors...",
       all: "All",
-      popular: "Most Credits",
-      movies: "Movies",
-      series: "Series",
-      anime: "Anime",
+      popular: "Featured",
+      movies: "Film",
+      series: "TV Cast",
+      anime: "Voice",
+      sortPopular: "Popular",
+      sortAz: "A–Z",
       back: "Back to All Actors"
     },
     ckb: {
       title: "ئەکتەرەکان",
-      searchPlaceholder: "گەڕان بۆ ئەکتەر یان فیلم...",
+      searchPlaceholder: "گەڕان بۆ ئەکتەر...",
       all: "هەموو",
-      popular: "زۆرترین بەشداری",
-      movies: "فیلمەکان",
-      series: "زنجیرەکان",
-      anime: "ئەنیمێ",
+      popular: "دیارەکان",
+      movies: "فیلم",
+      series: "زنجیرە",
+      anime: "دەنگەکان",
+      sortPopular: "ناودارەکان",
+      sortAz: "ئەلفوبێ",
       back: "گەڕانەوە بۆ هەموو ئەکتەرەکان"
     },
     ar: {
       title: "الممثلون",
-      searchPlaceholder: "ابحث عن ممثل أو عمل...",
+      searchPlaceholder: "ابحث عن ممثل...",
       all: "الكل",
-      popular: "الأكثر أعمالاً",
+      popular: "النجوم",
       movies: "أفلام",
       series: "مسلسلات",
-      anime: "أنمي",
+      anime: "أصوات",
+      sortPopular: "الأشهر",
+      sortAz: "أ–ي",
       back: "العودة إلى جميع الممثلين"
     }
   }[lang] || {};
@@ -3055,18 +3061,23 @@ function updateActorsSectionLabels(lang) {
   }
   const searchInput = document.getElementById("actorsSearchInput");
   if (searchInput && copy.searchPlaceholder) searchInput.placeholder = copy.searchPlaceholder;
-  const fAll = document.getElementById("actorsFilterAll");
-  const fPop = document.getElementById("actorsFilterPopular");
-  const fMov = document.getElementById("actorsFilterMovies");
-  const fSer = document.getElementById("actorsFilterSeries");
-  const fAni = document.getElementById("actorsFilterAnime");
+
+  const setBtnLabel = (id, text) => {
+    const el = document.getElementById(id);
+    if (!el || !text) return;
+    const span = el.querySelector("span");
+    if (span) span.textContent = text;
+    else el.textContent = text;
+  };
+  setBtnLabel("actorsFilterAll", copy.all);
+  setBtnLabel("actorsFilterPopular", copy.popular);
+  setBtnLabel("actorsFilterMovies", copy.movies);
+  setBtnLabel("actorsFilterSeries", copy.series);
+  setBtnLabel("actorsFilterAnime", copy.anime);
+  setBtnLabel("actorsSortPopular", copy.sortPopular);
+  setBtnLabel("actorsSortAz", copy.sortAz);
   const bLbl = document.getElementById("actorsBackLabel");
-  if (fAll) fAll.textContent = copy.all;
-  if (fPop) fPop.textContent = copy.popular;
-  if (fMov) fMov.textContent = copy.movies;
-  if (fSer) fSer.textContent = copy.series;
-  if (fAni) fAni.textContent = copy.anime;
-  if (bLbl) bLbl.textContent = copy.back;
+  if (bLbl && copy.back) bLbl.textContent = copy.back;
 }
 
 function openActorProfile(actorName, pushHistory = true) {
