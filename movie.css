@@ -3434,6 +3434,8 @@ body.rtl-layout .details-back-btn svg {
 }
 
 .actor-avatar-fallback {
+  position: relative;
+  z-index: 1;
   font-weight: 800;
   color: rgba(255, 255, 255, 0.92);
   letter-spacing: 0.5px;
@@ -3443,17 +3445,19 @@ body.rtl-layout .details-back-btn svg {
 .actor-avatar-img {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 18%;
   opacity: 0;
-  transition: opacity 0.28s ease, transform 0.35s ease;
+  transition: opacity 0.22s ease, transform 0.35s ease;
   display: block;
 }
 
 .actor-avatar-img.is-loaded {
   opacity: 1;
+  background: #12151e;
 }
 
 .details-actor-card {
