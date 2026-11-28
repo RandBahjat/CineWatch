@@ -3106,7 +3106,7 @@ function renderSelectedActorProfile(actorName, dirMeta, lang) {
       <p class="actor-profile-subtitle">${subtitle}</p>
       <div class="actor-profile-stats">${pills.join("")}</div>
     </div>`;
-  hydrateActorPhotos(banner);
+  hydrateActorPhotos(banner, true);
 
   if (filmLabel) {
     filmLabel.textContent =
