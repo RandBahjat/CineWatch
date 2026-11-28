@@ -3058,7 +3058,18 @@ function openActorProfile(actorName, pushHistory = true) {
   const cleanName = String(actorName || "").trim();
   if (!cleanName) return;
 
-  if (state.activeView === "details") {
+  const detailsSection = document.getElementById("detailsSection");
+  if (state.activeView === "details" || (detailsSection && !detailsSection.classList.contains("hidden"))) {
+    clearTimeout(window._detailsTrailerTimer);
+    if (detailsSection) {
+      detailsSection.classList.remove("trailer-bg-active");
+      detailsSection.style.opacity = "";
+    }
+    const soundBtn = document.getElementById("detailsSoundBtn");
+    if (soundBtn) {
+      soundBtn.classList.add("hidden");
+      soundBtn.innerHTML = '<ion-icon name="volume-mute"></ion-icon>';
+    }
     const prevTrailer = document.getElementById("detailsTrailerIframe");
     if (prevTrailer) prevTrailer.remove();
     const prevWrap = document.querySelector("#detailsBg .trailer-iframe-wrap");
