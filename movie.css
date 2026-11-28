@@ -5399,6 +5399,143 @@ body.auth-modal-open::-webkit-scrollbar {
   line-height: 1.4;
 }
 
+/* Centered Studio Card for Report an Issue Modal */
+#reportModal.modal-overlay {
+  padding: 1.25rem;
+  z-index: 10000;
+}
+
+#reportModal .report-modal-card {
+  max-width: 500px;
+  width: 100%;
+  margin: auto;
+  padding: 2rem 2rem 2rem;
+  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(20, 23, 33, 0.98) 0%, rgba(10, 12, 18, 0.99) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(229, 9, 20, 0.08);
+  overflow-y: auto;
+  max-height: 92vh;
+}
+
+#reportModal .report-close-btn {
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 1.35rem;
+}
+
+#reportModal .report-close-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.report-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.report-badge-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(229, 9, 20, 0.14);
+  border: 1px solid rgba(229, 9, 20, 0.38);
+  color: #ff4754;
+  font-size: 1.45rem;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.22);
+}
+
+.report-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.report-subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #9ca3af;
+  line-height: 1.45;
+  max-width: 380px;
+}
+
+.report-form .form-group {
+  margin-bottom: 1.05rem;
+}
+
+.report-form .form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #d1d5db;
+  margin-bottom: 0.42rem;
+}
+
+.report-form .form-control {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.92rem;
+}
+
+.report-form .input-with-icon .form-control {
+  padding-left: 2.75rem;
+  padding-right: 0.95rem;
+}
+
+.report-form .input-with-icon ion-icon {
+  left: 0.95rem;
+  font-size: 1.15rem;
+  color: #9ca3af;
+}
+
+.report-form .form-control:focus {
+  border-color: rgba(229, 9, 20, 0.75);
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.16);
+}
+
+.report-textarea {
+  resize: vertical;
+  min-height: 112px;
+  line-height: 1.5;
+}
+
+.report-submit-btn {
+  margin-top: 0.75rem;
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 22px rgba(229, 9, 20, 0.35);
+}
+
+@media (max-width: 560px) {
+  #reportModal .report-modal-card {
+    padding: 1.65rem 1.25rem 1.5rem;
+    border-radius: 16px;
+  }
+}
+
 @keyframes reportBoxFadeIn {
   from {
     opacity: 0;
