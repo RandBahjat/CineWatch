@@ -606,9 +606,9 @@ async function loadMediaFromAPI() {
       }
 
       // Pre-normalized matching fields for fast lookups
-      const rawTitle = String(m.title || '').trim().toLowerCase();
-      m._normTitle = rawTitle.replace(/[^a-z0-9]+/g, ' ').trim().replace(/whispher/g, 'whisper');
-      m._normBase = rawTitle.replace(/\s*\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/whispher/g, 'whisper');
+      const rawTitle = String(m.title || '').trim();
+      m._normTitle = normalizeTitleLookupStr(rawTitle);
+      m._normBase = normalizeTitleLookupStr(rawTitle.replace(/\s*\([^)]*\)/g, ' '));
       m._normId = m.id ? String(m.id).trim().toLowerCase() : '';
       m._yearStr = m.year ? String(m.year).trim() : '';
 
