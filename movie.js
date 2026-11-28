@@ -533,27 +533,30 @@ function getMoviesFromList(list, filterFn) {
   if (!Array.isArray(list) || !Array.isArray(MOVIES)) return [];
   const results = [];
   const seenIds = new Set();
+  const extractDigits = (s) => String(s || '').replace(/[^0-9]+/g, ' ').trim();
 
   for (let i = 0; i < list.length; i++) {
     const query = list[i];
     const parsed = parseTitleQuery(query);
     if (!parsed) continue;
-    let match = MOVIES.find(m => {
+    const exactMatches = MOVIES.filter(m => matchMediaTitle(m, parsed));
+    let match = exactMatches.find(m => {
       const id = m.id || (m.title + '-' + (m.year || ''));
       if (seenIds.has(id)) return false;
       if (filterFn && !filterFn(m)) return false;
-      return matchMediaTitle(m, parsed);
+      return true;
     });
     // Fallback: if not found with type filter, search without filter so curated titles in code are never discarded
     if (!match && filterFn) {
-      match = MOVIES.find(m => {
+      match = exactMatches.find(m => {
         const id = m.id || (m.title + '-' + (m.year || ''));
-        if (seenIds.has(id)) return false;
-        return matchMediaTitle(m, parsed);
+        return !seenIds.has(id);
       });
     }
-    // Second fallback: forgive minor spelling typos (1-2 chars) in curated list entries
-    if (!match && parsed.normFull && parsed.normFull.length >= 5) {
+    // Second fallback: forgive minor spelling typos (1-2 chars) ONLY when no exact match exists anywhere in catalog
+    // and never across differing numbers/years (e.g. "2099" must never match "2049" or "Part 2" match "Part 3").
+    if (!match && exactMatches.length === 0 && parsed.normFull && parsed.normFull.length >= 5) {
+      const queryDigits = extractDigits(parsed.normFull);
       let bestDist = 3;
       for (let j = 0; j < MOVIES.length; j++) {
         const m = MOVIES[j];
@@ -561,6 +564,7 @@ function getMoviesFromList(list, filterFn) {
         if (seenIds.has(id)) continue;
         const candNorm = m._normTitle || normalizeTitleLookupStr(m.title);
         if (!candNorm) continue;
+        if (extractDigits(candNorm) !== queryDigits) continue;
         const d = titleEditDistance(parsed.normFull, candNorm, 2);
         if (d < bestDist) {
           bestDist = d;
