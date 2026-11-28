@@ -2847,7 +2847,17 @@ function ensureActorPhotoLoaded(name, priority = false) {
     if (cached) applyActorPhotoToDom(key, cached);
     return Promise.resolve(cached);
   }
-  if (actorPhotoInFlight.has(key)) return actorPhotoInFlight.get(key);
+  if (actorPhotoInFlight.has(key)) {
+    if (priority) {
+      const idx = actorPhotoQueue.findIndex((j) => j.key === key);
+      if (idx > 0) {
+        const [promoted] = actorPhotoQueue.splice(idx, 1);
+        promoted.priority = true;
+        actorPhotoQueue.unshift(promoted);
+      }
+    }
+    return actorPhotoInFlight.get(key);
+  }
 
   const p = new Promise((resolve) => {
     const job = { name, key, priority, resolve };
