@@ -1331,21 +1331,42 @@
                             </button>
                         </div>
                     </div>
-                    <div class="browse-filter-wrapper">
-                        <button class="filter-scroll-btn prev" data-target="actorsFilterBar" aria-label="Scroll left">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                        </button>
-                        <div class="browse-filter-bar" id="actorsFilterBar">
-                            <button class="browse-filter-btn active" data-genre="all" data-section="actors" id="actorsFilterAll">All</button>
-                            <button class="browse-filter-btn" data-genre="popular" data-section="actors" id="actorsFilterPopular">Most Credits</button>
-                            <button class="browse-filter-btn" data-genre="movies" data-section="actors" id="actorsFilterMovies">Movies</button>
-                            <button class="browse-filter-btn" data-genre="series" data-section="actors" id="actorsFilterSeries">Series</button>
-                            <button class="browse-filter-btn" data-genre="anime" data-section="actors" id="actorsFilterAnime">Anime</button>
+                    <!-- Dedicated Actors Toolbar: Category Segmented Dock + Sort Pill -->
+                    <div class="actors-controls-toolbar" id="actorsControlsToolbar">
+                        <div class="actors-segmented-dock" id="actorsFilterBar" role="tablist" aria-label="Actor categories">
+                            <button type="button" class="actors-tab-btn active" data-actor-filter="all" id="actorsFilterAll" role="tab" aria-selected="true">
+                                <ion-icon name="people-outline"></ion-icon>
+                                <span>All</span>
+                            </button>
+                            <button type="button" class="actors-tab-btn" data-actor-filter="popular" id="actorsFilterPopular" role="tab" aria-selected="false">
+                                <ion-icon name="sparkles-outline"></ion-icon>
+                                <span>Featured</span>
+                            </button>
+                            <button type="button" class="actors-tab-btn" data-actor-filter="movies" id="actorsFilterMovies" role="tab" aria-selected="false">
+                                <ion-icon name="film-outline"></ion-icon>
+                                <span>Film</span>
+                            </button>
+                            <button type="button" class="actors-tab-btn" data-actor-filter="series" id="actorsFilterSeries" role="tab" aria-selected="false">
+                                <ion-icon name="tv-outline"></ion-icon>
+                                <span>TV Cast</span>
+                            </button>
+                            <button type="button" class="actors-tab-btn" data-actor-filter="anime" id="actorsFilterAnime" role="tab" aria-selected="false">
+                                <ion-icon name="mic-outline"></ion-icon>
+                                <span>Voice</span>
+                            </button>
                         </div>
-                        <button class="filter-scroll-btn next" data-target="actorsFilterBar" aria-label="Scroll right">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </button>
+                        <div class="actors-sort-dock" id="actorsSortBar" role="group" aria-label="Sort actors">
+                            <button type="button" class="actors-sort-btn active" data-actor-sort="popular" id="actorsSortPopular">
+                                <ion-icon name="flame-outline"></ion-icon>
+                                <span>Popular</span>
+                            </button>
+                            <button type="button" class="actors-sort-btn" data-actor-sort="az" id="actorsSortAz">
+                                <ion-icon name="text-outline"></ion-icon>
+                                <span>A–Z</span>
+                            </button>
+                        </div>
                     </div>
+                    <div class="actors-alpha-bar hidden" id="actorsAlphaBar" aria-label="Filter by starting letter"></div>
                 </div>
                 <div class="browse-results-bar">
                     <span id="actorsCountLabel">Showing all actors</span>
