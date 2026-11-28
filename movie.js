@@ -2960,13 +2960,15 @@ function hydrateActorPhotos(rootEl, priority = false) {
   const seen = new Map();
   rootEl.querySelectorAll("img[data-actor-photo-key]").forEach((img) => {
     if (priority) img.loading = "eager";
-    img.onload = () => img.classList.add("is-loaded");
-    img.onerror = () => img.classList.remove("is-loaded");
-    if (img.getAttribute("src")) {
-      if (img.complete && img.naturalWidth > 0) img.classList.add("is-loaded");
-    }
     const actorName = img.getAttribute("alt") || "";
     const key = img.dataset.actorPhotoKey;
+    attachActorImgHandlers(img, actorName, key);
+    if (img.getAttribute("src")) {
+      if (img.complete) {
+        if (img.naturalWidth > 0) img.classList.add("is-loaded");
+        else img.onerror();
+      }
+    }
     if (key && actorName && !seen.has(key)) seen.set(key, actorName);
   });
   seen.forEach((actorName) => ensureActorPhotoLoaded(actorName, priority));
