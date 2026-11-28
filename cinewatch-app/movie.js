@@ -2596,7 +2596,14 @@ function parseCastNames(rawCast) {
 }
 
 function getActorInitials(name) {
-  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  const cleaned = String(name || "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\[[^\]]*\]/g, " ")
+    .trim();
+  const parts = cleaned
+    .split(/\s+/)
+    .map((p) => p.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""))
+    .filter(Boolean);
   if (parts.length === 0) return "?";
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
