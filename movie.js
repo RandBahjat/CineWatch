@@ -3229,6 +3229,8 @@ function renderActorsSection() {
   if (profView) profView.classList.add("hidden");
 
   const filter = state.actorsFilter || "all";
+  const sortMode = state.actorsSort || "popular";
+  const letter = (state.actorsLetter || "").toUpperCase();
   const query = normalizeActorKey(state.actorsSearch || "");
 
   let filtered = dirMeta.list.filter((actor) => {
@@ -3236,6 +3238,10 @@ function renderActorsSection() {
     if (filter === "movies" && actor.movieCount === 0) return false;
     if (filter === "series" && actor.seriesCount === 0) return false;
     if (filter === "anime" && actor.animeCount === 0) return false;
+    if (sortMode === "az" && letter) {
+      const firstChar = (actor.key[0] || "").toUpperCase();
+      if (firstChar !== letter) return false;
+    }
     if (query) {
       const nameMatch = actor.key.includes(query);
       const titleMatch = actor.titles.some((t) => normalizeActorKey(t.title).includes(query));
@@ -3243,6 +3249,10 @@ function renderActorsSection() {
     }
     return true;
   });
+
+  if (sortMode === "az") {
+    filtered = filtered.slice().sort((a, b) => a.name.localeCompare(b.name));
+  }
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / ACTORS_PAGE_SIZE));
   if ((state.actorsPage || 1) > totalPages) state.actorsPage = totalPages;
@@ -3268,9 +3278,38 @@ function renderActorsSection() {
           : `Actors: ${filtered.length}`;
   }
 
-  document.querySelectorAll("#actorsFilterBar .browse-filter-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.genre === filter);
+  document.querySelectorAll("#actorsFilterBar .actors-tab-btn").forEach((btn) => {
+    const isActive = btn.dataset.actorFilter === filter;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-selected", isActive ? "true" : "false");
   });
+
+  document.querySelectorAll("#actorsSortBar .actors-sort-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.actorSort === sortMode);
+  });
+
+  const alphaBar = document.getElementById("actorsAlphaBar");
+  if (alphaBar) {
+    if (sortMode === "az") {
+      alphaBar.classList.remove("hidden");
+      if (!alphaBar.dataset.built) {
+        const letters = ["", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
+        alphaBar.innerHTML = letters
+          .map(
+            (ch) =>
+              `<button type="button" class="actors-alpha-btn${ch === letter ? " active" : ""}" data-alpha="${ch}">${ch || "All"}</button>`
+          )
+          .join("");
+        alphaBar.dataset.built = "1";
+      } else {
+        alphaBar.querySelectorAll(".actors-alpha-btn").forEach((btn) => {
+          btn.classList.toggle("active", (btn.dataset.alpha || "") === letter);
+        });
+      }
+    } else {
+      alphaBar.classList.add("hidden");
+    }
+  }
 
   const grid = document.getElementById("actorsGrid");
   if (grid) {
@@ -3293,10 +3332,6 @@ function renderActorsSection() {
               : lang === "ar"
                 ? `${n} أعمال`
                 : `${n} title${n !== 1 ? "s" : ""}`;
-          const knownFor = actor.titles
-            .slice(0, 2)
-            .map((t) => t.title)
-            .join(" • ");
           return `
             <button type="button" class="actor-browse-card" data-actor="${escapeActorAttr(actor.name)}" aria-label="${escapeActorAttr(actor.name)}">
               <div class="actor-card-photo-wrap">
@@ -3305,7 +3340,6 @@ function renderActorsSection() {
               </div>
               <div class="actor-card-info">
                 <h3 class="actor-browse-name">${escapeActorAttr(actor.name)}</h3>
-                <p class="actor-known-for">${escapeActorAttr(knownFor)}</p>
               </div>
             </button>`;
         })
