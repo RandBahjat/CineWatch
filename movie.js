@@ -657,9 +657,13 @@ async function loadMediaFromAPI() {
     window.MOVIES = MOVIES;
 
     // Apply featured / trending flags strictly according to active code lists
+    const activeFeatured =
+      Array.isArray(window.FEATURED_TITLES) && window.FEATURED_TITLES.length > 0
+        ? window.FEATURED_TITLES
+        : FEATURED_TITLES;
     for (let i = 0; i < MOVIES.length; i++) {
       const m = MOVIES[i];
-      m.featured = FEATURED_TITLES.some(t => matchMediaTitle(m, t));
+      m.featured = activeFeatured.some(t => matchMediaTitle(m, t));
       m.trending = TRENDING_THIS_WEEK_MOVIES.some(t => matchMediaTitle(m, t)) || TRENDING_THIS_WEEK_SERIES.some(t => matchMediaTitle(m, t)) || TOP_10_TRENDING_TODAY.some(t => matchMediaTitle(m, t));
     }
 
@@ -955,12 +959,18 @@ window.addEventListener("cw:firestoreMoviesUpdated", (e) => {
 
   firestoreMovies.forEach((fMovie) => {
     const idx = MOVIES.findIndex((m) => m.id === fMovie.id);
+    const merged = idx > -1 ? { ...MOVIES[idx], ...fMovie } : { ...fMovie };
+    merged._normTitle = normalizeTitleLookupStr(merged.title);
+    merged._normBase = normalizeTitleLookupStr(String(merged.title || '').replace(/\s*\([^)]*\)/g, ' '));
+    merged._yearStr = merged.year ? String(merged.year).trim() : '';
+    merged._normId = merged.id ? String(merged.id).trim().toLowerCase() : '';
     if (idx > -1) {
-      MOVIES[idx] = { ...MOVIES[idx], ...fMovie };
+      MOVIES[idx] = merged;
     } else {
-      MOVIES.push(fMovie);
+      MOVIES.push(merged);
     }
   });
+  if (typeof buildMovieLookupMaps === "function") buildMovieLookupMaps();
   if (typeof renderCarousels === "function") renderCarousels();
   if (typeof setupHeroBanner === "function") setupHeroBanner();
   if (state.activeView === "home") {
@@ -1452,13 +1462,14 @@ function setupHeroBanner() {
     const bannerWidth = heroBanner.offsetWidth || window.innerWidth;
     const threshold = Math.min(100, bannerWidth * 0.1);
 
+    const totalSlides = Math.max(1, getFeaturedMovies().length);
     if (hasMoved && Math.abs(effectiveDiffX) > threshold) {
       if (effectiveDiffX < 0) {
         // Dragged left -> next slide
-        state.currentHeroIndex = (state.currentHeroIndex + 1) % featured.length;
+        state.currentHeroIndex = (state.currentHeroIndex + 1) % totalSlides;
       } else {
         // Dragged right -> previous slide
-        state.currentHeroIndex = (state.currentHeroIndex - 1 + featured.length) % featured.length;
+        state.currentHeroIndex = (state.currentHeroIndex - 1 + totalSlides) % totalSlides;
       }
     }
 
@@ -1466,31 +1477,34 @@ function setupHeroBanner() {
     startHeroAutoplay();
   };
 
-  // Prevent accidental clicks on child links/buttons when a drag was performed
-  heroBanner.addEventListener(
-    "click",
-    (e) => {
-      if (hasMoved) {
-        e.preventDefault();
-        e.stopPropagation();
-        hasMoved = false;
-      }
-    },
-    true
-  );
+  if (heroBanner && !heroBanner.dataset.cwHeroDragBound) {
+    heroBanner.dataset.cwHeroDragBound = "1";
+    // Prevent accidental clicks on child links/buttons when a drag was performed
+    heroBanner.addEventListener(
+      "click",
+      (e) => {
+        if (hasMoved) {
+          e.preventDefault();
+          e.stopPropagation();
+          hasMoved = false;
+        }
+      },
+      true
+    );
 
-  // Prevent native HTML5 image drag
-  heroBanner.addEventListener("dragstart", (e) => e.preventDefault());
+    // Prevent native HTML5 image drag
+    heroBanner.addEventListener("dragstart", (e) => e.preventDefault());
 
-  // Mouse & Touch events
-  heroBanner.addEventListener("mousedown", onDragStart);
-  window.addEventListener("mousemove", onDragMove);
-  window.addEventListener("mouseup", onDragEnd);
+    // Mouse & Touch events
+    heroBanner.addEventListener("mousedown", onDragStart);
+    window.addEventListener("mousemove", onDragMove);
+    window.addEventListener("mouseup", onDragEnd);
 
-  heroBanner.addEventListener("touchstart", onDragStart, { passive: true });
-  heroBanner.addEventListener("touchmove", onDragMove, { passive: false });
-  heroBanner.addEventListener("touchend", onDragEnd);
-  heroBanner.addEventListener("touchcancel", onDragEnd);
+    heroBanner.addEventListener("touchstart", onDragStart, { passive: true });
+    heroBanner.addEventListener("touchmove", onDragMove, { passive: false });
+    heroBanner.addEventListener("touchend", onDragEnd);
+    heroBanner.addEventListener("touchcancel", onDragEnd);
+  }
 
   updateHeroBanner();
   startHeroAutoplay();
@@ -1545,13 +1559,13 @@ function updateHeroBanner() {
           allDots[state.currentHeroIndex].classList.add("active");
         }
       });
-      dotTrack.addEventListener("click", (e) => {
+      dotTrack.onclick = (e) => {
         const dot = e.target.closest(".hdot");
         if (!dot) return;
         state.currentHeroIndex = parseInt(dot.dataset.idx, 10);
         updateHeroBanner();
         startHeroAutoplay();
-      });
+      };
     } else {
       // Just toggle the class — let the CSS transition do all the work
       existing.forEach((dot, i) => {
