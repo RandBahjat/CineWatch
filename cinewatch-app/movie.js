@@ -2741,7 +2741,7 @@ async function fetchNewestCommonsSoloPortrait(cleanSearchName) {
   return "";
 }
 
-async function fetchActorPhotoFromApis(name) {
+async function fetchActorPhotoFromApis(name, allowCommonsUpgrade = true) {
   const cleanSearchName = String(name || "")
     .replace(/\([^)]*\)/g, " ")
     .replace(/\[[^\]]*\]/g, " ")
@@ -2749,21 +2749,38 @@ async function fetchActorPhotoFromApis(name) {
     .trim() || String(name || "").trim();
   const targetKey = normalizeActorKey(cleanSearchName);
 
-  // 1. Prioritize Wikipedia's curated current infobox portrait (2024-2026 press & event photos)
+  // 1. Prioritize Wikipedia's curated current infobox portrait (Fastly CDN, 2023-2026 camera photos)
   const restUrl = await fetchWikiRestActorPhoto(cleanSearchName);
   if (restUrl) {
     const isAlreadyFresh = /(?:202[4-6]|PhilipRomano|Philip_Romano)/i.test(restUrl);
-    if (isAlreadyFresh) return restUrl;
-    // Upgrade older Wikipedia photos when Commons has a verified 2024-2026 solo camera portrait
+    if (isAlreadyFresh || !allowCommonsUpgrade) return restUrl;
     const newerUrl = await fetchNewestCommonsSoloPortrait(cleanSearchName);
     return newerUrl || restUrl;
   }
 
-  // 2. Try verified 2024-2026 solo portrait from Wikimedia Commons
-  const commonsUrl = await fetchNewestCommonsSoloPortrait(cleanSearchName);
-  if (commonsUrl) return commonsUrl;
+  // 2. For priority cards (Detail cast & Actor profile), try verified 2024-2026 solo Commons portrait
+  if (allowCommonsUpgrade) {
+    const commonsUrl = await fetchNewestCommonsSoloPortrait(cleanSearchName);
+    if (commonsUrl) return commonsUrl;
+  }
 
-  // 3. Wikipedia search fallback for non-canonical page titles
+  // 3. Fast TVMaze people search (great coverage for TV & anime voice actors without rate-limit)
+  try {
+    const res = await fetch(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(cleanSearchName)}`);
+    if (res.ok) {
+      const list = await res.json();
+      if (Array.isArray(list)) {
+        const exact = list.find((item) => {
+          const pName = normalizeActorKey(item?.person?.name);
+          return pName === targetKey && (item?.person?.image?.medium || item?.person?.image?.original);
+        });
+        const imgUrl = exact?.person?.image?.medium || exact?.person?.image?.original;
+        if (imgUrl) return imgUrl;
+      }
+    }
+  } catch (e) {}
+
+  // 4. Last-resort Wikipedia search for non-canonical page titles
   try {
     const wikiRes = await fetch(
       `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanSearchName + " actor")}&gsrlimit=4&prop=pageimages|description&piprop=thumbnail&pithumbsize=400&format=json&origin=*`
@@ -2797,30 +2814,14 @@ async function fetchActorPhotoFromApis(name) {
     }
   } catch (e) {}
 
-  // 4. TVMaze people search fallback (especially helpful for anime voice actors & TV cast)
-  try {
-    const res = await fetch(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(cleanSearchName)}`);
-    if (res.ok) {
-      const list = await res.json();
-      if (Array.isArray(list)) {
-        const exact = list.find((item) => {
-          const pName = normalizeActorKey(item?.person?.name);
-          return pName === targetKey && (item?.person?.image?.medium || item?.person?.image?.original);
-        });
-        const imgUrl = exact?.person?.image?.medium || exact?.person?.image?.original;
-        if (imgUrl) return imgUrl;
-      }
-    }
-  } catch (e) {}
-
   return "";
 }
 
 function drainActorPhotoQueue() {
-  while (actorPhotoActiveCount < 3 && actorPhotoQueue.length > 0) {
-    const { name, key, resolve } = actorPhotoQueue.shift();
+  while (actorPhotoActiveCount < 5 && actorPhotoQueue.length > 0) {
+    const { name, key, priority, resolve } = actorPhotoQueue.shift();
     actorPhotoActiveCount++;
-    fetchActorPhotoFromApis(name)
+    fetchActorPhotoFromApis(name, !!priority)
       .then((url) => {
         saveActorPhotoStore(key, url);
         applyActorPhotoToDom(key, url);
@@ -2832,15 +2833,13 @@ function drainActorPhotoQueue() {
       })
       .finally(() => {
         actorPhotoInFlight.delete(key);
-        setTimeout(() => {
-          actorPhotoActiveCount--;
-          drainActorPhotoQueue();
-        }, 60);
+        actorPhotoActiveCount--;
+        drainActorPhotoQueue();
       });
   }
 }
 
-function ensureActorPhotoLoaded(name) {
+function ensureActorPhotoLoaded(name, priority = false) {
   const key = normalizeActorKey(name);
   if (!key) return Promise.resolve("");
   const cached = getCachedActorPhoto(name);
@@ -2851,7 +2850,9 @@ function ensureActorPhotoLoaded(name) {
   if (actorPhotoInFlight.has(key)) return actorPhotoInFlight.get(key);
 
   const p = new Promise((resolve) => {
-    actorPhotoQueue.push({ name, key, resolve });
+    const job = { name, key, priority, resolve };
+    if (priority) actorPhotoQueue.unshift(job);
+    else actorPhotoQueue.push(job);
     drainActorPhotoQueue();
   });
   actorPhotoInFlight.set(key, p);
@@ -2873,7 +2874,7 @@ function createActorAvatarHTML(name, extraClass = "") {
     </div>`;
 }
 
-function hydrateActorPhotos(rootEl) {
+function hydrateActorPhotos(rootEl, priority = false) {
   if (!rootEl) return;
   const seen = new Map();
   rootEl.querySelectorAll("img[data-actor-photo-key]").forEach((img) => {
@@ -2886,7 +2887,7 @@ function hydrateActorPhotos(rootEl) {
     const key = img.dataset.actorPhotoKey;
     if (key && actorName && !seen.has(key)) seen.set(key, actorName);
   });
-  seen.forEach((actorName) => ensureActorPhotoLoaded(actorName));
+  seen.forEach((actorName) => ensureActorPhotoLoaded(actorName, priority));
 }
 
 function buildActorsDirectory() {
