@@ -8161,24 +8161,16 @@ body.auth-modal-open::-webkit-scrollbar {
 }
 
 .actor-card-info {
-  padding: 0.72rem 0.78rem 0.82rem;
+  padding: 0.78rem 0.75rem;
   width: 100%;
+  text-align: center;
 }
 
 .actor-browse-name {
-  margin: 0 0 0.2rem;
+  margin: 0;
   font-size: 0.94rem;
   font-weight: 700;
   color: #ffffff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.actor-known-for {
-  margin: 0;
-  font-size: 0.75rem;
-  color: #9ca3af;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
