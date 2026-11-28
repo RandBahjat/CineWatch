@@ -2672,9 +2672,14 @@ function applyActorPhotoToDom(actorKey, url) {
 }
 
 async function fetchActorPhotoFromApis(name) {
-  const targetKey = normalizeActorKey(name);
+  const cleanSearchName = String(name || "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim() || String(name || "").trim();
+  const targetKey = normalizeActorKey(cleanSearchName);
   try {
-    const res = await fetch(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(name)}`);
+    const res = await fetch(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(cleanSearchName)}`);
     if (res.ok) {
       const list = await res.json();
       if (Array.isArray(list)) {
@@ -2690,7 +2695,7 @@ async function fetchActorPhotoFromApis(name) {
 
   try {
     const wikiRes = await fetch(
-      `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(name)}&gsrlimit=4&prop=pageimages|description&piprop=thumbnail&pithumbsize=400&format=json&origin=*`
+      `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanSearchName)}&gsrlimit=4&prop=pageimages|description&piprop=thumbnail&pithumbsize=400&format=json&origin=*`
     );
     if (wikiRes.ok) {
       const data = await wikiRes.json();
@@ -2723,7 +2728,7 @@ async function fetchActorPhotoFromApis(name) {
 
   try {
     const fallbackRes = await fetch(
-      `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(name + " actor")}&gsrlimit=2&prop=pageimages|description&piprop=thumbnail&pithumbsize=400&format=json&origin=*`
+      `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanSearchName + " actor")}&gsrlimit=2&prop=pageimages|description&piprop=thumbnail&pithumbsize=400&format=json&origin=*`
     );
     if (fallbackRes.ok) {
       const data = await fallbackRes.json();
