@@ -6155,31 +6155,35 @@ body.auth-modal-open::-webkit-scrollbar {
     flex-direction: column !important;
     align-items: flex-start !important;
     flex-wrap: nowrap !important;
-    gap: 0.65rem !important;
-    margin-top: 0.9rem !important;
+    gap: 0.55rem !important;
+    margin-top: 0.85rem !important;
     margin-bottom: 0.85rem !important;
+    max-width: 100% !important;
   }
 
   .details-cast-grid {
-    gap: 0.95rem !important;
-    padding: 0.3rem 0.1rem 0.5rem !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0.75rem 0.5rem !important;
+    padding: 0.25rem 0 !important;
+    overflow: visible !important;
   }
 
   .details-actor-card {
-    flex: 0 0 92px;
-    width: 92px;
-    gap: 0.5rem;
+    flex: none;
+    width: 100%;
+    gap: 0.42rem;
   }
 
   .details-actor-avatar {
-    width: 86px;
-    height: 86px;
+    width: 74px;
+    height: 74px;
     border-radius: 50%;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
   }
 
   .details-actor-name {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
   }
 
   .cast-label {
