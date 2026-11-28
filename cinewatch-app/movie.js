@@ -7329,16 +7329,45 @@ function bindEventListeners() {
       state.animeFilter = genre;
       state.animePage = 1;
       renderAnimeSection();
-    } else if (section === "actors") {
-      state.actorsFilter = genre;
-      state.actorsPage = 1;
-      renderActorsSection();
     } else if (section === "fourk") {
       state.fourkFilter = genre;
       state.fourkPage = 1;
       render4kSection();
     }
   });
+
+  // Actors Segmented Category, Sort, & Alphabet Filters
+  document.addEventListener("click", (e) => {
+    const tabBtn = e.target.closest("#actorsFilterBar .actors-tab-btn");
+    if (tabBtn) {
+      state.actorsFilter = tabBtn.dataset.actorFilter || "all";
+      state.actorsPage = 1;
+      renderActorsSection();
+      return;
+    }
+    const sortBtn = e.target.closest("#actorsSortBar .actors-sort-btn");
+    if (sortBtn) {
+      state.actorsSort = sortBtn.dataset.actorSort || "popular";
+      if (state.actorsSort !== "az") state.actorsLetter = "";
+      state.actorsPage = 1;
+      renderActorsSection();
+      return;
+    }
+    const alphaBtn = e.target.closest("#actorsAlphaBar .actors-alpha-btn");
+    if (alphaBtn) {
+      state.actorsLetter = alphaBtn.dataset.alpha || "";
+      state.actorsPage = 1;
+      renderActorsSection();
+    }
+  });
+
+  // Report Modal overlay click & Escape dismissal
+  const reportModalEl = document.getElementById("reportModal");
+  if (reportModalEl) {
+    reportModalEl.addEventListener("click", (e) => {
+      if (e.target === reportModalEl) closeReportModal();
+    });
+  }
 
   // Actors Directory Search & Back Button
   const actorsSearchInput = document.getElementById("actorsSearchInput");
