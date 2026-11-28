@@ -2741,21 +2741,27 @@ async function fetchNewestCommonsSoloPortrait(cleanSearchName) {
   return "";
 }
 
-async function fetchActorPhotoFromApis(name, allowCommonsUpgrade = true) {
+async function fetchActorPhotoFromApis(name, allowCommonsUpgrade = true, key = "") {
   const cleanSearchName = String(name || "")
     .replace(/\([^)]*\)/g, " ")
     .replace(/\[[^\]]*\]/g, " ")
     .replace(/\s+/g, " ")
     .trim() || String(name || "").trim();
-  const targetKey = normalizeActorKey(cleanSearchName);
+  const targetKey = key || normalizeActorKey(cleanSearchName);
 
   // 1. Prioritize Wikipedia's curated current infobox portrait (Fastly CDN, 2023-2026 camera photos)
   const restUrl = await fetchWikiRestActorPhoto(cleanSearchName);
   if (restUrl) {
-    const isAlreadyFresh = /(?:202[4-6]|PhilipRomano|Philip_Romano)/i.test(restUrl);
-    if (isAlreadyFresh || !allowCommonsUpgrade) return restUrl;
-    const newerUrl = await fetchNewestCommonsSoloPortrait(cleanSearchName);
-    return newerUrl || restUrl;
+    const filePart = restUrl.split("?")[0].split("/").pop() || "";
+    const looksVintageNonLatinPng = /\.png$/i.test(filePart) && /%[89a-f]/i.test(filePart) && !/20[12]\d/.test(filePart);
+    if (!looksVintageNonLatinPng) {
+      // Paint immediately so portraits never wait behind optional Commons upgrades
+      applyActorPhotoToDom(targetKey, restUrl);
+      const isAlreadyFresh = /(?:202[4-6]|PhilipRomano|Philip_Romano)/i.test(restUrl);
+      if (isAlreadyFresh || !allowCommonsUpgrade) return restUrl;
+      const newerUrl = await fetchNewestCommonsSoloPortrait(cleanSearchName);
+      return newerUrl || restUrl;
+    }
   }
 
   // 2. For priority cards (Detail cast & Actor profile), try verified 2024-2026 solo Commons portrait
@@ -2779,6 +2785,8 @@ async function fetchActorPhotoFromApis(name, allowCommonsUpgrade = true) {
       }
     }
   } catch (e) {}
+
+  if (restUrl) return restUrl;
 
   // 4. Last-resort Wikipedia search for non-canonical page titles
   try {
@@ -2821,7 +2829,7 @@ function drainActorPhotoQueue() {
   while (actorPhotoActiveCount < 5 && actorPhotoQueue.length > 0) {
     const { name, key, priority, resolve } = actorPhotoQueue.shift();
     actorPhotoActiveCount++;
-    fetchActorPhotoFromApis(name, !!priority)
+    fetchActorPhotoFromApis(name, !!priority, key)
       .then((url) => {
         saveActorPhotoStore(key, url);
         applyActorPhotoToDom(key, url);
