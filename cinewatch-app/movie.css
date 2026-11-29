@@ -1545,8 +1545,16 @@ body.rtl-layout .modal-search-icon {
     left: auto !important;
     bottom: auto !important;
     width: min(296px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
     transform-origin: top right !important;
     z-index: 1450 !important;
+  }
+
+  #navInfoDropdown.nav-browse-dropdown.nav-info-dropdown.mobile-is-open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) scale(1) !important;
   }
 
   body.mobile-browse-open #navBrowseDropdown.nav-browse-dropdown.cineby-dropdown {
