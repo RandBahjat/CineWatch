@@ -94,6 +94,15 @@ window._ANIME_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/521/1302609.jpg",
             duration: "24m",
             overview: "Following the climactic celestial duel between Goku and Lord Beerus, tranquility returns to Earth as Goku and Vegeta resume their training. Meanwhile, Sorbet and the remnants of the Frieza Force arrive on Earth in search of the Dragon Balls, plotting to resurrect the galactic tyrant Lord Frieza."
+          },
+          {
+            episode: 8,
+            title: "Revenge 'F'",
+            absoluteEpisode: 8,
+            airDate: "2026-11-29",
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1634985.jpg",
+            duration: "24m",
+            overview: "Resurrected by his loyal remnants, Frieza vows total revenge against the Saiyans and trains relentlessly to unlock an overwhelming new evolution. Four months later, he invades Earth alongside his army—leaving Gohan, Piccolo, and the remaining Z-Fighters to hold the line while Goku and Vegeta train with Whis on Beerus's planet."
           }
         ]
       }
