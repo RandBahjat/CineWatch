@@ -7272,6 +7272,9 @@ function bindEventListeners() {
     isClosingInfo = true;
     infoItem.classList.remove("is-open");
     if (infoDropdown) infoDropdown.classList.remove("mobile-is-open");
+    document.body.classList.remove("mobile-info-open");
+    const dockInfo = document.getElementById("mobileDockInfo");
+    if (dockInfo) dockInfo.classList.remove("active");
     if (infoTriggerBtn) infoTriggerBtn.setAttribute("aria-expanded", "false");
     setTimeout(() => {
       isClosingInfo = false;
