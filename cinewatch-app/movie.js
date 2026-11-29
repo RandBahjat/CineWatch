@@ -7397,6 +7397,7 @@ function bindEventListeners() {
       mobileBrowseBackdrop.onclick = (e) => {
         e.preventDefault();
         closeBrowseDropdown();
+        closeInfoDropdown();
       };
     }
 
