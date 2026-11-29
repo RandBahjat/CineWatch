@@ -1237,13 +1237,16 @@ async function initApp() {
   } finally {
     await dismissLoader();
 
-    // Check for deep link (e.g., ?v=spider-noir) and open the movie immediately
+    // Check for deep link (e.g., ?v=spider-noir or ?report=1)
     const params = new URLSearchParams(window.location.search);
     const deepLinkMovie = params.get('v');
     const deepLinkSection = params.get('section') || params.get('view');
+    const shouldOpenReport = params.get('report') === '1';
     if (deepLinkMovie) {
       const is4kDeepLink = deepLinkSection === '4k';
       setTimeout(() => openDetailsModal(deepLinkMovie, is4kDeepLink), 300); // slight delay for smooth UI
+    } else if (shouldOpenReport && typeof openReportModal === 'function') {
+      setTimeout(() => openReportModal(), 250);
     } else {
       checkAutoAuthPrompt();
     }
