@@ -6463,52 +6463,19 @@ body.auth-modal-open::-webkit-scrollbar {
   /* Brand logo remains visible on mobile */
 
   .nav-container {
-    padding: 0 0.7rem !important;
-    gap: 0.32rem !important;
+    padding: 0 0.6rem;
+    gap: 0.4rem;
     justify-content: space-between;
   }
 
-  .brand-logo {
-    gap: 0.36rem !important;
-  }
-
-  .brand-logo .brand-text {
-    font-size: 1.02rem !important;
-  }
-
-  .brand-logo .brand-icon {
-    width: 30px !important;
-    height: 30px !important;
-    font-size: 1rem !important;
+  .nav-left {
+    flex-shrink: 0;
   }
 
   .nav-right {
-    gap: 0.3rem !important;
+    gap: 0.4rem;
     flex: 1;
     justify-content: flex-end;
-    min-width: 0;
-  }
-
-  .nav-info-pill-btn {
-    padding: 0.32rem 0.54rem !important;
-    font-size: 0.74rem !important;
-    gap: 0.22rem !important;
-  }
-
-  .lang-dropdown-selected {
-    padding: 0.32rem 0.46rem !important;
-    font-size: 0.74rem !important;
-    gap: 0.22rem !important;
-  }
-
-  #langSelectedText {
-    display: none !important;
-  }
-
-  .nav-vip-btn {
-    padding: 0.32rem 0.56rem !important;
-    font-size: 0.74rem !important;
-    flex-shrink: 0;
   }
 
   .search-box {
