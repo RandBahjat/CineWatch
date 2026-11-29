@@ -7267,6 +7267,7 @@ function bindEventListeners() {
   function openInfoDropdown() {
     if (!infoItem || isClosingInfo) return;
     if (browseItem) browseItem.classList.remove("is-open");
+    document.body.classList.remove("mobile-browse-open");
     infoItem.classList.add("is-open");
     if (infoTriggerBtn) infoTriggerBtn.setAttribute("aria-expanded", "true");
   }
