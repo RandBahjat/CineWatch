@@ -696,10 +696,23 @@ select {
 }
 
 /* --- Info Pill Dropdown Styling --- */
-.nav-info-pill-btn .browse-btn-icon {
-  font-size: 1.08rem;
-  width: auto;
-  height: auto;
+.nav-info-pill-btn .info-btn-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary, #ff3b44);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.nav-info-pill-btn .info-btn-icon path {
+  stroke: var(--primary, #ff3b44) !important;
+}
+
+.nav-info-pill-btn .info-btn-icon circle {
+  fill: var(--primary, #ff3b44) !important;
 }
 
 .nav-browse-dropdown.nav-info-dropdown {
