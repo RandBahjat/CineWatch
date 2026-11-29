@@ -7346,11 +7346,22 @@ function bindEventListeners() {
 
     document.addEventListener("click", (e) => {
       const isInsideInfo = (infoItem && infoItem.contains(e.target)) ||
-                           (infoDropdown && infoDropdown.contains(e.target));
+                           (infoDropdown && infoDropdown.contains(e.target)) ||
+                           e.target.closest("#mobileDockInfo") ||
+                           e.target.closest("#infoMobileCloseBtn");
       if (!isInsideInfo) {
         closeInfoDropdown();
       }
     });
+
+    const infoMobileCloseBtn = document.getElementById("infoMobileCloseBtn");
+    if (infoMobileCloseBtn) {
+      infoMobileCloseBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeInfoDropdown();
+      };
+    }
   }
 
   if (browseItem) {
@@ -7386,6 +7397,7 @@ function bindEventListeners() {
       mobileBrowseBackdrop.onclick = (e) => {
         e.preventDefault();
         closeBrowseDropdown();
+        closeInfoDropdown();
       };
     }
 
