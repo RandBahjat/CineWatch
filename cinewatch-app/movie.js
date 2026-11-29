@@ -7286,9 +7286,7 @@ function bindEventListeners() {
   function openInfoDropdown() {
     if (!infoItem || isClosingInfo) return;
     if (browseItem) browseItem.classList.remove("is-open");
-    document.body.classList.remove("mobile-browse-open", "mobile-info-open");
-  const mobileDockInfoBtn = document.getElementById("mobileDockInfo");
-  if (mobileDockInfoBtn) mobileDockInfoBtn.classList.remove("active");
+    document.body.classList.remove("mobile-browse-open");
     infoItem.classList.add("is-open");
     if (infoDropdown && window.innerWidth <= 900) {
       infoDropdown.classList.add("mobile-is-open");
