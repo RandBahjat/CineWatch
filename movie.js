@@ -7476,6 +7476,7 @@ function bindEventListeners() {
       const targetView = btn.dataset.view;
       if (targetView) {
         closeBrowseDropdown();
+        closeInfoDropdown();
         switchView(targetView);
       } else if (btn.id === "mobileDockBrowse") {
         e.stopPropagation();
@@ -7486,8 +7487,19 @@ function bindEventListeners() {
           document.body.classList.add("mobile-browse-open");
           openBrowseDropdown();
         }
+      } else if (btn.id === "mobileDockInfo") {
+        e.stopPropagation();
+        closeBrowseDropdown();
+        if (document.body.classList.contains("mobile-info-open")) {
+          closeInfoDropdown();
+        } else {
+          document.body.classList.add("mobile-info-open");
+          btn.classList.add("active");
+          openInfoDropdown();
+        }
       } else if (btn.id === "mobileDockSearch") {
         closeBrowseDropdown();
+        closeInfoDropdown();
         if (window.openSearchModal) {
           window.openSearchModal();
         } else {
