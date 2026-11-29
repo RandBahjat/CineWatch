@@ -3673,10 +3673,14 @@ function _performSwitchView(viewName) {
     else link.classList.remove("active");
   });
 
-  // Dismiss Browse dropdown upon switching view
+  // Dismiss Browse & Info dropdowns upon switching view
   const navBrowseItem = document.getElementById("navBrowseItem");
   if (navBrowseItem) {
     navBrowseItem.classList.remove("is-open");
+  }
+  const navInfoItem = document.getElementById("navInfoItem");
+  if (navInfoItem) {
+    navInfoItem.classList.remove("is-open");
   }
 
   // Handle Browse Dropdown active states & cards
