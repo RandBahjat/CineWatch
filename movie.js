@@ -7227,10 +7227,13 @@ function bindEventListeners() {
     };
   });
 
-  // Browse Dropdown Controls & Dismissal
+  // Browse & Info Dropdown Controls & Dismissal
   const browseItem = document.getElementById("navBrowseItem");
   const browseTriggerBtn = document.getElementById("navBrowseTrigger");
   const browseDropdown = document.getElementById("navBrowseDropdown");
+  const infoItem = document.getElementById("navInfoItem");
+  const infoTriggerBtn = document.getElementById("navInfoTrigger");
+  const infoDropdown = document.getElementById("navInfoDropdown");
 
   // Move dropdown to body on mobile so it stays fixed to viewport regardless of navbar scroll
   function syncBrowseDropdownPlacement() {
@@ -7249,6 +7252,33 @@ function bindEventListeners() {
   syncBrowseDropdownPlacement();
 
   let isClosingBrowse = false;
+  let isClosingInfo = false;
+
+  function closeInfoDropdown() {
+    if (!infoItem) return;
+    isClosingInfo = true;
+    infoItem.classList.remove("is-open");
+    if (infoTriggerBtn) infoTriggerBtn.setAttribute("aria-expanded", "false");
+    setTimeout(() => {
+      isClosingInfo = false;
+    }, 250);
+  }
+
+  function openInfoDropdown() {
+    if (!infoItem || isClosingInfo) return;
+    if (browseItem) browseItem.classList.remove("is-open");
+    infoItem.classList.add("is-open");
+    if (infoTriggerBtn) infoTriggerBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function toggleInfoDropdown() {
+    if (!infoItem) return;
+    if (infoItem.classList.contains("is-open")) {
+      closeInfoDropdown();
+    } else {
+      openInfoDropdown();
+    }
+  }
 
   function closeBrowseDropdown() {
     if (!browseItem) return;
@@ -7262,6 +7292,8 @@ function bindEventListeners() {
 
   function openBrowseDropdown() {
     if (!browseItem || isClosingBrowse) return;
+    if (infoItem) infoItem.classList.remove("is-open");
+    if (infoTriggerBtn) infoTriggerBtn.setAttribute("aria-expanded", "false");
     browseItem.classList.add("is-open");
   }
 
@@ -7272,6 +7304,32 @@ function bindEventListeners() {
     } else {
       openBrowseDropdown();
     }
+  }
+
+  if (infoItem) {
+    infoItem.addEventListener("mouseenter", () => {
+      openInfoDropdown();
+    });
+
+    infoItem.addEventListener("mouseleave", () => {
+      closeInfoDropdown();
+    });
+
+    if (infoTriggerBtn) {
+      infoTriggerBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleInfoDropdown();
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      const isInsideInfo = (infoItem && infoItem.contains(e.target)) ||
+                           (infoDropdown && infoDropdown.contains(e.target));
+      if (!isInsideInfo) {
+        closeInfoDropdown();
+      }
+    });
   }
 
   if (browseItem) {
@@ -7320,16 +7378,31 @@ function bindEventListeners() {
     }
   }
 
-  // Browse Dropdown Cards (.nav-dropdown-card)
+  // Browse & Info Dropdown Cards (.nav-dropdown-card)
   document.querySelectorAll(".nav-dropdown-card").forEach((card) => {
     card.onclick = (e) => {
       e.preventDefault();
       e.stopPropagation();
-      // Immediately dismiss the dropdown when any card is clicked
+      // Immediately dismiss both dropdowns when any card is clicked
       closeBrowseDropdown();
+      closeInfoDropdown();
 
+      const targetHref = card.dataset.href;
+      const targetAction = card.dataset.action;
       const targetView = card.dataset.view;
-      if (targetView) {
+      if (targetHref) {
+        window.location.href = targetHref;
+      } else if (targetAction === "report" || card.id === 'browseCardReport') {
+        if (typeof openReportModal === 'function') {
+          openReportModal();
+        } else {
+          const reportModal = document.getElementById('reportModal');
+          if (reportModal) {
+            reportModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+          }
+        }
+      } else if (targetView) {
         const mobileMenuOverlay = document.getElementById("mobileMenuOverlay");
         if (mobileMenuOverlay) mobileMenuOverlay.classList.remove("active");
         if (targetView === "actors") {
@@ -7354,16 +7427,6 @@ function bindEventListeners() {
           const aiModal = document.getElementById('aiModal');
           if (aiModal) {
             aiModal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-          }
-        }
-      } else if (card.id === 'browseCardReport') {
-        if (typeof openReportModal === 'function') {
-          openReportModal();
-        } else {
-          const reportModal = document.getElementById('reportModal');
-          if (reportModal) {
-            reportModal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
           }
         }
