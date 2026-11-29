@@ -7309,11 +7309,11 @@ function bindEventListeners() {
 
   if (infoItem) {
     infoItem.addEventListener("mouseenter", () => {
-      openInfoDropdown();
+      if (window.innerWidth > 900) openInfoDropdown();
     });
 
     infoItem.addEventListener("mouseleave", () => {
-      closeInfoDropdown();
+      if (window.innerWidth > 900) closeInfoDropdown();
     });
 
     if (infoTriggerBtn) {

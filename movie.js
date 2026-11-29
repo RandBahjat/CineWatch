@@ -7309,11 +7309,11 @@ function bindEventListeners() {
 
   if (infoItem) {
     infoItem.addEventListener("mouseenter", () => {
-      openInfoDropdown();
+      if (window.innerWidth > 900) openInfoDropdown();
     });
 
     infoItem.addEventListener("mouseleave", () => {
-      closeInfoDropdown();
+      if (window.innerWidth > 900) closeInfoDropdown();
     });
 
     if (infoTriggerBtn) {
@@ -7447,6 +7447,7 @@ function bindEventListeners() {
         switchView(targetView);
       } else if (btn.id === "mobileDockBrowse") {
         e.stopPropagation();
+        closeInfoDropdown();
         if (document.body.classList.contains("mobile-browse-open")) {
           closeBrowseDropdown();
         } else {
