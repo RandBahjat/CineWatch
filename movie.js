@@ -7235,16 +7235,29 @@ function bindEventListeners() {
   const infoTriggerBtn = document.getElementById("navInfoTrigger");
   const infoDropdown = document.getElementById("navInfoDropdown");
 
-  // Move dropdown to body on mobile so it stays fixed to viewport regardless of navbar scroll
+  // Move dropdowns to body on mobile so they stay fixed to viewport regardless of navbar backdrop-filter
   function syncBrowseDropdownPlacement() {
-    if (!browseDropdown || !browseItem) return;
-    if (window.innerWidth <= 900) {
-      if (browseDropdown.parentElement !== document.body) {
-        document.body.appendChild(browseDropdown);
+    if (browseDropdown && browseItem) {
+      if (window.innerWidth <= 900) {
+        if (browseDropdown.parentElement !== document.body) {
+          document.body.appendChild(browseDropdown);
+        }
+      } else {
+        if (browseDropdown.parentElement !== browseItem) {
+          browseItem.appendChild(browseDropdown);
+        }
       }
-    } else {
-      if (browseDropdown.parentElement !== browseItem) {
-        browseItem.appendChild(browseDropdown);
+    }
+    if (infoDropdown && infoItem) {
+      if (window.innerWidth <= 900) {
+        if (infoDropdown.parentElement !== document.body) {
+          document.body.appendChild(infoDropdown);
+        }
+      } else {
+        infoDropdown.classList.remove("mobile-is-open");
+        if (infoDropdown.parentElement !== infoItem) {
+          infoItem.appendChild(infoDropdown);
+        }
       }
     }
   }
@@ -7258,6 +7271,7 @@ function bindEventListeners() {
     if (!infoItem) return;
     isClosingInfo = true;
     infoItem.classList.remove("is-open");
+    if (infoDropdown) infoDropdown.classList.remove("mobile-is-open");
     if (infoTriggerBtn) infoTriggerBtn.setAttribute("aria-expanded", "false");
     setTimeout(() => {
       isClosingInfo = false;
@@ -7269,6 +7283,9 @@ function bindEventListeners() {
     if (browseItem) browseItem.classList.remove("is-open");
     document.body.classList.remove("mobile-browse-open");
     infoItem.classList.add("is-open");
+    if (infoDropdown && window.innerWidth <= 900) {
+      infoDropdown.classList.add("mobile-is-open");
+    }
     if (infoTriggerBtn) infoTriggerBtn.setAttribute("aria-expanded", "true");
   }
 
