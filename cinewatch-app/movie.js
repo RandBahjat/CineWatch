@@ -7447,6 +7447,7 @@ function bindEventListeners() {
         switchView(targetView);
       } else if (btn.id === "mobileDockBrowse") {
         e.stopPropagation();
+        closeInfoDropdown();
         if (document.body.classList.contains("mobile-browse-open")) {
           closeBrowseDropdown();
         } else {
