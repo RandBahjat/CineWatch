@@ -3731,7 +3731,9 @@ function _performSwitchView(viewName) {
     }
   }
 
-  document.body.classList.remove("mobile-browse-open");
+  document.body.classList.remove("mobile-browse-open", "mobile-info-open");
+  const mobileDockInfoBtn = document.getElementById("mobileDockInfo");
+  if (mobileDockInfoBtn) mobileDockInfoBtn.classList.remove("active");
   document.body.classList.remove("view-home", "view-movies", "view-series", "view-anime", "view-actors", "view-4k", "view-watchlist", "view-continue", "view-genres", "view-search", "view-details");
   document.body.classList.add("view-" + viewName);
 
@@ -7284,7 +7286,9 @@ function bindEventListeners() {
   function openInfoDropdown() {
     if (!infoItem || isClosingInfo) return;
     if (browseItem) browseItem.classList.remove("is-open");
-    document.body.classList.remove("mobile-browse-open");
+    document.body.classList.remove("mobile-browse-open", "mobile-info-open");
+  const mobileDockInfoBtn = document.getElementById("mobileDockInfo");
+  if (mobileDockInfoBtn) mobileDockInfoBtn.classList.remove("active");
     infoItem.classList.add("is-open");
     if (infoDropdown && window.innerWidth <= 900) {
       infoDropdown.classList.add("mobile-is-open");
@@ -7305,7 +7309,9 @@ function bindEventListeners() {
     if (!browseItem) return;
     isClosingBrowse = true;
     browseItem.classList.remove("is-open");
-    document.body.classList.remove("mobile-browse-open");
+    document.body.classList.remove("mobile-browse-open", "mobile-info-open");
+  const mobileDockInfoBtn = document.getElementById("mobileDockInfo");
+  if (mobileDockInfoBtn) mobileDockInfoBtn.classList.remove("active");
     setTimeout(() => {
       isClosingBrowse = false;
     }, 250);
