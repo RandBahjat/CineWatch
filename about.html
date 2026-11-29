@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About CineWatch — Streaming Discovery &amp; Platform Info</title>
+  <meta name="description" content="Learn about CineWatch — our curated library of movies, series, anime, 4K showcases, global actors directory, and multi-language streaming features." />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="aed82f9a-f28d-4e21-95cf-0ffc15c1a725"></script>
+  <link rel="stylesheet" href="cookie-consent.css?v=20260918_1" />
+  <script src="cookie-consent.js?v=20260918_1" defer></script>
+  <script src="movies-data.js" defer></script>
+  <script src="series-data.js" defer></script>
+  <script src="anime-data.js" defer></script>
+  <script src="fourk-data.js" defer></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #e50914;
+      --red-bright: #ff3b44;
+      --red-soft: rgba(229, 9, 20, 0.14);
+      --bg: #05060a;
+      --surface: rgba(14, 17, 26, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.22);
+      --text: #f3f5fa;
+      --muted: #9aa4b8;
+      --dim: #667085;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .ambient-top {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1150px, 100vw);
+      height: 560px;
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.18) 0%, rgba(229, 9, 20, 0.03) 48%, transparent 72%);
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ── Header ── */
+    .cw-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 68px;
+      padding: 0 clamp(16px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(6, 7, 12, 0.84);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #ff3b44 0%, #e50914 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 16px rgba(229, 9, 20, 0.42);
+    }
+
+    .brand-link span.red { color: var(--red-bright); }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.22s var(--ease);
+    }
+
+    .nav-pill:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-pill.active {
+      color: #fff;
+      background: rgba(229, 9, 20, 0.16);
+      border-color: rgba(229, 9, 20, 0.45);
+      box-shadow: 0 0 18px rgba(229, 9, 20, 0.22);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #fff;
+      color: #090a0f;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s var(--ease), background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background: #f1f5f9;
+    }
+
+    /* ── Page Shell ── */
+    .page-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 44px clamp(16px, 4vw, 36px) 76px;
+    }
+
+    .hero-card {
+      text-align: center;
+      padding: clamp(30px, 5vw, 58px) clamp(20px, 4vw, 48px);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(20, 24, 38, 0.85) 0%, rgba(12, 15, 23, 0.82) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      margin-bottom: 28px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      color: #ff6b72;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-card h1 {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #fff;
+      max-width: 780px;
+      margin: 0 auto 14px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 24px;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff3b44 0%, #e50914 100%);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(229, 9, 20, 0.4);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* ── Stats Strip ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .stat-box {
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* ── Section Heading ── */
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    /* ── Features Grid ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+
+    .feature-card {
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.22s var(--ease), border-color 0.22s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--red-soft);
+      border: 1px solid rgba(229, 9, 20, 0.3);
+      color: #ff5c64;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    /* ── Transparency / Notice Card ── */
+    .notice-card {
+      padding: 24px clamp(20px, 4vw, 32px);
+      border-radius: 20px;
+      background: rgba(229, 9, 20, 0.06);
+      border: 1px solid rgba(229, 9, 20, 0.25);
+      margin-bottom: 40px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .notice-card ion-icon {
+      font-size: 1.6rem;
+      color: #ff6b72;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .notice-card h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .notice-card p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.62;
+    }
+
+    /* ── FAQ Accordion ── */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 42px;
+    }
+
+    .faq-item {
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .faq-trigger ion-icon {
+      color: var(--muted);
+      font-size: 1.15rem;
+      transition: transform 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-trigger ion-icon {
+      transform: rotate(180deg);
+      color: #ff6b72;
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.62;
+    }
+
+    .faq-item.open .faq-panel {
+      display: block;
+    }
+
+    /* ── Contact & Links Banner ── */
+    .support-card {
+      padding: 28px clamp(20px, 4vw, 34px);
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .support-card h3 {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .support-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .support-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Footer ── */
+    .cw-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px clamp(16px, 4vw, 48px);
+      text-align: center;
+      color: var(--dim);
+      font-size: 0.85rem;
+    }
+
+    .cw-footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .cw-footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .cw-footer-links a:hover { color: #fff; }
+
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .cw-header { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      .nav-cta { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-top"></div>
+
+  <header class="cw-header">
+    <a href="index.html" class="brand-link" aria-label="CineWatch Home">
+      <div class="brand-badge"><ion-icon name="ticket"></ion-icon></div>
+      <span>Cine<span class="red">Watch</span></span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="index.html" class="nav-pill">Home</a>
+      <a href="news.html" class="nav-pill">News</a>
+      <a href="about.html" class="nav-pill active">About</a>
+      <a href="download.html" class="nav-pill">Download</a>
+      <a href="index.html" class="nav-cta">
+        <ion-icon name="play"></ion-icon>
+        Open App
+      </a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-card">
+      <div class="kicker">
+        <ion-icon name="film-outline"></ion-icon>
+        About CineWatch
+      </div>
+      <h1>Cinema Discovery, Built Without Friction</h1>
+      <p>
+        CineWatch brings movies, series, anime, 4K showcases, and a global actors directory into one fast dark-glass streaming hub — available in English, Kurdish Sorani, and Arabic.
+      </p>
+      <div class="hero-actions">
+        <a href="index.html" class="btn-primary">
+          <ion-icon name="play-circle-outline"></ion-icon>
+          Start Watching
+        </a>
+        <a href="news.html" class="btn-ghost">
+          <ion-icon name="newspaper-outline"></ion-icon>
+          Read Latest News
+        </a>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Catalog Overview">
+      <div class="stat-box">
+        <div class="stat-num" id="statMovies">--</div>
+        <div class="stat-label">Movies Indexed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statSeries">--</div>
+        <div class="stat-label">TV Series</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statAnime">--</div>
+        <div class="stat-label">Anime Titles</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statActors">--</div>
+        <div class="stat-label">Actors &amp; Cast Credits</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>What Makes CineWatch Different</h2>
+        <p>Designed around speed, discovery, and multilingual accessibility across desktop and mobile.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon"><ion-icon name="videocam-outline"></ion-icon></div>
+          <h3>Curated Catalog &amp; 4K Showcase</h3>
+          <p>Explore trending blockbusters, episodic series, anime catalogs, and a dedicated 4K Ultra showcase updated continuously.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon"><ion-icon name="people-outline"></ion-icon></div>
+          <h3>Global Actors Directory</h3>
+          <p>Click any cast member on a title page or open Browse &rarr; Actors to view filmographies, portraits, and connected titles.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon"><ion-icon name="language-outline"></ion-icon></div>
+          <h3>Kurdish, Arabic &amp; English</h3>
+          <p>Full right-to-left (RTL) layout adaptation and localized story overviews for Kurdish Sorani and Arabic viewers.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon"><ion-icon name="chatbubbles-outline"></ion-icon></div>
+          <h3>Ask AI &amp; Smart Search</h3>
+          <p>Search cleanly by movie title, genre, year, or cast name, or ask the built-in AI assistant for mood-based recommendations.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon"><ion-icon name="bookmark-outline"></ion-icon></div>
+          <h3>Watchlist &amp; Continue Watching</h3>
+          <p>Keep track of your favorite titles and resume movies or episodes seamlessly across signed-in sessions.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon"><ion-icon name="laptop-outline"></ion-icon></div>
+          <h3>Web &amp; Windows App</h3>
+          <p>Stream directly in any modern browser or grab the dedicated desktop package from the Download page.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="notice-card" aria-label="Content Disclaimer">
+      <ion-icon name="shield-checkmark-outline"></ion-icon>
+      <div>
+        <h3>Transparency &amp; Non-Hosting Notice</h3>
+        <p>
+          CineWatch is a media discovery and index interface. CineWatch does not store, upload, or host any video files on its own servers — all playback streams and media assets are provided by non-affiliated third-party sources.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers about navigation, bug reports, and platform features.</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-trigger" type="button">
+            <span>Where can I find News, Downloads, and Issue Reporting?</span>
+            <ion-icon name="chevron-down-outline"></ion-icon>
+          </button>
+          <div class="faq-panel">
+            Open the <strong>Info</strong> menu right beside <strong>Browse</strong> in the top navbar on desktop (or inside the Browse sheet on mobile) to jump directly to News, About, App Downloads, and the Report form.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>How do I report a broken stream, subtitle issue, or missing title?</span>
+            <ion-icon name="chevron-down-outline"></ion-icon>
+          </button>
+          <div class="faq-panel">
+            Use the <strong>Report</strong> button inside any title detail page, open <strong>Info &rarr; Report</strong> from the header, or click "Report an Issue" below to send details directly to our team.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>How are actor pages generated?</span>
+            <ion-icon name="chevron-down-outline"></ion-icon>
+          </button>
+          <div class="faq-panel">
+            Every actor profile pulls live portrait imagery and automatically connects all movies, TV series, and anime featuring that performer across CineWatch's catalog.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>Is CineWatch available outside the browser?</span>
+            <ion-icon name="chevron-down-outline"></ion-icon>
+          </button>
+          <div class="faq-panel">
+            Yes — visit the <a href="download.html" style="color:#ff6b72; font-weight:600;">Download page</a> for installation details on the Windows desktop experience.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-card">
+      <div>
+        <h3>Need Help or Want to Reach Out?</h3>
+        <p>Send feedback, request titles, follow updates on Instagram, or review our legal guidelines.</p>
+      </div>
+      <div class="support-actions">
+        <a href="index.html?report=1" class="btn-primary">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+          Report an Issue
+        </a>
+        <a href="mailto:cinewatch.contact@gmail.com" class="btn-ghost">
+          <ion-icon name="mail-outline"></ion-icon>
+          Email Team
+        </a>
+        <a href="https://www.instagram.com/cinewatch.official" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          <ion-icon name="logo-instagram"></ion-icon>
+          Instagram
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cw-footer">
+    <div class="cw-footer-links">
+      <a href="index.html">Home</a>
+      <a href="index.html?section=movies">Movies</a>
+      <a href="index.html?section=series">Series</a>
+      <a href="index.html?section=actors">Actors</a>
+      <a href="news.html">News</a>
+      <a href="download.html">Download</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <p>&copy; 2026 CineWatch. All rights reserved. Third-party streaming index.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const movies = Array.isArray(window._MOVIES_DATA) ? window._MOVIES_DATA : [];
+      const series = Array.isArray(window._SERIES_DATA) ? window._SERIES_DATA : [];
+      const anime = Array.isArray(window._ANIME_DATA) ? window._ANIME_DATA : [];
+      const fourk = Array.isArray(window._FOURK_DATA) ? window._FOURK_DATA : [];
+
+      const actorSet = new Set();
+      [...movies, ...series, ...anime, ...fourk].forEach((item) => {
+        if (!Array.isArray(item?.cast)) return;
+        item.cast.forEach((entry) => {
+          String(entry || '').split(',').forEach((name) => {
+            const clean = name.trim();
+            if (clean) actorSet.add(clean.toLowerCase());
+          });
+        });
+      });
+
+      document.getElementById('statMovies').textContent = (movies.length + fourk.length).toLocaleString();
+      document.getElementById('statSeries').textContent = series.length.toLocaleString();
+      document.getElementById('statAnime').textContent = anime.length.toLocaleString();
+      document.getElementById('statActors').textContent = actorSet.size.toLocaleString();
+
+      document.querySelectorAll('#faqList .faq-trigger').forEach((btn) => {
+        btn.onclick = () => {
+          const item = btn.closest('.faq-item');
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('#faqList .faq-item').forEach(el => el.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        };
+      });
+    });
+  </script>
+</body>
+</html>
