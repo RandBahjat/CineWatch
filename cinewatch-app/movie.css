@@ -6488,41 +6488,52 @@ body.auth-modal-open::-webkit-scrollbar {
   /* Brand logo remains visible on mobile */
 
   .nav-container {
-    padding: 0 0.75rem !important;
-    gap: 0.35rem !important;
+    padding: 0 0.7rem !important;
+    gap: 0.32rem !important;
     justify-content: space-between;
   }
 
+  .brand-logo {
+    gap: 0.36rem !important;
+  }
+
   .brand-logo .brand-text {
-    font-size: 1.12rem !important;
+    font-size: 1.02rem !important;
   }
 
   .brand-logo .brand-icon {
-    width: 32px !important;
-    height: 32px !important;
-    font-size: 1.05rem !important;
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 1rem !important;
   }
 
   .nav-right {
-    gap: 0.32rem !important;
+    gap: 0.3rem !important;
     flex: 1;
     justify-content: flex-end;
+    min-width: 0;
   }
 
   .nav-info-pill-btn {
-    padding: 0.34rem 0.56rem !important;
-    font-size: 0.76rem !important;
+    padding: 0.32rem 0.54rem !important;
+    font-size: 0.74rem !important;
+    gap: 0.22rem !important;
   }
 
   .lang-dropdown-selected {
-    padding: 0.34rem 0.54rem !important;
-    font-size: 0.76rem !important;
-    gap: 0.28rem !important;
+    padding: 0.32rem 0.46rem !important;
+    font-size: 0.74rem !important;
+    gap: 0.22rem !important;
+  }
+
+  #langSelectedText {
+    display: none !important;
   }
 
   .nav-vip-btn {
-    padding: 0.34rem 0.56rem !important;
-    font-size: 0.76rem !important;
+    padding: 0.32rem 0.56rem !important;
+    font-size: 0.74rem !important;
+    flex-shrink: 0;
   }
 
   .search-box {
