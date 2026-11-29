@@ -1493,71 +1493,46 @@ body.rtl-layout .modal-search-icon {
     display: block;
   }
 
-  body.mobile-browse-open .mobile-browse-backdrop {
+  body.mobile-browse-open .mobile-browse-backdrop,
+  body.mobile-info-open .mobile-browse-backdrop {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
   }
 
-  .nav-browse-item:not(.nav-info-item) {
+  .nav-browse-item {
     display: none !important;
-  }
-
-  .nav-info-item {
-    display: inline-flex !important;
-  }
-
-  .nav-info-pill-btn {
-    padding: 0.36rem 0.64rem !important;
-    font-size: 0.8rem !important;
-    gap: 0.28rem !important;
-  }
-
-  .nav-info-pill-btn .browse-btn-icon {
-    font-size: 0.96rem !important;
   }
 
   body.mobile-browse-open .nav-browse-item:not(.nav-info-item) {
     display: block !important;
   }
 
-  body.mobile-browse-open #navBrowseItem .nav-browse-pill-btn {
+  body.mobile-info-open .nav-info-item {
+    display: block !important;
+  }
+
+  body.mobile-browse-open .nav-browse-pill-btn,
+  body.mobile-info-open .nav-browse-pill-btn {
     display: none !important;
   }
 
-  body.mobile-browse-open .navbar {
+  body.mobile-browse-open .navbar,
+  body.mobile-info-open .navbar {
     z-index: 1350 !important;
   }
 
-  body.mobile-browse-open .mobile-bottom-dock {
+  body.mobile-browse-open .mobile-bottom-dock,
+  body.mobile-info-open .mobile-bottom-dock {
     z-index: 1400 !important;
   }
 
-  #navBrowseDropdown.nav-browse-dropdown.cineby-dropdown {
+  .nav-browse-dropdown.cineby-dropdown {
     display: none;
   }
 
-  #navInfoDropdown.nav-browse-dropdown.nav-info-dropdown {
-    display: block !important;
-    position: fixed !important;
-    top: 66px !important;
-    right: 12px !important;
-    left: auto !important;
-    bottom: auto !important;
-    width: min(296px, calc(100vw - 24px)) !important;
-    max-width: calc(100vw - 24px) !important;
-    transform-origin: top right !important;
-    z-index: 1450 !important;
-  }
-
-  #navInfoDropdown.nav-browse-dropdown.nav-info-dropdown.mobile-is-open {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translateY(0) scale(1) !important;
-  }
-
-  body.mobile-browse-open #navBrowseDropdown.nav-browse-dropdown.cineby-dropdown {
+  body.mobile-browse-open #navBrowseDropdown.nav-browse-dropdown.cineby-dropdown,
+  body.mobile-info-open #navInfoDropdown.nav-browse-dropdown.nav-info-dropdown {
     display: block !important;
     position: fixed !important;
     top: auto !important;
