@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News &amp; Releases — CineWatch</title>
+  <meta name="description" content="Latest CineWatch platform updates, 2026 release spotlights, casting news, anime drops, and trailer highlights." />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="aed82f9a-f28d-4e21-95cf-0ffc15c1a725"></script>
+  <link rel="stylesheet" href="cookie-consent.css?v=20260918_1" />
+  <script src="cookie-consent.js?v=20260918_1" defer></script>
+  <script src="movies-data.js" defer></script>
+  <script src="series-data.js" defer></script>
+  <script src="anime-data.js" defer></script>
+  <script src="fourk-data.js" defer></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #e50914;
+      --red-bright: #ff3b44;
+      --red-soft: rgba(229, 9, 20, 0.14);
+      --bg: #05060a;
+      --surface: rgba(14, 17, 26, 0.78);
+      --surface-solid: #10131d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.22);
+      --text: #f3f5fa;
+      --muted: #9aa4b8;
+      --dim: #667085;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .ambient-top {
+      position: fixed;
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1150px, 100vw);
+      height: 520px;
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.17) 0%, rgba(229, 9, 20, 0.03) 48%, transparent 72%);
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ── Header ── */
+    .cw-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 68px;
+      padding: 0 clamp(16px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(6, 7, 12, 0.84);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #ff3b44 0%, #e50914 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 16px rgba(229, 9, 20, 0.42);
+    }
+
+    .brand-link span.red { color: var(--red-bright); }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.22s var(--ease);
+    }
+
+    .nav-pill:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-pill.active {
+      color: #fff;
+      background: rgba(229, 9, 20, 0.16);
+      border-color: rgba(229, 9, 20, 0.45);
+      box-shadow: 0 0 18px rgba(229, 9, 20, 0.22);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #fff;
+      color: #090a0f;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s var(--ease), background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background: #f1f5f9;
+    }
+
+    /* ── Main Container ── */
+    .page-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 36px clamp(16px, 4vw, 36px) 72px;
+    }
+
+    .page-intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      color: #ff6b72;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #fff;
+    }
+
+    .page-sub {
+      color: var(--muted);
+      max-width: 620px;
+      margin-top: 8px;
+      font-size: 0.98rem;
+    }
+
+    .news-search-box {
+      position: relative;
+      width: min(320px, 100%);
+    }
+
+    .news-search-box ion-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--dim);
+      font-size: 1.05rem;
+      pointer-events: none;
+    }
+
+    .news-search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 16px 0 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .news-search-input:focus {
+      border-color: rgba(229, 9, 20, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* ── Lead Feature Story ── */
+    .lead-story {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0d1018;
+      min-height: 360px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      margin-bottom: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .lead-story-content {
+      padding: clamp(24px, 4vw, 42px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      z-index: 2;
+    }
+
+    .lead-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(229, 9, 20, 0.18);
+      border: 1px solid rgba(229, 9, 20, 0.4);
+      color: #ff757c;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .lead-story h2 {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: clamp(1.45rem, 2.7vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.18;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .lead-story p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .lead-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff3b44 0%, #e50914 100%);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(229, 9, 20, 0.4);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .lead-story-media {
+      position: relative;
+      min-height: 260px;
+      background: #141824;
+      overflow: hidden;
+    }
+
+    .lead-story-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lead-story-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #0d1018 0%, rgba(13, 16, 24, 0.45) 38%, transparent 100%);
+    }
+
+    /* ── Filter Tabs ── */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .filter-btn:hover { color: #fff; }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #ff3b44 0%, #e50914 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(229, 9, 20, 0.35);
+    }
+
+    .results-count {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ── News Grid ── */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .news-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #141925;
+      overflow: hidden;
+    }
+
+    .news-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s var(--ease);
+      display: block;
+    }
+
+    .news-card:hover .news-thumb img {
+      transform: scale(1.04);
+    }
+
+    .news-thumb-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 10, 16, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .news-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .news-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--dim);
+    }
+
+    .news-card-title {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #fff;
+    }
+
+    .news-card-excerpt {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-cast-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .cast-chip {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .cast-chip:hover {
+      background: rgba(229, 9, 20, 0.2);
+      border-color: rgba(229, 9, 20, 0.45);
+      color: #fff;
+    }
+
+    .news-card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      color: #ff6b72;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      text-decoration: none;
+    }
+
+    .text-link-btn:hover { color: #fff; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      border-radius: 20px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    /* ── Reader Modal ── */
+    .story-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 5, 10, 0.82);
+      backdrop-filter: blur(14px);
+    }
+
+    .story-modal.hidden { display: none; }
+
+    .story-modal-card {
+      width: min(740px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #101420;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+
+    .story-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(10, 12, 18, 0.85);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .story-modal-hero {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
+      background: #141925;
+    }
+
+    .story-modal-body {
+      padding: 26px clamp(18px, 4vw, 32px) 30px;
+    }
+
+    .story-modal-body h3 {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+      font-weight: 800;
+      color: #fff;
+      margin: 10px 0 12px;
+      line-height: 1.22;
+    }
+
+    .story-modal-body p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      line-height: 1.72;
+      margin-bottom: 14px;
+    }
+
+    /* ── Footer ── */
+    .cw-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px clamp(16px, 4vw, 48px);
+      text-align: center;
+      color: var(--dim);
+      font-size: 0.85rem;
+    }
+
+    .cw-footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .cw-footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .cw-footer-links a:hover { color: #fff; }
+
+    @media (max-width: 980px) {
+      .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lead-story { grid-template-columns: 1fr; }
+      .lead-story-media { order: -1; max-height: 260px; }
+      .lead-story-media::after { background: linear-gradient(0deg, #0d1018 0%, transparent 65%); }
+    }
+
+    @media (max-width: 680px) {
+      .cw-header { height: auto; padding: 12px 16px; flex-wrap: wrap; }
+      .nav-cta { display: none; }
+      .news-grid { grid-template-columns: 1fr; }
+      .filter-pills { width: 100%; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-top"></div>
+
+  <header class="cw-header">
+    <a href="index.html" class="brand-link" aria-label="CineWatch Home">
+      <div class="brand-badge"><ion-icon name="ticket"></ion-icon></div>
+      <span>Cine<span class="red">Watch</span></span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="index.html" class="nav-pill">Home</a>
+      <a href="news.html" class="nav-pill active">News</a>
+      <a href="about.html" class="nav-pill">About</a>
+      <a href="download.html" class="nav-pill">Download</a>
+      <a href="index.html" class="nav-cta">
+        <ion-icon name="play"></ion-icon>
+        Open App
+      </a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-intro">
+      <div>
+        <div class="kicker">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          CineWatch Newsroom
+        </div>
+        <h1 class="page-title">News, Spotlights &amp; 2026 Releases</h1>
+        <p class="page-sub">Platform announcements, featured cinema highlights, casting radar, and upcoming drops linked straight to CineWatch titles.</p>
+      </div>
+
+      <div class="news-search-box">
+        <ion-icon name="search-outline"></ion-icon>
+        <input id="newsSearchInput" class="news-search-input" type="search" placeholder="Filter news, movies, actors..." aria-label="Filter news" />
+      </div>
+    </div>
+
+    <section id="leadStoryMount"></section>
+
+    <div class="filter-bar">
+      <div class="filter-pills" id="newsCategoryPills" role="tablist" aria-label="News Categories">
+        <button class="filter-btn active" data-cat="all" type="button">All</button>
+        <button class="filter-btn" data-cat="spotlight" type="button">Spotlights</button>
+        <button class="filter-btn" data-cat="releases" type="button">2026 Releases</button>
+        <button class="filter-btn" data-cat="platform" type="button">Platform Updates</button>
+        <button class="filter-btn" data-cat="anime" type="button">Anime</button>
+      </div>
+      <div class="results-count" id="newsCountLabel">Loading stories...</div>
+    </div>
+
+    <section class="news-grid" id="newsGrid" aria-live="polite"></section>
+  </main>
+
+  <div class="story-modal hidden" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+    <div class="story-modal-card">
+      <button class="story-modal-close" id="storyModalClose" type="button" aria-label="Close story">&times;</button>
+      <img id="storyModalImg" class="story-modal-hero" alt="" />
+      <div class="story-modal-body">
+        <div class="lead-meta" id="storyModalMeta"></div>
+        <h3 id="storyModalTitle"></h3>
+        <div id="storyModalText"></div>
+        <div class="lead-actions" id="storyModalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="cw-footer">
+    <div class="cw-footer-links">
+      <a href="index.html">Home</a>
+      <a href="index.html?section=movies">Movies</a>
+      <a href="index.html?section=series">Series</a>
+      <a href="index.html?section=actors">Actors</a>
+      <a href="about.html">About</a>
+      <a href="download.html">Download</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <p>&copy; 2026 CineWatch. All rights reserved. Third-party streaming index.</p>
+  </footer>
+
+  <script>
+    // =========================================================
+    // EDITABLE PLATFORM & EDITORIAL NEWS POSTS
+    // Add or update objects here anytime to publish news on CineWatch.
+    // =========================================================
+    const CUSTOM_NEWS_POSTS = [
+      {
+        id: 'platform-actors-directory',
+        category: 'platform',
+        categoryLabel: 'Platform Update',
+        date: 'November 2026',
+        title: 'Global Actors Directory & Latest Cast Portraits Now Live',
+        excerpt: 'Browse thousands of actors across Movies, Series, and Anime, sort alphabetically or by credit count, and jump cleanly between title detail pages and full actor filmographies.',
+        body: [
+          'CineWatch now includes a dedicated Actors Directory accessible directly from Browse -> Actors or by clicking any cast portrait on a movie or series detail page.',
+          'Each actor card automatically fetches modern public camera portraits and links directly to all matching Movies, Series, and Anime available in the CineWatch catalog.'
+        ],
+        matchTitle: 'Spider-Man: Brand New Day',
+        ctaLabel: 'Browse Actors',
+        ctaUrl: 'index.html?section=actors'
+      },
+      {
+        id: 'platform-info-hub',
+        category: 'platform',
+        categoryLabel: 'Platform Update',
+        date: 'November 2026',
+        title: 'Cleaner Navigation: Introducing the Dedicated Info Hub',
+        excerpt: 'We separated News, About, App Downloads, and Issue Reporting into the new Info menu so Browse stays fast and focused purely on movies, series, anime, and 4K.',
+        body: [
+          'To keep the Browse menu streamlined and clutter-free, streaming categories stay inside Browse while News, About CineWatch, Downloads, and Support live inside the new Info menu in the header.',
+          'You can jump straight to platform highlights, check upcoming 2026 spotlights here in the Newsroom, or review catalog stats anytime on the About page.'
+        ],
+        matchTitle: 'Focker In-Law',
+        ctaLabel: 'Explore About Page',
+        ctaUrl: 'about.html'
+      },
+      {
+        id: 'spotlight-kurdish-multilang',
+        category: 'platform',
+        categoryLabel: 'Platform Update',
+        date: '2026',
+        title: 'Multi-Language Experience: English, Kurdish Sorani & Arabic',
+        excerpt: 'Switch seamlessly between English, کوردی (سۆرانی), and العربية with RTL layout support and localized movie overviews across CineWatch.',
+        body: [
+          'CineWatch continues expanding localized overviews and right-to-left (RTL) interface styling for Kurdish Sorani and Arabic viewers.',
+          'Use the language selector in the top navbar on the main CineWatch app anytime to switch UI direction and metadata language seamlessly.'
+        ],
+        matchTitle: 'The Odyssey',
+        ctaLabel: 'Open CineWatch',
+        ctaUrl: 'index.html'
+      }
+    ];
+
+    const FEATURED_NEWS_TITLES = [
+      'Focker In-Law',
+      'I Play Rocky',
+      'Blade Runner 2099',
+      'The Odyssey',
+      'Model Citizen',
+      'The Dog Stars',
+      'By Any Means',
+      "A Dog's Perfect Christmas",
+      'Dragon Ball Super: Beerus',
+      'VisionQuest',
+      'Spider-Man: Brand New Day',
+      'Dune: Part Three'
+    ];
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function slugifyItem(m) {
+      if (m && m.id) return m.id;
+      const base = String(m?.title || 'untitled').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return m?.year ? `${base}-${m.year}` : base;
+    }
+
+    function splitCast(rawCast) {
+      if (!Array.isArray(rawCast)) return [];
+      const out = [];
+      for (const entry of rawCast) {
+        String(entry || '').split(',').forEach((name) => {
+          const clean = name.trim();
+          if (clean && !out.includes(clean)) out.push(clean);
+        });
+      }
+      return out.slice(0, 4);
+    }
+
+    function buildStories() {
+      const allCatalog = [
+        ...(Array.isArray(window._MOVIES_DATA) ? window._MOVIES_DATA.map(x => ({ ...x, _kind: 'Movie' })) : []),
+        ...(Array.isArray(window._SERIES_DATA) ? window._SERIES_DATA.map(x => ({ ...x, _kind: 'Series' })) : []),
+        ...(Array.isArray(window._ANIME_DATA) ? window._ANIME_DATA.map(x => ({ ...x, _kind: 'Anime' })) : []),
+        ...(Array.isArray(window._FOURK_DATA) ? window._FOURK_DATA.map(x => ({ ...x, _kind: '4K Movie' })) : [])
+      ];
+
+      const findByTitle = (t) => {
+        const lower = String(t || '').trim().toLowerCase();
+        return allCatalog.find(m => String(m.title || '').trim().toLowerCase() === lower) || null;
+      };
+
+      const stories = [];
+      const usedIds = new Set();
+
+      // 1. Auto-generate Spotlight & 2026 Release stories from featured catalog items
+      FEATURED_NEWS_TITLES.forEach((title, idx) => {
+        const item = findByTitle(title);
+        if (!item) return;
+        const id = slugifyItem(item);
+        if (usedIds.has(id)) return;
+        usedIds.add(id);
+
+        const isAnime = item._kind === 'Anime' || item.isAnime;
+        const cat = isAnime ? 'anime' : (idx < 5 ? 'spotlight' : 'releases');
+        const catLabel = isAnime ? 'Anime Spotlight' : (idx < 5 ? 'Hero Spotlight' : `${item.year || 2026} Release`);
+        const cast = splitCast(item.cast);
+        const genres = Array.isArray(item.genres) ? item.genres.slice(0, 3).join(' · ') : '';
+
+        stories.push({
+          id: `title-${id}`,
+          category: cat,
+          categoryLabel: catLabel,
+          date: item.year ? String(item.year) : '2026',
+          title: `${item.title} (${item.year || '2026'}) — ${isAnime ? 'Featured Anime' : item._kind + ' Spotlight'}`,
+          excerpt: item.overview || `Discover ${item.title} now featured on CineWatch.`,
+          body: [
+            item.overview || `${item.title} is highlighted in CineWatch's curated showcase.`,
+            `${genres ? `Genres: ${genres}. ` : ''}${item.director ? `Directed by ${item.director}. ` : ''}${cast.length ? `Starring ${cast.join(', ')}.` : ''}`.trim()
+          ].filter(Boolean),
+          image: item.backdrop || item.poster || '',
+          fallbackImage: item.poster || '',
+          cast,
+          ctaLabel: 'Open Title Page',
+          ctaUrl: `index.html?v=${encodeURIComponent(id)}`
+        });
+      });
+
+      // 2. Merge custom platform news posts with matching catalog imagery
+      CUSTOM_NEWS_POSTS.forEach((post) => {
+        const match = post.matchTitle ? findByTitle(post.matchTitle) : null;
+        stories.push({
+          id: post.id,
+          category: post.category || 'platform',
+          categoryLabel: post.categoryLabel || 'Platform Update',
+          date: post.date || '2026',
+          title: post.title,
+          excerpt: post.excerpt,
+          body: Array.isArray(post.body) ? post.body : [post.excerpt],
+          image: post.image || match?.backdrop || match?.poster || '',
+          fallbackImage: match?.poster || '',
+          cast: match ? splitCast(match.cast) : [],
+          ctaLabel: post.ctaLabel || 'Explore on CineWatch',
+          ctaUrl: post.ctaUrl || 'index.html'
+        });
+      });
+
+      return stories;
+    }
+
+    function initNewsroom() {
+      const stories = buildStories();
+      const leadMount = document.getElementById('leadStoryMount');
+      const grid = document.getElementById('newsGrid');
+      const countEl = document.getElementById('newsCountLabel');
+      const pills = Array.from(document.querySelectorAll('#newsCategoryPills .filter-btn'));
+      const searchInput = document.getElementById('newsSearchInput');
+
+      const modal = document.getElementById('storyModal');
+      const modalClose = document.getElementById('storyModalClose');
+      const modalImg = document.getElementById('storyModalImg');
+      const modalMeta = document.getElementById('storyModalMeta');
+      const modalTitle = document.getElementById('storyModalTitle');
+      const modalText = document.getElementById('storyModalText');
+      const modalActions = document.getElementById('storyModalActions');
+
+      let activeCat = 'all';
+      let searchTerm = '';
+
+      function openStory(story) {
+        modalImg.src = story.image || story.fallbackImage || '';
+        modalImg.style.display = modalImg.src ? 'block' : 'none';
+        modalImg.alt = story.title;
+        modalMeta.innerHTML = `<span class="cat-tag">${esc(story.categoryLabel)}</span><span>${esc(story.date)}</span>`;
+        modalTitle.textContent = story.title;
+        modalText.innerHTML = story.body.map(p => `<p>${esc(p)}</p>`).join('');
+        modalActions.innerHTML = `
+          <a href="${esc(story.ctaUrl)}" class="btn-primary">
+            <ion-icon name="play-outline"></ion-icon>
+            ${esc(story.ctaLabel)}
+          </a>
+          <button type="button" class="btn-ghost" id="storyModalDoneBtn">Close</button>
+        `;
+        document.getElementById('storyModalDoneBtn').onclick = closeStory;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeStory() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      modalClose.onclick = closeStory;
+      modal.onclick = (e) => { if (e.target === modal) closeStory(); };
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeStory(); });
+
+      function render() {
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = stories.filter((s) => {
+          const catOk = activeCat === 'all' || s.category === activeCat;
+          if (!catOk) return false;
+          if (!q) return true;
+          const hay = [s.title, s.excerpt, s.categoryLabel, ...(s.cast || [])].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        const lead = filtered[0];
+        if (lead && activeCat === 'all' && !q) {
+          leadMount.innerHTML = `
+            <article class="lead-story">
+              <div class="lead-story-content">
+                <div class="lead-meta">
+                  <span class="cat-tag">${esc(lead.categoryLabel)}</span>
+                  <span>${esc(lead.date)}</span>
+                </div>
+                <h2>${esc(lead.title)}</h2>
+                <p>${esc(lead.excerpt)}</p>
+                <div class="lead-actions">
+                  <button type="button" class="btn-primary" id="leadReadBtn">
+                    <ion-icon name="reader-outline"></ion-icon>
+                    Read Story
+                  </button>
+                  <a href="${esc(lead.ctaUrl)}" class="btn-ghost">
+                    ${esc(lead.ctaLabel)}
+                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                  </a>
+                </div>
+              </div>
+              <div class="lead-story-media">
+                ${lead.image ? `<img src="${esc(lead.image)}" alt="${esc(lead.title)}" onerror="this.src='${esc(lead.fallbackImage)}'" />` : ''}
+              </div>
+            </article>
+          `;
+          document.getElementById('leadReadBtn').onclick = () => openStory(lead);
+        } else {
+          leadMount.innerHTML = '';
+        }
+
+        const list = (lead && activeCat === 'all' && !q) ? filtered.slice(1) : filtered;
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'story' : 'stories'}`;
+
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="empty-state">No matching news stories found. Try another keyword or category.</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map((s) => `
+          <article class="news-card" data-story-id="${esc(s.id)}">
+            <div class="news-thumb">
+              ${s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy" onerror="this.src='${esc(s.fallbackImage)}'" />` : ''}
+              <span class="news-thumb-badge">${esc(s.categoryLabel)}</span>
+            </div>
+            <div class="news-body">
+              <div class="news-card-meta"><span>${esc(s.date)}</span></div>
+              <h3 class="news-card-title">${esc(s.title)}</h3>
+              <p class="news-card-excerpt">${esc(s.excerpt)}</p>
+              ${s.cast && s.cast.length ? `
+                <div class="news-cast-row">
+                  ${s.cast.map(actor => `<a class="cast-chip" href="index.html?section=actors&actor=${encodeURIComponent(actor)}">${esc(actor)}</a>`).join('')}
+                </div>
+              ` : ''}
+              <div class="news-card-footer">
+                <button type="button" class="text-link-btn js-read-story" data-story-id="${esc(s.id)}">
+                  Read Story <ion-icon name="chevron-forward-outline"></ion-icon>
+                </button>
+                <a class="text-link-btn" style="color:#cbd5e1;" href="${esc(s.ctaUrl)}">
+                  ${esc(s.ctaLabel)}
+                </a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.js-read-story').forEach((btn) => {
+          btn.onclick = () => {
+            const target = stories.find(x => x.id === btn.dataset.storyId);
+            if (target) openStory(target);
+          };
+        });
+      }
+
+      pills.forEach((pill) => {
+        pill.onclick = () => {
+          pills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeCat = pill.dataset.cat;
+          render();
+        };
+      });
+
+      searchInput.addEventListener('input', () => {
+        searchTerm = searchInput.value;
+        render();
+      });
+
+      render();
+    }
+
+    window.addEventListener('DOMContentLoaded', initNewsroom);
+  </script>
+</body>
+</html>
