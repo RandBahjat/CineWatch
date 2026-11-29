@@ -1503,6 +1503,10 @@ body.rtl-layout .modal-search-icon {
     display: none !important;
   }
 
+  .mobile-only-browse-section {
+    display: block !important;
+  }
+
   body.mobile-browse-open .nav-browse-item {
     display: block !important;
   }
