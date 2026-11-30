@@ -125218,6 +125218,230 @@ window._SERIES_DATA = [
         ]
       }
     ]
+  },
+
+  // ============================================================
+  // 156. Severance (2022)
+  // ============================================================
+  {
+    id: "severance-2022",
+    title: "Severance",
+    type: "TV Show",
+    year: 2022,
+    rating: 8.6,
+    age: "TV-MA",
+    duration: "2 Seasons",
+    genres: [
+      "Drama",
+      "Mystery",
+      "Sci-Fi",
+      "Thriller"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/548/1371406.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/548/1371407.jpg",
+    videoUrl: "95396",
+    trailerUrl: "",
+    overview: "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
+    overviewKurdish: "مارک سەرپەرشتیی تیمێک لە فەرمانبەرانی نووسینگەیەک دەکات کە یادەوەرییەکانیان بە نەشتەرگەری لە نێوان ژیانی کار و ژیانی کەسییاندا دابەش کراوە. کاتێک هاوکارێکی نهێنی لە دەرەوەی کار دەردەکەوێت، گەشتێک دەست پێدەکات بۆ دۆزینەوەی ڕاستیی کارەکەیان.",
+    director: "Dan Erickson",
+    cast: [
+      "Adam Scott",
+      "Britt Lower",
+      "Zach Cherry",
+      "Tramell Tillman",
+      "Jen Tullock",
+      "John Turturro",
+      "Patricia Arquette",
+      "Christopher Walken",
+      "Dichen Lachman",
+      "Michael Chernus"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Good News About Hell",
+            airDate: "2022-02-18",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/396/991497.jpg",
+            duration: "57 min",
+            overview: "Mark is promoted to lead a team who've had their memories surgically divided between their work and personal lives."
+          },
+          {
+            episode: 2,
+            title: "Half Loop",
+            airDate: "2022-02-18",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/396/991498.jpg",
+            duration: "53 min",
+            overview: "The team train new hire Helly on macrodata refinement. Mark takes a day off to meet with a mysterious former colleague."
+          },
+          {
+            episode: 3,
+            title: "In Perpetuity",
+            airDate: "2022-02-25",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/396/991499.jpg",
+            duration: "56 min",
+            overview: "Mark takes the team on a field trip, but Helly continues to rebel. A deteriorating Petey struggles to tell Mark about Lumon's misdeeds."
+          },
+          {
+            episode: 4,
+            title: "The You You Are",
+            airDate: "2022-03-04",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/398/996068.jpg",
+            duration: "46 min",
+            overview: "Irving finds an intriguing book at work. Helly aggressively pursues a meeting with her Outie. Mark attends a funeral with Ms. Selvig."
+          },
+          {
+            episode: 5,
+            title: "The Grim Barbarity of Optics and Design",
+            airDate: "2022-03-11",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/398/996070.jpg",
+            duration: "43 min",
+            overview: "Irving and Dylan confront Burt about his lies. Mark and Helly discover a strange new department."
+          },
+          {
+            episode: 6,
+            title: "Hide and Seek",
+            airDate: "2022-03-18",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/400/1000620.jpg",
+            duration: "40 min",
+            overview: "The team angers Cobel by forming an alliance."
+          },
+          {
+            episode: 7,
+            title: "Defiant Jazz",
+            airDate: "2022-03-25",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/400/1000621.jpg",
+            duration: "49 min",
+            overview: "Mark and the team encounter new security measures from Cobel."
+          },
+          {
+            episode: 8,
+            title: "What's for Dinner?",
+            airDate: "2022-04-01",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/402/1006127.jpg",
+            duration: "46 min",
+            overview: "The team prepares a plan. Mark attends Devon and Ricken's party."
+          },
+          {
+            episode: 9,
+            title: "The We We Are",
+            airDate: "2022-04-08",
+            rating: 9.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/403/1008751.jpg",
+            duration: "40 min",
+            overview: "Season finale. The team discovers troubling revelations."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Hello, Ms. Cobel",
+            airDate: "2025-01-17",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/552/1381306.jpg",
+            duration: "48 min",
+            overview: "Mark returns to work under different circumstances. Secrets from the Outie world come to light."
+          },
+          {
+            episode: 2,
+            title: "Goodbye, Mrs. Selvig",
+            airDate: "2025-01-24",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/552/1381307.jpg",
+            duration: "46 min",
+            overview: "Outie Mark contemplates the meaning of a message. Lumon grapples with the fallout of the Overtime Contingency."
+          },
+          {
+            episode: 3,
+            title: "Who Is Alive?",
+            airDate: "2025-01-31",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/553/1384260.jpg",
+            duration: "53 min",
+            overview: "Mark, Helly, Irving, and Dylan search for answers."
+          },
+          {
+            episode: 4,
+            title: "Woe's Hollow",
+            airDate: "2025-02-07",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/555/1387724.jpg",
+            duration: "50 min",
+            overview: "The team participates in a group activity."
+          },
+          {
+            episode: 5,
+            title: "Trojan's Horse",
+            airDate: "2025-02-14",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/555/1387573.jpg",
+            duration: "46 min",
+            overview: "Tensions emerge after the team suffers a loss."
+          },
+          {
+            episode: 6,
+            title: "Attila",
+            airDate: "2025-02-21",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/556/1392077.jpg",
+            duration: "48 min",
+            overview: "Bonds are tested. Mark continues on his path of discovery."
+          },
+          {
+            episode: 7,
+            title: "Chikhai Bardo",
+            airDate: "2025-02-28",
+            rating: 9.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/556/1392078.jpg",
+            duration: "50 min",
+            overview: "An old romance intersects with a deadly present threat."
+          },
+          {
+            episode: 8,
+            title: "Sweet Vitriol",
+            airDate: "2025-03-07",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/558/1396933.jpg",
+            duration: "37 min",
+            overview: "Discoveries are made."
+          },
+          {
+            episode: 9,
+            title: "The After Hours",
+            airDate: "2025-03-14",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/558/1396934.jpg",
+            duration: "44 min",
+            overview: "Mark and Devon team with an ally. Helly investigates further."
+          },
+          {
+            episode: 10,
+            title: "Cold Harbor",
+            airDate: "2025-03-21",
+            rating: 9.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/559/1398936.jpg",
+            duration: "75 min",
+            overview: "Season finale. Mark forms a shaky alliance in an all-or-nothing play, while the team makes a dangerous last stand."
+          }
+        ]
+      }
+    ]
   }
 
 ];
