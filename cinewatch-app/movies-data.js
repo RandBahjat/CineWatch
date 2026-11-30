@@ -13892,7 +13892,7 @@ window._MOVIES_DATA = [
     age: "PG-13",
     duration: "1h 48m",
     genres: ["Biography", "Drama", "History"],
-    poster: "https://www.themoviedb.org/t/p/w1280/nV5316WUsVij8sVXLCF1g7TFitg.jpg",
+    poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/5tXJ9ctuyEOMUFLaeqRisbXowWs.jpg",
     backdrop: "https://image.tmdb.org/t/p/original/qVzmXKKOTtd3szkiCheCNrfa394.jpg",
     videoUrl: "1538",
     trailerUrl: "https://youtu.be/MPr0OyV9_c0?si=CR15fdr4V4OAUalu",
