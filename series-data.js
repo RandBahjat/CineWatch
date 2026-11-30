@@ -5,6 +5,110 @@
 window._SERIES_DATA = [
 
   // ============================================================
+  // 1. The Body (2026)
+  // ============================================================
+  {
+    id: "the-body-2026",
+    title: "The Body",
+    type: "TV Show",
+    year: 2026,
+    rating: 5.9,
+    age: "TV-MA",
+    duration: "1 Season",
+    genres: ["Drama", "Horror", "Mystery"],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/644/1612276.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/651/1627835.jpg",
+    videoUrl: "291507",
+    trailerUrl: "",
+    overview: "After a dance-team initiation goes wrong on Halloween night, a group of Catholic school girls are plunged into guilt, unholy desires, and eerie prophetic visions that set off mass hysteria across their town.",
+    overviewKurdish: "دوای ئەوەی ئاهەنگی پێشوازیکردن لە ئەندامێکی نوێی تیپی سەما لە شەوی هالۆویندا بە هەڵەدا دەچێت، کۆمەڵێک کچی قوتابخانەیەکی کاسۆلیکی تووشی هەستی تاوان و بینینی پێشبینیی سەیر دەبنەوە، کە دەبێتە هۆی بڵاوبوونەوەی ترس و شڵەژانێکی بەکۆمەڵ لە شارۆچکەکەیاندا.",
+    director: "Quinn Shephard",
+    cast: ["Kristina Bogic", "Sara Boustany", "Geena Carling Meszaros", "Nnamdi Asomugha", "Louisa Krause", "Shirley Chen", "Jackson Kelly", "Sofia Wylie"],
+    trending: true,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Slutty God",
+            airDate: "2026-11-11",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/651/1627835.jpg",
+            duration: "58 min",
+            overview: "After dance team hopefuls Lisbeth and Grace audition for an open spot, the squad initiates their new teammate in a hell-raising Halloween ritual."
+          },
+          {
+            episode: 2,
+            title: "Jesus. Literally",
+            airDate: "2026-11-11",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/651/1627836.jpg",
+            duration: "52 min",
+            overview: "Haunted by a guilty conscience, Anya tries to limit the fallout from Halloween night. Lisbeth exploits an opportunity to rise above her social status."
+          },
+          {
+            episode: 3,
+            title: "Unholy Thoughts",
+            airDate: "2026-11-11",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/651/1627837.jpg",
+            duration: "46 min",
+            overview: "Unsettling dreams shake the Lions' team spirit. Suspicion falls on a guilt-stricken Leo after his drawing of Grace makes the rounds at school."
+          },
+          {
+            episode: 4,
+            title: "I Saw Grace Franklin with the Devil",
+            airDate: "2026-11-11",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/651/1627838.jpg",
+            duration: "54 min",
+            overview: "As visions of Grace spread, Anya tries a hands-on approach to managing her anxiety. Elise leverages Leo's innocence to infiltrate Lisbeth's home life."
+          },
+          {
+            episode: 5,
+            title: "Faking It",
+            airDate: "2026-11-11",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/651/1627839.jpg",
+            duration: "57 min",
+            overview: "The Lions head to the country to prep for regionals, but when they try to save Grace by exorcising their demons, the weekend spirals into unholy chaos."
+          },
+          {
+            episode: 6,
+            title: "Star Quality",
+            airDate: "2026-11-11",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/651/1627840.jpg",
+            duration: "54 min",
+            overview: "Sidelined at regionals by a miraculous recovery, Lisbeth preys on a teammate's weakness. An electric performance reignites Anya and Elise's connection."
+          },
+          {
+            episode: 7,
+            title: "Holy Trinity",
+            airDate: "2026-11-11",
+            rating: 9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/651/1627841.jpg",
+            duration: "60 min",
+            overview: "Lisbeth copes with a change in circumstances. Steven makes a disturbing discovery. A shocking confession tests Father Franklin's limits."
+          },
+          {
+            episode: 8,
+            title: "Coming Out",
+            airDate: "2026-11-11",
+            rating: 9.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/651/1627842.jpg",
+            duration: "57 min",
+            overview: "Sinful secrets threaten to tear Anya's world apart as Father Franklin chases answers, Elise demands the truth and Lisbeth makes a cunning Hail Mary move."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
   // 1. The Hunting Wives (2025)
   // ============================================================
   {
