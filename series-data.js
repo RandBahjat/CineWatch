@@ -126943,8 +126943,8 @@ window._SERIES_DATA = [
       "Drama",
       "Family"
     ],
-    poster: "https://static.tvmaze.com/uploads/images/original_untouched/596/1491488.jpg",
-    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/554/1386824.jpg",
+    poster: "https://www.themoviedb.org/t/p/w1280/g1U84qP4B4Y51tU0El8Y6s30KE2.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/y2ISgOPWhHRx8Q7DGa0w1Oa60m8.jpg",
     videoUrl: "154521",
     trailerUrl: "",
     overview: "The family you know and love is back with a brand-new series that gives an all-access pass into their lives. Kris, Kourtney, Kim, Khloé, Kendall, and Kylie bring the cameras back to reveal the truth behind the headlines — from running billion-dollar businesses to life and love in the spotlight.",
@@ -127701,6 +127701,630 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1633787.jpg",
             duration: "45 min",
             overview: "Coachella weekend is upon the Kardashian clan. Kourtney makes it a family affair in the desert and really lets loose with Kylie and Kendall. Kris faces her feelings on Kim's book, meanwhile, after a busy week of business, Khloé has some fun."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // 161. Ginny & Georgia (2021)
+  // ============================================================
+  {
+    id: "ginny-georgia-2021",
+    title: "Ginny & Georgia",
+    type: "TV Show",
+    year: 2021,
+    rating: 7.5,
+    age: "TV-14",
+    duration: "3 Seasons",
+    genres: [
+      "Comedy",
+      "Drama",
+      "Crime"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/570/1427139.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/439/1099014.jpg",
+    videoUrl: "117581",
+    trailerUrl: "",
+    overview: "Free-spirited Georgia and her two kids, Ginny and Austin, move north in search of a fresh start, only to find that the road to new beginnings in a picturesque New England town is filled with hidden secrets and family drama.",
+    overviewKurdish: "جۆرجیای ئازاد لەگەڵ دوو منداڵەکەی (جینی و ئۆستن) ڕوو دەکەنە باکوور بۆ دەستپێکردنێکی نوێ، بەڵام بۆیان دەردەکەوێت کە ڕێگای ژیانی نوێ پڕە لە نهێنی و کێشەی خێزانی.",
+    director: "Sarah Lampert",
+    cast: [
+      "Brianne Howey",
+      "Antonia Gentry",
+      "Diesel La Torraca",
+      "Felix Mallard",
+      "Sara Waisglass",
+      "Scott Porter",
+      "Katie Douglas",
+      "Chelsea Clark",
+      "Raymond Ablack",
+      "Jennifer Robertson"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Pilot",
+            airDate: "2021-02-24",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/297/744580.jpg",
+            duration: "58 min",
+            overview: "Georgia Miller arrives in the quaint New England town of Wellsbury with her daughter, Ginny, and her son, Austin, and quickly makes a big impression."
+          },
+          {
+            episode: 2,
+            title: "It's a Face Not a Mask",
+            airDate: "2021-02-24",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/297/744581.jpg",
+            duration: "50 min",
+            overview: "As Ginny struggles to fit in with her new friends, she faces fallout from a night with Marcus. Georgia helps problem-solve for both Paul and Ellen."
+          },
+          {
+            episode: 3,
+            title: "Next Level Rich People Shit",
+            airDate: "2021-02-24",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/297/744582.jpg",
+            duration: "51 min",
+            overview: "During the Sophomore Sleepover, Max bares her heart, Georgia resorts to old, bad habits, and Ginny shares connections with both Hunter and Marcus."
+          },
+          {
+            episode: 4,
+            title: "Lydia Bennett Is Hundo a Feminist",
+            airDate: "2021-02-24",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/297/744583.jpg",
+            duration: "51 min",
+            overview: "Hunter's aloofness makes Ginny insecure. Max obsesses over a new love interest. Georgia sells Paul on an idea for a fundraiser — then has to deliver."
+          },
+          {
+            episode: 5,
+            title: "Boo, Bitch",
+            airDate: "2021-02-24",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/297/744584.jpg",
+            duration: "54 min",
+            overview: "As Ginny's popularity grows, so do her questions about her own identity. After his night out with Georgia, Paul finds he has new political competition."
+          },
+          {
+            episode: 6,
+            title: "I'm Triggered",
+            airDate: "2021-02-24",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/297/744585.jpg",
+            duration: "55 min",
+            overview: "Unplanned visitors cause headaches for Georgia and trust issues for Ginny, as more of Georgia's checkered past is brought to light."
+          },
+          {
+            episode: 7,
+            title: "Happy Sweet Sixteen, Jerk",
+            airDate: "2021-02-24",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/297/744586.jpg",
+            duration: "56 min",
+            overview: "On Ginny's 16th birthday, Georgia tries to smooth things over by organizing a surprise party for her — but Ginny and her friends have other big plans."
+          },
+          {
+            episode: 8,
+            title: "Check One, Check Other",
+            airDate: "2021-02-24",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/297/744587.jpg",
+            duration: "56 min",
+            overview: "Ginny draws inspiration from her dad when writing an essay she hopes to submit to a prestigious contest — but the result breeds friction with Hunter."
+          },
+          {
+            episode: 9,
+            title: "Feelings Are Hard",
+            airDate: "2021-02-24",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/297/744588.jpg",
+            duration: "57 min",
+            overview: "While Ginny and Georgia both find themselves caught between two men, Max and Marcus face painful situations of different sorts."
+          },
+          {
+            episode: 10,
+            title: "The Worst Betrayal Since Jordyn and Kylie",
+            airDate: "2021-02-24",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/297/744589.jpg",
+            duration: "55 min",
+            overview: "As election day approaches for Paul, secrets start to catch up with Ginny and Georgia — and the fallout for both could be steep."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Welcome Back, Bitches!",
+            airDate: "2023-01-05",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/439/1099015.jpg",
+            duration: "56 min",
+            overview: "The kids spend Thanksgiving with Zion, who helps Ginny through an emotional ordeal. Georgia has an awkward dinner with Paul's parents."
+          },
+          {
+            episode: 2,
+            title: "Why Does Everything Have to Be So Terrible, All the Time, Forever?",
+            airDate: "2023-01-05",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/439/1099016.jpg",
+            duration: "57 min",
+            overview: "Georgia worries Nick will reveal what he knows as she schemes her way up the Wellsbury social ladder. At school, Ginny gets an icy reception."
+          },
+          {
+            episode: 3,
+            title: "What Are You Playing at, Little Girl?",
+            airDate: "2023-01-05",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/439/1099017.jpg",
+            duration: "57 min",
+            overview: "After plotting revenge on a school mom, Georgia opens up about her troubled past to Ginny. Paul moves in with the Millers."
+          },
+          {
+            episode: 4,
+            title: "Happy My Birthday to You",
+            airDate: "2023-01-05",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/439/1099018.jpg",
+            duration: "59 min",
+            overview: "Paul and Georgia clash over her parenting style, Ginny throws a rager, and Cynthia finds love in an unexpected place."
+          },
+          {
+            episode: 5,
+            title: "Latkes Are Lit",
+            airDate: "2023-01-05",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/439/1099019.jpg",
+            duration: "59 min",
+            overview: "After a night out with Zion, Paul comes home to a startling discovery. Austin receives a surprise visitor at school."
+          },
+          {
+            episode: 6,
+            title: "A Very Merry Ginny & Georgia Christmas Special",
+            airDate: "2023-01-05",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/439/1099020.jpg",
+            duration: "56 min",
+            overview: "Sparks fly as Paul and Zion's families join the Millers for a holiday dinner. Austin looks for his Christmas gifts — and makes a dangerous find."
+          },
+          {
+            episode: 7,
+            title: "Let Us Serenade the Sh*t Out of You",
+            airDate: "2023-01-05",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/439/1099021.jpg",
+            duration: "54 min",
+            overview: "Georgia insists on going to Ginny's therapy session, where raw truths emerge. Gil pushes his way into Austin's life and Georgia finds cause to celebrate."
+          },
+          {
+            episode: 8,
+            title: "Hark! Darkness Descends!",
+            airDate: "2023-01-05",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/439/1099022.jpg",
+            duration: "62 min",
+            overview: "After a sudden behavior change raises concern among his friends, Marcus has a tearful meeting with Ginny. Austin witnesses a terrifying scene."
+          },
+          {
+            episode: 9,
+            title: "Kill Gil",
+            airDate: "2023-01-05",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/439/1099023.jpg",
+            duration: "62 min",
+            overview: "A buried secret comes to light. Joe and Georgia reminisce. An already heartbroken Ginny overhears upsetting news."
+          },
+          {
+            episode: 10,
+            title: "I'm No Cinderella",
+            airDate: "2023-01-05",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/439/1099024.jpg",
+            duration: "65 min",
+            overview: "As Gil continues to make threats and Cordova closes in, revelations about Georgia's past surface at the worst possible time."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "This Wouldn’t Even Be a Podcast",
+            airDate: "2025-06-05",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/572/1430793.jpg",
+            duration: "57 min",
+            overview: "With all of Wellsbury abuzz about her arrest, Georgia's history of lies threatens to unravel. Facing personal struggles, Ginny and Marcus reconnect."
+          },
+          {
+            episode: 2,
+            title: "Beep Beep Freaking Beep",
+            airDate: "2025-06-05",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/572/1430794.jpg",
+            duration: "60 min",
+            overview: "Georgia and her attorney spar over defense strategy. As Ginny finds a creative way to channel her feelings, Zion weighs what's best for his daughter."
+          },
+          {
+            episode: 3,
+            title: "Friends Can Dance",
+            airDate: "2025-06-05",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/572/1430795.jpg",
+            duration: "65 min",
+            overview: "Old sparks — and heartaches — reignite at the school's spring dance. Austin faces rejection in the classroom, while Paul weathers turmoil at the office."
+          },
+          {
+            episode: 4,
+            title: "The Bitch Is Back",
+            airDate: "2025-06-05",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/572/1430796.jpg",
+            duration: "62 min",
+            overview: "As jury selection begins, Georgia puts her keen observational skills to good use. An impulsive decision jeopardizes Marcus' future."
+          },
+          {
+            episode: 5,
+            title: "Boom Goes The Dynamite",
+            airDate: "2025-06-05",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/572/1430797.jpg",
+            duration: "64 min",
+            overview: "An explosive testimony transforms the trial. To distract herself from her home life, Ginny connects with an intriguing outsider."
+          },
+          {
+            episode: 6,
+            title: "At Least It Can’t Get Any Worse",
+            airDate: "2025-06-05",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/572/1430798.jpg",
+            duration: "65 min",
+            overview: "Cut off from support, Georgia hits an emotional rock bottom. Paul's political challenges mount. To ease the tension, Max summons her BFFs."
+          },
+          {
+            episode: 7,
+            title: "That’s Wild",
+            airDate: "2025-06-05",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/572/1430799.jpg",
+            duration: "59 min",
+            overview: "Desperate to speak with her mom, Ginny relies on Max and Sophie to clear the way. Gil tries to win Austin's trust."
+          },
+          {
+            episode: 8,
+            title: "Is That A Packed Lunch",
+            airDate: "2025-06-05",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/572/1430800.jpg",
+            duration: "65 min",
+            overview: "As the prosecution rests, a dramatic shift in the case raises the stakes for Georgia. Ginny opens up to her dad and opens doors with her writing."
+          },
+          {
+            episode: 9,
+            title: "It’s Time For My Solo",
+            airDate: "2025-06-05",
+            rating: 9.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/572/1430801.jpg",
+            duration: "63 min",
+            overview: "Georgia welcomes an unlikely advocate in the courtroom. As the curtain rises on the school musical, emotions run high and painful secrets emerge."
+          },
+          {
+            episode: 10,
+            title: "Monsters",
+            airDate: "2025-06-05",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/572/1430802.jpg",
+            duration: "68 min",
+            overview: "With Georgia's freedom on the line, the trial reaches a dramatic conclusion. Ginny takes a page from her mom's playbook."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // 162. Dexter: New Blood (2021)
+  // ============================================================
+  {
+    id: "dexter-new-blood-2021",
+    title: "Dexter: New Blood",
+    type: "TV Show",
+    year: 2021,
+    rating: 8,
+    age: "TV-MA",
+    duration: "1 Season",
+    genres: [
+      "Crime",
+      "Drama",
+      "Mystery"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/498/1245284.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/373/933744.jpg",
+    videoUrl: "131927",
+    trailerUrl: "",
+    overview: "Set 10 years after Dexter Morgan went missing in the eye of Hurricane Laura, he is now living under an assumed name in the small town of Iron Lake, New York. Though he tries to embrace a quiet life, unexpected events in the close-knit community cause his Dark Passenger to inevitably beckon.",
+    overviewKurdish: "دوای ١٠ ساڵ لە ونبوونی، دێکستەر مۆرگان بە ناوێکی خوازراوەوە لە شارۆچکەیەکی بچووکی نیویۆرک ژیانێکی ئارام بەسەر دەبات، بەڵام ڕووداوە چاوەڕواننەکراوەکان وا دەکەن ڕابردووە تاریکەکەی دووبارە سەرهەڵبداتەوە.",
+    director: "Clyde Phillips",
+    cast: [
+      "Michael C. Hall",
+      "Jennifer Carpenter",
+      "Jack Alcott",
+      "Julia Jones",
+      "Johnny Sequoyah",
+      "Alano Miller",
+      "Clancy Brown"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Cold Snap",
+            airDate: "2021-11-07",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/373/933741.jpg",
+            duration: "60 min",
+            overview: "For the past decade, Dexter has been living a quiet, isolated life far away from the temptations of his past. He's found comfort in a new identity and has assimilated into small town life as a beloved member of the Iron Lake community. When a local hotshot begins behaving recklessly, and a mysterious stranger seems to be on Dexter's trail, he questions whether he can continue to suppress the murderous urgings of his Dark Passenger."
+          },
+          {
+            episode: 2,
+            title: "Storm of Fuck",
+            airDate: "2021-11-14",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/375/937715.jpg",
+            duration: "60 min",
+            overview: "When a simple missing person case turns into a crime scene, Dexter's cabin becomes home base for the search and rescue. Terrible timing for Dexter, who is trying to reunite with his long lost son, Harrison. As Angela and Harrison become acquainted, Dexter struggles to keep his old and new worlds separate."
+          },
+          {
+            episode: 3,
+            title: "Smoke Signals",
+            airDate: "2021-11-21",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/376/942401.jpg",
+            duration: "60 min",
+            overview: "Dexter hopes to have a chance to make things right with Harrison, which is proving to be tough to do when there's a full-fledged crime investigation that Dexter himself has caused. Harrison joins the high school wrestling team and quickly makes a name for himself at school. Meanwhile, a true crime podcaster from LA arrives in Iron Lake and befriends Dexter's police chief girlfriend."
+          },
+          {
+            episode: 4,
+            title: "'H' Is for Hero",
+            airDate: "2021-11-28",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/378/947189.jpg",
+            duration: "60 min",
+            overview: "The father of the person whom Dexter killed makes a surprising announcement which could prove to be a huge problem for Dexter. Meanwhile, Dexter discovers Harrison was involved in a serious incident at the high school. And now this young newcomer is considered a hero to the entire town. Angela digs deeper into a missing persons case."
+          },
+          {
+            episode: 5,
+            title: "Runaway",
+            airDate: "2021-12-05",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/380/951708.jpg",
+            duration: "60 min",
+            overview: "Dexter's method of protecting his son from drugs unleashes his Dark Passenger in a very impulsive way. Meanwhile Angela and Molly take a trip to New York City that leaves them wondering about a well-respected member of the community."
+          },
+          {
+            episode: 6,
+            title: "Too Many Tuna Sandwiches",
+            airDate: "2021-12-12",
+            rating: 9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/382/956731.jpg",
+            duration: "60 min",
+            overview: "Someone in Iron Lake has discovered Jim Lindsay's secret identity, sending Dexter on the prowl to find out who it was. This pursuit leads him to realize that he might not be the only serial killer in town. Meanwhile Harrison spirals out of control during a wrestling match and Angela makes a dark discovery of her own."
+          },
+          {
+            episode: 7,
+            title: "Skin of Her Teeth",
+            airDate: "2021-12-19",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/384/961870.jpg",
+            duration: "60 min",
+            overview: "Dexter is worried that a serial killer may have set its sights on someone he cares deeply about. So, he turns from predator to protector… a role he's not comfortable playing. Meanwhile Angela arrests someone from Iron Lake who may be the culprit of a cold case that is near and dear to her heart. Dexter and Harrison run into some more bumps in the road in their relationship, leading Harrison to turn to a very dangerous person as his father figure."
+          },
+          {
+            episode: 8,
+            title: "Unfair Game",
+            airDate: "2021-12-26",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/385/964439.jpg",
+            duration: "60 min",
+            overview: "Dexter fights for his life in the woods of Iron Lake, leading to a confrontation in an abandoned summer camp. Is there a better place for a serial killer to confront another violent killer? Harrison finds himself at a crossroads between two father figures who can lead him down two very different paths. Meanwhile Angela starts to make some disturbing discoveries of her own."
+          },
+          {
+            episode: 9,
+            title: "The Family Business",
+            airDate: "2022-01-02",
+            rating: 9.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/387/968949.jpg",
+            duration: "60 min",
+            overview: "Dexter and Harrison find themselves closer than ever over Christmas break. What kind of gifts will this father and son give to one another? But this brings this father and son into the crosshairs of a very violent and scary serial killer. Angela starts to wonder if Iron Lake is not the cozy and safe place she always thought it was."
+          },
+          {
+            episode: 10,
+            title: "Sins of the Father",
+            airDate: "2022-01-09",
+            rating: 4.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/388/971762.jpg",
+            duration: "60 min",
+            overview: "Dexter and Harrison try to live a normal life in a place that they have discovered is not as normal as they thought it was. Will they live happily ever after, despite all the threats coming their way?"
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // 163. Mr. Bean (1990)
+  // ============================================================
+  {
+    id: "mr-bean-1990",
+    title: "Mr. Bean",
+    type: "TV Show",
+    year: 1990,
+    rating: 8.6,
+    age: "TV-G",
+    duration: "1 Season",
+    genres: [
+      "Comedy",
+      "Family"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/45/113960.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/215/539348.jpg",
+    videoUrl: "4327",
+    trailerUrl: "",
+    overview: "Mr. Bean, a childish, clumsy, and selfish yet strangely ingenious man, turns everyday tasks like going to the dentist, visiting church, or taking an exam into hilarious disasters through physical comedy and minimal dialogue.",
+    overviewKurdish: "مستەر بین، پیاوێکی سادە، هەڵەشە و گاڵتەجاڕە کە کارە ئاساییەکانی ڕۆژانە بە شێوەیەکی زۆر کۆمیدی و بێ قسەکردن دەگۆڕێت بۆ سەرگەرمی و کارەساتی پێکەنیناوی.",
+    director: "Rowan Atkinson, Richard Curtis",
+    cast: [
+      "Rowan Atkinson"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Mr. Bean",
+            airDate: "1990-01-01",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756280.jpg",
+            duration: "30 min",
+            overview: "Mr. Bean takes an exam, sunbathes and goes to church with Richard Briers - driving badly all the way!"
+          },
+          {
+            episode: 2,
+            title: "The Return of Mr. Bean",
+            airDate: "1990-11-05",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756281.jpg",
+            duration: "30 min",
+            overview: "In this edition, Mr. Bean visits a department store and gets carried away."
+          },
+          {
+            episode: 3,
+            title: "The Curse of Mr. Bean",
+            airDate: "1990-12-30",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756282.jpg",
+            duration: "30 min",
+            overview: "Mr. Bean demonstrates diving and sandwich-making."
+          },
+          {
+            episode: 4,
+            title: "Mr. Bean Goes to Town",
+            airDate: "1991-10-15",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756283.jpg",
+            duration: "30 min",
+            overview: "In this escapade, Mr. Bean buys a TV and a new camera, has an itchy foot and goes on a date."
+          },
+          {
+            episode: 5,
+            title: "The Trouble with Mr. Bean",
+            airDate: "1992-01-01",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756284.jpg",
+            duration: "30 min",
+            overview: "Thanks to some ingenious driving, Mr. Bean gets to an appointment with the dentist after oversleeping. He also has trouble in the park with a bothersome wasp, and meets a child with a remote-controlled boat."
+          },
+          {
+            episode: 6,
+            title: "Mr. Bean Rides Again",
+            airDate: "1992-02-17",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756285.jpg",
+            duration: "30 min",
+            overview: "Mr. Bean comes to the aid of a heart-attack victim, fails miserably to post a letter and flies off on holiday."
+          },
+          {
+            episode: 7,
+            title: "Merry Christmas Mr. Bean",
+            airDate: "1992-12-29",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756286.jpg",
+            duration: "30 min",
+            overview: "Mr. Bean wreaks havoc at Harrods when he goes Christmas shopping, then has trouble stuffing a turkey on Christmas Day."
+          },
+          {
+            episode: 8,
+            title: "Mr. Bean in Room 426",
+            airDate: "1993-02-17",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756287.jpg",
+            duration: "30 min",
+            overview: "Mr. Bean books into a hotel room and makes himself well and truly at home. In typical fashion he manages to lock himself out in a state of undress. Fortunately, help comes from an unexpected saviour."
+          },
+          {
+            episode: 9,
+            title: "Do-It-Yourself Mr. Bean",
+            airDate: "1994-01-10",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756288.jpg",
+            duration: "30 min",
+            overview: "Mr. Bean catches a bargain in the New Year's Day sales, devises an unusual method of transporting his shopping home and wreaks havoc by doing a spot of decorating."
+          },
+          {
+            episode: 10,
+            title: "Mind the Baby, Mr. Bean",
+            airDate: "1994-04-25",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756289.jpg",
+            duration: "30 min",
+            overview: "Mr Bean at the funfair with a baby..."
+          },
+          {
+            episode: 11,
+            title: "Back to School Mr. Bean",
+            airDate: "1994-10-26",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756290.jpg",
+            duration: "30 min",
+            overview: "Mr. Bean visits a local school's open day, trying out some painting, a spot of judo, and goods from the cake stall."
+          },
+          {
+            episode: 12,
+            title: "Tee Off, Mr. Bean",
+            airDate: "1995-09-20",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756291.jpg",
+            duration: "30 min",
+            overview: "Mr. Bean misplaces his trousers at the laundromat; Mr. Bean is challenged at the Krazy Golf Course."
+          },
+          {
+            episode: 13,
+            title: "Goodnight, Mr. Bean",
+            airDate: "1995-10-31",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756292.jpg",
+            duration: "30 min",
+            overview: "More mayhem with hapless bumbler Mr. Bean as he thinks up some unusual methods to help him sleep."
+          },
+          {
+            episode: 14,
+            title: "Hair by Mr. Bean of London",
+            airDate: "1995-11-15",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/302/756293.jpg",
+            duration: "30 min",
+            overview: "The blunderingly inept master of disaster goes for a haircut, but ends up styling the other customers' hair before causing chaos at a school fun day."
           }
         ]
       }
