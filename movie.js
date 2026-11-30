@@ -934,6 +934,14 @@ window.addEventListener("cw:authChanged", async (e) => {
       if (typeof showToast === "function") {
         showToast(`Signed in with ${label}! Welcome, ${user.name || user.username || 'Friend'}!`);
       }
+    } else if (!window.CW_PENDING_RECOVERY) {
+      const chgPwForm = document.getElementById("changePasswordForm");
+      const recPwForm = document.getElementById("recoveryPasswordForm");
+      const isUpdatingPw = (chgPwForm && !chgPwForm.classList.contains("hidden")) || (recPwForm && !recPwForm.classList.contains("hidden"));
+      const modal = document.getElementById("authModal");
+      if (!isUpdatingPw && modal && !modal.classList.contains("hidden") && typeof closeAuthModal === "function") {
+        closeAuthModal();
+      }
     }
 
     updateWatchlistBadge();
@@ -7119,11 +7127,15 @@ window.openAuthModal = openAuthModal;
 
 function checkAutoAuthPrompt() {
   try {
-    // 0. Skip if returning from an OAuth redirect or OAuth is pending
+    // 0. Skip if returning from an OAuth redirect, OAuth is pending, or password recovery
+    if (window.CW_PENDING_RECOVERY) return;
     if (sessionStorage.getItem("cw_oauthPending")) return;
     const locSearch = window.location.search || "";
     const locHash = window.location.hash || "";
-    if (locSearch.includes("code=") || locSearch.includes("error=") || locHash.includes("access_token=")) return;
+    if (locSearch.includes("code=") || locSearch.includes("error=") || locHash.includes("access_token=") || locHash.includes("type=recovery")) return;
+
+    // 0b. Skip if user chose Guest or dismissed login in this current browser tab session
+    if (sessionStorage.getItem("cw_auth_dismissed") === "1") return;
 
     // 1. If user is already authenticated, do not prompt
     const savedUser = localStorage.getItem("cinewatch_user") || sessionStorage.getItem("cinewatch_user");
@@ -7135,29 +7147,10 @@ function checkAutoAuthPrompt() {
     }
     if (typeof state !== 'undefined' && state && state.user) return;
 
-    // 2. 3-Hour cooldown check (reset every 3 hours)
-    const STORAGE_KEY = "cw_auth_prompt_last_shown";
-    const lastShownStr = localStorage.getItem(STORAGE_KEY);
-    const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
-    const now = Date.now();
-
-    if (lastShownStr) {
-      const lastShown = parseInt(lastShownStr, 10);
-      if (!isNaN(lastShown) && (now - lastShown < THREE_HOURS_MS)) {
-        return; // Already shown or dismissed within the last 3 hours
-      }
-    }
-
-    // 3. Update timestamp
-    localStorage.setItem(STORAGE_KEY, now.toString());
-
-    // 4. Smoothly show auth modal after page load
-    setTimeout(() => {
-      const modal = document.getElementById("authModal");
-      if (!modal || !modal.classList.contains("hidden")) return;
-      if (typeof state !== 'undefined' && state && state.user) return;
-      openAuthModal();
-    }, 1200);
+    // 2. Show login page immediately first thing when visiting the site
+    const modal = document.getElementById("authModal");
+    if (!modal || !modal.classList.contains("hidden")) return;
+    openAuthModal();
   } catch (err) {
     console.warn("[CineWatch] Error checking auto auth prompt:", err);
   }
@@ -7166,8 +7159,9 @@ window.checkAutoAuthPrompt = checkAutoAuthPrompt;
 
 function closeAuthModal() {
   stopAuthSlideshow();
-  // Mark dismiss timestamp so closing starts/refreshes the 3-hour cooldown
+  // Mark dismissed only for this tab session so fresh visits show login first thing
   try {
+    sessionStorage.setItem("cw_auth_dismissed", "1");
     localStorage.setItem("cw_auth_prompt_last_shown", Date.now().toString());
   } catch (e) {}
 
@@ -7176,8 +7170,17 @@ function closeAuthModal() {
   document.documentElement.style.overflow = "";
   document.body.style.overflow = "";
 
+  const triggerPendingCookies = () => {
+    try {
+      if (window.CineWatchCookies && typeof window.CineWatchCookies.getPreferences === 'function' && !window.CineWatchCookies.getPreferences()) {
+        setTimeout(() => window.CineWatchCookies.show(), 300);
+      }
+    } catch (e) {}
+  };
+
   if (typeof window.hideAuth === 'function') {
     window.hideAuth();
+    triggerPendingCookies();
     return;
   }
   const modal = document.getElementById("authOverlay") || document.getElementById("authModal");
@@ -7187,6 +7190,7 @@ function closeAuthModal() {
   modal.style.visibility = "hidden";
   modal.style.pointerEvents = "none";
   modal.style.display = "none";
+  triggerPendingCookies();
 }
 window.closeAuthModal = closeAuthModal;
 
@@ -10504,6 +10508,10 @@ function safeInitMovieApp() {
   // Only run website initialization if the website DOM elements exist
   if (!document.getElementById("heroBanner") && !document.getElementById("appLoader")) {
     return;
+  }
+  const params = new URLSearchParams(window.location.search);
+  if (!params.get('v') && params.get('report') !== '1') {
+    checkAutoAuthPrompt();
   }
   initApp();
   trackVisit();
