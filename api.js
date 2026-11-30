@@ -159,9 +159,28 @@ window.CW_API = {
   },
 
   async signInWithOAuth(provider) {
+    const providerLabels = { apple: 'Apple', facebook: 'Facebook', discord: 'Discord', github: 'GitHub', google: 'Google' };
+    const label = providerLabels[provider] || (provider.charAt(0).toUpperCase() + provider.slice(1));
     try {
       const client = getSupabaseClient();
       if (!client) throw new Error("Authentication service is unavailable.");
+
+      // Verify provider is enabled in Supabase before redirecting browser to avoid raw 400 error screens
+      try {
+        const settingsRes = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+          headers: { apikey: SUPABASE_ANON_KEY }
+        });
+        if (settingsRes.ok) {
+          const settings = await settingsRes.json();
+          const ext = settings && settings.external ? settings.external : null;
+          if (ext && ext[provider] === false) {
+            return {
+              data: null,
+              error: `${label} sign-in is not enabled in Supabase yet. Enable ${label} under Authentication -> Sign In / Providers in your Supabase Dashboard.`
+            };
+          }
+        }
+      } catch (checkErr) {}
 
       const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
       const redirectTo = isHttp
@@ -169,7 +188,9 @@ window.CW_API = {
         : 'https://cinewatch.watch';
 
       const oauthOptions = { redirectTo };
-      if (provider === 'google') {
+      if (provider === 'facebook') {
+        oauthOptions.scopes = 'email public_profile';
+      } else if (provider === 'google') {
         oauthOptions.queryParams = { prompt: 'select_account' };
       }
 
@@ -187,7 +208,7 @@ window.CW_API = {
       if (msg.toLowerCase().includes('provider is not enabled') || msg.toLowerCase().includes('unsupported provider')) {
         return {
           data: null,
-          error: `${provider.charAt(0).toUpperCase() + provider.slice(1)} sign-in is not enabled in Supabase yet. Enable ${provider} under Authentication -> Providers in your Supabase Dashboard.`
+          error: `${label} sign-in is not enabled in Supabase yet. Enable ${label} under Authentication -> Sign In / Providers in your Supabase Dashboard.`
         };
       }
       return { data: null, error: msg };

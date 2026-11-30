@@ -929,7 +929,8 @@ window.addEventListener("cw:authChanged", async (e) => {
     if (oauthProvider) {
       sessionStorage.removeItem("cw_oauthPending");
       if (typeof closeAuthModal === "function") closeAuthModal();
-      const label = oauthProvider.charAt(0).toUpperCase() + oauthProvider.slice(1);
+      const providerLabels = { apple: 'Apple', facebook: 'Facebook', discord: 'Discord', github: 'GitHub' };
+      const label = providerLabels[oauthProvider] || (oauthProvider.charAt(0).toUpperCase() + oauthProvider.slice(1));
       if (typeof showToast === "function") {
         showToast(`Signed in with ${label}! Welcome, ${user.name || user.username || 'Friend'}!`);
       }
@@ -7228,7 +7229,9 @@ window.handleSocialAuth = async function(provider, btnEl = null) {
     targetBtn.disabled = true;
     targetBtn.style.opacity = "0.75";
     const span = targetBtn.querySelector("span");
-    if (span) span.textContent = `Connecting to ${provider.charAt(0).toUpperCase() + provider.slice(1)}...`;
+    const providerLabels = { apple: 'Apple', facebook: 'Facebook', discord: 'Discord', github: 'GitHub' };
+    const providerLabel = providerLabels[provider] || (provider.charAt(0).toUpperCase() + provider.slice(1));
+    if (span) span.textContent = `Connecting to ${providerLabel}...`;
   }
 
   const { error } = await window.CW_API.signInWithOAuth(provider);
