@@ -117389,6 +117389,1382 @@ window._SERIES_DATA = [
         ]
       }
     ]
+  },
+
+  // ============================================================
+  // 153. New Girl (2011)
+  // ============================================================
+  {
+    id: "new-girl-2011",
+    title: "New Girl",
+    type: "TV Show",
+    year: 2011,
+    rating: 7.8,
+    age: "TV-14",
+    duration: "7 Seasons",
+    genres: ["Comedy", "Romance"],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/481/1202650.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/223/558386.jpg",
+    videoUrl: "1420",
+    trailerUrl: "",
+    overview: "After a bad breakup, an offbeat young teacher named Jessica \"Jess\" Day moves into a Los Angeles loft with three single guys—Nick, Schmidt, and Winston. Together with Jess's model best friend Cece, the quirky ensemble navigates friendship, chaotic romance, and growing up in their late twenties and thirties.",
+    overviewKurdish: "دوای جیابوونەوەیەکی ناخۆش، مامۆستایەکی سەیر و گەشبین بە ناوی «جێسیکا دەی» دەچێتە ناو شوقەیەکەوە لە لۆس ئەنجلۆس لەگەڵ سێ کوڕی سەڵت: نیک، شمیت و وینستن. لەگەڵ هاوڕێ نزیکەکەی «سیسی»، پێکەوە ڕووبەڕووی کێشە کۆمیدییەکانی هاوڕێیەتی، خۆشەویستی و ژیانی گەنجێتی دەبنەوە.",
+    director: "Elizabeth Meriwether",
+    cast: ["Zooey Deschanel", "Jake Johnson", "Max Greenfield", "Hannah Simone", "Lamorne Morris", "Damon Wayans Jr."],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Pilot",
+            airDate: "2011-09-20",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412735.jpg",
+            duration: "30 min",
+            overview: "Zooey Deschanel stars as Jess Day, a young woman who, after discovering her long-term boyfriend is cheating on her, moves into a loft apartment with three male roommates - prickly bartender Nick, womanizer Schmidt and intense personal trainer Coach. In the opener, the guys try to help Jess get back on her feet and into the dating world."
+          },
+          {
+            episode: 2,
+            title: "Kryptonite",
+            airDate: "2011-09-27",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412736.jpg",
+            duration: "30 min",
+            overview: "Nick and Schmidt convince Jess to get her stuff out of her ex-boyfriend Spencer's apartment; Jess meets new roommate Winston, who has returned from playing basketball in Latvia. Winston tries to get his old room back from Schmidt."
+          },
+          {
+            episode: 3,
+            title: "Wedding",
+            airDate: "2011-10-04",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412737.jpg",
+            duration: "30 min",
+            overview: "The guys are invited to a wedding of a mutual friend. Nick, fearful he will run into his ex-girlfriend Caroline, asks Jess to be his date. Meanwhile, Winston takes his role as an usher very seriously and gets competitive on the dance floor with a young guest. Schmidt not only catches the eye of a beautiful woman, but also his \"frenemy\" Gretchen whom he sleeps with at every wedding reception."
+          },
+          {
+            episode: 4,
+            title: "Naked",
+            airDate: "2011-11-01",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/79/199991.jpg",
+            duration: "30 min",
+            overview: "Jess accidentally walks in on Nick naked, sending his self-confidence to an all-time low - just after an attractive co-worker agrees to go out on a date with him. Meanwhile, Winston becomes obsessed with learning pop-culture references online."
+          },
+          {
+            episode: 5,
+            title: "Cece Crashes",
+            airDate: "2011-11-08",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412738.jpg",
+            duration: "30 min",
+            overview: "Cece convinces Jess that Nick likes her more than just as a roommate and Schmidt tries to seal the deal with Cece."
+          },
+          {
+            episode: 6,
+            title: "Thanksgiving",
+            airDate: "2011-11-15",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412739.jpg",
+            duration: "30 min",
+            overview: "Jess invites Paul, a music teacher at her school on whom she always has had a crush, to the gang's big Thanksgiving dinner at the loft, which naturally goes horribly awry."
+          },
+          {
+            episode: 7,
+            title: "Bells",
+            airDate: "2011-11-29",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412740.jpg",
+            duration: "30 min",
+            overview: "Jess gets jealous when Winston joins her troubled-youth handbell quartet and instantly becomes a natural. Meanwhile Nick and Schmidt engage in class warfare when the toilet breaks and they each have their own idea of how to get it fixed."
+          },
+          {
+            episode: 8,
+            title: "Bad in Bed",
+            airDate: "2011-12-06",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412741.jpg",
+            duration: "30 min",
+            overview: "When Jess decides to take her relationship with Paul to the next level, she consults with the guys for some sex advice. Meanwhile, Schmidt worms his way into his boss' baby shower to compete with his office female counterpart."
+          },
+          {
+            episode: 9,
+            title: "The 23rd",
+            airDate: "2011-12-13",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412742.jpg",
+            duration: "30 min",
+            overview: "The gang attends Schmidt's holiday office party and Jess frets when she receives an expensive gift from Paul."
+          },
+          {
+            episode: 10,
+            title: "The Story of the 50",
+            airDate: "2012-01-17",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/80/200003.jpg",
+            duration: "30 min",
+            overview: "When Schmidt's plans for his 29th birthday fall apart, Jess takes charge and enlists the help of her school's party hungry vice-principal. Meanwhile, Nick begrudgingly has his first date at Schmidt's party with a beautiful lawyer who harbors a secret, and the gang wonders who placed a 50 dollar bill in the douchebag jar."
+          },
+          {
+            episode: 11,
+            title: "Jess and Julia",
+            airDate: "2012-01-31",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412743.jpg",
+            duration: "30 min",
+            overview: "Nick panics when Julia doesn't want to put a label on their relationship. Meanwhile, Jess enlists Julia to help her get out of a traffic ticket, Winston reconnects with a former booty call and Schmidt is baffled as to why his shower towel is always damp."
+          },
+          {
+            episode: 12,
+            title: "The Landlord",
+            airDate: "2012-02-07",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412744.jpg",
+            duration: "30 min",
+            overview: "Against Nick's wishes, Jess makes it her mission to get the loft's cantankerous landlord to like her. In doing so, she inadvertently jeopardizes their living situation and the guys are forced to admit they've made some \"unofficial\" changes to the apartment. Meanwhile Schmidt tries to decipher what he thinks are mixed signals from his boss Kim ."
+          },
+          {
+            episode: 13,
+            title: "Valentine's Day",
+            airDate: "2012-02-14",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412745.jpg",
+            duration: "30 min",
+            overview: "Single for the first time on Valentine's Day, Jess convinces Schmidt to be her wingman as she attempts to have an attachment-free fling with a handsome stranger. Nick's romantic plans are foiled when he finds himself spending more time with Julia's law firm assistant than with her. Winston becomes one of the girls when Shelby invites him over on the holiday."
+          },
+          {
+            episode: 14,
+            title: "Bully",
+            airDate: "2012-02-21",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412746.jpg",
+            duration: "30 min",
+            overview: "When Jess tries to intervene with a classroom bully she finds herself the target of the bad seed student. Schmidt, meanwhile, is thrilled over his post-Valentine's sexcapades, but hates that his paramour wants to keep it a secret; and Nick goes into a tailspin when Julia sends him a cactus."
+          },
+          {
+            episode: 15,
+            title: "Injured",
+            airDate: "2012-03-06",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412747.jpg",
+            duration: "30 min",
+            overview: "When Nick is hurt playing a game of touch football and Jess discovers he doesn't have insurance, she brings him to her doctor friend - an OB-GYN. The gang rallies together and Nick evaluates his life when his seemingly innocuous back injury may prove to be more serious than thought."
+          },
+          {
+            episode: 16,
+            title: "Control",
+            airDate: "2012-03-13",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412748.jpg",
+            duration: "30 min",
+            overview: "After Jess realizes that Schmidt is unfairly doing all of the housework, she pushes him to \"go on strike,\" and the entire ecosystem of the loft is thrown off balance. Meanwhile, Nick scrambles when he must pay up to Winston after losing a poker game."
+          },
+          {
+            episode: 17,
+            title: "Fancyman (1)",
+            airDate: "2012-03-20",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412749.jpg",
+            duration: "30 min",
+            overview: "Jess reluctantly dates the wealthy father of one of her students. Meanwhile, Nick attempts to buy a new cell phone and Schmidt and Winston get ultra-competitive playing bar trivia."
+          },
+          {
+            episode: 18,
+            title: "Fancyman (2)",
+            airDate: "2012-03-27",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412750.jpg",
+            duration: "30 min",
+            overview: "Jess reluctantly dates the wealthy father of one of her students. Meanwhile, Nick attempts to buy a new cell phone and Schmidt and Winston get ultra-competitive playing bar trivia."
+          },
+          {
+            episode: 19,
+            title: "Secrets",
+            airDate: "2012-04-03",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412751.jpg",
+            duration: "30 min",
+            overview: "While training for a marathon, Jess discovers that Cece has been keeping a secret from her, and their friendship is put to the test. Meanwhile, Winston can't handle being the only one who knows about Cece and Schmidt, and Nick reluctantly asks for Schmidt's help as he tries to juggle dating two women at once."
+          },
+          {
+            episode: 20,
+            title: "Normal",
+            airDate: "2012-04-10",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412752.jpg",
+            duration: "30 min",
+            overview: "Nervous Jess invites Russell to spend the weekend at the loft, and her fears are amplified when he gets along better with the guys than she hoped. Meanwhile, Winston begins work at a sports radio station, but quickly finds out his boss is more of a shock jock, and Nick tries to make an invention from his \"Idea Notebook\" into a reality."
+          },
+          {
+            episode: 21,
+            title: "Kids",
+            airDate: "2012-04-17",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412753.jpg",
+            duration: "30 min",
+            overview: "Jess babysits Russell's pre-teen daughter for the weekend and meets his ex-wife. Then, Schmidt and Cece panic when they think she's pregnant. Also, Nick's new girlfriend may be too young and Winston discovers his new boss is a big baby."
+          },
+          {
+            episode: 22,
+            title: "Tomatoes",
+            airDate: "2012-04-24",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412754.jpg",
+            duration: "30 min",
+            overview: "Jess fears she and Russell don't share the fiery passion he exhibits with his ex-wife Ouli. Meanwhile, Cece is not yet willing to admit her true feelings for Schmidt, so she encourages him to go on a date with one of her Russian model roommates. Then, a down-in-the-dumps Nick channels all of his energy into a new vegetable garden."
+          },
+          {
+            episode: 23,
+            title: "Backslide",
+            airDate: "2012-05-01",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412755.jpg",
+            duration: "30 min",
+            overview: "When Jess and Nick run into their exes Paul and Caroline, the gang fears they both may \"backslide\" into romantic relationships. Meanwhile, Schmidt desperately tries not to get aroused as he deals with a delicate medical issue, Winston suffers the consequences of a wild night out with his boss and Cece brings Schmidt to a nursing home to meet her grandmother."
+          },
+          {
+            episode: 24,
+            title: "See Ya",
+            airDate: "2012-05-08",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412756.jpg",
+            duration: "30 min",
+            overview: "When one of the roommates decides to move out of the loft, the gang makes an unexpected trip to the desert where Winston faces his fear of the dark, Cece and Schmidt's relationship reaches a turning point and Jess and Nick square off with a coyote."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Re-Launch",
+            airDate: "2012-09-25",
+            rating: 6.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412759.jpg",
+            duration: "30 min",
+            overview: "Schmidt throws himself a \"rebranding\" party at which Jess, recently fired from her teaching job, volunteers to be a \"shot girl,\" alongside a very jaded cocktail waitress. Meanwhile, Winston shows a different side of his personality after drinking some of Nick's fruity concoctions, and Cece introduces the gang to her new boyfriend."
+          },
+          {
+            episode: 2,
+            title: "Katie",
+            airDate: "2012-09-25",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412760.jpg",
+            duration: "30 min",
+            overview: "Mistaken identity abounds as Jess inadvertently captures the attention of a beer delivery guy and then pretends to be someone else when a handsome stranger thinks she is his blind date. Then, a regular at Nick's bar claims to be Nick from the future, and Winston's disapproving mother comes to visit, all the while maintaining her hatred of Schmidt."
+          },
+          {
+            episode: 3,
+            title: "Fluffer",
+            airDate: "2012-10-02",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412761.jpg",
+            duration: "30 min",
+            overview: "Nick and Jess address their relationship-without-benefits. Meanwhile, Winston has a lot on his mind - besides Shelby. Then, hoping to date a beautiful Republican, Schmidt pretends to be one of Presidential candidate Mitt Romney's sons."
+          },
+          {
+            episode: 4,
+            title: "Neighbors",
+            airDate: "2012-10-09",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412762.jpg",
+            duration: "30 min",
+            overview: "When a group of young twenty-something neighbors moves in across the hall, Jess and Schmidt are determined to become friends with them. Meanwhile, Nick enacts a series of pranks on Schmidt to make him think he's getting old."
+          },
+          {
+            episode: 5,
+            title: "Models",
+            airDate: "2012-10-23",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412764.jpg",
+            duration: "30 min",
+            overview: "After spending a wild night out with Cece and her model friends, Jess jumps in the driver's seat when she must fill in for Cece at a car show. Meanwhile, the guys question what defines male friendship after Schmidt buys Nick a cookie."
+          },
+          {
+            episode: 6,
+            title: "Halloween",
+            airDate: "2012-10-30",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412765.jpg",
+            duration: "30 min",
+            overview: "Jess gets a job as a zombie at a haunted house, but is more frightened of her changing feelings towards Sam. Schmidt and Cece are perfectly matched in the costumes they're wearing, while Winston and Shelby are worlds apart in theirs. Nick gets a visit from a former college crush who shows her affection in a scary way."
+          },
+          {
+            episode: 7,
+            title: "Menzies",
+            airDate: "2012-11-13",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412766.jpg",
+            duration: "30 min",
+            overview: "As Jess' job search kicks into high gear, the guys fear her time of the month is also affecting their physical and psychological well-being. Meanwhile, Schmidt begins a \"50 Shades of Grey\"-type of relationship with his corporate boss, and Nick gains wisdom from an unlikely, hands-on source."
+          },
+          {
+            episode: 8,
+            title: "Parents",
+            airDate: "2012-11-20",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412767.jpg",
+            duration: "30 min",
+            overview: "Jess invites her divorced Mom and Dad over for Thanksgiving dinner and enlists Nick and Cece to help her with a \"Parent Trap\" to reunite them. Meanwhile, Schmidt's cousin, Big Schmidt, visits, and Winston manipulates them into an escalating battle to prove their manhood."
+          },
+          {
+            episode: 9,
+            title: "Eggs",
+            airDate: "2012-11-27",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412768.jpg",
+            duration: "30 min",
+            overview: "When Jess learns that a friend is pregnant, both she and Cece panic that time is running out for them to have children. Meanwhile, Schmidt seeks advice on how to please Emma, and Nick and Winston visit the zoo to find inspiration for Nick's zombie-themed novel."
+          },
+          {
+            episode: 10,
+            title: "Bathtub",
+            airDate: "2012-12-04",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412769.jpg",
+            duration: "30 min",
+            overview: "Tired of taking showers, Jess and Winston scheme to get a bathtub in the loft. Then, at the bar, Nick meets a tough and beautiful customer with boyfriend troubles. Meanwhile, Schmidt is torn between his boss and trying to win back Cece."
+          },
+          {
+            episode: 11,
+            title: "Santa",
+            airDate: "2012-12-11",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412770.jpg",
+            duration: "30 min",
+            overview: "When the gang attempts to juggle multiple holiday parties in one night, Jess tries to avoid a remorseful Sam, Nick tries to keep up with a sexually adventurous Angie and Winston panics when he gets a cranberry stuck in his ear."
+          },
+          {
+            episode: 12,
+            title: "Cabin",
+            airDate: "2013-01-08",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412771.jpg",
+            duration: "30 min",
+            overview: "Jess invites Nick and Angie to spend a couples' weekend with her and Sam. Once there, however, she quickly discovers that two's company and four's a crowd. Meanwhile, Winston tries to teach Schmidt about race relations."
+          },
+          {
+            episode: 13,
+            title: "A Father's Love",
+            airDate: "2013-01-15",
+            rating: 6.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412772.jpg",
+            duration: "30 min",
+            overview: "When Nick's con-man father suddenly reappears, Jess tries her best to fix the two men's relationship, despite Nick's fears that he's being used in another one of his dad's gambling schemes. Meanwhile, Schmidt teams up with Robby to try to win back Cece."
+          },
+          {
+            episode: 14,
+            title: "Pepperwood",
+            airDate: "2013-01-22",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412773.jpg",
+            duration: "30 min",
+            overview: "When Nick is convinced that one of Jess' students is hiding a nefarious secret, he goes undercover in her adult night school class. Meanwhile, Winston has an embarrassing encounter with Cece, causing an examination of all the loft-mate's peculiarities."
+          },
+          {
+            episode: 15,
+            title: "Cooler",
+            airDate: "2013-01-29",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412774.jpg",
+            duration: "30 min",
+            overview: "Nick and Schmidt go out on a \"bro's night,\" but quickly become infatuated with - and highly competitive over - a beautiful woman attracted to sadness. Meanwhile, Winston falls for a girl with absolutely no interest in him, which only makes him more attracted to her. Then, Jess' decision to have a night alone in the loft doesn't go as planned and involves another round of the drinking game \"True American,\" and a surprising development in her relationship with one of the loft mates."
+          },
+          {
+            episode: 16,
+            title: "Table 34",
+            airDate: "2013-02-05",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412775.jpg",
+            duration: "30 min",
+            overview: "The gang attends a marriage convention, where Cece hopes to find a prospective husband - even as Schmidt hopes to win her back. Meanwhile, Winston's mojo returns, and Jess and Nick get put in a compromising position in front of Dr. Sam ."
+          },
+          {
+            episode: 17,
+            title: "Parking Spot",
+            airDate: "2013-02-19",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412776.jpg",
+            duration: "30 min",
+            overview: "When Schmidt discovers a previously unknown, yet highly-coveted parking spot, Jess and the roommates battle it out to see who will get to use it. Meanwhile, Winston has a hard time finding a condom when he gets an impromptu invitation from Daisy ."
+          },
+          {
+            episode: 18,
+            title: "TinFinity",
+            airDate: "2013-02-26",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412777.jpg",
+            duration: "30 min",
+            overview: "Jess catches the eye of a professional football player, with whom Winston landed an exclusive interview for his radio station. Meanwhile, Nick and Schmidt argue over the planning of their \"TinFinity\" party celebrating their tenth anniversary of living together, and Cece gets a surprise offer."
+          },
+          {
+            episode: 19,
+            title: "Quick Hardening Caulk",
+            airDate: "2013-03-19",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412778.jpg",
+            duration: "30 min",
+            overview: "Jess comes to a conclusion about her romantic feelings for Nick and she struggles to tell him - until she's hopped up on pain medication. But after admitting her feelings, she finds out he may have been keeping something from her. Meanwhile, Schmidt becomes obsessed with buying a fish, which Winston sees as a metaphor for Schmidt's unresolved feelings toward Cece and Nick plans a bar promotion to impress the bar owner ."
+          },
+          {
+            episode: 20,
+            title: "Chicago",
+            airDate: "2013-03-26",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412779.jpg",
+            duration: "30 min",
+            overview: "When a death occurs in Nick's family, Jess, Schmidt and Winston travel with Nick to the Windy City to help him with the funeral preparations and meet his boisterous family members, including his mom, Bonnie ; his younger brother, Jamie ; and his Boston cousin, Bobby,."
+          },
+          {
+            episode: 21,
+            title: "First Date",
+            airDate: "2013-04-04",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412780.jpg",
+            duration: "30 min",
+            overview: "Jess and Nick, who are caught between friendship and something more, try to break out of relationship-limbo by going on a \"first\" date. Once Schmidt and Winston realize a full-on Jess/Nick romance might be happening, they swoop in to try to sabotage the date."
+          },
+          {
+            episode: 22,
+            title: "Bachelorette Party",
+            airDate: "2013-04-09",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412781.jpg",
+            duration: "30 min",
+            overview: "Jess decides to throw Cece a surprise bachelorette party while Nick and Winston awkwardly take her fiance's, Shivrang, out for the night. Then, as Schmidt desperately tries to find a real girlfriend in time for the wedding in order to get a \"plus one,\" he is forced to seek out his old girlfriend from his \"fat Schmidt\" college days."
+          },
+          {
+            episode: 23,
+            title: "Virgins",
+            airDate: "2013-04-30",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412782.jpg",
+            duration: "30 min",
+            overview: "In a series of flashbacks, Jess, Nick, Schmidt, Winston and Cece tell one another how they each lost their virginity. Not surprisingly, when they realize the stories directly affect their present day sex lives, one relationship will change forever."
+          },
+          {
+            episode: 24,
+            title: "Winston's Birthday",
+            airDate: "2013-05-07",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412783.jpg",
+            duration: "30 min",
+            overview: "Jess' dad chooses the worst day to pay the loft an unexpected visit, forcing a nervous Nick to spend the day alone with him. Jess finds herself with huge opportunity for a new job on the day before Cece's wedding. Schmidt must take a look in the mirror and confront his real feelings about Elizabeth. Meanwhile, Winston psyches himself up for his huge surprise birthday celebration, which no one seemed to remember to throw for him."
+          },
+          {
+            episode: 25,
+            title: "Elaine's Big Day",
+            airDate: "2013-05-14",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412784.jpg",
+            duration: "30 min",
+            overview: "Cece's wedding day finds Jess and Nick making a decision about their relationship. Meanwhile, Schmidt schemes with a typically overenthusiastic Winston to sabotage the nuptials, although a shocking announcement may be bigger than anything he plans."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "All In",
+            airDate: "2013-09-17",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412788.jpg",
+            duration: "30 min",
+            overview: "Picking up immediately after the events of the Season Two finale, Nick and Jess decide to go \"all in\" on their romantic relationship - which leads them to run away to a Mexican beach town. But when Nick runs into trouble with the authorities, it's Schmidt and Winston to the rescue, which may land Nick into even deeper trouble. Meanwhile, Schmidt makes a decision regarding Cece and Elizabeth, and Winston becomes obsessed with completing a puzzle."
+          },
+          {
+            episode: 2,
+            title: "Nerd",
+            airDate: "2013-09-24",
+            rating: 6.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412789.jpg",
+            duration: "30 min",
+            overview: "When Jess desperately tries to fit in with a clique of \"mean girl\" teachers at her new school, she turns to Nick for advice on how to deal with them. Meanwhile, an office party is anything but fun for Schmidt, and Winston plots revenge while cat-sitting for Daisy, whom he suspects is cheating on him."
+          },
+          {
+            episode: 3,
+            title: "Double Date",
+            airDate: "2013-10-01",
+            rating: 6.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412790.jpg",
+            duration: "30 min",
+            overview: "Thinking Schmidt has chosen to be with Cece, Jess and Nick invite him to go on a double date with them. Nick is caught between loyalty to his friend and loyalty to his girlfriend when he finds out a shocking secret. Meanwhile, Winston promises to get the foursome a table at an ultra-exclusive restaurant that doesn't take reservations."
+          },
+          {
+            episode: 4,
+            title: "The Captain",
+            airDate: "2013-10-08",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412791.jpg",
+            duration: "30 min",
+            overview: "Vengeful Schmidt targets Jess and Nick's relatively happy relationship. Meanwhile, when Winston learns that Furguson the cat must be neutered, he is determined to give this feline one last night of carnal glory."
+          },
+          {
+            episode: 5,
+            title: "The Box",
+            airDate: "2013-10-15",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412793.jpg",
+            duration: "30 min",
+            overview: "When Nick inherits some money from his late father, Jess is determined to put the funds to good use and secretly tackle Nick's box of unwanted responsibilities - aka bills. Meanwhile, Schmidt tries to find meaning in life and asks for guidance from Rabbi Feiglin ."
+          },
+          {
+            episode: 6,
+            title: "Keaton",
+            airDate: "2013-10-22",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412794.jpg",
+            duration: "30 min",
+            overview: "In an effort to reconnect with Cece, Jess throws a Halloween party at the loft. In an effort to change Schmidt's sullen behavior, the loftmates resort to \"catfishing\" him by pretending to be his childhood idol - actor Michael Keaton. Then, Schmidt makes a decision that could change the loft forever."
+          },
+          {
+            episode: 7,
+            title: "Coach",
+            airDate: "2013-11-05",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/80/200386.jpg",
+            duration: "30 min",
+            overview: "Newly single Coach returns to the loft, and wants to pick up exactly where he left off when he moved out. Meanwhile Jess and Cece have a girls' night out, during which they meet a handsome stranger ."
+          },
+          {
+            episode: 8,
+            title: "Menus",
+            airDate: "2013-11-12",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412795.jpg",
+            duration: "30 min",
+            overview: "An overabundance of Chinese food take-out menus left at the loft's front door is the catalyst for an interconnected series of adventures for Jess and the guys."
+          },
+          {
+            episode: 9,
+            title: "Longest Night Ever",
+            airDate: "2013-11-19",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412796.jpg",
+            duration: "30 min",
+            overview: "Jess is tasked with keeping a frantic Schmidt occupied inside the loft, as Coach and Cece go out on a first date. Meanwhile, Nick and Winston meet a frisky bus driver as they search for a missing Furguson."
+          },
+          {
+            episode: 10,
+            title: "Thanksgiving III",
+            airDate: "2013-11-26",
+            rating: 6.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412797.jpg",
+            duration: "30 min",
+            overview: "The gang's survival skills are tested when Nick and Jess take them camping for Thanksgiving. Coach and Schmidt battle it out over who is the best woodsman, while Cece and Winston bond over their mutual distaste for the outdoors."
+          },
+          {
+            episode: 11,
+            title: "Clavado En Un Bar",
+            airDate: "2014-01-07",
+            rating: 6.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412798.jpg",
+            duration: "30 min",
+            overview: "Jess has twenty minutes to decide if she should give-up teaching and take a new job, prompting the gang to recall how they all landed in their current professions."
+          },
+          {
+            episode: 12,
+            title: "Basketsball",
+            airDate: "2014-01-14",
+            rating: 6.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412799.jpg",
+            duration: "30 min",
+            overview: "Jess does a full-court press to solidify her friendship with Coach. But Nick goes on defense when they bond over his rival basketball team. Meanwhile, Schmidt is assigned to mentor a much older new hire at work and Winston discovers a new career path."
+          },
+          {
+            episode: 13,
+            title: "Birthday",
+            airDate: "2014-01-21",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412800.jpg",
+            duration: "30 min",
+            overview: "Nick struggles to throw Jess the perfect birthday party, while Schmidt works overtime to help out Cece in her new job as bartender and Winston and Coach engage in a bake-off."
+          },
+          {
+            episode: 14,
+            title: "Prince",
+            airDate: "2014-02-02",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412801.jpg",
+            duration: "30 min",
+            overview: "Jess is ready to paint the town purple when a chance encounter finds her and Cece invited to a once-in-a-lifetime mansion party thrown by music legend Prince, guest-starring as himself. Not wanting to miss out on the fun, Nick, Schmidt, Winston and Coach are determined to crash the festivities, building toward an unforgettable ending. The special episode also features cameo appearances by Victoria Secrets' supermodels Alessandra Ambrosio and Ana Beatriz Barros and Los Angeles Dodger and Cy Young Award winner Clayton Kershaw."
+          },
+          {
+            episode: 15,
+            title: "Exes",
+            airDate: "2014-02-04",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412802.jpg",
+            duration: "30 min",
+            overview: "When Nick has an awkward run-in with his ex, Caroline, Jessica tries to convince him he can still be friends with her, by introducing him to her former boyfriend, Berkley. Meanwhile, Coach uses Schmidt's loft to impress a date, but things turn farcically disastrous when Schmidt arrives home with his own potential bedmate."
+          },
+          {
+            episode: 16,
+            title: "Sister",
+            airDate: "2014-02-11",
+            rating: 6.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/80/200406.jpg",
+            duration: "30 min",
+            overview: "Jess' wild-child sister, Abby, pays a visit and immediately throws the loft into disarray. Meanwhile, Schmidt enlists Nick to be his wingman in crashing a bar mitzvah and Winston throws a dinner party with Bertie, which turns awkward when only Cece and Coach attend."
+          },
+          {
+            episode: 17,
+            title: "Sister II",
+            airDate: "2014-02-25",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412803.jpg",
+            duration: "30 min",
+            overview: "Jess panics when her sister, Abby, decides to stay in Los Angeles and sets her eyes on one of the loftmates. Meanwhile, Winston procrastinates about checking his test results for the LAPD entrance exam."
+          },
+          {
+            episode: 18,
+            title: "Sister III",
+            airDate: "2014-03-04",
+            rating: 6.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412804.jpg",
+            duration: "30 min",
+            overview: "When Jess moves into Nick's bedroom, they both must deal with their complete lack of personal space. Meanwhile, Cece worries that Abby is taking advantage of Schmidt, while Coach worries Cece is treating him like one of her girlfriends. Also, Winston struggles with physical fitness."
+          },
+          {
+            episode: 19,
+            title: "Fired Up",
+            airDate: "2014-03-11",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412805.jpg",
+            duration: "30 min",
+            overview: "Jess hires, then must immediately fire Coach as her school's new volleyball coach. Meanwhile, Schmidt gets sued and enlists Nick and a procedural television-loving Winston to represent him at the deposition. Also, Cece catches the eye of a much younger man."
+          },
+          {
+            episode: 20,
+            title: "Mars Landing",
+            airDate: "2014-03-25",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412806.jpg",
+            duration: "30 min",
+            overview: "Jess and Nick face some truths about their relationship, while Schmidt, Winston and Coach scramble to make a better second impression on their hot new neighbors. Also, Cece panics after she drunk-texts Buster ."
+          },
+          {
+            episode: 21,
+            title: "Big News",
+            airDate: "2014-04-15",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412807.jpg",
+            duration: "30 min",
+            overview: "The morning after their break-up, Jess and Nick scramble to keep it a secret from the loftmates. Meanwhile, Winston passes his police academy entrance exam, and demands that the gang throw him a \"Honey Roast\"."
+          },
+          {
+            episode: 22,
+            title: "Dance",
+            airDate: "2014-04-29",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412808.jpg",
+            duration: "30 min",
+            overview: "Jess fears someone is trying to sabotage her first middle school dance and she enlists the gang to help her chaperone on the big night."
+          },
+          {
+            episode: 23,
+            title: "Cruise",
+            airDate: "2014-05-06",
+            rating: 6.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412809.jpg",
+            duration: "30 min",
+            overview: "Jess and Nick invite the gang along with them on a cruise they booked while still together as a couple. Coach tries to suppress his fear of boating, Schmidt attempts to win back Cece and Winston tries to mend Jess and Nick's fractured relationship."
+          }
+        ]
+      },
+      {
+        season: 4,
+        episodes: [
+          {
+            episode: 1,
+            title: "The Last Wedding",
+            airDate: "2014-09-16",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412821.jpg",
+            duration: "30 min",
+            overview: "At the last wedding of the summer, the gang makes a pact: Each of them will get lucky by night's end. Jess sets her sights on the best man, who also has caught the eye of a beautiful scientist. Meanwhile, Schmidt and Nick get an indecent proposal; Winston recovers from his police academy training; and Coach panics when he realizes he already has hooked up with every woman at the party."
+          },
+          {
+            episode: 2,
+            title: "Dice",
+            airDate: "2014-09-23",
+            rating: 6.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412822.jpg",
+            duration: "30 min",
+            overview: "Schmidt tutors Jess in the not-so-fine-art of dating via mobile apps. Meanwhile, Winston is desperate to make a good impression on his fellow police cadets, which backfires when Nick, Coach and Cece show up at a party thrown by fellow officers."
+          },
+          {
+            episode: 3,
+            title: "Julie Berkman's Older Sister",
+            airDate: "2014-09-30",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412814.jpg",
+            duration: "30 min",
+            overview: "Jess' dad arrives with his new girlfriend, who happened to be Jess and Cece's high-school rival. Meanwhile, Schmidt recruits the guys to be part of a focus group at work to help him land a big new account"
+          },
+          {
+            episode: 4,
+            title: "Micro",
+            airDate: "2014-10-07",
+            rating: 6.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412816.jpg",
+            duration: "30 min",
+            overview: "To prove that girls aren't shallow, Jess goes out on a date with a guy (guest star Ritchson) whose shortcomings fall way below the belt. Meanwhile, Winston and Cece pit Schmidt and Coach against each other, while convincing them they could be male models."
+          },
+          {
+            episode: 5,
+            title: "Landline",
+            airDate: "2014-10-14",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412819.jpg",
+            duration: "30 min",
+            overview: "When Coach's liaison with the school nurse gets messy, vice principal Jess must enforce a new, \"no fraternization\" policy among the teachers. But the tables soon get turned when she finds herself attracted to the hot new science teacher. Meanwhile, Nick is enjoying being Schmidt and Winston's secretary, after the loft gets a new home phone."
+          },
+          {
+            episode: 6,
+            title: "Background Check",
+            airDate: "2014-11-04",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412823.jpg",
+            duration: "30 min",
+            overview: "As part of Winston's police academy training, the loft must pass a home visit and background check, which shouldn't be a problem until Jess admits she might be hiding illegal substances in her closet."
+          },
+          {
+            episode: 7,
+            title: "Goldmine",
+            airDate: "2014-11-11",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412824.jpg",
+            duration: "30 min",
+            overview: "Nick pretends to be gay to make his status as Jess' \"ex\" less of an issue to her new beau. To Coach's annoyance, Winston works his \"Long Game\" on their attractive neighbors, Michelle and Viv. Meanwhile, Schmidt panics when Cece considers having a breast reduction."
+          },
+          {
+            episode: 8,
+            title: "Teachers",
+            airDate: "2014-11-18",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412825.jpg",
+            duration: "30 min",
+            overview: "Jess, Coach and Ryan attend a teachers' conference, led by education guru Brenda Brown. Back at the loft, Nick, Schmidt and Winston try to have a wild weekend while Jess is out of town."
+          },
+          {
+            episode: 9,
+            title: "Thanksgiving IV",
+            airDate: "2014-11-25",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412826.jpg",
+            duration: "30 min",
+            overview: "With everyone still single, Schmidt plays matchmaker and plans a Thanksgiving dinner party in which everyone is to bring a compatible companion for someone else."
+          },
+          {
+            episode: 10,
+            title: "Girl Fight",
+            airDate: "2014-12-02",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412827.jpg",
+            duration: "30 min",
+            overview: "A girl fight breaks out between Jess and Cece and Schmidt immediately has second thoughts about trying to figure out what it's all about. Meanwhile, Nick dates Tran's granddaughter, and Winston is convinced she is keeping a secret from them."
+          },
+          {
+            episode: 11,
+            title: "LAXmas",
+            airDate: "2014-12-09",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412828.jpg",
+            duration: "30 min",
+            overview: "As the gang prepares to depart for the holidays, they quickly find they may be home alone when they are all trapped at the airport."
+          },
+          {
+            episode: 12,
+            title: "Shark",
+            airDate: "2015-01-06",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412829.jpg",
+            duration: "30 min",
+            overview: "After Winston graduates from the Police Academy, Nick and Coach worry when they see his new training officer. Meanwhile, Jess uses Schmidt to try and influence a councilwoman to stop the night construction taking place outside the loft."
+          },
+          {
+            episode: 13,
+            title: "Coming Out",
+            airDate: "2015-01-13",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412830.jpg",
+            duration: "30 min",
+            overview: "Jess struggles not to show favoritism to Ryan, now that they are officially a couple, which leads to a disastrous class field trip. Meanwhile, Schmidt gets an ulcer and Winston becomes obsessed with wearing a crystal."
+          },
+          {
+            episode: 14,
+            title: "Swuit",
+            airDate: "2015-02-03",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412831.jpg",
+            duration: "30 min",
+            overview: "Jess helps Schmidt and Nick pitch their new business venture - the \"Swuit,\" a suit made entirely of sweatshirt material - to entrepreneur Lori Greiner. Meanwhile, Winston and Coach decide they will invest in Cece's future."
+          },
+          {
+            episode: 15,
+            title: "The Crawl",
+            airDate: "2015-02-10",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412832.jpg",
+            duration: "30 min",
+            overview: "When a new bar opens in the neighborhood, it completes the final piece of the puzzle for Nick's epic Valentine's Day pub crawl. Meanwhile, Jess and Ryan drunkenly contemplate their future, Coach meets a new woman - over and over again - and Schmidt tries to fit into the world of politics."
+          },
+          {
+            episode: 16,
+            title: "Oregon",
+            airDate: "2015-02-17",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412833.jpg",
+            duration: "30 min",
+            overview: "Jess takes a bumpy stroll down memory lane when she and the gang travel to her childhood home in Portland, Oregon, for her father's wedding."
+          },
+          {
+            episode: 17,
+            title: "Spiderhunt",
+            airDate: "2015-02-24",
+            rating: 6.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412834.jpg",
+            duration: "30 min",
+            overview: "It's a lockdown in the loft when Schmidt's arachnophobia forces the group go on a spider hunt. In the midst of this chaos, Winston inadvertently makes Jess think that Cece is in love with Nick."
+          },
+          {
+            episode: 18,
+            title: "Walk of Shame",
+            airDate: "2015-03-03",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412835.jpg",
+            duration: "30 min",
+            overview: "After a night of partying at Bearclaw's, Jess and Cece make their way back to the loft and run into a familiar face. Meanwhile, Coach worries about bringing Nick and Winston around his sophisticated new girlfriend, May,."
+          },
+          {
+            episode: 19,
+            title: "The Right Thing",
+            airDate: "2015-03-31",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412836.jpg",
+            duration: "30 min",
+            overview: "Jess crashes a funeral, hoping to delete a \"sext\" she recently sent to the deceased. Then, Schmidt's mom, Louise, arrives in town for a visit to demand he write thank-you notes for his bar mitzvah gifts, and Winston is desperate to be off-duty friends with his police partner, Aly,."
+          },
+          {
+            episode: 20,
+            title: "Par 5",
+            airDate: "2015-04-07",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412837.jpg",
+            duration: "30 min",
+            overview: "Fawn takes Jess to a charity golf tournament, but the Vice Principal lands in the sand trap in her attempts to make a good impression. Meanwhile, Winston meets a beautiful woman and must lie about being a cop."
+          },
+          {
+            episode: 21,
+            title: "Panty Gate",
+            airDate: "2015-04-28",
+            rating: 5.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/10/26553.jpg",
+            duration: "30 min",
+            overview: "Schmidt takes the fall to help Fawn out of a political scandal. Meanwhile, Jess declares herself a \"love doctor\" and Coach faces a life-changing decision with May."
+          },
+          {
+            episode: 22,
+            title: "Clean Break",
+            airDate: "2015-05-05",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412820.jpg",
+            duration: "30 min",
+            overview: "As Coach prepares to move out of the loft, Schmidt also decides to get rid of his non-essentials and in the process discovers what is truly important to him; Jess and Nick reminisce about their \"sex mug\" and wonder if they still have feelings for each other."
+          }
+        ]
+      },
+      {
+        season: 5,
+        episodes: [
+          {
+            episode: 1,
+            title: "Big Mama P",
+            airDate: "2016-01-05",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/38/95038.jpg",
+            duration: "30 min",
+            overview: "When Cece and Schmidt ask Jess and Nick to be their Maid of Honor and Best Man, respectively, their first task is to plan the engagement party. But when Jess invites Cece's mom to join in the celebration, Cece is forced to make a surprising announcement to Schmidt."
+          },
+          {
+            episode: 2,
+            title: "What About Fred",
+            airDate: "2016-01-12",
+            rating: 5.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412842.jpg",
+            duration: "30 min",
+            overview: "Jumping back into the dating pool, Jess finds herself dating a dud (guest star Taran Killam), but falls in love with his perfect parents (guest stars Henry Winkler and Julie Haggerty). Meanwhile, Nick (Jake Johnson) and Schmidt have very different ideas about how to run the bar."
+          },
+          {
+            episode: 3,
+            title: "Jury Duty",
+            airDate: "2016-01-19",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412843.jpg",
+            duration: "30 min",
+            overview: "Jess eagerly reports to jury duty, until she discovers she may be up for a work promotion. Meanwhile, Nick reaches his limit with Cece's messiness in the loft."
+          },
+          {
+            episode: 4,
+            title: "No Girl",
+            airDate: "2016-01-26",
+            rating: 5.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412844.jpg",
+            duration: "30 min",
+            overview: "With Jess sequestered at jury duty, Nick turns the loft into an airbnb in order to help pay for Schmidt's upcoming bachelor party. Meanwhile, Winston asks Cece for help when he suspects KC is cheating on him."
+          },
+          {
+            episode: 5,
+            title: "Bob & Carol & Nick & Schmidt",
+            airDate: "2016-02-02",
+            rating: 5.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412845.jpg",
+            duration: "30 min",
+            overview: "Schmidt helps Nick ponder his future after Nick's cousin (guest star Bill Burr) and his wife (guest star Lennon Parham) visit to ask for a very special handout. Meanwhile, Winston helps Cece shop for a wedding dress."
+          },
+          {
+            episode: 6,
+            title: "Reagan",
+            airDate: "2016-02-09",
+            rating: 4.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412846.jpg",
+            duration: "30 min",
+            overview: "A beautiful pharmaceutical rep (guest star Megan Fox) enters the gang's life when she agrees to sublet Jess' room while she is on jury duty."
+          },
+          {
+            episode: 7,
+            title: "Wig",
+            airDate: "2016-02-16",
+            rating: 4.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/45/112931.jpg",
+            duration: "30 min",
+            overview: "When Nick's attraction to Reagan starts affecting Schmidt and Cece's relationship, they enact a plan to demystify her, in hopes of helping Nick get over her. Meanwhile, Winston teaches Reagan the art of the breakup."
+          },
+          {
+            episode: 8,
+            title: "The Decision",
+            airDate: "2016-02-23",
+            rating: 4.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412847.jpg",
+            duration: "30 min",
+            overview: "Reagan causes chaos between Nick and Winston when she tells them she'll sleep with just one of them in an attempt to challenge the guys' indecisiveness. Meanwhile, Schmidt is reunited with his college frenemy, Benjamin, when looking at wedding venues with Cece."
+          },
+          {
+            episode: 9,
+            title: "Heat Wave",
+            airDate: "2016-03-01",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412848.jpg",
+            duration: "30 min",
+            overview: "Things heat up between Nick and Reagan over who can provide the loft with the best air conditioning unit. Meanwhile, Winston uses his \"cop voice\" to help Schmidt prep Cece for a newscaster audition."
+          },
+          {
+            episode: 10,
+            title: "Goosebumps Walkaway",
+            airDate: "2016-03-08",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412849.jpg",
+            duration: "30 min",
+            overview: "Jess returns from jury duty and attempts to uncover the real identity of a juror sequestered with her. Meanwhile, Reagan prepares to move out of the loft and out of Nick's life, and Winston and Cece help Schmidt get over his fear of public dancing."
+          },
+          {
+            episode: 11,
+            title: "The Apartment",
+            airDate: "2016-03-15",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412850.jpg",
+            duration: "30 min",
+            overview: "It's time for Cece to move into the loft. While Jess is helping her friend move out of her beloved apartment, she has to finish the school's budget by morning, which the new principal (guest star Elizabeth Berkley) has neglected to tell her. Meanwhile, Winston gets a new partner (guest star Sam Richardson) to avoid having to work side-by-side with Aly (guest star Nasim Pedrad)."
+          },
+          {
+            episode: 12,
+            title: "D-Day",
+            airDate: "2016-03-22",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412851.jpg",
+            duration: "30 min",
+            overview: "After Cece receives an exciting new job offer, Jess agrees to help Schmidt with the wedding preparations, but things don't go as planned when Schmidt's dad, Gavin (guest star Peter Gallagher), appears. Meanwhile, Winston and Nick get into a competition over whose job is harder. Don't miss the family reunion."
+          },
+          {
+            episode: 13,
+            title: "Sam, Again",
+            airDate: "2016-03-29",
+            rating: 5.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412852.jpg",
+            duration: "30 min",
+            overview: "Jess applies for a job at a progressive new school, but things take a turn when she finds out the principal (guest star Lucy Punch) is dating her ex-boyfriend, Sam (guest star David Walton). Meanwhile, Nick gets a cold and Schmidt quarantines the roommates to prevent himself from getting sick before his big presentation."
+          },
+          {
+            episode: 14,
+            title: "300 Feet",
+            airDate: "2016-04-12",
+            rating: 5.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412853.jpg",
+            duration: "30 min",
+            overview: "When Jess is served a restraining order by her former boyfriend, Sam, she sets out to clear her name with Winston's help. Nick and Schmidt plot against the owner of a trendy new bar that opened on their street."
+          },
+          {
+            episode: 15,
+            title: "Jeff Day",
+            airDate: "2016-04-19",
+            rating: 6.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412854.jpg",
+            duration: "30 min",
+            overview: "Jess invents a male alter ego, \"Jeff Day\" in order to buy a new car from a sexist salesman, but her plan backfires when both Nick and Sam arrive at the dealership pretending to be him. Meanwhile, Schmidt and Cece panic when Winston decides to bring his new prankster girlfriend, Rhonda as his plus one to their wedding."
+          },
+          {
+            episode: 16,
+            title: "Helmet",
+            airDate: "2016-04-19",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412855.jpg",
+            duration: "30 min",
+            overview: "Despite being happy with Sam, Jess confesses to Cece that she had a sex dream about Nick. And Schmidt attempts to help Winston land Furguson a cat audition when he finds out Aly's boyfriend is a talent agent for pets."
+          },
+          {
+            episode: 17,
+            title: "Road Trip",
+            airDate: "2016-04-26",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412856.jpg",
+            duration: "30 min",
+            overview: "After being emasculated in front of Cece, Schmidt insists on a manly bachelor party weekend in Vegas, but the road trip goes awry when the guys end up at a desert biker bar and he must put his newfound bravado to the test."
+          },
+          {
+            episode: 18,
+            title: "A Chill Day In",
+            airDate: "2016-04-26",
+            rating: 6.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412857.jpg",
+            duration: "30 min",
+            overview: "Jess and Cece's low-key bachelorette party plans go \"up in smoke\" when they destroy the wedding gift sent by Schmidt's mom and must figure out how to replace it while under the influence."
+          },
+          {
+            episode: 19,
+            title: "Dress",
+            airDate: "2016-05-03",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412858.jpg",
+            duration: "30 min",
+            overview: "Jess races to make alterations to Cece's bridal dress, while Schmidt tries to keep his \"wedding workshop\" a secret at work, and Nick struggles to ask Reagan to be his date to the nuptials. Meanwhile, Winston and Aly (guest star Nasim Pedrad) try to keep their relationship on the down-low at work."
+          },
+          {
+            episode: 20,
+            title: "Return to Sender",
+            airDate: "2016-05-03",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412859.jpg",
+            duration: "30 min",
+            overview: "Jess meets Sam's (guest star David Walton) female best friend, Diane (guest star Caitlin Fitzgerald). Meanwhile, Nick is worried Gavin (guest star Peter Gallagher) will disappoint Schmidt (Max Greenfield) again and Winston is offended by a reaction to a birthday gift."
+          },
+          {
+            episode: 21,
+            title: "Wedding Eve",
+            airDate: "2016-05-10",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412841.jpg",
+            duration: "30 min",
+            overview: "On the night before the wedding, Nick and Winston try to help Schmidt re-write his vows and Jess, thinking that Sam is going to propose to her, rallies the gang into playing True American to avoid giving him an answer."
+          },
+          {
+            episode: 22,
+            title: "Landing Gear",
+            airDate: "2016-05-10",
+            rating: 6.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412840.jpg",
+            duration: "30 min",
+            overview: "Schmidt makes a last ditch effort to convince Cece's mom (guest star Anna George) to come to their wedding, but in doing so, he might miss the special day himself."
+          }
+        ]
+      },
+      {
+        season: 6,
+        episodes: [
+          {
+            episode: 1,
+            title: "House Hunt",
+            airDate: "2016-09-20",
+            rating: 5.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412863.jpg",
+            duration: "30 min",
+            overview: "Jess tries anything and everything to get her mind off of Nick, who returns from his summer in New Orleans sooner than anticipated. Meanwhile, Schmidt and Cece struggle in the search for their first home and Winston deals with having a long-distance relationship with Aly."
+          },
+          {
+            episode: 2,
+            title: "Hubbedy Bubby",
+            airDate: "2016-09-27",
+            rating: 5.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412864.jpg",
+            duration: "30 min",
+            overview: "Jess and Cece jump on the campaign trail and make a bet with a disbelieving Schmidt that they can recruit voters for the upcoming Presidential election. Meanwhile, Winston teaches Nick about modern phone sex."
+          },
+          {
+            episode: 3,
+            title: "Single and Sufficient",
+            airDate: "2016-10-04",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412865.jpg",
+            duration: "30 min",
+            overview: "When Schmidt and Cece and Winston and Aly invite Jess on their couples glamping trip, members of her singles-only group tag along. Meanwhile, Nick struggles with the next chapter of his New Orleans-set novel after Schmidt gives him \"no notes\"."
+          },
+          {
+            episode: 4,
+            title: "Homecoming",
+            airDate: "2016-10-11",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412866.jpg",
+            duration: "30 min",
+            overview: "Jess and the gang head to New York, where Schmidt believes he is being honored at his high school. Jess meets Det. Jake Peralta and helps him on a case, which leads her to Brooklyn's 99th Precinct and a fateful encounter with Gina Linetti and Capt. Raymond Holt. Meanwhile, Nick and Winston scramble to make subway fare, while trying to impress Det. Charles Boyle, and Cece faces off with her new mother-in-law."
+          },
+          {
+            episode: 5,
+            title: "Jaipur Aviv",
+            airDate: "2016-10-18",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412867.jpg",
+            duration: "30 min",
+            overview: "While the gang helps Schmidt & Cece remodel their fixer-upper, Jess spearheads a vote to let Reagan eventually move back into the loft. Meanwhile, Nick and Winston make a revealing discovery and Schmidt and Cece learn the art of compromise."
+          },
+          {
+            episode: 6,
+            title: "Ready",
+            airDate: "2016-11-15",
+            rating: 5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412868.jpg",
+            duration: "30 min",
+            overview: "After Jess announces that she is ready to date again, Schmidt pushes her to give her workout partner, Robby, a fighting chance. Then, when Cece hires a hunky new bartender, Nick struggles to understand male beauty, while Winston's newfound confidence makes him irresistible."
+          },
+          {
+            episode: 7,
+            title: "Last Thanksgiving",
+            airDate: "2016-11-22",
+            rating: 5.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412869.jpg",
+            duration: "30 min",
+            overview: "It's Thanksgiving and Jess and the gang are determined to make this year's festivities a success. However, things don't go according to plan when Robby surprisingly shows up and Schmidt's dad arrives heartbroken. Meanwhile, Nick finds out that Regan is postponing her move-in date and Winston deals with his \"heroic\" injury."
+          },
+          {
+            episode: 8,
+            title: "James Wonder",
+            airDate: "2016-11-29",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412870.jpg",
+            duration: "30 min",
+            overview: "In order to land the soon-to-be open principal's position at her school, Jess must impress the disapproving president of the Parents' Council. Winston puts his undercover skills to the test and Nick struggles to come up with the perfect wedding gift for Schmidt and Cece."
+          },
+          {
+            episode: 9,
+            title: "Es Good",
+            airDate: "2016-12-06",
+            rating: 5.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412871.jpg",
+            duration: "30 min",
+            overview: "Schmidt enlists Nick to help him earn the respect of his difficult house contractor. Meanwhile, as Jess and Robby test the limits of their ability to be in a casual relationship, Winston and Cece debate the pros and cons of not being single."
+          },
+          {
+            episode: 10,
+            title: "Christmas Eve Eve",
+            airDate: "2016-12-13",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412872.jpg",
+            duration: "30 min",
+            overview: "Jess struggles to keep the loft's Secret Santa gift exchange afloat. When Winston believes his online gift order for Cece won't be delivered in time, he and Schmidt must endure going to an actual store to find a replacement gift. Meanwhile, Reagan surprises Nick, who helps makes Jess' Christmas one to remember."
+          },
+          {
+            episode: 11,
+            title: "Raisin's Back",
+            airDate: "2017-01-03",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412873.jpg",
+            duration: "30 min",
+            overview: "When Reagan moves into the loft, Nick tries to \"play it cool.\" Meanwhile, Schmidt embarks on a soul-searching journey when Cece and Winston challenge his love of electronic dance music."
+          },
+          {
+            episode: 12,
+            title: "The Cubicle",
+            airDate: "2017-01-10",
+            rating: 4.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412874.jpg",
+            duration: "30 min",
+            overview: "When Jess insists on covering Robby's medical bill, she is stunned after finding out the total and goes to extremes to find a way to help pay. With Schmidt and Winston's help, Cece attempts to get her new modeling agency off the ground (and out of the loft), but is discouraged when her first client is inspired to change career paths. Meanwhile, Reagan puts off reading Nick's new novel."
+          },
+          {
+            episode: 13,
+            title: "Cece's Boys",
+            airDate: "2017-01-17",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412875.jpg",
+            duration: "30 min",
+            overview: "As Jess tries to find a new vice principal, she discovers that she has a real problem when it comes to making decisions. Meanwhile, Cece enlists Jess and Reagan to help her recruit new models, and the guys are in for a surprise when they enjoy a day at the spa."
+          },
+          {
+            episode: 14,
+            title: "The Hike",
+            airDate: "2017-01-24",
+            rating: 4.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412876.jpg",
+            duration: "30 min",
+            overview: "While on a day hike, Jess and Robby discover something unexpected about their relationship. Also, Winston throws a surprise welcome home party for Aly. Meanwhile, Schmidt and Cece fail to impress their new neighbors."
+          },
+          {
+            episode: 15,
+            title: "Glue",
+            airDate: "2017-02-07",
+            rating: 5.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412877.jpg",
+            duration: "30 min",
+            overview: "When Nick freaks out after Reagan lands him a book signing, Jess scrambles to boost his confidence and help it go smoothly. Meanwhile, Winston reveals to Schmidt and Cece that he's proposing to Aly, but needs their help to execute the big plan."
+          },
+          {
+            episode: 16,
+            title: "Operation: Bobcat",
+            airDate: "2017-02-14",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412878.jpg",
+            duration: "30 min",
+            overview: "On Valentine's Day, Jess tries to convince the gang that she is perfectly content being single. Meanwhile, Schmidt competes for a big promotion and Winston's proposal plans to Aly are expedited."
+          },
+          {
+            episode: 17,
+            title: "Rumspringa",
+            airDate: "2017-02-21",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412879.jpg",
+            duration: "30 min",
+            overview: "When Jess gets nervous about starting her new position as principal, Nick and Schmidt decide to take her on a relaxing day trip to Solvang, which quickly goes \"sideways.\" Meanwhile, with Cece's help, Winston tries to finalize his divorce from Rhonda, but finds that he and Aly are caught in a series of never-ending pranks."
+          },
+          {
+            episode: 18,
+            title: "Young Adult",
+            airDate: "2017-02-28",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412880.jpg",
+            duration: "30 min",
+            overview: "When Jess worries that she may not be a cool enough principal, she recruits Nick and \"The Pepperwood Chronicles\" to help make her popular with the students. Meanwhile, Schmidt hires an eager and overly-aggressive new assistant and Winston realizes that Furguson may be two-timing him."
+          },
+          {
+            episode: 19,
+            title: "Socalyalcon VI",
+            airDate: "2017-03-14",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412881.jpg",
+            duration: "30 min",
+            overview: "When Reagan returns home from a work trip, Jess is concerned that she has been spending too much time being Nick's \"girlfriend.\" Meanwhile, Schmidt and Cece obsess over security in their new home and Aly reveals an embarrassing secret to Winston."
+          },
+          {
+            episode: 20,
+            title: "Misery",
+            airDate: "2017-03-21",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412882.jpg",
+            duration: "30 min",
+            overview: "Jess avoids her feelings for Nick by taking care of her dad in Portland. While attending a work party with Reagan, Nick panics that they really don't know each other. Meanwhile, Aly prepares to meet Winston's mom for the first time, as Winston admits he hasn't told her they are cops."
+          },
+          {
+            episode: 21,
+            title: "San Diego",
+            airDate: "2017-03-28",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412883.jpg",
+            duration: "30 min",
+            overview: "As Jess continues to stay with her dad in Portland, they unexpectedly help one another with their love lives. Meanwhile, Nick turns to a reluctant Aly for help with his relationship with Reagan, and Schmidt contemplates using his first name."
+          },
+          {
+            episode: 22,
+            title: "Five Stars for Beezus",
+            airDate: "2017-04-04",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412884.jpg",
+            duration: "30 min",
+            overview: "Jess is ready to tell Nick of her true feelings for him. Meanwhile, Nick takes a meeting with a book publisher, as Aly helps Winston reconnect with an important person. Then, Cece and Schmidt receive big news."
+          }
+        ]
+      },
+      {
+        season: 7,
+        episodes: [
+          {
+            episode: 1,
+            title: "About Three Years Later",
+            airDate: "2018-04-10",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412886.jpg",
+            duration: "30 min",
+            overview: "Picking up approximately three years after the Season Six finale, Jess and Nick return from a European book tour for \"The Pepperwood Chronicles.\" Schmidt and Cece celebrate their daughter, Ruth's, birthday with a party, where Jess runs into her ex, Russell. Meanwhile, Winston and Aly try to pick a pregnancy photo."
+          },
+          {
+            episode: 2,
+            title: "Tuesday Meeting",
+            airDate: "2018-04-17",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412887.jpg",
+            duration: "30 min",
+            overview: "Over a drunken power lunch, Jess and Cece decide to stand up to Russell and demand Jess be given more responsibility in her new job. Meanwhile, Nick struggles to come up with ideas for a new book and Schmidt is desperate to get Ruth to sleep."
+          },
+          {
+            episode: 3,
+            title: "Lillypads",
+            airDate: "2018-04-24",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412888.jpg",
+            duration: "30 min",
+            overview: "Nervous about Ruth's interview at a prestigious pre-school, Schmidt recruits Jess to help her prepare. Meanwhile, Nick procrastinates writing, and Winston prepares to confront his fear of testifying in court."
+          },
+          {
+            episode: 4,
+            title: "Where the Road Goes",
+            airDate: "2018-05-01",
+            rating: 5.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/154/386654.jpg",
+            duration: "30 min",
+            overview: "The gang gathers for a one-year memorial service for a beloved friend. Meanwhile, Jess discovers Coach owes Nick a large sum of money."
+          },
+          {
+            episode: 5,
+            title: "Godparents",
+            airDate: "2018-05-08",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412889.jpg",
+            duration: "30 min",
+            overview: "Jess tries to appease Winston's anxiety about his impending fatherhood by tracking down his long lost dad. Meanwhile, Schmidt goes back to work for the first time since Ruth's birth."
+          },
+          {
+            episode: 6,
+            title: "Mario",
+            airDate: "2018-05-08",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412890.jpg",
+            duration: "30 min",
+            overview: "Nick's plan to propose to Jess is thrown off-course when they decide to get a dog, Winston sees color for the first time and Schmidt worries about Cece getting pregnant again."
+          },
+          {
+            episode: 7,
+            title: "The Curse of the Pirate Bride",
+            airDate: "2018-05-15",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412891.jpg",
+            duration: "30 min",
+            overview: "Jess and Nick make two life-changing decisions and Winston and Aly's big day arrives."
+          },
+          {
+            episode: 8,
+            title: "Engram Pattersky",
+            airDate: "2018-05-15",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/565/1412892.jpg",
+            duration: "30 min",
+            overview: "The gang takes a tour down memory lane, which includes a final round of \"True American.\""
+          }
+        ]
+      }
+    ]
   }
 
 ];
