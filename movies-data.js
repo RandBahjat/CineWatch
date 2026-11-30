@@ -13887,9 +13887,9 @@ window._MOVIES_DATA = [
   {
     title: "Meet the Parents",
     type: "Movie",
-    year: 2004,
-    rating: 7.5,
-    age: "R",
+    year: 2000,
+    rating: 7.0,
+    age: "PG-13",
     duration: "2h",
     genres: ["Action", "Crime", "Drama", "Thriller"],
     poster: "https://www.themoviedb.org/t/p/w1280/nV5316WUsVij8sVXLCF1g7TFitg.jpg",
