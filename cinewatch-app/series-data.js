@@ -126652,6 +126652,279 @@ window._SERIES_DATA = [
         ]
       }
     ]
+  },
+
+  // ============================================================
+  // 159. Control Z (2020)
+  // ============================================================
+  {
+    id: "control-z-2020",
+    title: "Control Z",
+    type: "TV Show",
+    year: 2020,
+    rating: 6.8,
+    age: "TV-MA",
+    duration: "3 Seasons",
+    genres: [
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/342/855397.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/345/864936.jpg",
+    videoUrl: "102903",
+    trailerUrl: "",
+    overview: "When a hacker suddenly begins leaking students' most intimate secrets to the entire high school, the socially isolated but observant Sofía works to uncover their identity before everyone's lives are torn apart.",
+    overviewKurdish: "کاتێک هاکەرێک لەناکاو نهێنییە هەرە تایبەتەکانی قوتابیان بۆ هەموو ئامادەییەکە بڵاو دەکاتەوە، سۆفیای گۆشەگیر بەڵام وردبین هەوڵ دەدات ناسنامەی هاکەرەکە ئاشکرا بکات.",
+    director: "Carlos Quintanilla Sakar, Adriana Pelusi, Miguel García Moreno",
+    cast: [
+      "Ana Valeria Becerril",
+      "Michael Ronda",
+      "Yankel Stevan",
+      "Macarena García Romero",
+      "Andrés Baida",
+      "Patricio Gallardo",
+      "Samantha Acuña",
+      "Iván Aragón",
+      "Patricia Maqueo",
+      "Rodrigo Cachero"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Birthday Girl",
+            airDate: "2020-05-22",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/257/644622.jpg",
+            duration: "36 min",
+            overview: "New student Javier starts school and meets the ever-observant Sofía. Another student's secret is publicly revealed, stirring up the school."
+          },
+          {
+            episode: 2,
+            title: "Victims",
+            airDate: "2020-05-22",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/257/644623.jpg",
+            duration: "37 min",
+            overview: "The anonymous hacker continues to expose more students' secrets, with far-reaching consequences. As friendships are tested, Sofía investigates."
+          },
+          {
+            episode: 3,
+            title: "Idiots",
+            airDate: "2020-05-22",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/257/644624.jpg",
+            duration: "40 min",
+            overview: "Gerry's aggression toward Luis escalates. The hacker brings the situation to a boiling point. Sofía worries about the threats against her."
+          },
+          {
+            episode: 4,
+            title: "Night School",
+            airDate: "2020-05-22",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/257/644625.jpg",
+            duration: "41 min",
+            overview: "Sofía's stress about the hacker threatens to overwhelm her. Raúl throws a big, raucous party for all the students. Natalia desperately needs money."
+          },
+          {
+            episode: 5,
+            title: "Face to Face",
+            airDate: "2020-05-22",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/257/644626.jpg",
+            duration: "37 min",
+            overview: "Raúl and Javier struggle to get along as they help Sofía track down the kidnapper. Meanwhile, the hacker threatens to reveal everyone's secrets."
+          },
+          {
+            episode: 6,
+            title: "How Well Do You Really Know Javier?",
+            airDate: "2020-05-22",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/257/644627.jpg",
+            duration: "34 min",
+            overview: "Javier's history is called into question when Raúl and Sofía look into a specific incident in his past. Gerry continues visiting Luis in the hospital."
+          },
+          {
+            episode: 7,
+            title: "Control Z",
+            airDate: "2020-05-22",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/257/644628.jpg",
+            duration: "36 min",
+            overview: "A look back at the previous semester reveals the series of events that triggered the school-wide hack."
+          },
+          {
+            episode: 8,
+            title: "Public Enemy",
+            airDate: "2020-05-22",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/257/644629.jpg",
+            duration: "38 min",
+            overview: "Quintanilla punishes a suspected student for the hacking. Rosita insists on throwing the school their anticipated NONA party, with many surprises."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "You Can't Bury the Past",
+            airDate: "2021-08-04",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/345/864925.jpg",
+            duration: "39 min",
+            overview: "An anonymous person seeks vengeance on behalf of Luis. Sofía must solve the first mystery in order to save two classmates before it's too late."
+          },
+          {
+            episode: 2,
+            title: "The Return",
+            airDate: "2021-08-04",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/345/864926.jpg",
+            duration: "39 min",
+            overview: "When a certain someone returns to school, chaos breaks out. Natalia rushes to solve her financial dilemma. The search for the avenger heats up."
+          },
+          {
+            episode: 3,
+            title: "Needs",
+            airDate: "2021-08-04",
+            rating: 6.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/345/864927.jpg",
+            duration: "39 min",
+            overview: "Sofia and Javi try to predict what the avenger will do when Rosita insists on hosting a party at her house. Gerry feels cooped up at Raul's place."
+          },
+          {
+            episode: 4,
+            title: "Nothing to Hide",
+            airDate: "2021-08-04",
+            rating: 6.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/345/864928.jpg",
+            duration: "36 min",
+            overview: "Natalia's account of what transpired the night before sparks an argument between Javi and Sofia. Pablo struggles with the news about María."
+          },
+          {
+            episode: 5,
+            title: "New Pleasures",
+            airDate: "2021-08-04",
+            rating: 6.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/345/864929.jpg",
+            duration: "36 min",
+            overview: "Raul and Sofia try to find Gerry before the avenger gets to him. Desperate to raise money, Natalia tries an unorthodox dating app."
+          },
+          {
+            episode: 6,
+            title: "A Minute of Silence",
+            airDate: "2021-08-04",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/345/864930.jpg",
+            duration: "34 min",
+            overview: "On the day of Quintanilla's goodbye ceremony, Sofia and Raul race to discern who the next victim will be. María attempts to help Natalia."
+          },
+          {
+            episode: 7,
+            title: "Control Z",
+            airDate: "2021-08-04",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/345/864931.jpg",
+            duration: "40 min",
+            overview: "Sofía studies Luis' drawings to work out who the avenger is targeting next. Natalia and María accept an invitation. Rosita doesn't heed a warning."
+          },
+          {
+            episode: 8,
+            title: "The Ultimate Revenge",
+            airDate: "2021-08-04",
+            rating: 6.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/345/864932.jpg",
+            duration: "40 min",
+            overview: "Multiple people's lives are put in danger when the avenger makes a final desperate move, leading to devastating consequences."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "Did You Think I Would Forget About You?",
+            airDate: "2022-07-06",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/415/1037529.jpg",
+            duration: "38 min",
+            overview: "A hacker has returned to torment the students with their secrets — and homes in on a night Sofía, Javi and friends would much rather put behind them."
+          },
+          {
+            episode: 2,
+            title: "María?",
+            airDate: "2022-07-06",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/415/1037530.jpg",
+            duration: "36 min",
+            overview: "Pablo insists to Javi and Sofía that María is contacting him. Raúl prepares to sell his house. Gerry feels triggered when he witnesses bullying."
+          },
+          {
+            episode: 3,
+            title: "You Have Reached Your Destination",
+            airDate: "2022-07-06",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/415/1037531.jpg",
+            duration: "38 min",
+            overview: "The investigation leads Sofía and Javi to Clau's theater teacher. Pablo grieves over the latest news. Raúl realizes he's been deceived."
+          },
+          {
+            episode: 4,
+            title: "Open Wounds",
+            airDate: "2022-07-06",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/415/1037532.jpg",
+            duration: "35 min",
+            overview: "More victims of the hacker's violence pile up, and a case of mistaken identity leads to a confrontation between Sofía and Natalia."
+          },
+          {
+            episode: 5,
+            title: "Helena",
+            airDate: "2022-07-06",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/415/1037533.jpg",
+            duration: "40 min",
+            overview: "Sofía is crushed by her most recent discovery, but continues her sleuthing. Alex warns Clau about Sebastián. Gerry and Bernardo become closer."
+          },
+          {
+            episode: 6,
+            title: "Game Master",
+            airDate: "2022-07-06",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/415/1037534.jpg",
+            duration: "40 min",
+            overview: "Javi gathers everyone together to make a new plan, but when an exasperated Sofía goes off-script, the stakes of the game are raised."
+          },
+          {
+            episode: 7,
+            title: "I Am @allyoursecrets",
+            airDate: "2022-07-06",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/415/1037535.jpg",
+            duration: "37 min",
+            overview: "Sofía is deemed irrational when she insist that Raúl is innocent and in danger, so she decides to search for him solo. Gerry seeks a new home."
+          },
+          {
+            episode: 8,
+            title: "Graduation",
+            airDate: "2022-07-06",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/415/1037536.jpg",
+            duration: "44 min",
+            overview: "Gerry reaches out to the group when he suspects something is amiss and everyone must decide what to do to save their friends... and their futures."
+          }
+        ]
+      }
+    ]
   }
 
 ];
