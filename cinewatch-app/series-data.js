@@ -33487,21 +33487,36 @@ window._SERIES_DATA = [
   // 63. Yellowstone (2018)
   // ============================================================
   {
+    id: "yellowstone-2018",
     title: "Yellowstone",
     type: "TV Show",
     year: 2018,
     rating: 8.6,
     age: "TV-MA",
-    duration: "1h",
-    genres: ["Drama", "Western"],
+    duration: "5 Seasons",
+    genres: [
+      "Drama",
+      "Western"
+    ],
     poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/vOYfRZ0NpUK5hG2CB2dJFnYJlGe.jpg",
     backdrop: "https://image.tmdb.org/t/p/original/ynSOcgDLZfdLCZfRSYZGiTgYJVo.jpg",
     videoUrl: "73586",
     trailerUrl: "",
-    overview: "John Dutton run largest contiguous ranch in America, fight to protect land from land developer, real estate mogul, Indian reservation all want piece of it. Family torn by power, legacy, betrayal, blood, as they battle keep control of ranch passed down generation to generation.",
-    overviewKurdish: "",
+    overview: "John Dutton controls the largest contiguous cattle ranch in the United States. Amid shifting alliances, unsolved murders, open wounds, and hard-earned respect, the ranch is in constant conflict with those it borders — an expanding town, an Indian reservation, and America's first national park.",
+    overviewKurdish: "جۆن داتۆن خاوەنی گەورەترین کێڵگەی ئاژەڵداریی یەکگرتووە لە ئەمریکا و خەبات دەکات بۆ پاراستنی خاکەکەی لە کۆمپانیاکانی زەویوزار، خاوەنکارەکان و خەڵکی تر کە هەموویان چاویان بڕیوەتە زەوییەکە. خێزانەکەی لە نێوان دەسەڵات، میرات و خیانەتدا شەڕ دەکەن بۆ پاراستنی کێڵگەکە.",
     director: "Taylor Sheridan, John Linson",
-    cast: ["Kevin Costner, Luke Grimes, Kelly Reilly, Wes Bentley, Cole Hauser, Kelsey Asbille"],
+    cast: [
+      "Kevin Costner",
+      "Luke Grimes",
+      "Kelly Reilly",
+      "Wes Bentley",
+      "Cole Hauser",
+      "Kelsey Asbille",
+      "Brecken Merrill",
+      "Jefferson White",
+      "Gil Birmingham",
+      "Forrie J. Smith"
+    ],
     trending: false,
     featured: false,
     is4k: false,
@@ -33589,6 +33604,422 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/165/412642.jpg",
             duration: "60 min",
             overview: "John discovers his true alliances, Rip searches for answers, Jamie's political career is threatened, Beth takes on a new role, and Kayce returns home."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "A Thundering",
+            airDate: "2019-06-19",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/202/506244.jpg",
+            duration: "60 min",
+            overview: "Kayce settles into his new role at the ranch. A damaging article threatens to expose John. Rainwater pitches his new plan to the tribal council."
+          },
+          {
+            episode: 2,
+            title: "New Beginnings",
+            airDate: "2019-06-26",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/203/508522.jpg",
+            duration: "60 min",
+            overview: "John makes changes at the ranch, Kayce and Rip face off, Beth makes real estate investments, and Monica starts her new job at the university."
+          },
+          {
+            episode: 3,
+            title: "The Reek of Desperation",
+            airDate: "2019-07-10",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/512059.jpg",
+            duration: "60 min",
+            overview: "Rainwater teams up with Jenkins for a big business deal, but powerful new enemies look to block their plans. John and Beth groom a new political candidate."
+          },
+          {
+            episode: 4,
+            title: "Only Devils Left",
+            airDate: "2019-07-17",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/205/513650.jpg",
+            duration: "60 min",
+            overview: "John's enemies strike a direct hit on the Yellowstone. John forms an unlikely alliance. Kayce has his first day as a livestock officer."
+          },
+          {
+            episode: 5,
+            title: "Touching Your Enemy",
+            airDate: "2019-07-24",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/206/515443.jpg",
+            duration: "60 min",
+            overview: "Jamie tries desperately to walk back a previous mistake; Kayce tracks down evidence; Monica and Martin attend a traditional Indian horse relay."
+          },
+          {
+            episode: 6,
+            title: "Blood the Boy",
+            airDate: "2019-07-31",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/206/517383.jpg",
+            duration: "60 min",
+            overview: "John prepares to partner with a former pair of foes. Jamie makes a drastic move to protect the ranch. Jimmy takes a shot at a bull riding competition."
+          },
+          {
+            episode: 7,
+            title: "Resurrection Day",
+            airDate: "2019-08-07",
+            rating: 9.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518944.jpg",
+            duration: "60 min",
+            overview: "Tensions escalate as the Beck brothers become frustrated by the Duttons' unwillingness to play ball. Jamie looks for a fresh start. Tate gets his first horse."
+          },
+          {
+            episode: 8,
+            title: "Behind Us Only Grey",
+            airDate: "2019-08-14",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/208/520409.jpg",
+            duration: "60 min",
+            overview: "John and Rip seek revenge; Monica ponders the consequences of her living situation; Jimmy clears old debts."
+          },
+          {
+            episode: 9,
+            title: "Enemies by Monday",
+            airDate: "2019-08-21",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/208/521821.jpg",
+            duration: "60 min",
+            overview: "Rip helps Jimmy retaliate after a tragedy, Beth comes to Monica's aid, Jamie learns surprising news, and the Duttons' fight with the Becks takes a dire turn."
+          },
+          {
+            episode: 10,
+            title: "Sins of the Father",
+            airDate: "2019-08-28",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/209/523451.jpg",
+            duration: "60 min",
+            overview: "The feud between the Becks and the Duttons comes to a violent conclusion, Kayce searches for his son, and Rip receives a surprise inheritance."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "You're the Indian Now",
+            airDate: "2020-06-21",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/262/655878.jpg",
+            duration: "60 min",
+            overview: "In the wake of the Beck Brothers, John reshuffles the political decks; Beth finds a trespasser on the ranch and learns that he may have big ambitions for the surrounding land; John helps Tate deal with his nightmares."
+          },
+          {
+            episode: 2,
+            title: "Freight Trains and Monsters",
+            airDate: "2020-06-28",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/262/657111.jpg",
+            duration: "63 min",
+            overview: "Jamie starts a new job. Beth comes to a realization about Market Equities and visits Roarke. Rip searches for another ranch hand. A livestock agent goes too far."
+          },
+          {
+            episode: 3,
+            title: "An Acceptable Surrender",
+            airDate: "2020-07-05",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/263/659162.jpg",
+            duration: "60 min",
+            overview: "Jamie hatches an elaborate plan, Beth learns details about Ellis Steele's proposal, Governor Perry requests a meeting with John and Jamie, and Jimmy competes at the rodeo."
+          },
+          {
+            episode: 4,
+            title: "Going Back to Cali",
+            airDate: "2020-07-12",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/264/660890.jpg",
+            duration: "63 min",
+            overview: "Beth shares a personal secret with Rip. John and the boys deal with some hostile trespassers from out of state. Rainwater reaches out to a powerful woman to help secure the future of Broken Rock."
+          },
+          {
+            episode: 5,
+            title: "Cowboys and Dreamers",
+            airDate: "2020-07-19",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/265/662732.jpg",
+            duration: "60 min",
+            overview: "The reason for Beth and Jamie's toxic relationship is revealed. Kayce bends the rules to help a family in need. Rip and the boys get into a confrontation with two men from John's past."
+          },
+          {
+            episode: 6,
+            title: "All for Nothing",
+            airDate: "2020-07-26",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/266/666022.jpg",
+            duration: "60 min",
+            overview: "Kayce and Monica help search for a missing Indigenous woman, Market Equities presents Jamie with a lucrative offer, and John finds out about Beth and Jamie's secret."
+          },
+          {
+            episode: 7,
+            title: "The Beating",
+            airDate: "2020-08-02",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/266/666339.jpg",
+            duration: "60 min",
+            overview: "Jamie has a major revelation. Beth makes plans for her future. Jimmy meets a rodeo legend. Rip's patience is tested."
+          },
+          {
+            episode: 8,
+            title: "I Killed a Man Today",
+            airDate: "2020-08-09",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/267/668172.jpg",
+            duration: "60 min",
+            overview: "Beth continues her battle with Willa Hayes, and brings John a lucrative offer. Monica has a harrowing ordeal."
+          },
+          {
+            episode: 9,
+            title: "Meaner Than Evil",
+            airDate: "2020-08-16",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/268/671431.jpg",
+            duration: "60 min",
+            overview: "Jamie confronts his past. Rip approaches Kayce about an old problem. The bunkhouse looks to defend two of their own."
+          },
+          {
+            episode: 10,
+            title: "The World Is Purple",
+            airDate: "2020-08-23",
+            rating: 9.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/269/674031.jpg",
+            duration: "64 min",
+            overview: "John sits down at the negotiating table with former friends and foes, and as the battle for the future of the Yellowstone heats up, nothing will ever be the same."
+          }
+        ]
+      },
+      {
+        season: 4,
+        episodes: [
+          {
+            episode: 1,
+            title: "Half the Money",
+            airDate: "2021-11-07",
+            rating: 9.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/373/933886.jpg",
+            duration: "73 min",
+            overview: "The coordinated attack on the Duttons continues, as everyone searches for answers on who is responsible. Rip delivers on a promise."
+          },
+          {
+            episode: 2,
+            title: "Phantom Pain",
+            airDate: "2021-11-07",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/373/933887.jpg",
+            duration: "68 min",
+            overview: "The Yellowstone recovers and begins planning revenge. Rainwater receives an offer from a newcomer. Rip gets a surprise."
+          },
+          {
+            episode: 3,
+            title: "All I See Is You",
+            airDate: "2021-11-14",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/375/938265.jpg",
+            duration: "64 min",
+            overview: "John seeks revenge with help from some unexpected allies. Kayce solves a problem with an unconventional method. Beth gives Carter his options. Jimmy prepares for a change."
+          },
+          {
+            episode: 4,
+            title: "Winning or Learning",
+            airDate: "2021-11-21",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/379/947672.jpg",
+            duration: "66 min",
+            overview: "Jamie receives some surprising news. Beth receives an offer. Jimmy settles in on the road. Tensions boil over in the bunkhouse."
+          },
+          {
+            episode: 5,
+            title: "Under a Blanket of Red",
+            airDate: "2021-11-28",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/379/947675.jpg",
+            duration: "64 min",
+            overview: "John and Kayce are forced to deal with some newcomers in town. Lloyd is in the doghouse with Rip, and finds purpose in teaching Carter. Jamie seeks information about his father."
+          },
+          {
+            episode: 6,
+            title: "I Want to Be Him",
+            airDate: "2021-12-05",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/380/952250.jpg",
+            duration: "67 min",
+            overview: "Beth confronts her father's houseguest. Kayce and his family search for a new home. Jamie seeks answers from Garrett. Lloyd loses his cool."
+          },
+          {
+            episode: 7,
+            title: "Keep the Wolves Close",
+            airDate: "2021-12-12",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/384/962438.jpg",
+            duration: "73 min",
+            overview: "John is put in an awkward position by Governor Perry. Carter works to earn back Beth's trust. Jamie is in for a big surprise."
+          },
+          {
+            episode: 8,
+            title: "No Kindness for the Coward",
+            airDate: "2021-12-19",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/386/965297.jpg",
+            duration: "64 min",
+            overview: "Tensions escalate with the protestors, but Beth has a plan. Jimmy and Emily get closer. Monica and Kayce share a special moment."
+          },
+          {
+            episode: 9,
+            title: "No Such Thing as Fair",
+            airDate: "2021-12-26",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/386/965296.jpg",
+            duration: "75 min",
+            overview: "John and Beth squabble. Cowboy School is over for Jimmy, who has an important decision to make. Kayce begins a new quest. Jamie realizes Garrett's past might affect his own future."
+          },
+          {
+            episode: 10,
+            title: "Grass on the Streets and Weeds on the Rooftops",
+            airDate: "2022-01-02",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/387/969221.jpg",
+            duration: "96 min",
+            overview: "To the Duttons, family is everything. But newfound truths threaten that bond. Jimmy comes home, and has important decisions to make. Beth takes family matters into her own hands."
+          }
+        ]
+      },
+      {
+        season: 5,
+        episodes: [
+          {
+            episode: 1,
+            title: "One Hundred Years Is Nothing",
+            airDate: "2022-11-13",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/430/1076666.jpg",
+            duration: "74 min",
+            overview: "John is sworn in as governor of Montana, settles into the powers of his office and makes bold moves to protect the Yellowstone, and the bunkhouse and the Duttons enjoy the Governor's Ball."
+          },
+          {
+            episode: 2,
+            title: "The Sting of Wisdom",
+            airDate: "2022-11-13",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/430/1076667.jpg",
+            duration: "74 min",
+            overview: "John makes a passionate speech to the state of Montana, a formidable new opponent from Market Equities arrives on a private jet, and the cowboys on the Yellowstone deal with a new problem."
+          },
+          {
+            episode: 3,
+            title: "Tall Drink of Water",
+            airDate: "2022-11-20",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/431/1078783.jpg",
+            duration: "71 min",
+            overview: "Beth heads to Salt Lake City to take care of unfinished business. A trap is set for Jamie. Kayce makes an important decision for his family."
+          },
+          {
+            episode: 4,
+            title: "Horses in Heaven",
+            airDate: "2022-11-27",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/432/1080813.jpg",
+            duration: "74 min",
+            overview: "John makes swift changes at the Capitol. Later, he receives some advice from Senator Perry. The venom between Jamie and Beth reaches a boiling point."
+          },
+          {
+            episode: 5,
+            title: "Watch 'Em Ride Away",
+            airDate: "2022-12-04",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/433/1083646.jpg",
+            duration: "65 min",
+            overview: "John tells Clara to cancel his Capitol meetings to brand cattle with the Yellowstone cowboys. Beth's disdain for a perceived rival reaches a boiling point."
+          },
+          {
+            episode: 6,
+            title: "Cigarettes, Whiskey, a Meadow and You",
+            airDate: "2022-12-11",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/434/1086589.jpg",
+            duration: "75 min",
+            overview: "The Duttons and the Yellowstone enjoy an almost perfect day branding cattle. Montana gets an unexpected visitor from outside. Sarah continues to sink her teeth into Jamie. Rainwater deals with a challenger from within."
+          },
+          {
+            episode: 7,
+            title: "The Dream Is Not Me",
+            airDate: "2022-12-18",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/436/1090166.jpg",
+            duration: "81 min",
+            overview: "John deals with a problem with his herd. Sen. Perry delivers news to Rainwater. Jamie and Sarah plan their next move. The entire Yellowstone enjoys a rare evening of fun together. Beth discusses a new business plan concerning the ranch."
+          },
+          {
+            episode: 8,
+            title: "A Knife and No Coin",
+            airDate: "2023-01-01",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/439/1097531.jpg",
+            duration: "67 min",
+            overview: "Jamie goes through with his plan; John has a request for Monica and lends support to an unexpected friend; the Yellowstone cowboys embark on a big change; a flashback reveals a source of Rip's loyalty."
+          },
+          {
+            episode: 9,
+            title: "Desire Is All You Need",
+            airDate: "2024-11-10",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/543/1358327.jpg",
+            duration: "70 min",
+            overview: "After an event rattles the state of Montana, nothing will ever be the same."
+          },
+          {
+            episode: 10,
+            title: "The Apocalypse of Change",
+            airDate: "2024-11-17",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/544/1361058.jpg",
+            duration: "69 min",
+            overview: "Beth comes to a chilling realization. Kayce reaches out to an old friend in search of information. Jamie meets with Market Equities."
+          },
+          {
+            episode: 11,
+            title: "Three Fifty-Three",
+            airDate: "2024-11-24",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/545/1363397.jpg",
+            duration: "76 min",
+            overview: "Beth discusses the fate of the ranch with an unlikely ally. Kayce takes the investigation into his own hands. Jamie looks to advance his political agenda."
+          },
+          {
+            episode: 12,
+            title: "Counting Coup",
+            airDate: "2024-12-01",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/546/1365480.jpg",
+            duration: "66 min",
+            overview: "Kayce makes a bold move. Rip asks for help from a friend in Texas, while the bunkhouse contemplates their future. Jamie attempts to cover his tracks."
+          },
+          {
+            episode: 13,
+            title: "Give the World Away",
+            airDate: "2024-12-08",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/547/1367662.jpg",
+            duration: "85 min",
+            overview: "Jamie begins to spiral, and later seeks advice. Beth and Travis make a deal. Kayce has an idea about the future of the ranch."
+          },
+          {
+            episode: 14,
+            title: "Life Is a Promise",
+            airDate: "2024-12-15",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/548/1370052.jpg",
+            duration: "110 min",
+            overview: "As the Duttons and the Yellowstone cowboys lay John to rest, the fate of the ranch is revealed."
           }
         ]
       }
@@ -122751,8 +123182,8 @@ window._SERIES_DATA = [
       "Mystery",
       "Thriller"
     ],
-    poster: "https://static.tvmaze.com/uploads/images/original_untouched/445/1113538.jpg",
-    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/279/698541.jpg",
+    poster: "https://image.tmdb.org/t/p/original/juHJlk8VhYQ8EOgPdg7zfPXFDQN.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/2eIlCirgcvEwmCSYh2wDfz5Sxvz.jpg",
     videoUrl: "46952",
     trailerUrl: "",
     overview: "Raymond \"Red\" Reddington, one of the FBI's most wanted fugitives, surrenders in person at FBI Headquarters in Washington, D.C. He claims that he and the FBI have the same interests: bringing down dangerous criminals and terrorists, on one condition — he will speak only to Elizabeth Keen, a rookie FBI profiler.",
