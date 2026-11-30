@@ -122386,6 +122386,352 @@ window._SERIES_DATA = [
         ]
       }
     ]
+  },
+
+  // ============================================================
+  // 154. Dark Desire (2020)
+  // ============================================================
+  {
+    id: "dark-desire-2020",
+    title: "Dark Desire",
+    type: "TV Show",
+    year: 2020,
+    rating: 6.5,
+    age: "TV-MA",
+    duration: "2 Seasons",
+    genres: [
+      "Drama",
+      "Mystery",
+      "Crime",
+      "Thriller"
+    ],
+    poster: "https://m.media-amazon.com/images/M/MV5BZjY0ODM3NTItYjIxNC00OTdkLTg3NzQtNDQwN2M2ZWVkZGUxXkEyXkFqcGc@._V1_SX1000.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/289/724626.jpg",
+    videoUrl: "105214",
+    trailerUrl: "",
+    overview: "Married Alma spends a fateful weekend away from home that ignites passion, ends in tragedy, and leads her to question the truth about those close to her.",
+    overviewKurdish: "ئەلمای هاوسەردار پشوویەکی کۆتایی هەفتەی چارەنووسساز دوور لە ماڵ بەسەر دەبات کە سۆز و خۆشەویستی هەڵدەگیرسێنێت، بە کارەسات کۆتایی دێت و وای لێدەکات گومان لە ڕاستیی کەسە نزیکەکانی بکات.",
+    director: "Leticia López Margalli",
+    cast: [
+      "Maite Perroni",
+      "Erik Hayser",
+      "Alejandro Speitzer",
+      "María Fernanda Yépes",
+      "Regina Pavón",
+      "Jorge Poza"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "It's Just Sex",
+            airDate: "2020-07-15",
+            rating: 6.6,
+            thumbnail: "https://image.tmdb.org/t/p/w500/r8ClIdl3x0CwrVW8rFNjhQNVJp3.jpg",
+            duration: "40 min",
+            overview: "A law professor overhears her husband in a suspicious phone conversation, and later visits her recently divorced friend, who drags her to a nightclub."
+          },
+          {
+            episode: 2,
+            title: "One Last Night of Passion",
+            airDate: "2020-07-15",
+            rating: 6.8,
+            thumbnail: "https://image.tmdb.org/t/p/w500/gRzJXRCFXjdxgBOvCIKdcG5oXOu.jpg",
+            duration: "35 min",
+            overview: "Alma tries to set boundaries with Darío, and later walks in on a scene that supports her suspicions about Leonardo. Zoe questions her sexual identity."
+          },
+          {
+            episode: 3,
+            title: "What Common People Call Love",
+            airDate: "2020-07-15",
+            rating: 6.8,
+            thumbnail: "https://image.tmdb.org/t/p/w500/tmwC66ttOn5G34hBADFqcIYclJ7.jpg",
+            duration: "35 min",
+            overview: "When forensic evidence suggests Brenda had just met with a lover, the police focus their efforts on identifying him. Darío gets Alma to open up to him."
+          },
+          {
+            episode: 4,
+            title: "Love, That Word",
+            airDate: "2020-07-15",
+            rating: 6.8,
+            thumbnail: "https://image.tmdb.org/t/p/w500/sFNUYwn2RA1MMvQzyKLskXCAOky.jpg",
+            duration: "34 min",
+            overview: "Alma reveals her lover's name to Esteban, who pays him a visit. Darío finds an upsetting photo in his mom's room. Zoe tries to figure out who Animus is."
+          },
+          {
+            episode: 5,
+            title: "What Do You Know About Dario Guerra?",
+            airDate: "2020-07-15",
+            rating: 7,
+            thumbnail: "https://image.tmdb.org/t/p/w500/SCMGc6Q5OUtSGtID5AnrII13UK.jpg",
+            duration: "38 min",
+            overview: "At the hotel, Darío spies on the anniversary celebration. Esteban digs deeper into Daríos's background and finds a connection to an old murder case."
+          },
+          {
+            episode: 6,
+            title: "Are You Missing the Good Old Times?",
+            airDate: "2020-07-15",
+            rating: 6.7,
+            thumbnail: "https://image.tmdb.org/t/p/w500/vJ8smExoYhyEQ2eL2d996EpogA0.jpg",
+            duration: "31 min",
+            overview: "Esteban shows Alma a case file. Zoe follows a GPS signal in hopes of finding Animus. Security video footage reveals the last person who visited Brenda."
+          },
+          {
+            episode: 7,
+            title: "You Messed With the Wrong Woman",
+            airDate: "2020-07-15",
+            rating: 6.7,
+            thumbnail: "https://image.tmdb.org/t/p/w500/5qDWvDladI4kbIXG5t4QIOPmJOk.jpg",
+            duration: "32 min",
+            overview: "Flashbacks reveal the start of Lucinda's illness. To test a theory Esteban has, Alma follows his instructions and asks Darío to meet her at a motel."
+          },
+          {
+            episode: 8,
+            title: "The Tell-Tale Heart",
+            airDate: "2020-07-15",
+            rating: 7,
+            thumbnail: "https://image.tmdb.org/t/p/w500/imiZBAFQkwr7huYfIcSqFgmObi2.jpg",
+            duration: "33 min",
+            overview: "Alma has second thoughts about leading Darío into Esteban's trap and starts to panic. Meanwhile, Leonardo begins to suspect his wife is cheating on him."
+          },
+          {
+            episode: 9,
+            title: "A Wicked Game of Mirrors",
+            airDate: "2020-07-15",
+            rating: 6.9,
+            thumbnail: "https://image.tmdb.org/t/p/w500/wu1s1MTPRHgHFMLoyyHknQLLEeZ.jpg",
+            duration: "32 min",
+            overview: "Leonardo orders an exhumation. A flashback reveals the rest that transpired between Esteban and Darío. Zoe receives a surprise visitor at school."
+          },
+          {
+            episode: 10,
+            title: "The Beauty of a Sudden Death",
+            airDate: "2020-07-15",
+            rating: 6.8,
+            thumbnail: "https://image.tmdb.org/t/p/w500/4iuHtKSOLOiBVUdv3sAlYGRJF5L.jpg",
+            duration: "34 min",
+            overview: "Zoe is taken on a mysterious outing. A clue at Darío's shop leads Alma to a horrifying realization. Esteban's review of the security videos pays off."
+          },
+          {
+            episode: 11,
+            title: "Nothing Is What It Seems",
+            airDate: "2020-07-15",
+            rating: 6.8,
+            thumbnail: "https://image.tmdb.org/t/p/w500/cGDmfsYvrdQQPX23fXjdsxERyQw.jpg",
+            duration: "30 min",
+            overview: "Evidence found at the picnic site spurs Leonardo to hunt down Darío. Later, after begging Alma not to air their dirty laundry, he suffers a breakdown."
+          },
+          {
+            episode: 12,
+            title: "We've Messed Up So Much",
+            airDate: "2020-07-15",
+            rating: 6.9,
+            thumbnail: "https://image.tmdb.org/t/p/w500/fRmZeBLPmZAQCyBwUPCaGWHfsXb.jpg",
+            duration: "32 min",
+            overview: "Esteban asks Vallejo to steal police evidence. Leonardo makes an admission to his brother, and recalls his final meeting with Brenda at her home."
+          },
+          {
+            episode: 13,
+            title: "You Were Only an Innocent Victim",
+            airDate: "2020-07-15",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/kbzBPoHnEM7oiTwe5C9iQ5BoKAw.jpg",
+            duration: "31 min",
+            overview: "A gruesome find is made. Esteban gets hold of Leonardo's phone records and shows them to Alma. Zoe detects Animus's phone signal and zeros in on it."
+          },
+          {
+            episode: 14,
+            title: "Two Truths and One Lie",
+            airDate: "2020-07-15",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/z9POwT0paqklaUM77tK5rG5hEoj.jpg",
+            duration: "34 min",
+            overview: "The police apprehend a suspect carrying the evidence bag from Brenda's case. Alma demands answers from Darío. Leonardo's medical test results come back."
+          },
+          {
+            episode: 15,
+            title: "We Never Talked About Love",
+            airDate: "2020-07-15",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/yu6ZHhk4al5VhU3ZhNFOH46F0ix.jpg",
+            duration: "31 min",
+            overview: "Lucinda insists she's owed money. García reviews the security videos and gets suspicious. Leonardo reveals what happened the last time he saw Brenda."
+          },
+          {
+            episode: 16,
+            title: "Revelation 21:8... Fire Is Set Upon His Anger",
+            airDate: "2020-07-15",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/4Kjf9Kanc3BKRclrMyo1mGWgLME.jpg",
+            duration: "33 min",
+            overview: "The man who stole the evidence related to Brenda's case tells García who hired him. Darío remembers where Esteban held him captive and returns there."
+          },
+          {
+            episode: 17,
+            title: "We Kill What We Love",
+            airDate: "2020-07-15",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/vbNymsWCpkWBUUxVGhIQU18uw0H.jpg",
+            duration: "34 min",
+            overview: "Zoe makes a confession to her mom. On the run, Leonardo calls Esteban for help. García obtains an audio recording from the last phone call Brenda made."
+          },
+          {
+            episode: 18,
+            title: "The Answer Was Always There",
+            airDate: "2020-07-15",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/8Mj2WjKvCSJABtYXFBSHdusISR4.jpg",
+            duration: "31 min",
+            overview: "An unexpected encounter answers Alma's lingering questions about the past weeks. García receives forensic results from the textile factory explosion."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Eros and Psyche",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/jq72mfPTa1cXKAucUlnwbMVK5SU.jpg",
+            duration: "38 min",
+            overview: "Esteban is released from prison. A mysterious woman named Lys joins Alma's support group. A letter in the mail brings shocking news about Darío."
+          },
+          {
+            episode: 2,
+            title: "You Can Never Escape Something Like This",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/nQMJKZKKtwNewORiYmgTBPh2ISq.jpg",
+            duration: "39 min",
+            overview: "Alma decides to warn Julieta about Darío and ends up bumping into him. At her bachelorette party, Julieta receives an eerie text and a tragedy occurs."
+          },
+          {
+            episode: 3,
+            title: "No One Can Run From Themselves",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/i80DHqjuDivTJeKYiT4TYfqQ0s3.jpg",
+            duration: "33 min",
+            overview: "Detective Montaño takes the lead in Julieta's case. Zoe requests a favor of her friend at the morgue. Alma asks Lys about her connection to Darío."
+          },
+          {
+            episode: 4,
+            title: "The Other",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/ZxQ5oMpTF2RthTlKRJ0XZ0AX79.jpg",
+            duration: "32 min",
+            overview: "After having a conversation with Leonardo, Íñigo starts suspecting Darío. Then, crucial evidence found on the roof turns Darío into the prime suspect."
+          },
+          {
+            episode: 5,
+            title: "Walking on Hot Coals",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/9iRjL3zanhzDEcGibxgHuP8DcHL.jpg",
+            duration: "33 min",
+            overview: "When Darío insists that someone is impersonating him, a distrustful Alma reaches out to Esteban to try to unearth his past and confirm her doubts."
+          },
+          {
+            episode: 6,
+            title: "You Were Always My Mirror",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/aOu9CcyBw31KDw5L1bsPdKK0Hip.jpg",
+            duration: "33 min",
+            overview: "Alma spots Darío's alleged doppelgänger. Julieta's cellphone is found. Worried about her mom, Zoe orchestrates an intervention with Leonardo and Mónica."
+          },
+          {
+            episode: 7,
+            title: "A Dangerous Cocktail",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/vXjT8MMstaR14fOBi6Jku7Jhj3m.jpg",
+            duration: "35 min",
+            overview: "Esteban and Montaño keep collaborating to crack the case. A video on Julieta's cellphone turns Alma into a suspect in the police investigation."
+          },
+          {
+            episode: 8,
+            title: "Don't Believe a Thing You Hear",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/29q1PLk08SubkVhTLRELHn9i6Zp.jpg",
+            duration: "33 min",
+            overview: "While Alma and Darío are on the run looking for Lucinda's suitcase, Esteban plants a microphone in Montaño's office and sets out to find them."
+          },
+          {
+            episode: 9,
+            title: "You've Become Your Own Worst Enemy",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/5Oga1DXVCt5xI27srnPZVtCjxw3.jpg",
+            duration: "33 min",
+            overview: "Esteban resorts to an aggressive method to help Alma. A video taken on Darío's 18th birthday reveals a shocking truth about his relationship with Lys."
+          },
+          {
+            episode: 10,
+            title: "Everyone Reads Their Own Story",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/n6uspgv9PCyduzN0xOzizZsgZmP.jpg",
+            duration: "32 min",
+            overview: "Darío confronts Lys. Zoe goes to Mau's apartment to review Julieta's forensic report. Alma and Esteban focus on uncovering Lys' involvement in the case."
+          },
+          {
+            episode: 11,
+            title: "Who the #*%& Are You Really?",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/h3efvMcwVLk6nJIV9ZebrnNEE42.jpg",
+            duration: "33 min",
+            overview: "Montaño interrogates Alma, Darío, Lys and Leonardo. Íñigo digs deeper into Lys and Alberto's past. Daríos alleged doppelgänger shows up at Alma's house."
+          },
+          {
+            episode: 12,
+            title: "The Twins",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/1OuaB85bzjWime3u44jPLGzOeTb.jpg",
+            duration: "35 min",
+            overview: "A photograph found in Lucinda's suitcase takes the case in a different direction. New incriminating photos from the bachelorette party emerge."
+          },
+          {
+            episode: 13,
+            title: "A Perfect and Unbearable Triangle",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/jYQCKjO2YpSaoJm3UMW2Vio4ulo.jpg",
+            duration: "36 min",
+            overview: "Montaño investigates the bank account in Andorra. Zoe and Karina reach a breaking point. Esteban comes face to face with the fake Darío."
+          },
+          {
+            episode: 14,
+            title: "It Was Always You",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/hZRYqxvr6XOa6W32FLaOppCyRtQ.jpg",
+            duration: "33 min",
+            overview: "Montaño confronts Lys with the piling evidence against her. Suspicious of Darío, Alma sneaks into his hotel room and comes to a chilling realization."
+          },
+          {
+            episode: 15,
+            title: "Facing the Darkness...",
+            airDate: "2022-02-02",
+            rating: null,
+            thumbnail: "https://image.tmdb.org/t/p/w500/rZtTclkNnPNRkWGWU0Ssm9hh7xo.jpg",
+            duration: "40 min",
+            overview: "Past and present come to a head as Alma decides to face the truth, however dark it may be, of what happened on that fateful night in the hotel."
+          }
+        ]
+      }
+    ]
   }
 
 ];
