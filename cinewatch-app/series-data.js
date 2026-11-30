@@ -128329,6 +128329,285 @@ window._SERIES_DATA = [
         ]
       }
     ]
+  },
+
+  // ============================================================
+  // 164. The Penguin (2024)
+  // ============================================================
+  {
+    id: "the-penguin-2024",
+    title: "The Penguin",
+    type: "TV Show",
+    year: 2024,
+    rating: 8.6,
+    age: "TV-MA",
+    duration: "1 Season",
+    genres: [
+      "Crime",
+      "Drama"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/536/1340329.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/536/1340330.jpg",
+    videoUrl: "194764",
+    trailerUrl: "",
+    overview: "Following the events of The Batman (2022), Oz Cobb — a.k.a. the Penguin — makes a ruthless play to seize control of Gotham City's criminal underworld in the power vacuum left by Carmine Falcone.",
+    overviewKurdish: "دوای ڕووداوەکانی فیلمی باتمان (٢٠٢٢)، ئۆز کۆب ناسراو بە پێنگوین هەوڵ دەدات بە شێوەیەکی بێبەزەییانە دەست بەسەر جیهانی تاوانکاریی شاری گۆسەمدا بگرێت.",
+    director: "Lauren LeFranc",
+    cast: [
+      "Colin Farrell",
+      "Cristin Milioti",
+      "Rhenzy Feliz",
+      "Deirdre O'Connell",
+      "Carmen Ejogo",
+      "Theo Rossi",
+      "Michael Kelly",
+      "Clancy Brown",
+      "David H. Holmes",
+      "Daniel J. Watts"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "After Hours",
+            airDate: "2024-09-19",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/535/1339913.jpg",
+            duration: "70 min",
+            overview: "In the wake of Carmine Falcone's death, Oz attempts to legitimize himself among Gotham's criminal underworld."
+          },
+          {
+            episode: 2,
+            title: "Inside Man",
+            airDate: "2024-09-29",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/536/1342263.jpg",
+            duration: "60 min",
+            overview: "Sofia works to secure her family's strength, while Oz attempts to play both the Falcone and Maroni families to his advantage."
+          },
+          {
+            episode: 3,
+            title: "Bliss",
+            airDate: "2024-10-06",
+            rating: 9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/538/1345312.jpg",
+            duration: "62 min",
+            overview: "Hoping to control the future of Gotham's drug trade, Oz and Sofia must first address the skeletons in their closet. Meanwhile, Victor is torn between his new life and what remains of his old."
+          },
+          {
+            episode: 4,
+            title: "Cent'Anni",
+            airDate: "2024-10-13",
+            rating: 9.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/539/1347593.jpg",
+            duration: "61 min",
+            overview: "Confronting the events that turned her into \"The Hangman\" - and led to a decade-long fight to survive in Arkham State Hospital - Sofia makes plans for a more hopeful future."
+          },
+          {
+            episode: 5,
+            title: "Homecoming",
+            airDate: "2024-10-20",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/539/1348858.jpg",
+            duration: "60 min",
+            overview: "With his nascent operation at stake, Oz makes a desperate move to turn the tables. Meanwhile, Sofia strives to build a new legacy for herself."
+          },
+          {
+            episode: 6,
+            title: "Gold Summit",
+            airDate: "2024-10-27",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/540/1352212.jpg",
+            duration: "60 min",
+            overview: "Despite his enemies' attempts to smoke him out, Oz seeks to expand his reach in the city. Meanwhile, Victor crosses paths with a former adversary."
+          },
+          {
+            episode: 7,
+            title: "Top Hat",
+            airDate: "2024-11-03",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/541/1354655.jpg",
+            duration: "60 min",
+            overview: "Oz fights to preserve his family and his enterprise, while Sofia makes a shocking discovery."
+          },
+          {
+            episode: 8,
+            title: "A Great or Little Thing",
+            airDate: "2024-11-10",
+            rating: 9.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/542/1357441.jpg",
+            duration: "72 min",
+            overview: "Truths are laid bare as Oz Cobb nears the end of his journey and his power struggle with Sofia comes to a head."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // 165. The Night Manager (2016)
+  // ============================================================
+  {
+    id: "the-night-manager-2016",
+    title: "The Night Manager",
+    type: "TV Show",
+    year: 2016,
+    rating: 8,
+    age: "TV-14",
+    duration: "2 Seasons",
+    genres: [
+      "Crime",
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/606/1515144.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/606/1515146.jpg",
+    videoUrl: "61859",
+    trailerUrl: "",
+    overview: "Former British soldier Jonathan Pine is recruited by intelligence operative Angela Burr to infiltrate the inner circle of ruthless international arms dealer Richard Roper in a high-stakes game of espionage, intrigue, and revenge.",
+    overviewKurdish: "جۆناسن پاین، سەربازی پێشووی بەریتانی و بەڕێوەبەری شەوانەی هۆتێل، لەلایەن هەواڵگریی بەریتانیاوە ڕادەسپێردرێت بۆ دزەکردنە ناو بازنەی نزیکی بازرگانی مەترسیداری چەک ڕیچارد ڕۆپەر.",
+    director: "David Farr",
+    cast: [
+      "Tom Hiddleston",
+      "Hugh Laurie",
+      "Olivia Colman",
+      "Elizabeth Debicki",
+      "Alistair Petrie",
+      "Douglas Hodge",
+      "Michael Nardone",
+      "Hovik Keuchkerian",
+      "Diego Calva",
+      "Camila Morrone"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode #1.1",
+            airDate: "2016-02-21",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/286/715725.jpg",
+            duration: "60 min",
+            overview: "Hotel night manager Jonathan Pine receives a plea for help from a well-connected guest. His actions draw him into the world of Richard Roper, a businessman and arms dealer."
+          },
+          {
+            episode: 2,
+            title: "Episode #1.2",
+            airDate: "2016-02-28",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/286/715724.jpg",
+            duration: "60 min",
+            overview: "On the Mediterranean island of Mallorca, Roper's life of luxury and calm is shattered. Six months earlier, Burr continues her recruitment of Pine, sending him to Devon to build his cover story."
+          },
+          {
+            episode: 3,
+            title: "Episode #1.3",
+            airDate: "2016-03-06",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/286/715721.jpg",
+            duration: "60 min",
+            overview: "While he continues to recuperate in Roper's villa, Pine starts to dig up secrets about the other members of the household. Meanwhile, Burr and Steadman seize on an opportunity to recruit a new asset."
+          },
+          {
+            episode: 4,
+            title: "Episode #1.4",
+            airDate: "2016-03-13",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/286/715717.jpg",
+            duration: "60 min",
+            overview: "Roper welcomes Pine into his inner circle, leaving Corky out in the cold.Meanwhile, Burr has concerns for the safety of her source when she suspects key information has been leaked to the River House."
+          },
+          {
+            episode: 5,
+            title: "Episode #1.5",
+            airDate: "2016-03-20",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/286/715712.jpg",
+            duration: "60 min",
+            overview: "A suspicious Roper gathers his entourage around him in an attempt to root out the traitor, forcing Pine to play a dangerous game. In London, Burr and Steadman face mounting opposition from Whitehall."
+          },
+          {
+            episode: 6,
+            title: "Episode #1.6",
+            airDate: "2016-03-27",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/286/715709.jpg",
+            duration: "60 min",
+            overview: "Roper and his team return to Cairo for the deal, reuniting Pine with an old enemy. Pine risks it all to put his plan in motion. A discredited Burr makes one last stand."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode #2.1",
+            airDate: "2026-01-01",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/602/1506850.jpg",
+            duration: "59 min",
+            overview: "2026. Nine years have passed since Jonathan Pine tricked Richard Roper in Egypt and sent him into the hands of his Syrian captors. Now, Roper is dead, and Jonathan Pine has become Alex Goodwin, a low-level intelligence officer with MI6. Then, Pine sees an old Roper mercenary in London. And his new secure life begins to unravel."
+          },
+          {
+            episode: 2,
+            title: "Episode #2.2",
+            airDate: "2026-01-01",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/604/1511493.jpg",
+            duration: "56 min",
+            overview: "Pine is on the run and using a new identity. Under the name Matthew Ellis, he travels to Colombia to get inside Teddy dos Santos's operation and uncover the mystery of the Cartagena shipment."
+          },
+          {
+            episode: 3,
+            title: "Episode #2.3",
+            airDate: "2026-01-11",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/606/1515063.jpg",
+            duration: "58 min",
+            overview: "Pine gains Teddy's trust and secretly finds the proof he needs to connect the Cartagena shipment to covert British intelligence interests. But then things start to go wrong."
+          },
+          {
+            episode: 4,
+            title: "Episode #2.4",
+            airDate: "2026-01-18",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/608/1521928.jpg",
+            duration: "58 min",
+            overview: "Pine has the proof he needs to expose the British-backed overthrow of the Colombian government. But Teddy no longer trusts Matthew Ellis, and Gilberto Hanson is on his tail."
+          },
+          {
+            episode: 5,
+            title: "Episode #2.5",
+            airDate: "2026-01-25",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/610/1525025.jpg",
+            duration: "58 min",
+            overview: "Matthew Ellis has been exposed, and Pine can no longer run. He meets Gilberto Hanson and offers a deal. Then, Pine covertly starts to work on Teddy and dismantle the Colombia operation from within."
+          },
+          {
+            episode: 6,
+            title: "Episode #2.6",
+            airDate: "2026-02-01",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/611/1528227.jpg",
+            duration: "58 min",
+            overview: "Pine works with Teddy to bring down Gilberto Hanson's Colombia coup from the inside. But Hanson has found a new ally of his own. It's winner takes all."
+          }
+        ]
+      }
+    ]
   }
 
 ];
