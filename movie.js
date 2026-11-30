@@ -925,6 +925,16 @@ window.addEventListener("cw:authChanged", async (e) => {
       return;
     }
 
+    const oauthProvider = sessionStorage.getItem("cw_oauthPending");
+    if (oauthProvider) {
+      sessionStorage.removeItem("cw_oauthPending");
+      if (typeof closeAuthModal === "function") closeAuthModal();
+      const label = oauthProvider.charAt(0).toUpperCase() + oauthProvider.slice(1);
+      if (typeof showToast === "function") {
+        showToast(`Signed in with ${label}! Welcome, ${user.name || user.username || 'Friend'}!`);
+      }
+    }
+
     updateWatchlistBadge();
     renderUserBadge();
     if (typeof renderVipBadges === 'function') renderVipBadges();
@@ -949,6 +959,18 @@ window.addEventListener("cw:authChanged", async (e) => {
     if (state.activeView === "watchlist") renderWatchlist();
     if (state.activeView === "continue") renderContinueWatchingPage();
   }
+});
+
+// Listen for OAuth callback errors (e.g. cancelled consent or provider misconfiguration)
+window.addEventListener("cw:authError", (e) => {
+  const msg = (e && e.detail && e.detail.message) ? e.detail.message : "Sign-in failed. Please try again.";
+  if (typeof openAuthModal === "function") openAuthModal();
+  const alertEl = document.getElementById("loginAlert");
+  if (alertEl) {
+    alertEl.textContent = msg;
+    alertEl.classList.remove("hidden");
+  }
+  if (typeof showToast === "function") showToast(msg, "error");
 });
 
 // Listen for real-time Firestore movies updates (fired by firebase-auth.js)
@@ -4046,7 +4068,7 @@ function renderAvatarHTML(avatarStr, extraClass = "") {
   if (avatarStr === "??" || avatarStr === "?") avatarStr = "🍿";
   const isImg = avatarStr && (avatarStr.startsWith("data:") || avatarStr.startsWith("http"));
   if (isImg) {
-    return `<img src="${avatarStr}" class="avatar-custom-img ${extraClass}" alt="User Avatar">`;
+    return `<img src="${avatarStr}" class="avatar-custom-img ${extraClass}" alt="User Avatar" referrerpolicy="no-referrer" onerror="this.onerror=null;this.outerHTML='<span class=\\'avatar-icon ${extraClass}\\'>🍿</span>';">`;
   }
   return `<span class="avatar-icon ${extraClass}">${avatarStr || "🍿"}</span>`;
 }
@@ -4560,7 +4582,7 @@ async function renderCommentsSection(movieId) {
   // Render comments
   commentsList.innerHTML = data.map(comment => {
     const avatarContent = comment.avatar && comment.avatar.length > 20
-      ? `<img src="${comment.avatar}" alt="avatar" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">`
+      ? `<img src="${comment.avatar}" alt="avatar" referrerpolicy="no-referrer" style="width:100%; height:100%; border-radius:50%; object-fit:cover;" onerror="this.onerror=null;this.replaceWith(document.createTextNode('🎬'));">`
       : (comment.avatar || '🎬');
 
     const isOwner = state.user && comment.user_id === state.user.id;
@@ -7096,6 +7118,12 @@ window.openAuthModal = openAuthModal;
 
 function checkAutoAuthPrompt() {
   try {
+    // 0. Skip if returning from an OAuth redirect or OAuth is pending
+    if (sessionStorage.getItem("cw_oauthPending")) return;
+    const locSearch = window.location.search || "";
+    const locHash = window.location.hash || "";
+    if (locSearch.includes("code=") || locSearch.includes("error=") || locHash.includes("access_token=")) return;
+
     // 1. If user is already authenticated, do not prompt
     const savedUser = localStorage.getItem("cinewatch_user") || sessionStorage.getItem("cinewatch_user");
     if (savedUser) {
@@ -7161,19 +7189,61 @@ function closeAuthModal() {
 }
 window.closeAuthModal = closeAuthModal;
 
-window.handleSocialAuth = async function(provider) {
+window.handleSocialAuth = async function(provider, btnEl = null) {
   if (provider === 'guest') {
     closeAuthModal();
     if (typeof showToast === 'function') showToast("Browsing as Guest. You can sign in anytime!");
     return;
   }
+
+  const activeAlert = (() => {
+    const signupForm = document.getElementById("signupForm");
+    const loginForm = document.getElementById("loginForm");
+    if (signupForm && !signupForm.classList.contains("hidden")) {
+      return document.getElementById("signupAlert");
+    }
+    return document.getElementById("loginAlert");
+  })();
+
+  if (activeAlert) {
+    activeAlert.classList.add("hidden");
+    activeAlert.textContent = "";
+  }
+
   if (!window.CW_API || typeof window.CW_API.signInWithOAuth !== 'function') {
-    if (typeof showToast === 'function') showToast(provider.toUpperCase() + " sign-in is not configured yet. Please use email & password.");
+    const msg = provider.toUpperCase() + " sign-in is not configured yet. Please use email & password.";
+    if (activeAlert) {
+      activeAlert.textContent = msg;
+      activeAlert.classList.remove("hidden");
+    }
+    if (typeof showToast === 'function') showToast(msg, "error");
     return;
   }
+
+  const targetBtn = btnEl || (typeof event !== 'undefined' && event && event.currentTarget ? event.currentTarget : null);
+  const originalHtml = targetBtn ? targetBtn.innerHTML : null;
+  if (targetBtn) {
+    if (targetBtn.dataset.loading === "1") return;
+    targetBtn.dataset.loading = "1";
+    targetBtn.disabled = true;
+    targetBtn.style.opacity = "0.75";
+    const span = targetBtn.querySelector("span");
+    if (span) span.textContent = `Connecting to ${provider.charAt(0).toUpperCase() + provider.slice(1)}...`;
+  }
+
   const { error } = await window.CW_API.signInWithOAuth(provider);
+  if (targetBtn) {
+    targetBtn.dataset.loading = "0";
+    targetBtn.disabled = false;
+    targetBtn.style.opacity = "";
+    if (originalHtml !== null) targetBtn.innerHTML = originalHtml;
+  }
   if (error) {
-    if (typeof showToast === 'function') showToast(provider.toUpperCase() + " error: " + error);
+    if (activeAlert) {
+      activeAlert.textContent = error;
+      activeAlert.classList.remove("hidden");
+    }
+    if (typeof showToast === 'function') showToast(error, "error");
   }
 };
 
