@@ -125237,8 +125237,8 @@ window._SERIES_DATA = [
       "Sci-Fi",
       "Thriller"
     ],
-    poster: "https://static.tvmaze.com/uploads/images/original_untouched/548/1371406.jpg",
-    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/548/1371407.jpg",
+    poster: "https://www.themoviedb.org/t/p/w1280/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/ixgFmf1X59PUZam2qbAfskx2gQr.jpg",
     videoUrl: "95396",
     trailerUrl: "",
     overview: "Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.",
@@ -125438,6 +125438,511 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/559/1398936.jpg",
             duration: "75 min",
             overview: "Season finale. Mark forms a shaky alliance in an all-or-nothing play, while the team makes a dangerous last stand."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // 157. Titans (2018)
+  // ============================================================
+  {
+    id: "titans-2018",
+    title: "Titans",
+    type: "TV Show",
+    year: 2018,
+    rating: 7.4,
+    age: "TV-MA",
+    duration: "4 Seasons",
+    genres: [
+      "Action",
+      "Adventure",
+      "Crime",
+      "Drama",
+      "Sci-Fi"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/457/1143752.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/457/1144205.jpg",
+    videoUrl: "75450",
+    trailerUrl: "",
+    overview: "A team of young superheroes led by Nightwing (formerly Batman's first Robin) form to combat evil and other perils across the DC Universe, starting when Dick Grayson and Rachel Roth become embroiled in a conspiracy that could bring Hell on Earth.",
+    overviewKurdish: "تیمێک لە پاڵەوانە گەنجەکانی جیهانی دی سی بە سەرکردایەتیی نایدوینگ (دیک گرەیسن) یەکدەگرن بۆ ڕووبەڕووبوونەوەی خراپە و مەترسییەکان، کاتێک لەگەڵ ڕەیچڵ ڕۆس دەکەونە نێو پیلانێکی مەترسیدارەوە کە هەڕەشە لە زەوی دەکات.",
+    director: "Greg Berlanti, Akiva Goldsman, Geoff Johns",
+    cast: [
+      "Brenton Thwaites",
+      "Anna Diop",
+      "Ryan Potter",
+      "Teagan Croft",
+      "Joshua Orpin",
+      "Curran Walters",
+      "Conor Leslie",
+      "Minka Kelly",
+      "Alan Ritchson",
+      "Jay Lycurgo"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Titans",
+            airDate: "2018-10-12",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/171/427969.jpg",
+            duration: "50 min",
+            overview: "Rachel Roth flees her home after a man shoots Rachel's mother in the head. In Detroit, Dick Grayson deals with his job as a police detective while moonlighting as a masked vigilante. A woman in Vienna, Kory Anders, is on the run from criminals, has the ability to shoot fire from her body, and no memory of her past life. And a teenage animal shapeshifter breaks into an electronic store."
+          },
+          {
+            episode: 2,
+            title: "Hawk and Dove",
+            airDate: "2018-10-19",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/171/427971.jpg",
+            duration: "60 min",
+            overview: "Dick takes Rachel to two old friends, Hank and Dawn... who are secretly the vigilante heroes Hawk and Dove."
+          },
+          {
+            episode: 3,
+            title: "Origins",
+            airDate: "2018-10-26",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/171/429919.jpg",
+            duration: "60 min",
+            overview: "Kory rescues Rachel from the Nuclear Family and takes her to the convent where Rachel was raised. Meanwhile, Dick starts to put together the pieces, and Rachel meets Gar."
+          },
+          {
+            episode: 4,
+            title: "Doom Patrol",
+            airDate: "2018-11-02",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/172/431979.jpg",
+            duration: "60 min",
+            overview: "After finding Rachel in the forest, Gar takes her to where he lives: the Calder house, where three individuals badly injured in accidents and given a second chance at life dwell."
+          },
+          {
+            episode: 5,
+            title: "Together",
+            airDate: "2018-11-09",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/174/435605.jpg",
+            duration: "60 min",
+            overview: "Dick tries to get a handle on the powers of his new associates. Meanwhile, the Nuclear Family get a new Father and go looking for Rachel."
+          },
+          {
+            episode: 6,
+            title: "Jason Todd",
+            airDate: "2018-11-16",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/174/435541.jpg",
+            duration: "60 min",
+            overview: "Jason reveals why he visited Dick, and Dick goes on a side mission while Kory, Rachel, and Gar hole up in a Wayne safe house."
+          },
+          {
+            episode: 7,
+            title: "Asylum",
+            airDate: "2018-11-23",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/175/438738.jpg",
+            duration: "60 min",
+            overview: "When the team finds out where Rachel's mother is, they go to the asylum where the organization is holding her. However, while Adamson tries to convince Rachel to join their cause, Dick, Kory, and Gar undergo \"assessment\"."
+          },
+          {
+            episode: 8,
+            title: "Donna Troy",
+            airDate: "2018-11-30",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/176/440330.jpg",
+            duration: "60 min",
+            overview: "While Dick seeks out an old friend for advice, Kory remembers more of her past while Rachel and Angela discuss their past."
+          },
+          {
+            episode: 9,
+            title: "Hank and Dawn",
+            airDate: "2018-12-07",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/176/440275.jpg",
+            duration: "60 min",
+            overview: "As Dawn lies in a coma after her battle with the Nuclear Family, both she and Hank hear Rachel calling to them."
+          },
+          {
+            episode: 10,
+            title: "Koriand'r",
+            airDate: "2018-12-14",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/176/441719.jpg",
+            duration: "60 min",
+            overview: "Kory, Dick, and Donna find out how Kory came to Earth. Meanwhile, Rachel makes contact with her father in a desperate attempts to save Gar."
+          },
+          {
+            episode: 11,
+            title: "Dick Grayson",
+            airDate: "2018-12-21",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/177/443197.jpg",
+            duration: "60 min",
+            overview: "Dick has a family in California and a perfect life. But a crippled Jason Todd calls him back to Gotham to deal with a Batman who has snapped from one loss too many."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Trigon",
+            airDate: "2019-09-06",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/210/525752.jpg",
+            duration: "60 min",
+            overview: "Trigon corrupts the Titans so that Rachel's heart will break... and he can fully enter the Earth dimension to spread death and destruction. Meanwhile, an old foe lurks in the shadows and considers coming out of retirement."
+          },
+          {
+            episode: 2,
+            title: "Rose",
+            airDate: "2019-09-13",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/211/527832.jpg",
+            duration: "41 min",
+            overview: "Dick trains Jason, Rachel, and Gar; Hank and Dawn settle into their new life in Wyoming but her old life calls to Dawn; a one-eyed girl goes on a rampage through San Francisco; and Donna and Kory track down one metahuman while another escapes prison."
+          },
+          {
+            episode: 3,
+            title: "Ghosts",
+            airDate: "2019-09-20",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/212/530177.jpg",
+            duration: "47 min",
+            overview: "Deathstroke recruits the first member of his new team to help him find the Titans' weaknesses and determine their strategy. Jason has issues with Dick, Donna, Hank, and Dawn return to Titans Tower, and Kory spends time with a friend from her home planet."
+          },
+          {
+            episode: 4,
+            title: "Aqualad",
+            airDate: "2019-09-27",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/211/529994.jpg",
+            duration: "44 min",
+            overview: "Five years ago, the original Titans--Robin, Wonder Girl, Aqualad, Hawk, and Dove--live in Titans Tower and fight both lowlifes and super-villains like Dr. Light. Deathstroke is hired to kill one of them, while Aqualad deals with his feelings for Wonder Girl."
+          },
+          {
+            episode: 5,
+            title: "Deathstroke",
+            airDate: "2019-10-04",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/212/532187.jpg",
+            duration: "43 min",
+            overview: "Deathstroke offers Robin for Rose, and the Titans are torn apart deciding what to do. Gar confirms that Rachel's powers are growing beyond her control."
+          },
+          {
+            episode: 6,
+            title: "Conner",
+            airDate: "2019-10-11",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/214/537303.jpg",
+            duration: "43 min",
+            overview: "A humanoid taking the name \"Conner\" leaves Cadmus Laboratories with a dog, Krypto, after incapacitating the scientists who held him captive. Conner wanders the world trying to find out who he is, and the scientist who created him seeks him out and explains his origins."
+          },
+          {
+            episode: 7,
+            title: "Bruce Wayne",
+            airDate: "2019-10-18",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/216/540564.jpg",
+            duration: "43 min",
+            overview: "After the battle with Deathstroke, Jason tries to come to terms with almost falling to his death. Eve and Krypto find Conner, Dick is haunted by a figure from his past, and Hank, Dawn, Donna, and Rachel are \"pranked\" by someone lurking in the tower."
+          },
+          {
+            episode: 8,
+            title: "Jericho",
+            airDate: "2019-10-25",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/217/543629.jpg",
+            duration: "47 min",
+            overview: "In 2014, Dick attempts to get information on Deathstroke by befriending his son, Jericho. However, the Titans soon embrace Jericho as a true friend and reveal the truth to him. Slade reveals his own version of the truth to Jericho, leading to Jericho's death."
+          },
+          {
+            episode: 9,
+            title: "Atonement",
+            airDate: "2019-11-01",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/218/545632.jpg",
+            duration: "46 min",
+            overview: "After Dick tells the other Titans what he did, the team goes its separate ways: Jason leaves with Rose, Hank and Dawn confront Ellis' sister, Dick goes to apologize to Jericho's mother, Rachel goes off on her own, and Gar mentors Conner when the clone wakes up."
+          },
+          {
+            episode: 10,
+            title: "Fallen",
+            airDate: "2019-11-08",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/220/550995.jpg",
+            duration: "43 min",
+            overview: "After his intentional attack on two police officers results in his arrest, Dick finally finds peace in a Nevada prison. But the hero he's left behind has not been buried forever. Meanwhile, Rachel befriends a runaway girl and takes her under her wing – only to find that her own powers might not fully be under her control. Back at Titans Tower, Gar is reunited with Conner and Krypto, but when Mercy Graves sets her sights on retrieving \"Subject 13\" for Cadmus, Gar finds himself caught in the crossfire."
+          },
+          {
+            episode: 11,
+            title: "E.L._.O.",
+            airDate: "2019-11-15",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/224/560444.jpg",
+            duration: "48 min",
+            overview: "Rachel, Kory, Dawn, and Donna are summoned to a diner by a mysterious host, who tells them that they need to rescue Dick. Meanwhile, Dick suffers in prison and Gar gets Cadmus brain surgery."
+          },
+          {
+            episode: 12,
+            title: "Faux Hawk",
+            airDate: "2019-11-22",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/226/567065.jpg",
+            duration: "49 min",
+            overview: "Hank battles as Hawk in an underground fight club, trying to cope with life after Dawn. Donna and Dawn track down Gar and Conner, Rose reveals her origin to Jason, and Dick gets a new suit."
+          },
+          {
+            episode: 13,
+            title: "Nightwing",
+            airDate: "2019-11-29",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/228/571595.jpg",
+            duration: "50 min",
+            overview: "Nightwing leads the Titans against first Deathstroke, and then their brainwashed teammates Gar and Conner, The team then decides whether to go their separate ways, and Dick and Bruce come to an understanding."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "Barbara Gordon",
+            airDate: "2021-08-12",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/348/870901.jpg",
+            duration: "43 min",
+            overview: "Desperate to leave his mark, Jason Todd confronts the Joker once and for all. But when fatal consequences ensue, Dick Grayson is forced to step away from the Titans and return to Gotham City."
+          },
+          {
+            episode: 2,
+            title: "Red Hood",
+            airDate: "2021-08-12",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/348/870905.jpg",
+            duration: "44 min",
+            overview: "With the Joker out of the picture, the mysterious Red Hood takes charge. But after bringing the Titans back to Gotham City, Dick is confronted by the city's newest villain - and his shocking real identity."
+          },
+          {
+            episode: 3,
+            title: "Hank & Dove",
+            airDate: "2021-08-12",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/348/870906.jpg",
+            duration: "40 min",
+            overview: "After unearthing an empty grave, the Titans confirm that an old friend is alive - and behind the city's latest emerging threat. Then, when a Titan falls for Red Hood's trap, the team races against the clock to save one of their own."
+          },
+          {
+            episode: 4,
+            title: "Blackfire",
+            airDate: "2021-08-19",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/350/875085.jpg",
+            duration: "42 min",
+            overview: "Devastated by loss, the Titans find themselves in disarray. While Dick throws himself into drawing out Red Hood with Jonathan Crane, Kory and Gar work to understand Starfire's escalating visions, leading them to a surprising source."
+          },
+          {
+            episode: 5,
+            title: "Lazarus",
+            airDate: "2021-08-26",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/351/879978.jpg",
+            duration: "45 min",
+            overview: "In the aftermath of his fight with Nightwing, anti-heroes Red Hood and Jonathan Crane reteam for the first phase of their fearsome plan. Then, through a series of flashbacks, Red Hood's origins are revealed."
+          },
+          {
+            episode: 6,
+            title: "Lady Vic",
+            airDate: "2021-09-02",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/353/884280.jpg",
+            duration: "48 min",
+            overview: "Crane enlists the help of lethal assassin Lady Vic, who has a troubled history with Dick and Barbara. Meanwhile, Kory and Gar bring Blackfire back to Wayne Manor."
+          },
+          {
+            episode: 7,
+            title: "51%",
+            airDate: "2021-09-09",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/355/889462.jpg",
+            duration: "40 min",
+            overview: "Gotham's crime families meet to discuss the fear toxin's hold on the city - only to be confronted by the mastermind himself. As Dick and Barbara consult the Oracle to preempt Crane's next move, Starfire and Blackfire reach an understanding."
+          },
+          {
+            episode: 8,
+            title: "Home",
+            airDate: "2021-09-16",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/357/894070.jpg",
+            duration: "47 min",
+            overview: "As an emboldened Crane looks to filter his poison through Gotham's water system, Starfire - still plagued by visions - enlists Blackfire and Superboy's help, and Gar finally tracks down Jason."
+          },
+          {
+            episode: 9,
+            title: "Souls",
+            airDate: "2021-09-23",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/359/899860.jpg",
+            duration: "44 min",
+            overview: "After waking up on a mysterious train, Tim Drake teams with two familiar heroes to locate an elusive bridge back to the land of the living. Meanwhile, Rachel grapples with her own powers in a desperate attempt to resurrect Donna."
+          },
+          {
+            episode: 10,
+            title: "Troubled Water",
+            airDate: "2021-09-30",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/361/904670.jpg",
+            duration: "43 min",
+            overview: "Things go from bad to worse as the Titans are falsely blamed for poisoning the city, forcing them into a perilous position as they work to regain Gotham's trust."
+          },
+          {
+            episode: 11,
+            title: "The Call Is Coming from Inside the House",
+            airDate: "2021-10-07",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/363/909364.jpg",
+            duration: "49 min",
+            overview: "Crane and Red Hood plan the death of Nightwing."
+          },
+          {
+            episode: 12,
+            title: "Prodigal",
+            airDate: "2021-10-14",
+            rating: 6.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/366/915881.jpg",
+            duration: "48 min",
+            overview: "After Nightwing and Red Hood's battle, Rachel and Gar try to save their friend. Meanwhile, Jason questions his allegiance. With Barbara behind bars, Donna leads her own resistance operation, and Conner helps Blackfire recover her ship."
+          },
+          {
+            episode: 13,
+            title: "Purple Rain",
+            airDate: "2021-10-21",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/368/920368.jpg",
+            duration: "50 min",
+            overview: "With Gotham once again at the mercy of Crane's terror, it's all hands on deck for the Titans as they infiltrate Wayne Manor and harness an ancient power that transcends life and death."
+          }
+        ]
+      },
+      {
+        season: 4,
+        episodes: [
+          {
+            episode: 1,
+            title: "Lex Luthor",
+            airDate: "2022-11-03",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/429/1072816.jpg",
+            duration: "49 min",
+            overview: "After Superman requests a meeting with Conner, the Titans travel to Metropolis for exclusive access to S.T.A.R. Labs. But when unexpected complications arise, including the re-emergence of Lex Luthor, Conner faces a tough decision."
+          },
+          {
+            episode: 2,
+            title: "Mother Mayhem",
+            airDate: "2022-11-03",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/429/1072817.jpg",
+            duration: "47 min",
+            overview: "In the wake of Lex Luthor's sudden demise, Conner finds himself framed for murder while the Titans try to piece together Luthor's suspicious connection to Rachel's haunting and clear their teammate's name."
+          },
+          {
+            episode: 3,
+            title: "Jinx",
+            airDate: "2022-11-10",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/430/1075432.jpg",
+            duration: "41 min",
+            overview: "With Rachel left powerless, Dick turns to an old friend whose magic could be the key to identifying their mysterious enemy. Meanwhile, Conner and Tim investigate attack victims, and Sebastian finds himself at the center of an eerie plot."
+          },
+          {
+            episode: 4,
+            title: "Super Super Mart",
+            airDate: "2022-11-17",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/431/1077750.jpg",
+            duration: "41 min",
+            overview: "As she grows closer to Sebastian, Rachel makes an unsettling discover that leads the Titans to The Organization's Asylum--where they come face-to-face with their deadliest foes yet."
+          },
+          {
+            episode: 5,
+            title: "Inside Man",
+            airDate: "2022-11-24",
+            rating: 6.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/431/1079850.jpg",
+            duration: "44 min",
+            overview: "As the Blood Moon rises, the Titans fight to keep Sebastian from Mother Mayhem's clutches, and an injured Conner gives rise to a venomous threat that jeopardizes the team's plan."
+          },
+          {
+            episode: 6,
+            title: "Brother Blood",
+            airDate: "2022-12-01",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/432/1082119.jpg",
+            duration: "50 min",
+            overview: "The Titans race against time to save Sebastian before the Blood Moon ritual, while Conner's new hardened personality rears, and Gar is presented with an ominous choice."
+          },
+          {
+            episode: 7,
+            title: "Caul's Folly",
+            airDate: "2023-04-13",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/456/1142443.jpg",
+            duration: "43 min",
+            overview: "In the wake of Sebastian's transformation, the Titans race to retrieve Traigon's horn, leading them to the quaint – but eerie – town of Caul's Folly."
+          },
+          {
+            episode: 8,
+            title: "Dick & Carol & Ted & Kory",
+            airDate: "2023-04-13",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/456/1142442.jpg",
+            duration: "49 min",
+            overview: "With Dick and Kory at risk of falling victim to the spell of Caul's Folly, Bernard and Tim attempt to crack the town's mystery before it's too late."
+          },
+          {
+            episode: 9,
+            title: "Dude, Where's My Gar",
+            airDate: "2023-04-20",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/457/1144966.jpg",
+            duration: "45 min",
+            overview: "After being separated from the Titans, Gar uncovers long-lost secrets from his past as he confronts his mysterious connection to the Red."
+          },
+          {
+            episode: 10,
+            title: "Game Over",
+            airDate: "2023-04-27",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/458/1147339.jpg",
+            duration: "52 min",
+            overview: "With help from Conner at Lexcorp, Sebastian manifests his powers in a sinister new way, as Dick and Rachel have a close encounter with black magic."
+          },
+          {
+            episode: 11,
+            title: "Project Starfire",
+            airDate: "2023-05-04",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/459/1149226.jpg",
+            duration: "55 min",
+            overview: "An unexpected reunion sheds light on Project Starfire, forcing Kory to make a difficult decision that puts her powers to the ultimate test."
+          },
+          {
+            episode: 12,
+            title: "Titans Forever",
+            airDate: "2023-05-11",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/460/1151523.jpg",
+            duration: "52 min",
+            overview: "With Brother Blood at full power and Conner left in critical condition, the Titans join forces to find and defeat Sebastian once and for all."
           }
         ]
       }
