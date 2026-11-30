@@ -13885,7 +13885,7 @@ window._MOVIES_DATA = [
     seasons: []
   },
   {
-    title: "Collateral",
+    title: "Meet the Parents",
     type: "Movie",
     year: 2004,
     rating: 7.5,
