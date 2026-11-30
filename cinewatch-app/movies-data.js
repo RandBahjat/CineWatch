@@ -13883,6 +13883,27 @@ window._MOVIES_DATA = [
     featured: false,
     is4k: false,
     seasons: []
-  }
+  },
+  {
+    title: "Collateral",
+    type: "Movie",
+    year: 2004,
+    rating: 7.5,
+    age: "R",
+    duration: "2h",
+    genres: ["Action", "Crime", "Drama", "Thriller"],
+    poster: "https://www.themoviedb.org/t/p/w1280/nV5316WUsVij8sVXLCF1g7TFitg.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/qVzmXKKOTtd3szkiCheCNrfa394.jpg",
+    videoUrl: "1538",
+    trailerUrl: "https://youtu.be/MPr0OyV9_c0?si=CR15fdr4V4OAUalu",
+    overview: "Over the course of a single neon-lit night in Los Angeles, meticulous, mild-mannered cab driver Max picks up Vincent, a suave, silver-haired businessman who offers him $600 to drive him to five different stops. After the first stop ends with a dead body crashing onto his taxi's roof, Max realizes to his horror that his passenger is actually a ruthless contract killer—trapping him in a high-stakes game of survival as he is forced to chauffeur Vincent across the city while desperately trying to stop his remaining hits.",
+    overviewKurdish: "لە ماوەی یەک شەوی پڕ لە مەترسیدا لە شاری لۆس ئەنجلس، شۆفێرێکی تەکسیی هێمن و ڕێکوپێک بە ناوی «ماکس»، سەرنشینێک بە ناوی «ڤینسێنت» هەڵدەگرێت کە بڕی ٦٠٠ دۆلاری پێدەدات بۆ ئەوەی لە پێنج وێستگەی جیاوازدا بیگەڕێنێت. دوای ئەوەی لە یەکەم شوێندا تەرمێک دەکەوێتە سەر سەقفی تەکسییەکەی، ماکس بە تۆقینەوە تێدەگات کە سەرنشینەکەی لە ڕاستیدا بکوژێکی بەکرێگیراوی بێبەزەییە؛ ئەمەش دەیخاتە ناو یارییەکی مەرگهێنەرەوە کە تێیدا ناچارە بکوژەکە بەناو شاردا بگەڕێنێت، لە هەمان کاتدا هەوڵی ڕزگارکردنی خۆی و ڕێگریکردن لە کوشتنی قوربانییەکانی دیکە دەدات.",
+    director: "Michael Mann",
+    cast: ["Tom Cruise, Jamie Foxx, Jada Pinkett Smith, Mark Ruffalo, Peter Berg, Bruce McGill, Javier Bardem"],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: []
+  },
 
 ];
