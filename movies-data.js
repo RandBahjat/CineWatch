@@ -13890,7 +13890,7 @@ window._MOVIES_DATA = [
     year: 2000,
     rating: 7.0,
     age: "PG-13",
-    duration: "2h",
+    duration: "1h 48m",
     genres: ["Action", "Crime", "Drama", "Thriller"],
     poster: "https://www.themoviedb.org/t/p/w1280/nV5316WUsVij8sVXLCF1g7TFitg.jpg",
     backdrop: "https://image.tmdb.org/t/p/original/qVzmXKKOTtd3szkiCheCNrfa394.jpg",
