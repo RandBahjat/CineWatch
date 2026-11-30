@@ -13893,7 +13893,7 @@ window._MOVIES_DATA = [
     duration: "1h 48m",
     genres: ["Biography", "Drama", "History"],
     poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/5tXJ9ctuyEOMUFLaeqRisbXowWs.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/qVzmXKKOTtd3szkiCheCNrfa394.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/fab7CdKtXSWov5h1ZnrYcWl1ROx.jpg",
     videoUrl: "1538",
     trailerUrl: "https://youtu.be/MPr0OyV9_c0?si=CR15fdr4V4OAUalu",
     overview: "Over the course of a single neon-lit night in Los Angeles, meticulous, mild-mannered cab driver Max picks up Vincent, a suave, silver-haired businessman who offers him $600 to drive him to five different stops. After the first stop ends with a dead body crashing onto his taxi's roof, Max realizes to his horror that his passenger is actually a ruthless contract killer—trapping him in a high-stakes game of survival as he is forced to chauffeur Vincent across the city while desperately trying to stop his remaining hits.",
