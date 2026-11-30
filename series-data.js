@@ -24667,6 +24667,486 @@ window._SERIES_DATA = [
   },
 
   // ============================================================
+  // The Lord of the Rings: The Rings of Power (2022)
+  // ============================================================
+  {
+    id: "the-lord-of-the-rings-the-rings-of-power-2022",
+    title: "The Lord of the Rings: The Rings of Power",
+    type: "TV Show",
+    year: 2022,
+    rating: 7.1,
+    age: "TV-14",
+    duration: "3 Seasons",
+    genres: ["Fantasy","Action","Adventure","Drama"],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/650/1627263.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/hVRWuAY03KfLjjAbwmy9QhrfAPs.jpg",
+    videoUrl: "84773",
+    trailerUrl: "",
+    overview: "Set thousands of years before the events of The Hobbit and The Lord of the Rings, this epic fantasy drama follows an ensemble of familiar and new characters as they confront the long-feared re-emergence of evil in Middle-earth during its Second Age.",
+    overviewKurdish: "هەزاران ساڵ پێش ڕووداوەکانی فیلمەکانی هۆبیت و پاشای ئەنگوستیلەکان، ئەم زنجیرە فانتازیا گەورەیە شوێن کۆمەڵێک کەسایەتی ناسراو و نوێ دەکەوێت لە کاتێکدا ڕووبەڕووی گەڕانەوەی خراپەکاری دەبنەوە لە سەردەمی دووەمی زەوی ناوەڕاستدا.",
+    director: "J.D. Payne, Patrick McKay",
+    cast: ["Morfydd Clark","Charlie Vickers","Robert Aramayo","Daniel Weyman","Ismael Cruz Córdova","Lloyd Owen","Tyroe Muhafidin","Benjamin Walker"],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "A Shadow of the Past",
+            airDate: "2022-09-02",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/421/1052789.jpg",
+            duration: "65 min",
+            overview: "Galadriel is disturbed by signs of an ancient evil's return. Arondir makes an unsettling discovery. Elrond is presented with an intriguing new venture. Nori breaks the Harfoot community's most deeply-held rule."
+          },
+          {
+            episode: 2,
+            title: "Adrift",
+            airDate: "2022-09-02",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/421/1052784.jpg",
+            duration: "67 min",
+            overview: "Galadriel finds a new ally. Elrond faces a cold reception from an old friend. Nori endeavors to help a Stranger. Arondir searches for answers while Bronwyn warns her people of a threat."
+          },
+          {
+            episode: 3,
+            title: "Adar",
+            airDate: "2022-09-09",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/421/1053901.jpg",
+            duration: "69 min",
+            overview: "Arondir finds himself a captive. Galadriel and Halbrand explore a legendary kingdom. Elendil is given a new assignment. Nori faces the consequences."
+          },
+          {
+            episode: 4,
+            title: "The Great Wave",
+            airDate: "2022-09-16",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/422/1056498.jpg",
+            duration: "71 min",
+            overview: "Queen Regent Míriel's faith is tested; Isildur finds himself at a crossroads; Elrond uncovers a secret; Arondir is given an ultimatum; Theo disobeys Bronwyn."
+          },
+          {
+            episode: 5,
+            title: "Partings",
+            airDate: "2022-09-23",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/423/1057763.jpg",
+            duration: "72 min",
+            overview: "Nori questions her instincts. Elrond struggles to stay true to his oath. Halbrand weighs his destiny. The Southlanders brace for attack."
+          },
+          {
+            episode: 6,
+            title: "Udûn",
+            airDate: "2022-09-30",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/424/1060200.jpg",
+            duration: "69 min",
+            overview: "Adar and his army march on Ostirith."
+          },
+          {
+            episode: 7,
+            title: "The Eye",
+            airDate: "2022-10-07",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/425/1062886.jpg",
+            duration: "72 min",
+            overview: "Survivors of a cataclysm try to find safety. The Harfoots confront evil. Durin is torn between friendship and duty. Adar considers a new name."
+          },
+          {
+            episode: 8,
+            title: "Alloyed",
+            airDate: "2022-10-14",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/426/1065910.jpg",
+            duration: "72 min",
+            overview: "New alliances are forged."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Elven Kings Under the Sky",
+            airDate: "2024-08-29",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/533/1333470.jpg",
+            duration: "76 min",
+            overview: "Sauron bargains with Adar. The Stranger and Nori venture into new lands. The Three Elven Rings face judgment."
+          },
+          {
+            episode: 2,
+            title: "Where the Stars are Strange",
+            airDate: "2024-08-29",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/533/1333471.jpg",
+            duration: "62 min",
+            overview: "Darkness falls over Khazad-dûm. Sauron and Galadriel each seek new allies. The Stranger and Harfoots encounter a growing threat."
+          },
+          {
+            episode: 3,
+            title: "The Eagle and the Sceptre",
+            airDate: "2024-08-29",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/533/1333472.jpg",
+            duration: "66 min",
+            overview: "Isildur and an old friend reunite. Arondir grapples with change. Míriel faces rising opposition. Annatar counsels Celebrimbor."
+          },
+          {
+            episode: 4,
+            title: "Eldest",
+            airDate: "2024-09-05",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/534/1335419.jpg",
+            duration: "65 min",
+            overview: "The Stranger finds what he's been searching for. Arondir and Isildur search for Theo. Galadriel and Elrond walk into a trap."
+          },
+          {
+            episode: 5,
+            title: "Halls of Stone",
+            airDate: "2024-09-12",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/535/1338007.jpg",
+            duration: "61 min",
+            overview: "When Durin grows suspicious of the Dwarven Rings, Celebrimbor must reassess his priorities. Amidst Númenor's shifting currents, Elendil searches for hope."
+          },
+          {
+            episode: 6,
+            title: "Where Is He?",
+            airDate: "2024-09-19",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/536/1340391.jpg",
+            duration: "63 min",
+            overview: "Galadriel considers a proposition. Elendil faces judgment. The Stranger finds himself at a crossroads. Sauron's plans bear fruit."
+          },
+          {
+            episode: 7,
+            title: "Doomed to Die",
+            airDate: "2024-09-26",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/537/1342668.jpg",
+            duration: "72 min",
+            overview: "Eregion's fate is decided."
+          },
+          {
+            episode: 8,
+            title: "Shadow and Flame",
+            airDate: "2024-10-03",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/537/1344782.jpg",
+            duration: "73 min",
+            overview: "Season Finale. The free peoples of Middle-earth struggle against the forces of darkness."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "Marnûkh",
+            airDate: "2026-11-11",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/650/1627247.jpg",
+            duration: "74 min",
+            overview: "War rages between the Elves and Sauron. Galadriel remembers a long-lost love. Durin welcomes home his brother… and another unexpected guest."
+          },
+          {
+            episode: 2,
+            title: "The Gift of Men",
+            airDate: "2026-11-11",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/650/1627248.jpg",
+            duration: "69 min",
+            overview: "Tumult grips Númenor. Theo is offered a new path. The Dwarves weigh their options. The Elves learn of Sauron's plan - and debate a perilous mission."
+          },
+          {
+            episode: 3,
+            title: "The Secret Fire",
+            airDate: "2026-11-11",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/650/1627249.jpg",
+            duration: "58 min",
+            overview: "Gandalf works to keep Rhûn out of the war. Elendil hunts a spy. Marnûkh leads Galadriel and Arondir to Gundabad as Sauron questions the orc's agenda."
+          },
+          {
+            episode: 4,
+            title: "Gundabad",
+            airDate: "2026-11-11",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/650/1627250.jpg",
+            duration: "57 min",
+            overview: "At Gundabad, our heroes find less than they came for and more than they expected. Elrond brings Gil-galad an urgent mission. Durin defends his throne."
+          },
+          {
+            episode: 5,
+            title: "The Lady of Lórien",
+            airDate: "2026-11-18",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/652/1630607.jpg",
+            duration: "55 min",
+            overview: "Galadriel reunites with a lost love while Sauron closes in on her. Elrond and Gil-galad arrive in Númenor. Gandalf pursues peace but takes it a bit too far."
+          },
+          {
+            episode: 6,
+            title: "From Valinor",
+            airDate: "2026-11-18",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/652/1630608.jpg",
+            duration: "64 min",
+            overview: "Galadriel receives unexpected support. Sauron holds the upper hand. Tensions in Númenor lead to an unusual proposal. Thráin continues his relentless search."
+          },
+          {
+            episode: 7,
+            title: "Orodruin",
+            airDate: "2026-11-24",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1633653.jpg",
+            duration: "67 min",
+            overview: "Sauron attempts to forge the One Ring."
+          },
+          {
+            episode: 8,
+            title: "The Doom of Men",
+            airDate: "2026-11-24",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1633654.jpg",
+            duration: "70 min",
+            overview: "As Sauron's triumph draws near, the forces of good and evil assemble to determine Middle-earth's fate."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // Percy Jackson and the Olympians (2023)
+  // ============================================================
+  {
+    id: "percy-jackson-and-the-olympians-2023",
+    title: "Percy Jackson and the Olympians",
+    type: "TV Show",
+    year: 2023,
+    rating: 7.1,
+    age: "TV-PG",
+    duration: "3 Seasons",
+    genres: ["Adventure","Fantasy","Action","Family"],
+    poster: "https://www.themoviedb.org/t/p/w1280/zofPiEpwCRYaezOncTlQwXebHFU.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/ar1SBs0TJol1lEnOPr4PemjqBdB.jpg",
+    videoUrl: "103540",
+    trailerUrl: "",
+    overview: "12-year-old modern demigod Percy Jackson has just come to terms with his newfound supernatural powers when the sky god Zeus accuses him of stealing his master lightning bolt. Now Percy must trek across America to find it and restore order to Olympus.",
+    overviewKurdish: "پێرسی جاکسۆنی تەمەن ١٢ ساڵ کە نیمچەخوداوەندێکی سەردەمیانەیە، تازە لەگەڵ هێزە سەرووسروشتییە نوێیەکانیدا ڕادێت کاتێک زئوسی خودای ئاسمان بە دزینی بروسکە سەرەکییەکەی تۆمەتباری دەکات. ئێستا پێرسی دەبێت بە سەرانسەری ئەمریکادا بگەڕێت بۆ دۆزینەوەی و گەڕاندنەوەی ئارامی بۆ ئۆڵیمپوس.",
+    director: "Rick Riordan, Jonathan E. Steinberg",
+    cast: ["Walker Scobell","Aryan Simhadri","Leah Sava Jeffries","Charlie Bushnell","Dior Goodjohn","Daniel Diemer","Tamara Smart","Levi Chrisopulos"],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "I Accidentally Vaporize My Pre-Algebra Teacher",
+            airDate: "2023-12-19",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/499/1248325.jpg",
+            duration: "37 min",
+            overview: "Expelled from school, Percy Jackson unravels who he is, confronting a world of gods and monsters."
+          },
+          {
+            episode: 2,
+            title: "I Become Supreme Lord of the Bathroom",
+            airDate: "2023-12-19",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/499/1248323.jpg",
+            duration: "43 min",
+            overview: "Percy finds his place at Camp Half Blood, where he learns just how special his origins may be."
+          },
+          {
+            episode: 3,
+            title: "We Visit the Garden Gnome Emporium",
+            airDate: "2023-12-26",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/496/1241150.jpg",
+            duration: "44 min",
+            overview: "Percy sets off on the quest to return Zeus' master bolt and stop a war between the gods."
+          },
+          {
+            episode: 4,
+            title: "I Plunge to My Death",
+            airDate: "2024-01-02",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/498/1245388.jpg",
+            duration: "33 min",
+            overview: "Our heroes search for a refuge in St Louis, and come face to face with the mother of all monsters."
+          },
+          {
+            episode: 5,
+            title: "A God Buys Us Cheeseburgers",
+            airDate: "2024-01-09",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/499/1248322.jpg",
+            duration: "39 min",
+            overview: "The quest deepens as Percy, Annabeth, and Grover are tasked with a favor from a fearsome opponent."
+          },
+          {
+            episode: 6,
+            title: "We Take a Zebra to Vegas",
+            airDate: "2024-01-16",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/500/1250373.jpg",
+            duration: "33 min",
+            overview: "Percy, Annabeth, and Grover must resist the alluring draw of a casino that feels outside of time."
+          },
+          {
+            episode: 7,
+            title: "We Find Out the Truth, Sort Of",
+            airDate: "2024-01-23",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/501/1252989.jpg",
+            duration: "40 min",
+            overview: "Our heroes journey across the Underworld, and bargain for their safety with the god of the dead."
+          },
+          {
+            episode: 8,
+            title: "The Prophecy Comes True",
+            airDate: "2024-01-30",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/502/1255435.jpg",
+            duration: "41 min",
+            overview: "Mount Olympus beckons... and Percy must face his greatest battle yet."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "I Play Dodgeball with Cannibals",
+            airDate: "2025-12-10",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/602/1507209.jpg",
+            duration: "44 min",
+            overview: "Percy, Annabeth, and Tyson race to defend Camp Half-Blood from dangerous forces."
+          },
+          {
+            episode: 2,
+            title: "Demon Pigeons Attack",
+            airDate: "2025-12-10",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/602/1507210.jpg",
+            duration: "46 min",
+            overview: "Percy and Annabeth contend with a new activities director as they try to locate Grover."
+          },
+          {
+            episode: 3,
+            title: "We Board the Princess Andromeda",
+            airDate: "2025-12-17",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/603/1509947.jpg",
+            duration: "39 min",
+            overview: "Aboard a cruise ship, our heroes struggle to differentiate friend from foe."
+          },
+          {
+            episode: 4,
+            title: "Clarisse Blows Up Everything",
+            airDate: "2025-12-24",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/604/1512448.jpg",
+            duration: "40 min",
+            overview: "Quests collide as our crew voyages into the perilous Sea of Monsters."
+          },
+          {
+            episode: 5,
+            title: "We Check In to C.C.'s Spa & Resort",
+            airDate: "2025-12-31",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/605/1514898.jpg",
+            duration: "48 min",
+            overview: "Percy and Annabeth must confront their flaws at a resort sanctuary."
+          },
+          {
+            episode: 6,
+            title: "Nobody Gets the Fleece",
+            airDate: "2026-01-07",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/607/1517753.jpg",
+            duration: "37 min",
+            overview: "Percy and Annabeth go undercover on an island to rescue their friends."
+          },
+          {
+            episode: 7,
+            title: "I Go Down with the Ship",
+            airDate: "2026-01-14",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/608/1520470.jpg",
+            duration: "34 min",
+            overview: "With a friend in danger, our heroes must risk everything to continue their quest."
+          },
+          {
+            episode: 8,
+            title: "The Fleece Works Its Magic Too Well",
+            airDate: "2026-01-21",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/608/1521980.jpg",
+            duration: "40 min",
+            overview: "Our heroes race to save camp as Luke and Kronos' army advances."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "My Rescue Operation Goes Very Wrong",
+            airDate: "2026-11-20",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/652/1631338.jpg",
+            duration: "40 min",
+            overview: "A demigod rescue mission goes terribly awry for Percy, Annabeth, Thalia, and Grover."
+          },
+          {
+            episode: 2,
+            title: "An Old Dead Friend Comes to Visit",
+            airDate: "2026-11-20",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/652/1631339.jpg",
+            duration: "45 min",
+            overview: "Thalia and Percy clash with a shared enemy and each other at Camp Half-Blood."
+          },
+          {
+            episode: 3,
+            title: "I Learn How to Grow Zombies",
+            airDate: "2026-11-27",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1634308.jpg",
+            duration: "47 min",
+            overview: "In the hunt for Annabeth, our quest team finds themselves hunted."
+          },
+          {
+            episode: 4,
+            title: "We Visit the Junkyard of the Gods",
+            airDate: "2026-11-27",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1634309.jpg",
+            duration: "46 min",
+            overview: "Lost in the Junkyard of the Gods, the quest team must fight their biggest foe yet."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
   // 59. Off Campus (2026)
   // ============================================================
   {
@@ -30552,6 +31032,2451 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/197/492536.jpg",
             duration: "30 min",
             overview: "Ross and Phoebe chase Rachel to the airport, but end up at the wrong one. They narrowly make it to the right airport, where Ross declares his love for Rachel, but she gets on the plane anyway."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // Two and a Half Men (2003)
+  // ============================================================
+  {
+    id: "two-and-a-half-men-2003",
+    title: "Two and a Half Men",
+    type: "TV Show",
+    year: 2003,
+    rating: 7.4,
+    age: "TV-14",
+    duration: "12 Seasons",
+    genres: ["Comedy", "Family"],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/118/296850.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/219/549403.jpg",
+    videoUrl: "2691",
+    trailerUrl: "",
+    overview: "A hedonistic Malibu jingle writer, Charlie Harper, sees his free-wheeling bachelor lifestyle turned upside down when his tightly wound, recently divorced brother Alan and Alan's quirky young son Jake move into his beachfront home—setting off years of outrageous family chaos and comedic misadventures.",
+    overviewKurdish: "ژیانی سەڵتی و ئازادی «چارلی هارپەر» کە نووسەری ئاوازە لە مالیبوو، سەرەوژێر دەبێت کاتێک برا تازە جیاکراوەکەی (ئالان) و کوڕە هەرزەکارەکەی (جەیک) دەچنە ماڵەکەیەوە و پێکەوە زنجیرەیەک ڕووداوی کۆمیدی و خێزانی دروست دەکەن.",
+    director: "Chuck Lorre, Lee Aronsohn",
+    cast: ["Charlie Sheen", "Jon Cryer", "Angus T. Jones", "Conchata Ferrell", "Holland Taylor", "Marin Hinkle", "Melanie Lynskey", "Ashton Kutcher"],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Pilot",
+            airDate: "2003-09-22",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510473.jpg",
+            duration: "30 min",
+            overview: "Carefree jingle writer Charlie Harper has his lifestyle altered when his uptight brother and his 10-year-old nephew move in with him."
+          },
+          {
+            episode: 2,
+            title: "Big Flappy Bastards",
+            airDate: "2003-09-29",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510474.jpg",
+            duration: "30 min",
+            overview: "Despite warnings from Charlie, Jake continues to feed seagulls on the deck and the birds invade the house. Meanwhile, Charlie thinks Judith is taking advantage of Alan, who keeps going to her house to fix things."
+          },
+          {
+            episode: 3,
+            title: "Go East on Sunset Until You Reach the Gates of Hell",
+            airDate: "2003-10-06",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510475.jpg",
+            duration: "30 min",
+            overview: "Jake wants to go home to his mom after he gets sick, prompting Alan to think he's a failure as a husband and now as a father."
+          },
+          {
+            episode: 4,
+            title: "If I Can't Write My Chocolate Song I'm Going to Take a Nap",
+            airDate: "2003-10-13",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510476.jpg",
+            duration: "30 min",
+            overview: "Charlie can't function when his housekeeper storms off because of Alan's constant complaints, so Alan tries desperately to woo her back. Meanwhile, Rose comes to Charlie for dating advice."
+          },
+          {
+            episode: 5,
+            title: "The Last Thing You Want Is to Wind Up with a Hump",
+            airDate: "2003-10-20",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510479.jpg",
+            duration: "30 min",
+            overview: "Alan and Charlie have encounters with some highly libidinous soccer moms, but with two very different outcomes."
+          },
+          {
+            episode: 6,
+            title: "Did You Check with the Captain of the Flying Monkeys?",
+            airDate: "2003-10-27",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510480.jpg",
+            duration: "30 min",
+            overview: "The guys go to Evelyn's house to meet the new man she's dating, and Charlie realizes the man's daughter is a woman he's trying to avoid."
+          },
+          {
+            episode: 7,
+            title: "If They Do Go Either Way, They're Usually Fake",
+            airDate: "2003-11-03",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510481.jpg",
+            duration: "30 min",
+            overview: "Judith is upset with Alan and Charlie when she learns that a surfer who uses Charlie's shower walks around half naked in front of Jake . Then Alan's worried when Judith and the surfer become friends."
+          },
+          {
+            episode: 8,
+            title: "Twenty-Five Little Pre-pubers Without a Snoot-ful",
+            airDate: "2003-11-10",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510482.jpg",
+            duration: "30 min",
+            overview: "Alan tricks Charlie into joining him and Judith in leading Jake and his classmates in the school's annual music show."
+          },
+          {
+            episode: 9,
+            title: "Phase One, Complete",
+            airDate: "2003-11-17",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510484.jpg",
+            duration: "30 min",
+            overview: "Charlie is convinced that a woman who spent the night with him wants to turn their relationship into something serious after she befriends Jake and Evelyn."
+          },
+          {
+            episode: 10,
+            title: "Merry Thanksgiving",
+            airDate: "2003-11-24",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510485.jpg",
+            duration: "30 min",
+            overview: "When Charlie's favorite ex announces that she is going to get married Charlie attempts to win her back. Tensions arise at a family Thanksgiving."
+          },
+          {
+            episode: 11,
+            title: "Alan Harper, Frontier Chiropractor",
+            airDate: "2003-12-15",
+            rating: 6.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510486.jpg",
+            duration: "30 min",
+            overview: "When Alan is surprised to see that Judith has had a makeover and is dating a man, he decides to have Charlie help him transform his image."
+          },
+          {
+            episode: 12,
+            title: "Camel Filters + Pheromones",
+            airDate: "2004-01-05",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510487.jpg",
+            duration: "30 min",
+            overview: "Berta's granddaughter spends the day at Charlie's, which isn't a problem until he learns she's a beautiful, rebellious 16-year-old."
+          },
+          {
+            episode: 13,
+            title: "Sarah Like Puny Alan",
+            airDate: "2004-01-12",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510488.jpg",
+            duration: "30 min",
+            overview: "Charlie nurses an ailing Alan back to health so they can go on a double date with two sisters, one of whom Charlie's been wanting to date for a long time."
+          },
+          {
+            episode: 14,
+            title: "I Can't Afford Hyenas",
+            airDate: "2004-02-02",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510489.jpg",
+            duration: "30 min",
+            overview: "Charlie's financial manager informs the carefree jingle writer that he spends money faster than his royalty checks come in, and now he must go on a budget."
+          },
+          {
+            episode: 15,
+            title: "Round One to the Hot Crazy Chick (1)",
+            airDate: "2004-02-09",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510490.jpg",
+            duration: "30 min",
+            overview: "Despite Alan's warning, Charlie falls for a seemingly crazy woman named Frankie that he meets at the garage."
+          },
+          {
+            episode: 16,
+            title: "That Was Saliva, Alan (2)",
+            airDate: "2004-02-16",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510491.jpg",
+            duration: "30 min",
+            overview: "Charlie is perplexed when Frankie, the mysterious woman temporarily living in the Harper household, begins falling for Alan and not him."
+          },
+          {
+            episode: 17,
+            title: "Ate the Hamburgers, Wearing the Hats",
+            airDate: "2004-02-23",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510492.jpg",
+            duration: "30 min",
+            overview: "Charlie's still brooding over Alan's choice of their cousin as Jake's guardian if both parents die when the boy has an accident while in his care and has to be rushed to the hospital."
+          },
+          {
+            episode: 18,
+            title: "An Old Flame with a New Wick",
+            airDate: "2004-03-01",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510493.jpg",
+            duration: "30 min",
+            overview: "One of Charlie's ex-girlfriends is now a man. It gets better: He starts dating Evelyn, who's clueless about his past history with her son."
+          },
+          {
+            episode: 19,
+            title: "I Remember the Coatroom, I Just Don't Remember You",
+            airDate: "2004-03-22",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510495.jpg",
+            duration: "30 min",
+            overview: "Judith's devious siren sister stirs things up at Jake's 11th birthday party when she hits on Alan. Meanwhile, Evelyn brings alcohol and has a party of her own."
+          },
+          {
+            episode: 20,
+            title: "Hey, I Can Pee Outside in the Dark",
+            airDate: "2004-04-19",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510496.jpg",
+            duration: "30 min",
+            overview: "Jake's sullen mood baffles and bothers the family and prompts Alan and Judith to take him to a child psychologist."
+          },
+          {
+            episode: 21,
+            title: "No Sniffing, No Wowing",
+            airDate: "2004-05-03",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510498.jpg",
+            duration: "30 min",
+            overview: "Charlie plays a tricky game when he gets involved with Alan's divorce lawyer, who could make things difficult for Alan if she were, say, dumped by a self-centered lothario."
+          },
+          {
+            episode: 22,
+            title: "My Doctor Has a Cow Puppet",
+            airDate: "2004-05-10",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510499.jpg",
+            duration: "30 min",
+            overview: "When Charlie discovers that Alan is sleepwalking, he believes it's related to his brother's lack of sex following his divorce, and comes up with a cure."
+          },
+          {
+            episode: 23,
+            title: "Just Like Buffalo",
+            airDate: "2004-05-17",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510500.jpg",
+            duration: "30 min",
+            overview: "When Jake repeats one of Charlie's sexist remarks in front of Judith's support group, the women convince Judith to stop Jake's visits with his dad and Charlie."
+          },
+          {
+            episode: 24,
+            title: "Can You Feel My Finger?",
+            airDate: "2004-05-24",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510501.jpg",
+            duration: "30 min",
+            overview: "Charlie has a pregnancy scare involving one of his one-night stands and decides to go for the big \"V,\" and we're not talking Vegas."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Back Off, Mary Poppins",
+            airDate: "2004-09-20",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510733.jpg",
+            duration: "30 min",
+            overview: "When Alan discovers that Charlie is a member of an exclusive men's support group, he begs his brother to let him join."
+          },
+          {
+            episode: 2,
+            title: "Enjoy Those Garlic Balls",
+            airDate: "2004-09-27",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510734.jpg",
+            duration: "30 min",
+            overview: "Alan overzealously tries to push Judith's new relationship to the next level after Charlie mentions that he'll be off the hook for alimony if Judith remarries."
+          },
+          {
+            episode: 3,
+            title: "A Bag Full of Jawea",
+            airDate: "2004-10-04",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510735.jpg",
+            duration: "30 min",
+            overview: "Charlie tries to save Jake from school suspension by romancing his teacher, with unfortunate results."
+          },
+          {
+            episode: 4,
+            title: "Go Get Mommy's Bra",
+            airDate: "2004-10-11",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510736.jpg",
+            duration: "30 min",
+            overview: "Charlie discovers that he made a big mistake when he lends Evelyn his Mercedes for a day in exchange for her hybrid car."
+          },
+          {
+            episode: 5,
+            title: "Bad News from the Clinic?",
+            airDate: "2004-10-18",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510737.jpg",
+            duration: "30 min",
+            overview: "Charlie falls head over heels for a woman who is better at playing hard to get than he is."
+          },
+          {
+            episode: 6,
+            title: "The Price of Healthy Gums Is Eternal Vigilance",
+            airDate: "2004-10-25",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510738.jpg",
+            duration: "30 min",
+            overview: "When Charlie confesses playing a nasty trick on Alan when they were younger, Alan's self image is turned upside down."
+          },
+          {
+            episode: 7,
+            title: "A Kosher Slaughterhouse Out in Fontana",
+            airDate: "2004-11-08",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510739.jpg",
+            duration: "30 min",
+            overview: "Charlie and Alan employ Berta's crazy sister to cater a party that Evelyn has cornered them into throwing for her."
+          },
+          {
+            episode: 8,
+            title: "Frankenstein and the Horny Villagers",
+            airDate: "2004-11-15",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510740.jpg",
+            duration: "30 min",
+            overview: "Alan meets a woman at the supermarket who introduces him to the kind of fantastic sex life Charlie is accustomed to."
+          },
+          {
+            episode: 9,
+            title: "Yes, Monsignor",
+            airDate: "2004-11-22",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510741.jpg",
+            duration: "30 min",
+            overview: "Charlie's ex-girlfriend comes back into his life with a little more baggage than when she left."
+          },
+          {
+            episode: 10,
+            title: "The Salmon Under My Sweater",
+            airDate: "2004-11-29",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510742.jpg",
+            duration: "30 min",
+            overview: "Jake helps Charlie write a theme song for a new cartoon, and things heat up between Alan and Rose."
+          },
+          {
+            episode: 11,
+            title: "Last Chance to See Those Tattoos",
+            airDate: "2004-12-13",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510743.jpg",
+            duration: "30 min",
+            overview: "Charlie finds out that his promiscuous lifestyle has become the subject of an angry web site."
+          },
+          {
+            episode: 12,
+            title: "A Lung Full of Alan",
+            airDate: "2005-01-03",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510744.jpg",
+            duration: "30 min",
+            overview: "Alan's platonic high school girlfriend comes back into his life and creates contention between he and Charlie."
+          },
+          {
+            episode: 13,
+            title: "Zejdz Zmoich Wlosow",
+            airDate: "2005-01-17",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510745.jpg",
+            duration: "30 min",
+            overview: "When Judith's pipes burst due to an earthquake, Alan invites her to stay with him at Charlie's house."
+          },
+          {
+            episode: 14,
+            title: "Those Big Pink Things with Coconuts",
+            airDate: "2005-01-31",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510746.jpg",
+            duration: "30 min",
+            overview: "Evelyn takes drastic measures to get back into her sons' and grandson's lives after Alan forbids her to see Jake."
+          },
+          {
+            episode: 15,
+            title: "Smell the Umbrella Stand",
+            airDate: "2005-02-07",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510747.jpg",
+            duration: "30 min",
+            overview: "Charlie tries to take Alan and Jake to Las Vegas in order to distract Alan from an impending medical procedure."
+          },
+          {
+            episode: 16,
+            title: "Can You Eat Human Flesh with Wooden Teeth?",
+            airDate: "2005-02-14",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510748.jpg",
+            duration: "30 min",
+            overview: "An already stressed Alan is pushed to the limit when Judith leaves Jake with him while she goes on vacation."
+          },
+          {
+            episode: 17,
+            title: "Woo-Hoo, a Hernia Exam!",
+            airDate: "2005-02-21",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510749.jpg",
+            duration: "30 min",
+            overview: "After Charlie injures his back during sex, Alan takes him to the doctor."
+          },
+          {
+            episode: 18,
+            title: "It was 'Mame,' Mom",
+            airDate: "2005-03-07",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510750.jpg",
+            duration: "30 min",
+            overview: "Charlie makes Alan pose as his life partner at a business party thrown by a gay ad executive."
+          },
+          {
+            episode: 19,
+            title: "A Low, Guttural Tongue-Flapping Noise",
+            airDate: "2005-03-21",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510751.jpg",
+            duration: "30 min",
+            overview: "Alan goes on a date with one of Charlie's ex-girlfriends."
+          },
+          {
+            episode: 20,
+            title: "I Always Wanted a Shaved Monkey",
+            airDate: "2005-04-18",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510752.jpg",
+            duration: "30 min",
+            overview: "Unable to express the anger they have toward the women in their lives, Charlie and Alan take it out on each other."
+          },
+          {
+            episode: 21,
+            title: "A Sympathetic Crotch to Cry On",
+            airDate: "2005-05-02",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510753.jpg",
+            duration: "30 min",
+            overview: "Charlie, Alan and Jake accompany Evelyn to her second-husband's funeral."
+          },
+          {
+            episode: 22,
+            title: "That Old Hose Bag Is My Mother",
+            airDate: "2005-05-09",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510754.jpg",
+            duration: "30 min",
+            overview: "Alan goes on a nightmarish blind date in order to repay a debt to his mother."
+          },
+          {
+            episode: 23,
+            title: "Squab, Squab, Squab, Squab, Squab",
+            airDate: "2005-05-16",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510755.jpg",
+            duration: "30 min",
+            overview: "Alan reluctantly leaves Jake at Evelyn's for a sleepover and winds up partying with Charlie and a busload of beautiful female volleyball players."
+          },
+          {
+            episode: 24,
+            title: "Does This Smell Funny to You?",
+            airDate: "2005-05-23",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510756.jpg",
+            duration: "30 min",
+            overview: "Charlie unknowingly sleeps with an elderly man's hot young trophy wife."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "Weekend in Bangkok with Two Olympic Gymnasts",
+            airDate: "2005-09-19",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510771.jpg",
+            duration: "30 min",
+            overview: "After Alan falls off the roof trying to fix the satellite dish, Charlie volunteers to look after Jake for the weekend."
+          },
+          {
+            episode: 2,
+            title: "Principal Gallagher's Lesbian Lover",
+            airDate: "2005-09-26",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510778.jpg",
+            duration: "30 min",
+            overview: "Charlie turns Alan's chiropractic office into a brothel while Alan tries to avoid offending a large-breasted woman."
+          },
+          {
+            episode: 3,
+            title: "Carpet Burns and a Bite Mark",
+            airDate: "2005-10-03",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510781.jpg",
+            duration: "30 min",
+            overview: "Charlie organizes an intervention to keep Alan from reuniting with Judith."
+          },
+          {
+            episode: 4,
+            title: "Your Dismissive Attitude Toward Boobs",
+            airDate: "2005-10-10",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510783.jpg",
+            duration: "30 min",
+            overview: "Berta moves in for a few days and sets Charlie and Alan at each others' throats."
+          },
+          {
+            episode: 5,
+            title: "We Called It Mr. Pinky",
+            airDate: "2005-10-17",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510785.jpg",
+            duration: "30 min",
+            overview: "Bout of impotence causes Charlie to reexamine his feelings toward women."
+          },
+          {
+            episode: 6,
+            title: "Hi, Mr. Horned One",
+            airDate: "2005-10-24",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510787.jpg",
+            duration: "30 min",
+            overview: "Alan is convinced that Charlie's new girlfriend has put an evil curse on him."
+          },
+          {
+            episode: 7,
+            title: "Sleep Tight, Puddin' Pop",
+            airDate: "2005-11-07",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510790.jpg",
+            duration: "30 min",
+            overview: "Rose's father confronts Charlie about his intentions towards his daughter."
+          },
+          {
+            episode: 8,
+            title: "That Voodoo That I Do Do",
+            airDate: "2005-11-14",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510791.jpg",
+            duration: "30 min",
+            overview: "Charlie cons Jake into taking ballet lessons in order to get close to the teacher."
+          },
+          {
+            episode: 9,
+            title: "Madame and Her Special Friend",
+            airDate: "2005-11-21",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510792.jpg",
+            duration: "30 min",
+            overview: "Wealthy, elderly woman sets her sights on Alan."
+          },
+          {
+            episode: 10,
+            title: "Something Salted and Twisted",
+            airDate: "2005-11-28",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510795.jpg",
+            duration: "30 min",
+            overview: "Charlie helps Alan cope with his lifelong obsession to get women's approval."
+          },
+          {
+            episode: 11,
+            title: "Santa's Village of the Damned",
+            airDate: "2005-12-19",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510799.jpg",
+            duration: "30 min",
+            overview: "Alan dates a Martha Stewart-like woman who takes over the house during the Christmas holidays."
+          },
+          {
+            episode: 12,
+            title: "That Special Tug",
+            airDate: "2006-01-09",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510801.jpg",
+            duration: "30 min",
+            overview: "Alan's emotional breakdown sends Charlie into therapy."
+          },
+          {
+            episode: 13,
+            title: "Humiliation Is a Visual Medium",
+            airDate: "2006-01-23",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510802.jpg",
+            duration: "30 min",
+            overview: "Charlie must deal with the challenges of a committed relationship that is not based on sex."
+          },
+          {
+            episode: 14,
+            title: "Love Isn't Blind, It's Retarded",
+            airDate: "2006-02-06",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510803.jpg",
+            duration: "30 min",
+            overview: "Charlie plans the ultimate romantic evening with Mia, and Alan dates a much younger woman."
+          },
+          {
+            episode: 15,
+            title: "My Tongue Is Meat",
+            airDate: "2006-02-27",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510804.jpg",
+            duration: "30 min",
+            overview: "Charlie's lifestyle causes tension with Mia."
+          },
+          {
+            episode: 16,
+            title: "Ergo, the Booty Call",
+            airDate: "2006-03-06",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510806.jpg",
+            duration: "30 min",
+            overview: "Alan tries to avoid bringing his sexy 22-year-old girlfriend to Jake's birthday party."
+          },
+          {
+            episode: 17,
+            title: "The Unfortunate Little Schnauser",
+            airDate: "2006-03-13",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510807.jpg",
+            duration: "30 min",
+            overview: "Charlie is nominated for an advertising award against his arch nemesis who always wins."
+          },
+          {
+            episode: 18,
+            title: "The Spit-Covered Cobbler",
+            airDate: "2006-03-20",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510808.jpg",
+            duration: "30 min",
+            overview: "Alan becomes financially strapped when he starts paying his young girlfriend's bills."
+          },
+          {
+            episode: 19,
+            title: "Golly Moses, She's a Muffin",
+            airDate: "2006-04-10",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510809.jpg",
+            duration: "30 min",
+            overview: "Kandi moves in with Alan, causing tension in the house."
+          },
+          {
+            episode: 20,
+            title: "Always a Bridesmaid, Never a Burro",
+            airDate: "2006-04-24",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510810.jpg",
+            duration: "30 min",
+            overview: "Charlie is sleeping with Kandi's mother as Alan tries to win Kandi back."
+          },
+          {
+            episode: 21,
+            title: "And the Plot Moistens",
+            airDate: "2006-05-01",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510811.jpg",
+            duration: "30 min",
+            overview: "Alan finds he has more in common with Jake's teacher than with Kandi."
+          },
+          {
+            episode: 22,
+            title: "Just Once with Aunt Sophie",
+            airDate: "2006-05-08",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510812.jpg",
+            duration: "30 min",
+            overview: "Charlie and Alan help Jake prepare for his first boy-girl party."
+          },
+          {
+            episode: 23,
+            title: "Arguments for the Quickie",
+            airDate: "2006-05-15",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510813.jpg",
+            duration: "30 min",
+            overview: "Charlie's ex-girlfriend, Mia, comes back in town with an unexpected request, which Charlie follows with an unexpected question of his own."
+          },
+          {
+            episode: 24,
+            title: "That Pistol-Packin' Hermaphrodite",
+            airDate: "2006-05-22",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510814.jpg",
+            duration: "30 min",
+            overview: "Charlie and Mia plan their wedding."
+          }
+        ]
+      },
+      {
+        season: 4,
+        episodes: [
+          {
+            episode: 1,
+            title: "Working for Caligula",
+            airDate: "2006-09-18",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510815.jpg",
+            duration: "30 min",
+            overview: "Now that newlywed Alan has moved out, Charlie returns to his bachelor lifestyle."
+          },
+          {
+            episode: 2,
+            title: "Who's Vod Kanockers?",
+            airDate: "2006-09-25",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510816.jpg",
+            duration: "30 min",
+            overview: "Charlie finally tells Alan the truth about why he broke up with Mia, and a famous neighbor causes problems."
+          },
+          {
+            episode: 3,
+            title: "The Sea Is a Harsh Mistress",
+            airDate: "2006-10-02",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510817.jpg",
+            duration: "30 min",
+            overview: "After nearly drowning, Charlie is convinced he saw his late father."
+          },
+          {
+            episode: 4,
+            title: "A Pot Smoking Monkey",
+            airDate: "2006-10-09",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510818.jpg",
+            duration: "30 min",
+            overview: "Alan and Kandi become embroiled in an unconventional custody battle."
+          },
+          {
+            episode: 5,
+            title: "A Live Woman of Proven Fertility",
+            airDate: "2006-10-16",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510819.jpg",
+            duration: "30 min",
+            overview: "Alan and Charlie bond with Judith's new fiancé in an effort to improve his relationship with Jake."
+          },
+          {
+            episode: 6,
+            title: "Apologies for the Frivolity",
+            airDate: "2006-10-23",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510820.jpg",
+            duration: "30 min",
+            overview: "Charlie cannot see that he's dating a younger version of his mother."
+          },
+          {
+            episode: 7,
+            title: "Repeated Blows to His Unformed Head",
+            airDate: "2006-11-06",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510821.jpg",
+            duration: "30 min",
+            overview: "Charlie helps Berta confront the man who impregnated her daughter, while Alan indulges an unusual fetish."
+          },
+          {
+            episode: 8,
+            title: "Release the Dogs",
+            airDate: "2006-11-13",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510822.jpg",
+            duration: "30 min",
+            overview: "Alan seeks a cure for his insomnia, while Charlie pursues the mother of Jake's new girlfriend."
+          },
+          {
+            episode: 9,
+            title: "Corey's Been Dead for an Hour",
+            airDate: "2006-11-20",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510823.jpg",
+            duration: "30 min",
+            overview: "Ladies' man Charlie and tightwad Alan go on a double date, leaving Jake home alone for the first time."
+          },
+          {
+            episode: 10,
+            title: "Kissing Abraham Lincoln",
+            airDate: "2006-11-27",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510824.jpg",
+            duration: "30 min",
+            overview: "Charlie must choose between his girlfriend and his housekeeper, while Alan looks to sell Kandi's condo but sex keeps getting in the way."
+          },
+          {
+            episode: 11,
+            title: "Walnuts and Demerol",
+            airDate: "2006-12-11",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510825.jpg",
+            duration: "30 min",
+            overview: "Charlie finds himself throwing an unplanned, unwanted holiday party as Evelyn tries to keep him from bedding his date."
+          },
+          {
+            episode: 12,
+            title: "Castrating Sheep in Montana",
+            airDate: "2007-01-08",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510826.jpg",
+            duration: "30 min",
+            overview: "Berta discovers that Alan has been secretly dating her daughter."
+          },
+          {
+            episode: 13,
+            title: "Don't Worry, Speed Racer",
+            airDate: "2007-01-22",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510832.jpg",
+            duration: "30 min",
+            overview: "When Jake tells Charlie and Alan that he often overhears Judith and Herb having sex, it triggers a repressed memory for Charlie."
+          },
+          {
+            episode: 14,
+            title: "That's Summer Sausage, Not Salami",
+            airDate: "2007-02-05",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510833.jpg",
+            duration: "30 min",
+            overview: "Charlie has second thoughts after setting Alan up with their hot new neighbor."
+          },
+          {
+            episode: 15,
+            title: "My Damn Stalker",
+            airDate: "2007-02-12",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510834.jpg",
+            duration: "30 min",
+            overview: "When Rose announces she is moving to London, Charlie must face his true feelings for her. Meanwhile, Alan tries online dating with unforeseen results."
+          },
+          {
+            episode: 16,
+            title: "Young People Have Phlegm Too",
+            airDate: "2007-02-19",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510835.jpg",
+            duration: "30 min",
+            overview: "Charlie tries to keep up with a much younger woman."
+          },
+          {
+            episode: 17,
+            title: "I Merely Slept with a Commie",
+            airDate: "2007-02-26",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510836.jpg",
+            duration: "30 min",
+            overview: "When Charlie and Alan tell Evelyn they don't think anyone would mourn at her funeral, she replaces them with unlikely surrogates."
+          },
+          {
+            episode: 18,
+            title: "It Never Rains in Hooterville",
+            airDate: "2007-03-19",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510838.jpg",
+            duration: "30 min",
+            overview: "Realizing Jake's childhood is almost over, Alan makes a last minute attempt at father-son bonding."
+          },
+          {
+            episode: 19,
+            title: "Smooth As a Ken Doll",
+            airDate: "2007-04-09",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510839.jpg",
+            duration: "30 min",
+            overview: "As Judith's and Herb's wedding nears, Charlie gets close to Herb's witty sister."
+          },
+          {
+            episode: 20,
+            title: "Aunt Myra Doesn't Pee a Lot",
+            airDate: "2007-04-16",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510840.jpg",
+            duration: "30 min",
+            overview: "Alan prepares Jake for Judith's wedding, while Charlie continues his fling with Herb's sister, Myra,."
+          },
+          {
+            episode: 21,
+            title: "Tucked, Taped and Gorgeous",
+            airDate: "2007-04-23",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510841.jpg",
+            duration: "30 min",
+            overview: "Alan befriends Greg, a gay single dad, causing Alan and Charlie to re-examine their own sexual identities. Meanwhile, Jake has a crush on Greg's daughter, Sophie. Jane Lynch also guest stars as Charlie's therapist."
+          },
+          {
+            episode: 22,
+            title: "Mr. McGlue's Feedbag",
+            airDate: "2007-04-30",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510842.jpg",
+            duration: "30 min",
+            overview: "Jake comes into a windfall when Charlie takes him to the track, and Alan is stuck in that special hell known as the Department of Motor Vehicles."
+          },
+          {
+            episode: 23,
+            title: "Anteaters. They're Just Crazy-lookin",
+            airDate: "2007-05-07",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510843.jpg",
+            duration: "30 min",
+            overview: "Charlie loses a girl to a young, handsome handyman, who is working at his house."
+          },
+          {
+            episode: 24,
+            title: "Prostitutes and Gelato",
+            airDate: "2007-05-14",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510844.jpg",
+            duration: "30 min",
+            overview: "Charlie and Alan must confront their \"daddy issues\" when Evelyn's new boyfriend invites them to Vegas on his private jet."
+          }
+        ]
+      },
+      {
+        season: 5,
+        episodes: [
+          {
+            episode: 1,
+            title: "Large Birds, Spiders and Mom",
+            airDate: "2007-09-24",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510845.jpg",
+            duration: "30 min",
+            overview: "Charlie and Alan try to prepare Jake for his first day of Junior High, but may wind up traumatizing him instead."
+          },
+          {
+            episode: 2,
+            title: "Media Room Slash Dungeon",
+            airDate: "2007-10-01",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510846.jpg",
+            duration: "30 min",
+            overview: "Charlie reacts oddly after an evening with his mother, and Alan's date reacts oddly after having sex with him."
+          },
+          {
+            episode: 3,
+            title: "Dum Diddy Dum Diddy Doo",
+            airDate: "2007-10-08",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510847.jpg",
+            duration: "30 min",
+            overview: "Suffering from bimbo fatigue, Charlie lets Alan set him up with a woman his own age."
+          },
+          {
+            episode: 4,
+            title: "City of Great Racks",
+            airDate: "2007-10-15",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510848.jpg",
+            duration: "30 min",
+            overview: "Charlie gets closer to consummating his relationship with Linda, but begins to see Rose's face everywhere he turns."
+          },
+          {
+            episode: 5,
+            title: "Putting Swim Fins on a Cat",
+            airDate: "2007-10-22",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510849.jpg",
+            duration: "30 min",
+            overview: "Charlie has to find creative ways to entertain his girlfriend's 4-year-old son, while Alan becomes a human guinea pig."
+          },
+          {
+            episode: 6,
+            title: "Help Daddy Find His Toenail",
+            airDate: "2007-10-29",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510850.jpg",
+            duration: "30 min",
+            overview: "Charlie's girlfriend is embarrassed to be seen with him in public. Meanwhile, Jake sneaks out to a concert despite Alan's forbiddance."
+          },
+          {
+            episode: 7,
+            title: "Our Leather Gear Is in the Guest Room",
+            airDate: "2007-11-05",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510851.jpg",
+            duration: "30 min",
+            overview: "Charlie and Alan butt heads over Alan's place in the house, prompting Alan and Jake to move in with Evelyn."
+          },
+          {
+            episode: 8,
+            title: "Is There a Mrs. Waffles?",
+            airDate: "2007-11-12",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510852.jpg",
+            duration: "30 min",
+            overview: "Charlie finds success as a children's singing star, which makes Alan miserable."
+          },
+          {
+            episode: 9,
+            title: "Tight's Good",
+            airDate: "2007-11-19",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510854.jpg",
+            duration: "30 min",
+            overview: "Charlie tries to resist his attraction to his soon-to-be step sister."
+          },
+          {
+            episode: 10,
+            title: "Kinda Like Necrophilia",
+            airDate: "2007-11-26",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510855.jpg",
+            duration: "30 min",
+            overview: "Alan seeks revenge when he discovers that Charlie stole his high school girlfriend."
+          },
+          {
+            episode: 11,
+            title: "Meander to Your Dander",
+            airDate: "2008-03-17",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510857.jpg",
+            duration: "30 min",
+            overview: "Charlie coaches Alan in the fine art of breaking up with a woman."
+          },
+          {
+            episode: 12,
+            title: "A Little Clammy and None Too Fresh",
+            airDate: "2008-03-24",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510859.jpg",
+            duration: "30 min",
+            overview: "Rose is back from England and takes very strange care of a very sick Charlie."
+          },
+          {
+            episode: 13,
+            title: "The Soil Is Moist",
+            airDate: "2008-03-31",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510860.jpg",
+            duration: "30 min",
+            overview: "Alan dates one of his ex-wife's friends who reveals a secret about Judith's sex life."
+          },
+          {
+            episode: 14,
+            title: "Winky-Dink Time",
+            airDate: "2008-04-14",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510861.jpg",
+            duration: "30 min",
+            overview: "Charlie goes with Jake on a double date and sets Alan up with a prostitute."
+          },
+          {
+            episode: 15,
+            title: "Rough Night in Hump Junction",
+            airDate: "2008-04-21",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510862.jpg",
+            duration: "30 min",
+            overview: "Alan worries that Charlie's womanizing is out of control."
+          },
+          {
+            episode: 16,
+            title: "Look at Me, Mommy, I'm Pretty",
+            airDate: "2008-04-28",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510863.jpg",
+            duration: "30 min",
+            overview: "Alan plans Evelyn's wedding while Charlie pursues his future step-sister."
+          },
+          {
+            episode: 17,
+            title: "Fish in a Drawer",
+            airDate: "2008-05-05",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510864.jpg",
+            duration: "30 min",
+            overview: "The team from CSI investigates a mysterious death at Charlie's house."
+          },
+          {
+            episode: 18,
+            title: "If My Hole Could Talk",
+            airDate: "2008-05-12",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510865.jpg",
+            duration: "30 min",
+            overview: "Charlie finds himself attracted to an older woman who writes self-help books, while Alan and Jake battle over a school assignment."
+          },
+          {
+            episode: 19,
+            title: "Waiting for the Right Snapper",
+            airDate: "2008-05-19",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510866.jpg",
+            duration: "30 min",
+            overview: "Charlie tries to resist temptation when he meets the grown daughter of the woman he's dating and realizes they've met before."
+          }
+        ]
+      },
+      {
+        season: 6,
+        episodes: [
+          {
+            episode: 1,
+            title: "Taterhead Is Our Love Child",
+            airDate: "2008-09-22",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510867.jpg",
+            duration: "30 min",
+            overview: "Charlie encounters an ex whose son looks an awful lot like him."
+          },
+          {
+            episode: 2,
+            title: "Pie Hole, Herb",
+            airDate: "2008-09-29",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510868.jpg",
+            duration: "30 min",
+            overview: "Alan lends Charlie money and crosses a line in his attempts to get it back."
+          },
+          {
+            episode: 3,
+            title: "Damn You, Eggs Benedict",
+            airDate: "2008-10-06",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510869.jpg",
+            duration: "30 min",
+            overview: "Charlie tries cooking, Alan tries dating two women at the same time and Jake tries beer."
+          },
+          {
+            episode: 4,
+            title: "The Flavin' and the Mavin'",
+            airDate: "2008-10-13",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510870.jpg",
+            duration: "30 min",
+            overview: "Charlie romances Alan's sweet receptionist as Alan anxiously awaits disaster."
+          },
+          {
+            episode: 5,
+            title: "A Jock Strap in Hell",
+            airDate: "2008-10-20",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510871.jpg",
+            duration: "30 min",
+            overview: "The guys bump into Jake's former teacher who became a stripper after a fling with Charlie. Charlie tries to help her out by giving her a room and a job, but things spiral out of control."
+          },
+          {
+            episode: 6,
+            title: "It's Always Nazi Week",
+            airDate: "2008-11-03",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510872.jpg",
+            duration: "30 min",
+            overview: "When Judith kicks Herb to the curb, Alan comes knocking."
+          },
+          {
+            episode: 7,
+            title: "Best H.O. Money Can Buy",
+            airDate: "2008-11-10",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510873.jpg",
+            duration: "30 min",
+            overview: "Alan tries to escape Judith's grasp as Charlie and Herb go on the prowl."
+          },
+          {
+            episode: 8,
+            title: "Pinocchio's Mouth",
+            airDate: "2008-11-17",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510874.jpg",
+            duration: "30 min",
+            overview: "Charlie's new girlfriend asks him to spend the night at her place, while Alan tries to enforce a punishment on Jake."
+          },
+          {
+            episode: 9,
+            title: "The Mooch at the Boo",
+            airDate: "2008-11-24",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510875.jpg",
+            duration: "30 min",
+            overview: "Jake disappears with the daughter of Charlie's neighbor, a former NFL player, and Charlie is left to cover his back. Meanwhile, Alan scores a hot date with the help of Charlie's Mercedes."
+          },
+          {
+            episode: 10,
+            title: "He Smelled the Ham, He Got Excited",
+            airDate: "2008-12-08",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510876.jpg",
+            duration: "30 min",
+            overview: "Evelyn offers to pay for Jake's college education, leaving Alan to wonder if he ever needs to work again."
+          },
+          {
+            episode: 11,
+            title: "The Devil's Lube",
+            airDate: "2008-12-15",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510877.jpg",
+            duration: "30 min",
+            overview: "One of Charlie's old partners in crime dies, leaving Charlie to reevaluate his own reckless lifestyle."
+          },
+          {
+            episode: 12,
+            title: "Thank God for Scoliosis",
+            airDate: "2009-01-12",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510878.jpg",
+            duration: "30 min",
+            overview: "Charlie and Jake fight for the affections of a waitress, while Alan fights sexual tension with his receptionist."
+          },
+          {
+            episode: 13,
+            title: "I Think You Offended Don",
+            airDate: "2009-01-19",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510879.jpg",
+            duration: "30 min",
+            overview: "Judith is pregnant with a baby girl and Alan is convinced that he is the father. Meanwhile, Jake is in a contentious mood and Charlie thinks he knows why."
+          },
+          {
+            episode: 14,
+            title: "David Copperfield Slipped Me a Roofie",
+            airDate: "2009-02-02",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510880.jpg",
+            duration: "30 min",
+            overview: "Convinced that Alan's family doesn't fully appreciate him, Melissa invites Alan to live with her and her mom."
+          },
+          {
+            episode: 15,
+            title: "I'd Like to Start with the Cat",
+            airDate: "2009-02-09",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510881.jpg",
+            duration: "30 min",
+            overview: "Charlie finds himself in couples counseling."
+          },
+          {
+            episode: 16,
+            title: "She'll Still Be Dead at Halftime",
+            airDate: "2009-03-02",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510882.jpg",
+            duration: "30 min",
+            overview: "Charlie has to remove a half-naked woman from his bedroom before Chelsea arrives."
+          },
+          {
+            episode: 17,
+            title: "The 'Ocu' or the 'Pado'?",
+            airDate: "2009-03-09",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510883.jpg",
+            duration: "30 min",
+            overview: "Charlie tells Chelsea that he loves her, but doesn't get the response he expects."
+          },
+          {
+            episode: 18,
+            title: "My Son's Enormous Head",
+            airDate: "2009-03-16",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510884.jpg",
+            duration: "30 min",
+            overview: "When Chelsea gets sick and Charlie has to take care of her, he must also fight the overwhelming urge to flee."
+          },
+          {
+            episode: 19,
+            title: "The Two Finger Rule",
+            airDate: "2009-03-30",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510885.jpg",
+            duration: "30 min",
+            overview: "Charlie joins Alan, Herb and his next door neighbor in a night of alcohol-fueled sexual reminiscences after Chelsea finds nude pictures of another woman on his phone."
+          },
+          {
+            episode: 20,
+            title: "Hello, I Am Alan Cousteau",
+            airDate: "2009-04-13",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510886.jpg",
+            duration: "30 min",
+            overview: "Evelyn finally meets Chelsea and Charlie, and tries to prevent them from becoming friends."
+          },
+          {
+            episode: 21,
+            title: "Above Exalted Cyclops",
+            airDate: "2009-04-27",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510887.jpg",
+            duration: "30 min",
+            overview: "Chelsea sets Alan up on a blind date with her new friend. Rose."
+          },
+          {
+            episode: 22,
+            title: "Sir Lancelot's Litter Box",
+            airDate: "2009-05-04",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510888.jpg",
+            duration: "30 min",
+            overview: "Charlie reluctantly agrees to let Chelsea move in as he mourns the loss of his bachelor pad. Meanwhile, Alan finds that there's not much space left for him in the house."
+          },
+          {
+            episode: 23,
+            title: "Good Morning, Mrs. Butterworth",
+            airDate: "2009-05-11",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510889.jpg",
+            duration: "30 min",
+            overview: "Alan and Chelsea become best buds, and Charlie decides to take advantage of the situation."
+          },
+          {
+            episode: 24,
+            title: "Baseball with Better Steroids",
+            airDate: "2009-05-18",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510890.jpg",
+            duration: "30 min",
+            overview: "Charlie starts to question his relationship with Chelsea when he hears that Mia is back in town. Meanwhile, Judith goes into labor and Charlie, Alan and Herb rush her to the hospital."
+          }
+        ]
+      },
+      {
+        season: 7,
+        episodes: [
+          {
+            episode: 1,
+            title: "818-jklpuzo",
+            airDate: "2009-09-21",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510892.jpg",
+            duration: "30 min",
+            overview: "Charlie must decide between his fiancée, Chelsea, and his old flame, Mia."
+          },
+          {
+            episode: 2,
+            title: "Whipped Unto the Third Generation",
+            airDate: "2009-09-28",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510893.jpg",
+            duration: "30 min",
+            overview: "When Charlie's fiancée, Chelsea, convinces him to let Melissa, Alan's girlfriend, move in, the girls take over the house."
+          },
+          {
+            episode: 3,
+            title: "Mmm, Fish. Yum.",
+            airDate: "2009-10-05",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510894.jpg",
+            duration: "30 min",
+            overview: "Alan plays nursemaid to Judith's baby and her tipsy mother. Meanwhile, Jake blackmails Charlie with an incriminating photo."
+          },
+          {
+            episode: 4,
+            title: "Laxative Tester, Horse Inseminator",
+            airDate: "2009-10-12",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510895.jpg",
+            duration: "30 min",
+            overview: "Alan takes a job working for Evelyn, and Charlie is forced to mend Chelsea and Jake's rocky relationship."
+          },
+          {
+            episode: 5,
+            title: "For the Sake of the Child",
+            airDate: "2009-10-19",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510896.jpg",
+            duration: "30 min",
+            overview: "Jake refuses to stay with Charlie and Alan after they embarrass him in public."
+          },
+          {
+            episode: 6,
+            title: "Give Me Your Thumb",
+            airDate: "2009-11-02",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510897.jpg",
+            duration: "30 min",
+            overview: "Alan recommends that Chelsea get breast reduction surgery and Charlie kicks him out."
+          },
+          {
+            episode: 7,
+            title: "Untainted by Filth",
+            airDate: "2009-11-09",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510898.jpg",
+            duration: "30 min",
+            overview: "Charlie and Alan wake up together in bed with a strange woman."
+          },
+          {
+            episode: 8,
+            title: "Gorp. Fnark. Schmegle.",
+            airDate: "2009-11-16",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510899.jpg",
+            duration: "30 min",
+            overview: "Chelsea invites her beautiful college roommate to stay at the house while she gets over a bad breakup."
+          },
+          {
+            episode: 9,
+            title: "Captain Terry's Spray-On Hair",
+            airDate: "2009-11-23",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510901.jpg",
+            duration: "30 min",
+            overview: "Charlie is crushed when he discovers he hasn't been satisfying Chelsea and Alan attempts to cure his thinning hair on the cheap."
+          },
+          {
+            episode: 10,
+            title: "That's Why They Call It Ball Room",
+            airDate: "2009-12-07",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510904.jpg",
+            duration: "30 min",
+            overview: "Charlie discovers that Chelsea hasn't been completely honest about her finances."
+          },
+          {
+            episode: 11,
+            title: "Warning, It's Dirty",
+            airDate: "2009-12-14",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510905.jpg",
+            duration: "30 min",
+            overview: "Charlie coaches Jake on the art of infidelity while his girlfriend is away for Christmas."
+          },
+          {
+            episode: 12,
+            title: "Fart Jokes, Pie and Celeste",
+            airDate: "2010-01-11",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510906.jpg",
+            duration: "30 min",
+            overview: "Jake writes love songs to woo his ex-girlfriend, and Herb and Alan hide their secret friendship from Judith's watchful eye."
+          },
+          {
+            episode: 13,
+            title: "Yay, No Polyps!",
+            airDate: "2010-01-18",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510907.jpg",
+            duration: "30 min",
+            overview: "Charlie endures a colonoscopy to get out of a trip to see Chelsea's bigoted parents, only to return home and find them in his living room."
+          },
+          {
+            episode: 14,
+            title: "Crude and Uncalled For",
+            airDate: "2010-02-01",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510908.jpg",
+            duration: "30 min",
+            overview: "Alan ends up in jail after a bar fight, and Charlie worries that Chelsea might be interested in the lawyer who takes the case."
+          },
+          {
+            episode: 15,
+            title: "Aye, Aye, Captain",
+            airDate: "2010-02-08",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510910.jpg",
+            duration: "30 min",
+            overview: "Charlie's jealousy threatens his relationship with Chelsea."
+          },
+          {
+            episode: 16,
+            title: "Tinkle Like a Princess",
+            airDate: "2010-03-01",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510911.jpg",
+            duration: "30 min",
+            overview: "Charlie runs off to Vegas and returns with a new wife, but she's not Chelsea."
+          },
+          {
+            episode: 17,
+            title: "I Found Your Moustache",
+            airDate: "2010-03-08",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510912.jpg",
+            duration: "30 min",
+            overview: "Charlie and Chelsea have a post-breakup one-night stand."
+          },
+          {
+            episode: 18,
+            title: "Ixnay on the Oggie Day",
+            airDate: "2010-03-22",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510913.jpg",
+            duration: "30 min",
+            overview: "Charlie has a return engagement with Chelsea's best friend, while Alan has an unexpected effect on a new female patient."
+          },
+          {
+            episode: 19,
+            title: "Keith Moon Is Vomiting in His Grave",
+            airDate: "2010-04-12",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510914.jpg",
+            duration: "30 min",
+            overview: "Jake's new friend, Eldridge, is a bad influence but Alan really likes his hot mom."
+          },
+          {
+            episode: 20,
+            title: "I Called Him Magoo",
+            airDate: "2010-05-10",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510915.jpg",
+            duration: "30 min",
+            overview: "Alan tries for an intimate night at a hotel with his new girlfriend, while Charlie takes a different approach to obtain the \"girlfriend experience\"."
+          },
+          {
+            episode: 21,
+            title: "Gumby with a Pokey",
+            airDate: "2010-05-17",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510917.jpg",
+            duration: "30 min",
+            overview: "Alan and Jake go on a road trip while Charlie is visited by the ghosts of girlfriends past."
+          },
+          {
+            episode: 22,
+            title: "This Is Not Gonna End Well",
+            airDate: "2010-05-24",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/510918.jpg",
+            duration: "30 min",
+            overview: "Jake becomes Charlie's driver after Charlie has his license suspended, and to Charlie's chagrin, Alan makes plans to attend Chelsea's birthday party,."
+          }
+        ]
+      },
+      {
+        season: 8,
+        episodes: [
+          {
+            episode: 1,
+            title: "Three Girls and a Guy Named Bud",
+            airDate: "2010-09-20",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518013.jpg",
+            duration: "30 min",
+            overview: "When Jake finds out that Alan has been dating Eldridge's mom, he packs up and heads to Judith and Herb's. Meanwhile, Charlie decides it's time to cut back on boozing."
+          },
+          {
+            episode: 2,
+            title: "A Bottle of Wine and a Jackhammer",
+            airDate: "2010-09-27",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518014.jpg",
+            duration: "30 min",
+            overview: "When Lindsey asks Alan to move in with her, Charlie will do anything to get Alan to say \"yes\"."
+          },
+          {
+            episode: 3,
+            title: "A Pudding-Filled Cactus",
+            airDate: "2010-10-04",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518015.jpg",
+            duration: "30 min",
+            overview: "Alan moves in with Lyndsey but continues to have a rendezvous with Melissa at Charlie's house."
+          },
+          {
+            episode: 4,
+            title: "Hookers, Hookers, Hookers",
+            airDate: "2010-10-11",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518016.jpg",
+            duration: "30 min",
+            overview: "Lyndsey and Eldridge move into Charlie's house after Alan burns down their home."
+          },
+          {
+            episode: 5,
+            title: "The Immortal Mr. Billy Joel",
+            airDate: "2010-10-18",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518017.jpg",
+            duration: "30 min",
+            overview: "Alan goes out on the town pretending to be Charlie, while Charlie sneaks off for some cosmetic surgery."
+          },
+          {
+            episode: 6,
+            title: "Twanging Your Magic Clanger",
+            airDate: "2010-10-25",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518018.jpg",
+            duration: "30 min",
+            overview: "Charlie has trouble adjusting to dating a slightly older woman."
+          },
+          {
+            episode: 7,
+            title: "The Crazy Bitch Gazette",
+            airDate: "2010-11-01",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518019.jpg",
+            duration: "30 min",
+            overview: "Charlie's past comes back to bite him when his girlfriend decides that his stalker, Rose, is just too much to handle."
+          },
+          {
+            episode: 8,
+            title: "Springtime on a Stick",
+            airDate: "2010-11-08",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518020.jpg",
+            duration: "30 min",
+            overview: "Charlie and Alan try to set up Evelyn with Russell, the pharmacist."
+          },
+          {
+            episode: 9,
+            title: "A Good Time in Central Africa",
+            airDate: "2010-11-15",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518021.jpg",
+            duration: "30 min",
+            overview: "When Berta takes a couple of days off, Charlie falls for her replacement. Meanwhile, Alan believes he's being stalked by Lyndsey's ex-husband."
+          },
+          {
+            episode: 10,
+            title: "Ow, Ow, Don't Stop",
+            airDate: "2010-11-22",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518022.jpg",
+            duration: "30 min",
+            overview: "Charlie goes on a spending spree for his old fling, Courtney, who shows up after three years in prison for conning him out of money."
+          },
+          {
+            episode: 11,
+            title: "Dead from the Waist Down",
+            airDate: "2010-12-06",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518023.jpg",
+            duration: "30 min",
+            overview: "Alan is ashamed that he can't afford to buy Lyndsey a birthday present, so he gets creative."
+          },
+          {
+            episode: 12,
+            title: "Chocolate Diddlers or My Puppy's Dead",
+            airDate: "2010-12-13",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518024.jpg",
+            duration: "30 min",
+            overview: "When Charlie and Courtney break up, Charlie falls into a depression and goes to see his psychiatrist."
+          },
+          {
+            episode: 13,
+            title: "Skunk, Dog, Crap and Ketchup",
+            airDate: "2011-01-03",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518025.jpg",
+            duration: "30 min",
+            overview: "When Charlie and Lyndsey start becoming friendly, Alan's paranoia gets the best of him."
+          },
+          {
+            episode: 14,
+            title: "Lookin' for Japanese Subs",
+            airDate: "2011-01-17",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518026.jpg",
+            duration: "30 min",
+            overview: "Charlie's obsession with the newly \"married\" Rose leads him to stalk her. Meanwhile, Alan grows concerned when Jake and Eldridge start videotaping stupid and extremely dangerous stunts."
+          },
+          {
+            episode: 15,
+            title: "Three Hookers and a Philly Cheesesteak",
+            airDate: "2011-02-07",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518027.jpg",
+            duration: "30 min",
+            overview: "While Charlie and Rose carry on their \"affair,\" Alan's chiropractic business turns into a Ponzi scheme."
+          },
+          {
+            episode: 16,
+            title: "That Darn Priest",
+            airDate: "2011-02-14",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518028.jpg",
+            duration: "30 min",
+            overview: "Rose uncovers Alan's Ponzi scheme and Alan, in turn, meets \"Manny,\" Rose's mannequin \"husband.\" Meanwhile, Charlie is eager to get some alone time with Rose."
+          }
+        ]
+      },
+      {
+        season: 9,
+        episodes: [
+          {
+            episode: 1,
+            title: "Nice to Meet You, Walden Schmidt",
+            airDate: "2011-09-19",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518029.jpg",
+            duration: "30 min",
+            overview: "Ashton Kutcher joins the cast as Walden Schmidt, an internet billionaire with a broken heart."
+          },
+          {
+            episode: 2,
+            title: "People Who Love Peepholes",
+            airDate: "2011-09-26",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518030.jpg",
+            duration: "30 min",
+            overview: "Judy Greer is introduced as Bridget, Walden's ex-wife."
+          },
+          {
+            episode: 3,
+            title: "Big Girls Don't Throw Food",
+            airDate: "2011-10-03",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518031.jpg",
+            duration: "30 min",
+            overview: "Alan prepares Walden for a date with Bridget, while Jake decides to emulate Walden and drop out of school."
+          },
+          {
+            episode: 4,
+            title: "Nine Magic Fingers",
+            airDate: "2011-10-10",
+            rating: 5.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518032.jpg",
+            duration: "30 min",
+            overview: "Trying to rebound from his recent separation, Walden goes looking for Mrs. Right, while Alan has an opportunity to reconcile with Lyndsey."
+          },
+          {
+            episode: 5,
+            title: "A Giant Cat Holding a Churro",
+            airDate: "2011-10-17",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518033.jpg",
+            duration: "30 min",
+            overview: "Alan struggles to come to terms with Lyndsey's risque movie past, and Walden tries to cheer him up by throwing a party at the house."
+          },
+          {
+            episode: 6,
+            title: "The Squat and the Hover",
+            airDate: "2011-10-24",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518034.jpg",
+            duration: "30 min",
+            overview: "Walden receives divorce papers from Bridget, but forgets his depression when he meets a girl who looks eerily like her."
+          },
+          {
+            episode: 7,
+            title: "Those Fancy Japanese Toilets",
+            airDate: "2011-10-31",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518035.jpg",
+            duration: "30 min",
+            overview: "Jake has a crush on his chemistry tutor, who has a crush on Walden. Meanwhile, Alan obsesses over the journal his brother left him in his will."
+          },
+          {
+            episode: 8,
+            title: "Thank You for the Intercourse",
+            airDate: "2011-11-07",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518036.jpg",
+            duration: "30 min",
+            overview: "When Walden begins redecorating the beach house, Alan becomes overly emotional."
+          },
+          {
+            episode: 9,
+            title: "Frodo's Headshots",
+            airDate: "2011-11-14",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518037.jpg",
+            duration: "30 min",
+            overview: "Upon his release from the hospital, Alan is met with a slew of challenges that test his ability to cope."
+          },
+          {
+            episode: 10,
+            title: "A Fishbowl Full of Glass Eyes",
+            airDate: "2011-11-21",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518038.jpg",
+            duration: "30 min",
+            overview: "Walden hits it off with a British babe, but neither of them is sure he's ready to re-enter the dating world."
+          },
+          {
+            episode: 11,
+            title: "What a Lovely Landing Strip",
+            airDate: "2011-12-05",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518039.jpg",
+            duration: "30 min",
+            overview: "Walden is trying his best to impress his new love interest when Bridget reappears in his life."
+          },
+          {
+            episode: 12,
+            title: "One False Move, Zimbabwe!",
+            airDate: "2011-12-12",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518040.jpg",
+            duration: "30 min",
+            overview: "Walden's mother arrives and Alan is smitten with her, even as she reveals a secret about Walden's past that sends him into a downward spiral."
+          },
+          {
+            episode: 13,
+            title: "Slowly and in a Circular Fashion",
+            airDate: "2012-01-02",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518041.jpg",
+            duration: "30 min",
+            overview: "When Walden's ex-wife and his mother try to take control of his company, he tries to enlist Alan as an ally."
+          },
+          {
+            episode: 14,
+            title: "A Possum on Chemo",
+            airDate: "2012-01-16",
+            rating: 5.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518042.jpg",
+            duration: "30 min",
+            overview: "Zoey tries to coerce Walden into cutting his hair and shaving. Meanwhile, Alan and Lyndsey rekindle their relationship."
+          },
+          {
+            episode: 15,
+            title: "The Duchess of Dull-in-Sack",
+            airDate: "2012-02-06",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518043.jpg",
+            duration: "30 min",
+            overview: "Walden tries to loosen up Zoey by sharing a couple of Berta's special brownies."
+          },
+          {
+            episode: 16,
+            title: "Sips, Sonnets and Sodomy",
+            airDate: "2012-02-13",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518044.jpg",
+            duration: "30 min",
+            overview: "Strained relationships and girl-fighting result when a huge storm traps Walden, Alan, Zoey and Lyndsey in the house on Valentine's Day."
+          },
+          {
+            episode: 17,
+            title: "Not in My Mouth!",
+            airDate: "2012-02-20",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518045.jpg",
+            duration: "30 min",
+            overview: "Walden and Zoey's relationship suffers after they share a near-death experience. Meanwhile, Alan wonders if Lyndsey has a drinking problem."
+          },
+          {
+            episode: 18,
+            title: "The War Against Gingivitis",
+            airDate: "2012-02-27",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518046.jpg",
+            duration: "30 min",
+            overview: "Things get tense in the Malibu house when Walden's estranged ex-business partner shows up looking to bury the hatchet."
+          },
+          {
+            episode: 19,
+            title: "Palmdale, Ech",
+            airDate: "2012-03-19",
+            rating: 5.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518047.jpg",
+            duration: "30 min",
+            overview: "Alan and Lyndsey introduce their mothers to one another. Meanwhile, Jake and Eldridge enlist Walden to drive them to a high school party."
+          },
+          {
+            episode: 20,
+            title: "Grandma's Pie",
+            airDate: "2012-04-09",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518048.jpg",
+            duration: "30 min",
+            overview: "Walden breaks the news to Zoey that he is going into business with his ex-wife. Meanwhile, Alan and Lyndsey try to come to terms with their moms' new relationship."
+          },
+          {
+            episode: 21,
+            title: "Mr. Hose Says 'Yes'",
+            airDate: "2012-04-16",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518049.jpg",
+            duration: "30 min",
+            overview: "Walden's commitment is tested when Zoey and her daughter come to live with him. Meanwhile, Alan gets more than he bargained for when he moves in with Lyndsey."
+          },
+          {
+            episode: 22,
+            title: "Why We Gave Up Women",
+            airDate: "2012-04-30",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518050.jpg",
+            duration: "30 min",
+            overview: "After Alan suffers a minor heart attack, Charlie's ghost pays a visit to his hospital bedside."
+          },
+          {
+            episode: 23,
+            title: "The Straw in My Donut Hole",
+            airDate: "2012-05-07",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518051.jpg",
+            duration: "30 min",
+            overview: "Alan is showered with love and affection upon returning from the hospital, but Zoey isn't so sure it's deserved."
+          },
+          {
+            episode: 24,
+            title: "Oh Look! Al-Qaeda!",
+            airDate: "2012-05-14",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518052.jpg",
+            duration: "30 min",
+            overview: "Jake is pressured to make a decision about his future."
+          }
+        ]
+      },
+      {
+        season: 10,
+        episodes: [
+          {
+            episode: 1,
+            title: "I Changed My Mind About the Milk",
+            airDate: "2012-09-27",
+            rating: 5.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518268.jpg",
+            duration: "30 min",
+            overview: "Walden plans a big surprise for Zoey's birthday."
+          },
+          {
+            episode: 2,
+            title: "A Big Bag of Dog",
+            airDate: "2012-10-04",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518269.jpg",
+            duration: "30 min",
+            overview: "Following his break-up with Zoey, Walden has a breakdown."
+          },
+          {
+            episode: 3,
+            title: "Four Balls, Two Bats and One Mitt",
+            airDate: "2012-10-11",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518270.jpg",
+            duration: "30 min",
+            overview: "Alan and Lyndsey decide to spice things up in the bedroom."
+          },
+          {
+            episode: 4,
+            title: "You Do Know What the Lollipop's For",
+            airDate: "2012-10-18",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518271.jpg",
+            duration: "30 min",
+            overview: "Walden starts to feel his age when a friend's daughter comes to town."
+          },
+          {
+            episode: 5,
+            title: "That's Not What They Call It in Amsterdam",
+            airDate: "2012-10-25",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518272.jpg",
+            duration: "30 min",
+            overview: "Despite Alan's warnings, Walden starts dating Rose."
+          },
+          {
+            episode: 6,
+            title: "Ferrets, Attack!",
+            airDate: "2012-11-01",
+            rating: 6.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518273.jpg",
+            duration: "30 min",
+            overview: "Walden has to choose between Rose and Zoey."
+          },
+          {
+            episode: 7,
+            title: "Avoid the Chinese Mustard",
+            airDate: "2012-11-08",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518275.jpg",
+            duration: "30 min",
+            overview: "Tired of the complications of a traditional relationship, Walden hires an actress to play the part of his girlfriend. Meanwhile, Jake and Missi plan a rendezvous at the beach house."
+          },
+          {
+            episode: 8,
+            title: "Something My Gynecologist Said",
+            airDate: "2012-11-15",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518278.jpg",
+            duration: "30 min",
+            overview: "Alan is hesitant to make a serious commitment to Lyndsey but gets inspiration from an unlikely source. Meanwhile, Walden enjoys being a boy-toy for a rich older woman."
+          },
+          {
+            episode: 9,
+            title: "I Scream When I Pee",
+            airDate: "2012-11-29",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518281.jpg",
+            duration: "30 min",
+            overview: "Alan's smokin' hot, famous ex-wife, Kandi, wants him back. Meanwhile, Berta isn't interested in celebrating her birthday, so Walden helps make it special."
+          },
+          {
+            episode: 10,
+            title: "One Nut Johnson",
+            airDate: "2012-12-06",
+            rating: 6.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518284.jpg",
+            duration: "30 min",
+            overview: "Alan helps Walden create a new identity in order to find a woman who isn't just after his money."
+          },
+          {
+            episode: 11,
+            title: "Give Santa a Tail-Hole",
+            airDate: "2012-12-13",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518287.jpg",
+            duration: "30 min",
+            overview: "Walden juggles having two identities - rich man and poor man - and Alan finds himself alone at Christmas."
+          },
+          {
+            episode: 12,
+            title: "Welcome to Alancrest",
+            airDate: "2013-01-03",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518289.jpg",
+            duration: "30 min",
+            overview: "Using Walden's money, Alan invests in Kate's fashion line. Meanwhile, leading a double life starts to take its toll on Walden."
+          },
+          {
+            episode: 13,
+            title: "Grab a Feather and Get in Line",
+            airDate: "2013-01-10",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518290.jpg",
+            duration: "30 min",
+            overview: "Walden and Alan go to Kate's fashion show in New York so Walden can tell her the truth about his identity."
+          },
+          {
+            episode: 14,
+            title: "Run, Steven Staven! Run!",
+            airDate: "2013-01-31",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518291.jpg",
+            duration: "30 min",
+            overview: "Alan and Lyndsey's relationship is strained when he won't give her a key to the beach house. Meanwhile, Walden, Alan, Billy and Herb commiserate about women and relationships."
+          },
+          {
+            episode: 15,
+            title: "Paint It, Pierce It or Plug It",
+            airDate: "2013-02-07",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518292.jpg",
+            duration: "30 min",
+            overview: "Alan has concerns when Jake brings his 36-year-old girlfriend home for a visit. Meanwhile, Walden tries to keep a secret from Alan."
+          },
+          {
+            episode: 16,
+            title: "Advantage: Fat, Flying Baby",
+            airDate: "2013-02-14",
+            rating: 6.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518293.jpg",
+            duration: "30 min",
+            overview: "Walden, depressed about being single on Valentine's Day, tries to convince Kate to give him another chance. Meanwhile, Alan's Valentine's Day plans take a turn for the worse."
+          },
+          {
+            episode: 17,
+            title: "Throgwarten Middle School Mysteries",
+            airDate: "2013-02-21",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518294.jpg",
+            duration: "30 min",
+            overview: "When Walden runs into his ex-wife at a high-end singles mixer and they talk about getting back together, Alan worries that she's not good for Walden."
+          },
+          {
+            episode: 18,
+            title: "The 9:04 from Pemberton",
+            airDate: "2013-03-07",
+            rating: 5.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518295.jpg",
+            duration: "30 min",
+            overview: "Following a fight with Walden, Alan moves in with Herb."
+          },
+          {
+            episode: 19,
+            title: "Big Episode. Someone Stole a Spoon",
+            airDate: "2013-03-14",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518296.jpg",
+            duration: "30 min",
+            overview: "Walden and Alan try to cheer up a lonely Herb, but end up partying a little too hard."
+          },
+          {
+            episode: 20,
+            title: "Bazinga! That's from a TV Show",
+            airDate: "2013-04-04",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518297.jpg",
+            duration: "30 min",
+            overview: "When Jake cheats on his girlfriend with her 18-year-old daughter, Alan and Walden get caught in the crossfire."
+          },
+          {
+            episode: 21,
+            title: "Another Night with Neil Diamond",
+            airDate: "2013-04-25",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518298.jpg",
+            duration: "30 min",
+            overview: "Alan has trouble coping when Lyndsey dumps him and Walden must find a way to help him get back on his feet."
+          },
+          {
+            episode: 22,
+            title: "My Bodacious Vidalia",
+            airDate: "2013-05-02",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518299.jpg",
+            duration: "30 min",
+            overview: "When Walden encourages a depressed Alan to update his look and start dating again, Alan faces a moral dilemma when he attracts a married woman."
+          },
+          {
+            episode: 23,
+            title: "Cows, Prepare to Be Tipped",
+            airDate: "2013-05-09",
+            rating: 6.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518300.jpg",
+            duration: "30 min",
+            overview: "Walden dates a hot 22-year-old woman, but finds himself more attracted to her worldly grandmother. Meanwhile, Alan and Jake go on a father-son bonding trip."
+          }
+        ]
+      },
+      {
+        season: 11,
+        episodes: [
+          {
+            episode: 1,
+            title: "Nangnangnangnang",
+            airDate: "2013-09-26",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518337.jpg",
+            duration: "30 min",
+            overview: "Alan is shocked when Charlie's 25-year-old daughter shows up at Walden's beach house to connect with what's left of her family, and who happens to like everything her dad liked - including women."
+          },
+          {
+            episode: 2,
+            title: "I Think I Banged Lucille Ball",
+            airDate: "2013-10-03",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518338.jpg",
+            duration: "30 min",
+            overview: "When Walden feels cramped in his own house, Jenny moves in with Evelyn and her boyfriend, Marty. Meanwhile, Alan becomes Lyndsey's \"other man\"."
+          },
+          {
+            episode: 3,
+            title: "This Unblessed Biscuit",
+            airDate: "2013-10-10",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518339.jpg",
+            duration: "30 min",
+            overview: "Walden and Alan think it may be time for Berta to retire when she injures her back at work."
+          },
+          {
+            episode: 4,
+            title: "Clank, Clank, Drunken Skank",
+            airDate: "2013-10-17",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518340.jpg",
+            duration: "30 min",
+            overview: "Walden starts partying with Jenny and her hot friends. Meanwhile, Alan and Lyndsey's illicit affair is jeopardized."
+          },
+          {
+            episode: 5,
+            title: "Alan Harper, Pleasing Women Since 2003",
+            airDate: "2013-10-24",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518341.jpg",
+            duration: "30 min",
+            overview: "Alan befriends Lyndsey's boyfriend in an effort to find out what he has that Alan doesn't. Meanwhile, Walden helps Jenny be more proactive in pursuing her acting career."
+          },
+          {
+            episode: 6,
+            title: "Justice in Star-Spangled Hot Pants",
+            airDate: "2013-11-07",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518342.jpg",
+            duration: "30 min",
+            overview: "When Alan learns Walden knows Lynda Carter, he asks him to set him up on a date with her. Against his better judgment, Walden agrees to invite her to the house for dinner."
+          },
+          {
+            episode: 7,
+            title: "Some Kind of Lesbian Zombie",
+            airDate: "2013-11-14",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518343.jpg",
+            duration: "30 min",
+            overview: "Walden and Alan find themselves on dates with two ideal women until Lyndsey's jealousy throws a wrench in their evening."
+          },
+          {
+            episode: 8,
+            title: "Mr. Walden, He Die. I Clean Room.",
+            airDate: "2013-11-21",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518344.jpg",
+            duration: "30 min",
+            overview: "Alan and Lyndsey's illicit affair puts Walden in danger, forcing him to accept Rose's help."
+          },
+          {
+            episode: 9,
+            title: "Numero Uno Accidente Lawyer",
+            airDate: "2013-12-05",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518345.jpg",
+            duration: "30 min",
+            overview: "Walden's date with an accident-prone model goes longer than expected. Meanwhile, Alan dates a woman who shares some surprising personal information with him."
+          },
+          {
+            episode: 10,
+            title: "On Vodka, on Soda, on Blender, on Mixer!",
+            airDate: "2013-12-12",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518346.jpg",
+            duration: "30 min",
+            overview: "Walden helps Jenny get a second date with a one-night stand and Alan's transgender girlfriend's ex-wife hits on him. Meanwhile, in the spirit of the holidays, Alan receives a Japanese delicacy from Jake for Christmas, and Walden's Malibu house is alive with questionable Christmas carol lyrics."
+          },
+          {
+            episode: 11,
+            title: "Tazed in the Lady Nuts",
+            airDate: "2014-01-02",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518347.jpg",
+            duration: "30 min",
+            overview: "Walden joins his beautiful former employee on a brilliant new project. Meanwhile, Alan advises Jenny to open up to her girlfriend or risk losing her."
+          },
+          {
+            episode: 12,
+            title: "Baseball. Boobs. Boobs. Baseball.",
+            airDate: "2014-01-09",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518348.jpg",
+            duration: "30 min",
+            overview: "Alan lets Lyndsey's boyfriend Larry set him up on a date. Meanwhile, Walden offers to help Nicole with her software project so she'll have time to date him."
+          },
+          {
+            episode: 13,
+            title: "Bite Me, Supreme Court",
+            airDate: "2014-01-30",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518350.jpg",
+            duration: "30 min",
+            overview: "After Marty proposes to Evelyn, Walden and Alan throw him a bachelor party with several of his old friends."
+          },
+          {
+            episode: 14,
+            title: "Three Fingers of Crème de Menthe",
+            airDate: "2014-02-06",
+            rating: 5.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518351.jpg",
+            duration: "30 min",
+            overview: "Alan learns that Lyndsey broke up with Larry and didn't tell him. Meanwhile, Walden sets out to prove that he's a man's man."
+          },
+          {
+            episode: 15,
+            title: "Cab Fare and a Bottle of Penicillin",
+            airDate: "2014-02-27",
+            rating: 5.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518352.jpg",
+            duration: "30 min",
+            overview: "Alan gives Lyndsey the option of choosing between him and Larry. Meanwhile, Jenny fears she and Brooke are growing apart."
+          },
+          {
+            episode: 16,
+            title: "How to Get Rid of Alan Harper",
+            airDate: "2014-03-06",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518353.jpg",
+            duration: "30 min",
+            overview: "\"How To Get Rid of Alan Harper\"- Walden suspects his new girlfriend is cheating on him. Meanwhile, Alan gets even more intertwined in Lyndsey and Larry's relationship when he starts dating Larry's sister, Gretchen."
+          },
+          {
+            episode: 17,
+            title: "Welcome Home, Jake",
+            airDate: "2014-03-13",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518354.jpg",
+            duration: "30 min",
+            overview: "Lyndsey discovers that Alan is sleeping with Larry's sister, Gretchen. Meanwhile, Walden struggles with telling Barry to find his own place."
+          },
+          {
+            episode: 18,
+            title: "West Side Story",
+            airDate: "2014-04-03",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518355.jpg",
+            duration: "30 min",
+            overview: "Walden gets an invitation to his ex-girlfriend's boutique opening. Meanwhile, Gretchen wants to spend more time at Alan's house."
+          },
+          {
+            episode: 19,
+            title: "Lan Mao Shi Zai Wuding Shang",
+            airDate: "2014-04-10",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518356.jpg",
+            duration: "30 min",
+            overview: "Walden reconnects with Kate and is sure she's \"The One\" - that is, until he meets Vivian and becomes convinced she's \"The One.\" Meanwhile, Alan and Gretchen grow closer."
+          },
+          {
+            episode: 20,
+            title: "Lotta Delis in Little Armenia",
+            airDate: "2014-04-24",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518357.jpg",
+            duration: "30 min",
+            overview: "Alan stumbles upon an opportunity to make money. Meanwhile, Walden has to address his co-dependency issues."
+          },
+          {
+            episode: 21,
+            title: "Dial 1-900-Mix-a-Lot",
+            airDate: "2014-05-01",
+            rating: 5.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518358.jpg",
+            duration: "30 min",
+            overview: "Alan's girlfriend, Gretchen, insists he confess his true identity to Larry. Meanwhile, Walden goes on a road trip with Jenny and Barry to see his first car."
+          },
+          {
+            episode: 22,
+            title: "Oh WALD-E, Good Times Ahead",
+            airDate: "2014-05-08",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518360.jpg",
+            duration: "30 min",
+            overview: "Alan confesses his true identity to Larry and has to face the consequences."
+          }
+        ]
+      },
+      {
+        season: 12,
+        episodes: [
+          {
+            episode: 1,
+            title: "The Ol' Mexican Spinach",
+            airDate: "2014-10-30",
+            rating: 4.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/2/6684.jpg",
+            duration: "30 min",
+            overview: "Following a health scare on Halloween, Walden decides to reprioritize his life with Alan's help."
+          },
+          {
+            episode: 2,
+            title: "A Chic Bar in Ibiza",
+            airDate: "2014-11-06",
+            rating: 4.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/3/8633.jpg",
+            duration: "30 min",
+            overview: "When Walden asks Alan to sign a pre-nup, Alan gets offended and has second thoughts about getting married."
+          },
+          {
+            episode: 3,
+            title: "Glamping in a Yurt",
+            airDate: "2014-11-13",
+            rating: 4.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/4/10589.jpg",
+            duration: "30 min",
+            overview: "Alan and Walden have a meeting with an adoption social worker that hinges on them being convincing as a loving couple. Meanwhile, Lyndsey returns after 60 days in rehab."
+          },
+          {
+            episode: 4,
+            title: "Thirty-Eight, Sixty-Two, Thirty-Eight",
+            airDate: "2014-11-20",
+            rating: 5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/4/11971.jpg",
+            duration: "30 min",
+            overview: "Walden and Alan meet a birth mother who's considering them to adopt her baby."
+          },
+          {
+            episode: 5,
+            title: "Oontz. Oontz. Oontz.",
+            airDate: "2014-11-27",
+            rating: 4.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/518361.jpg",
+            duration: "30 min",
+            overview: "Walden decides to foster a 6-year-old boy, but begins to doubt himself when they don't bond like he expected."
+          },
+          {
+            episode: 6,
+            title: "Alan Shot a Little Girl",
+            airDate: "2014-12-04",
+            rating: 5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/5/14057.jpg",
+            duration: "30 min",
+            overview: "When Alan realizes Louis thinks he's cool, he starts breaking Walden's rules in order to stay that way."
+          },
+          {
+            episode: 7,
+            title: "Sex with an Animated Ed Asner",
+            airDate: "2014-12-11",
+            rating: 4.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/5/14959.jpg",
+            duration: "30 min",
+            overview: "Alan and Walden befriend three moms at a kids' gym, but things get complicated when Walden becomes attracted to one of them. Meanwhile, Alan goes out for a girls' night with a group of moms."
+          },
+          {
+            episode: 8,
+            title: "Family, Bublé, Deep-fried Turkey",
+            airDate: "2014-12-18",
+            rating: 5.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/6/16495.jpg",
+            duration: "30 min",
+            overview: "Walden and Alan are determined to convince Louis that Santa Claus is real."
+          },
+          {
+            episode: 9,
+            title: "Bouncy, Bouncy, Bouncy, Lyndsey",
+            airDate: "2015-01-08",
+            rating: 5.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/7/18903.jpg",
+            duration: "30 min",
+            overview: "Walden discovers how challenging it is to be intimate with women when his foster son, Louis, is in the house. Also, Herb asks Alan if he can go on a date with Lyndsey."
+          },
+          {
+            episode: 10,
+            title: "Here I Come, Pants!",
+            airDate: "2015-01-15",
+            rating: 5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/7/19238.jpg",
+            duration: "30 min",
+            overview: "Alan takes it upon himself to help Walden keep Louis after the social worker discovers he and Walden are not really a gay couple."
+          },
+          {
+            episode: 11,
+            title: "For Whom the Booty Calls",
+            airDate: "2015-01-22",
+            rating: 5.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/7/19699.jpg",
+            duration: "30 min",
+            overview: "Walden joins a group for adoptive fathers, and finds it to be a nice escape from Alan."
+          },
+          {
+            episode: 12,
+            title: "A Beer-Battered Rip-Off",
+            airDate: "2015-01-29",
+            rating: 4.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/8/20056.jpg",
+            duration: "30 min",
+            overview: "When Alan breaks up with their social worker to get back together with Lyndsey, Walden worries it will affect Louis' adoption."
+          },
+          {
+            episode: 13,
+            title: "Boompa Loved His Hookers",
+            airDate: "2015-02-05",
+            rating: 5.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/8/20816.jpg",
+            duration: "30 min",
+            overview: "Walden fears if he breaks up with Ms. McMartin, it will jeopardize his adoption of Louis. Also, Alan hesitates when Lyndsey asks him to move in with her."
+          },
+          {
+            episode: 14,
+            title: "Don't Give a Monkey a Gun",
+            airDate: "2015-02-12",
+            rating: 4.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/8/21661.jpg",
+            duration: "30 min",
+            overview: "After they sign their divorce papers, Walden offers Alan the gift of his choice, but when Alan chooses something selfish and impractical, it puts his relationship with Lyndsey on the line."
+          },
+          {
+            episode: 15,
+            title: "Of Course He's Dead - Part One",
+            airDate: "2015-02-19",
+            rating: 5.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/8/22004.jpg",
+            duration: "30 min",
+            overview: "Charlie Harper is alive. Or is he?"
+          },
+          {
+            episode: 16,
+            title: "Of Course He's Dead - Part Two",
+            airDate: "2015-02-19",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/8/22005.jpg",
+            duration: "30 min",
+            overview: "The series finale recalls the life—and presumed death—of Charlie Harper."
           }
         ]
       }
@@ -44986,6 +47911,598 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/585/1464972.jpg",
             duration: "48 min",
             overview: "When buried family secrets are unearthed, Wednesday must race against time to prevent a dark prophecy from being realized."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // The Wire (2002)
+  // ============================================================
+  {
+    id: "the-wire-2002",
+    title: "The Wire",
+    type: "TV Show",
+    year: 2002,
+    rating: 8.6,
+    age: "TV-MA",
+    duration: "5 Seasons",
+    genres: ["Crime", "Drama"],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/504/1260189.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/9wYtsChiXyJmTirguADrJWwqbmk.jpg",
+    videoUrl: "1438",
+    trailerUrl: "",
+    overview: "Told from the perspectives of both Baltimore police officers and drug dealers, this acclaimed crime drama follows complex wiretap investigations through the city's drug trade, seaport, politics, school system, and news media.",
+    overviewKurdish: "چیرۆکێکی تاوانکاری لە شاری بالتیمۆرەوە کە لە گۆشەنیگای پۆلیس و بازرگانانی ماددە هۆشبەرەکانەوە دەگێڕدرێتەوە، تیشک دەخاتە سەر لێکۆڵینەوە نهێنییەکان و کاریگەرییان لەسەر سیاسەت، بەندەر، قوتابخانە و میدیای شارەکە.",
+    director: "David Simon",
+    cast: ["Dominic West", "Lance Reddick", "Wendell Pierce", "Sonja Sohn", "Clarke Peters", "Domenick Lombardozzi", "Seth Gilliam", "John Doman"],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "The Target",
+            airDate: "2002-06-02",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236937.jpg",
+            duration: "60 min",
+            overview: "Homicide detective Jimmy McNulty observes the murder trial of a mid-level drug dealer, D'Angelo Barksdale, and sees the prosecution's star witness recant her testimony. McNulty recognises drug king-pin Stringer Bell in the court room and believes he has manipulated the proceedings, so he circumvents the chain-of-command by talking to the judge, Daniel Phelan, who then places pressure on the police department to investigate the Barksdale drug-dealing organization, which, McNulty claims, has gotten away with ten murders in the last year. D'Angelo is welcomed home by his uncle, Barksdale patriarch, Avon, who is frustrated with him for placing himself in a situation where the police could charge him. Nevertheless, Avon allows him to return to work, but in what D'Angelo sees as a demotion, he is moved to a low-rise housing project known as \"the pit.\" Meanwhile, homeless drug addict Bubbles, acts as mentor to another addict, Johnny Weeks, in an ill-conceived scam with severe consequences."
+          },
+          {
+            episode: 2,
+            title: "The Detail",
+            airDate: "2002-06-09",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236928.jpg",
+            duration: "60 min",
+            overview: "The witness who testified against D'Angelo is killed and the Barksdale organization is suspected. In light of Phelan's pressure, a detail is formed to investigate their activity in the towers and the pit. However, the detail's lieutenant, Cedric Daniels, is concerned with the quality of the team assigned by Deputy Ops. Ervin Burrell, while McNulty is concerned with the department's plan for the investigation, believing the approach of \"buy busts\" won't get them anywhere near the high-ranking members of the organization. The operation begins with Daniels' protégé Kima Greggs using Bubbles to identify who's who on the street. Meanwhile, McNulty and his partner, Bunk, try an unusual interrogation approach with D'Angelo, while Burrell tries to keep the death of the witness out of the press. Later, Daniels' suspicions about his team prove correct when an unauthorized late night foray into the towers by Herc, Carver and Prez goes awry."
+          },
+          {
+            episode: 3,
+            title: "The Buys",
+            airDate: "2002-06-16",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236930.jpg",
+            duration: "60 min",
+            overview: "\"The king stay the king.\" - D'AngeloAfter early morning \"field interviews\" conducted by Herc, Carver and Prez lead to a minor riot and bad publicity for the police, Daniels gets called in by the Deputy Commissioner. McNulty sends Mahone and Polk to the terrace to get a photo of Avon Barksdale. They come up short but soft- spoken Freamon comes through with an old photo from Barksdale's boxing days. McNulty and Greggs visit FBI agent Fitzhugh to try and obtain some surveillance equipment. D'Angelo delivers the daily count to Stringer Bell who in turn, gives D'Angelo a bonus. Later, while Bodie and D'Angelo wait for the new supply to arrive, D'Angelo offers to get food. While he's gone Bodie, Stinkum and the crew go to retrieve the new supply only renegade dealer Omar and his crew get there and steal the drugs for themselves. The next day D'Angelo gets chewed out by Wee Bey -- a Barksdale enforcer -- for not being around when the incident happened. After getting chided by his superiors, Lieutenant Daniels mobilizes the team to raid \"The Pit\". Bodie hits one of the detectives while getting arrested and the rest of the officers proceed to beat Bodie. McNulty secretly meets with agent Fitzhugh who tells him to watch out for Lieutenant Daniels -- who might be on the take."
+          },
+          {
+            episode: 4,
+            title: "Old Cases",
+            airDate: "2002-06-23",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/25/63545.jpg",
+            duration: "60 min",
+            overview: "Bodie wakes up from his injuries in a Washington, D.C. juvenile detention center and manages to escape just before Herc and Carver arrive to interrogate him. Avon discusses the loss of the pit's stash with his enforcers and marks Omar and his crew for death. McNulty and his partner from homicide Bunk Moreland investigate an old murder that may be related to D'Angelo."
+          },
+          {
+            episode: 5,
+            title: "The Pager",
+            airDate: "2002-06-30",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236932.jpg",
+            duration: "60 min",
+            overview: "Avon Barksdale Avon becomes more and more suspicious, he orders Wee-Bey to change phone lines in his apartment and promotes Stinkum to manage a new territory. He gets word that one of Omar's crew members has been \"got\". Stringer Bell warns D'Angelo that a snitch may be in his camp. The detectives get their affidavit approved for a cloned pager but they are puzzled when the numbers they receive are not regular Baltimore phone numbers.. Herc and Carver catch up with Bodie and attempt to interrogate him."
+          },
+          {
+            episode: 6,
+            title: "The Wire",
+            airDate: "2002-07-07",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236933.jpg",
+            duration: "60 min",
+            overview: "\"...and all the pieces matter.\" - Freamon Brandon's bloodied body is discovered in the pit. Wallace gets even more unsettled about the situation after Avon rewards him for his part in Brandon's murder. The detail gets a wiretap running. Daniels clashes with homicide Major William Rawls over their approach to the evidence they have gathered thus far."
+          },
+          {
+            episode: 7,
+            title: "One Arrest",
+            airDate: "2002-07-21",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/51/128682.jpg",
+            duration: "60 min",
+            overview: "\"A man must have a code.\" - Bunk Using information from the wiretap Detectives Greggs, Herc, Carver, and Sydnor catch a runner on his way to the pit with a re-supply. Avon worries about a possible snitch and Stringer confounds the detail's investigative efforts by cautiously instructing his people to stop using payphones. Rawls pressures his detective in the detail for information on their case."
+          },
+          {
+            episode: 8,
+            title: "Lessons",
+            airDate: "2002-07-28",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/51/129301.jpg",
+            duration: "60 min",
+            overview: "\"Come at the king, you best not miss.\" - Omar McNulty uses his children to tail Stringer after a chance encounter in a local market. Greggs and Carver arrest a driver picking up a large amount of cash from the Towers from known gang members, but are forced to return the money when the driver's political connections to Senator Clay Davis are revealed. Daniels discusses his problems following the money trail with his wife Marla."
+          },
+          {
+            episode: 9,
+            title: "Game Day",
+            airDate: "2002-08-04",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/51/129304.jpg",
+            duration: "60 min",
+            overview: "\"Maybe we won.\" - Herc Freamon gets Sydnor and Prez started on the Barksdale money trail. Omar gives East side kingpin Proposition Joe a stolen package for the opportunity to parley with him. Avon and Proposition Joe host an East side vs. West side basketball game, giving the detectives the first glimpse of their elusive target. Omar attempts to kill Avon, but is himself wounded."
+          },
+          {
+            episode: 10,
+            title: "The Cost",
+            airDate: "2002-08-11",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/51/129948.jpg",
+            duration: "60 min",
+            overview: "\"And then he dropped the bracelets...\" - Greggs After being clean for three days, Bubbles gets some strong advice from a former addict. Avon and Stringer tighten up ship following Omar's attempted hit on Avon. The detail identifies a major Barksdale stash house and an undercover operation has terrible consequences. Omar and Stringer Bell meet for a parley."
+          },
+          {
+            episode: 11,
+            title: "The Hunt",
+            airDate: "2002-08-18",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/52/131487.jpg",
+            duration: "60 min",
+            overview: "\"Dope on the damn table.\" - Daniels While Greggs' life hangs in the balance, Daniels is ordered to raid the Barksdale operation. The detail's hand is forced and a series of city-wide raids and arrests are made to appease the Commissioner's desire for \"dope on the table\". Bubbles unwittingly implicates himself in the shooting."
+          },
+          {
+            episode: 12,
+            title: "Cleaning Up",
+            airDate: "2002-09-01",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/52/131495.jpg",
+            duration: "60 min",
+            overview: "\"This is me, yo, right here.\" - Wallace Avon and Stringer meet with their attorney, Maurice Levy, to discuss a potential leak in the wake of the raids. Wallace goes back to the pit and asks to be let back in but Stringer has another plan. With the loss of their wiretaps the detail takes a fresh approach and installs a camera in Avon's club. They catch Avon discussing a drug run with D'Angelo and arrest him en route."
+          },
+          {
+            episode: 13,
+            title: "Sentencing",
+            airDate: "2002-09-08",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/52/132400.jpg",
+            duration: "60 min",
+            overview: "\"all in the game...\" - Traditional, West Baltimore Daniels and McNulty's evidence of political corruption is of slight interest to the FBI, but the unit decides not to turn over the case to the FBI, but to pursue other directions, so that those involved in the drug trade are arrested or taken off the street. Daniels and McNulty face the ire of their superiors for flouting orders for a quick resolution to the case. D'Angelo is convinced to stand with his family after a visit from his mother. The detail has enough information to arrest Avon and many of his people but Stringer is left on the street. Business resumes in the pit with Bodie and Poot leading the way."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Ebb Tide",
+            airDate: "2003-06-01",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236941.jpg",
+            duration: "60 min",
+            overview: "\"Ain't never gonna be what it was.\" – Little Big Roy Jimmy McNulty is sidelined to harbor patrol. He discovers a corpse in the harbor and pays back Colonel Rawls by proving City Homicide bear responsibility for the investigation.Major Valchek feels slighted when the boss of a local stevedore union named Frank Sobotka donates a more impressive gift to a local Polish church. Sobotka meets with other union leaders and learns that a crucial pier is still in a state of disrepair. Sobotka instructs his nephew Nick to see The Greek regarding payment for a clandestine container that he is smuggling through the port. Later, Port Police Officer \"Beadie\" Russell stumbles across The Greek's container and discovers the bodies of over a dozen young women inside."
+          },
+          {
+            episode: 2,
+            title: "Collateral Damage",
+            airDate: "2003-06-08",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236942.jpg",
+            duration: "60 min",
+            overview: "\"They can chew you up, but they gotta spit you out.\" – McNulty Officer Russell is assigned the murders of the thirteen women discovered in the cargo container. McNulty offers to help and again ensures that the case goes back to Rawls' homicide department. Valchek strikes a deal with Acting Commissioner Burrell—in return for supporting Burrell in his aspirations for promotion, Valchek demands Burrell set up a detail to investigate Sobotka and his union. Sobotka, angry at not being informed of the container's contents, considers cutting his ties with The Greek and demands a meeting. \"Horseface\"complains of sudden police pressure to Sobotka and the two come up with a plan to further embarrass Valchek. In prison, Avon Barksdale's relationship with his nephew D'Angelo begins to sour. Bodie Broadus finds that the new shipment of drugs for the Barksdale Organization is missing."
+          },
+          {
+            episode: 3,
+            title: "Hot Shots",
+            airDate: "2003-06-15",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236943.jpg",
+            duration: "60 min",
+            overview: "\"What they need is a union.\" – Russell Nick is concerned over how he is to provide for his girlfriend and their daughter. He joins his errant cousin Ziggy and other dock workers to steal containers for Spiros Vondas and The Greek. Avon confers with Stringer Bell about troubles with their drug supply and D'Angelo's growing distance. Frank Sobotka attempts to court political favor in order to fulfill his hopes for the regeneration of the docks. Omar Little signs up some new partners in crime. At the request of Wee-Bey, Avon deals with an abusive prison officer who also deals drugs to inmates. His methods horrify D'Angelo."
+          },
+          {
+            episode: 4,
+            title: "Hard Cases",
+            airDate: "2003-06-22",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236944.jpg",
+            duration: "60 min",
+            overview: "\"If I hear the music, I'm gonna dance.\" – Greggs D'Angelo confronts Avon about the bad package and washes his hands of the business. Avon brokers a deal to give up the prison officer for a reduction in his sentence. Valchek specifically requests Lieutenant Daniels for the Sobotka investigation. Daniels negotiates with Burrell and secures the promise of his own major crimes unit after the Sobotka investigation ends. Sobotka chastises his son and nephew about their unauthorized smuggling deal with the Greeks; he defends his own illicit deals as a means toward regenerating the ailing dockyard. Ziggy continues to enjoy his new-found wealth. McNulty takes a personal interest in the murdered women and is pressured to find Omar for Bunk Moreland."
+          },
+          {
+            episode: 5,
+            title: "Undertow",
+            airDate: "2003-06-29",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236945.jpg",
+            duration: "60 min",
+            overview: "\"They used to make steel there, no?\" – Spiros Vondas Ziggy's inability to move a package of drugs costs him his Camaro and nearly his life as he falls foul of East side dealers. Seeing his cousin in danger, Nick attempts to parley with one of the dealers but discovers that they have torched Ziggy's car. Daniels sends his detail out for some hand-to-hands as they half-heartedly step up their investigation of the docks. Officer Russell gets information from an old boyfriend who indicates that the union computer may be useful in tracking containers. Sobotka's frustration with the Greeks begins to grow as he is once again denied a meeting with their boss, remaining defiant even when his payment for smuggling each container is tripled. Donette visits D'Angelo and tells him that he is being supported; D'Angelo remains cynical. The Barksdale family's drug trade continues to falter because of supply problems."
+          },
+          {
+            episode: 6,
+            title: "All Prologue",
+            airDate: "2003-07-06",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236946.jpg",
+            duration: "60 min",
+            overview: "\"It don't matter that some fool say he different...\" – D'Angelo The detail continues to look for the source of the union's money and begin to monitor container movements. Detective Greggs tracks down a lead on the murdered girls. Stringer, concerned over D'Angelo's distancing from the organization, goes behind Avon's back to deal with the problem once and for all. Nick requests help from the Greeks to solve Ziggy's problems. As Sobotka outlines his plans for the docks, several of his union colleagues express suspicion at the source of his income. Omar emerges from hiding to testify against Bird."
+          },
+          {
+            episode: 7,
+            title: "Backwash",
+            airDate: "2003-07-13",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236947.jpg",
+            duration: "60 min",
+            overview: "\"Don't worry, kid. You're still on the clock.\" – Horseface Rawls attempts to persuade Daniels to take the Jane Doe homicides but is unsuccessful. Lester Freamon and Russell continue to study the docks' traffic using their cloned computer, and suspect irregularities in containers handled by \"Horseface\". They track a container back to the Greeks' warehouse. They watch the warehouse and see Sergei Malatov meeting with Proposition Joe. Stringer discusses a business deal with Proposition Joe to revitalize the Barksdale organization, but Avon turns it down flat. D'Angelo's funeral brings together the Barksdale Organization."
+          },
+          {
+            episode: 8,
+            title: "Duck and Cover",
+            airDate: "2003-07-27",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236948.jpg",
+            duration: "60 min",
+            overview: "\"How come they don't fly away?\" – Ziggy McNulty deals with the disappointment of his failed reconciliation with his wife by returning to his old drinking and womanizing habits while falling further into depression. The detail closes in on Sergei Malatov when they track his cell phone through his truck rental paperwork. Concerned about the union's finances, Sobotka decides to pay the bills and discovers that his cell phone account was flagged so as to not have service disconnected. Becoming paranoid, he smuggles a container without contraband to see the results, and his suspicions solidify when the police pull the container over. Frank and Nick visit the diner to meet with The Greek; The Greek tells him to deliver more disappeared but clean containers to the shut down warehouse as suspicions mount about possible interest from the police. With his business faltering, Bodie moves his crew into new territory."
+          },
+          {
+            episode: 9,
+            title: "Stray Rounds",
+            airDate: "2003-08-03",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236949.jpg",
+            duration: "60 min",
+            overview: "\"The world is a smaller place now.\" – The Greek The detail is dismayed at the lack of activity from their subjects and realizes that they must be changing their operating procedure. Nick moves higher in the underworld when Vondas allows him to wholesale drugs on their behalf. On the new drug corner they commandeered from their rivals Bodie and crew are involved in a shootout that kills a child. Rawls greets Major Howard \"Bunny\" Colvin at the scene of the shooting; Colvin disapproves of Rawls' counter-strategy of large-scale strike operations through the Western District. Stringer meets with Proposition Joe behind Avon's back to discuss turning over some West side territory in exchange for a cut of the Greeks' drugs. Avon complicates Stringer's attempted betrayal by hiring feared hit man Brother Mouzone to drive off rival dealers."
+          },
+          {
+            episode: 10,
+            title: "Storm Warnings",
+            airDate: "2003-08-10",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236950.jpg",
+            duration: "60 min",
+            overview: "\"It pays to go with the union card every time.\" – Ziggy Ethnic tension over the next union secretary continues to build; Sobotka still plans to run contrary to a long-standing gentlemen's agreement. Ziggy steals four new cars from the docks and fences three to Glekas who double-crosses Ziggy by halving his original cut. Ziggy in a rage shoots a young Greek employee and kills Glekas. He remains outside the warehouse to turn himself in. Nick is the first to learn of his cousin's arrest and after facing the wrath of his uncle, drowns his sorrows in a local park. The detail uses satellite technology to its advantage but meets a setback as Valchek turns over control of the investigation to the FBI. Bodie is pleased with the new supply of drugs, but unhappy that Proposition Joe's nephew Cheese is on his turf. Cheese is wounded by Brother Mouzone, further complicating relations between Stringer and Proposition Joe."
+          },
+          {
+            episode: 11,
+            title: "Bad Dreams",
+            airDate: "2003-08-17",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236951.jpg",
+            duration: "60 min",
+            overview: "\"I need to get clean.\" – Sobotka Stringer manipulates Omar into pursuing Brother Mouzone. Omar shoots Mouzone and then leaves him alive having realized his mistake. The detail serves warrants on the targets of their investigation. A raid of Nick's home turns up large amounts of cash and heroin but Nick himself escapes arrest. Frank Sobotka is arrested when the FBI storms the union offices. Valchek ensures the press is there to see Sobotka embarrassed in a perp walk. Sobotka agrees to work with the investigation into the Greeks in exchange for leniency for Nick and Ziggy. In the wake of the arrests the Greeks decide to cut their losses and leave Baltimore. Vondas lures Sobotka into danger by offering him a meeting with The Greek and a promise to help Nick and Ziggy. The Greek receives warning of Sobotka's plan from a contact in the FBI."
+          },
+          {
+            episode: 12,
+            title: "Port in a Storm",
+            airDate: "2003-08-24",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236952.jpg",
+            duration: "60 min",
+            overview: "\"Business. Always business.\" – The Greek The stevedores gather for work as a floating corpse is pulled from the water. Once it is ashore, they all recognize the body as Frank Sobotka. The Greek opts to stop pursuing Nick because the police are on his heels, and walks away from Baltimore. The FBI visits the union hall and tells them that they need to change their leadership or face decertification. The union remains loyal and seals the destruction of their future. Urban reform begins to hit Baltimore as the docks undergo construction. Omar vows revenge against Stringer. Stringer cements his deal with Proposition Joe now that Mouzone is out of the way. Bubblesis arrested and alerts Greggs and McNulty to the relationship between Proposition Joe and Stringer Bell in exchange for his release."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "Time After Time",
+            airDate: "2004-09-19",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236956.jpg",
+            duration: "60 min",
+            overview: "After the notorious Franklin Terrace public housing towers are razed, the Barksdale drug crew searches for a new home on the streets of West Baltimore. McNulty and the detail look to make a case against Stringer Bell with a wiretap on a drug ring run by his ally, Proposition Joe. Daniels' promotion is derailed by City Hall due to his estranged wife's political ambitions."
+          },
+          {
+            episode: 2,
+            title: "All Due Respect",
+            airDate: "2004-09-26",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236957.jpg",
+            duration: "60 min",
+            overview: "Omar continues his bold strikes on the heavily guarded Barksdale stash houses. McNulty launches his own investigation into last year's prison suicide of D'Angelo Barksdale. On the streets the bloodbath continues, prompting Burrell and Rawls to jack up the heat on their district commanders. The street violence also presents Daniels with a tough decision. A beleaguered Cutty tries to get his life back on track."
+          },
+          {
+            episode: 3,
+            title: "Dead Soldiers",
+            airDate: "2004-10-03",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236958.jpg",
+            duration: "60 min",
+            overview: "The brutality at police headquarters continues over the perceived failure of department commanders to rein in the city's crime stats. Another hit by Omar on the Barksdale stash houses goes horribly wrong. Proposition Joe summons Stringer Bell to a meeting and tells him that the cops have screwed up. Daniels reassigns his detail after the wire on Stringer Bell goes dead."
+          },
+          {
+            episode: 4,
+            title: "Hamsterdam",
+            airDate: "2004-10-10",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236959.jpg",
+            duration: "60 min",
+            overview: "Greggs and McNulty recruit Bubbles to gather street intelligence on the Barksdale gang. Cutty seeks out the Barksdale gang after he loses his taste for the straight life. Bunk feels the pressure to find Dozerman's gun. Daniels worries that Avon Barksdale, having cut a prison deal, will be paroled. Stringer Bell tries to make amends with Donette."
+          },
+          {
+            episode: 5,
+            title: "Straight and True",
+            airDate: "2004-10-17",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236960.jpg",
+            duration: "60 min",
+            overview: "Johnny pressures Bubbles to stop snitching for the detail. Cutty lies to his grandmother about going straight. McNulty realizes pursuing Barksdale and Bell is a losing cause, so he turns his attention to nailing Kintel Williamson. Colvin's free drug dealing zone, now known in the streets as Hamsterdam, scores a small victory. Avon Barksdale emerges from prison to a warm welcome from Stringer Bell."
+          },
+          {
+            episode: 6,
+            title: "Homecoming",
+            airDate: "2004-10-31",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236961.jpg",
+            duration: "60 min",
+            overview: "Major Colvin instructs his men to use brute force to get the message out to street dealers about his free zone. Avon Barksdale and Stringer Bell discover that real estate development has its own pitfalls. McNulty and Greggs ask Daniels to let them renew the Bell and Barksdale investigation. On Barksdale's orders, Cutty plans to take back corners from Marlo's crew."
+          },
+          {
+            episode: 7,
+            title: "Back Burners",
+            airDate: "2004-11-07",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236962.jpg",
+            duration: "60 min",
+            overview: "Daniels goes ballistic when the detail gets reassigned to the Western District. Stringer Bell learns from Donette that Brianna is thinking about talking to McNulty. Bunk receives a gift wrapped surprise. A single cell phone allows Freamon to begin mapping out a communications network for the Barksdale organization. Marlo dispatches a drive-by on a Barksdale drug corner."
+          },
+          {
+            episode: 8,
+            title: "Moral Midgetry",
+            airDate: "2004-11-14",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236963.jpg",
+            duration: "60 min",
+            overview: "Prez impresses the detail with what he's found out from Bodie's cell phone, information that sends McNulty and Greggs on a road trip. Colvin sees the benefits of his plan working. Carcetti confronts a hurdle he must clear if he wants to run for higher office, while Marlo appears to take the bait set by the Barksdale crew."
+          },
+          {
+            episode: 9,
+            title: "Slapstick",
+            airDate: "2004-11-21",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236964.jpg",
+            duration: "60 min",
+            overview: "Responding to an officer's call for help, McNulty and Prez turn up the wrong alley with unanticipated results. Cutty is surprised to find help from within Baltimore's power structure for his proposed boxing gym. Omar decides to go it alone against Avon Barksdale and Stringer Bell. Bubbles is wired up and sent into Hamsterdam."
+          },
+          {
+            episode: 10,
+            title: "Reformation",
+            airDate: "2004-11-28",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236965.jpg",
+            duration: "60 min",
+            overview: "Brother Mouzone returns to Baltimore on a mission of revenge and casts a wide net in his search for Omar. Colvin manages to put off a Sun reporter inquiring about Amsterdam. Pearlman and Daniels plead their case for a new kind of wiretap. Stringer Bell falls out of the loop with Avon Barksdale, while Marlo raises the stakes against the Barksdale gang."
+          },
+          {
+            episode: 11,
+            title: "Middle Ground",
+            airDate: "2004-12-12",
+            rating: 9.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236966.jpg",
+            duration: "60 min",
+            overview: "The wire begins to yield information about the Barksdale organization. Stringer and Avon reminisce on how far they have come. McNulty finds the way to a key piece of the puzzle in an unlikely place. Awaiting his fate, Colvin works behind the scenes to shape the outcome of Amsterdam, while protecting his men from possible repercussions. Bubbles considers a new partner."
+          },
+          {
+            episode: 12,
+            title: "Mission Accomplished",
+            airDate: "2004-12-19",
+            rating: 8.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236967.jpg",
+            duration: "60 min",
+            overview: "Avon readies his troops for a seemingly endless war against Marlo. The detail works towards the top rungs of the Barksdale organization with the information garnered from the wire. While Royce continues to grapple with Amsterdam, Burrell offers a deal to minimize the fallout. Carcetti's political plans become obvious to his friend and fellow councilman Tony Gray. Bubbles offers his view of the world. McNulty changes tack."
+          }
+        ]
+      },
+      {
+        season: 4,
+        episodes: [
+          {
+            episode: 1,
+            title: "Boys of Summer",
+            airDate: "2006-09-10",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236973.jpg",
+            duration: "60 min",
+            overview: "In the Season Four premiere, four boys from West Baltimore play out their summer vacation in the streets. Meanwhile, Marlo has solved the problem that baffled Stringer Bell: how to maintain discipline--read: murders--without getting police attention."
+          },
+          {
+            episode: 2,
+            title: "Soft Eyes",
+            airDate: "2006-09-17",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236974.jpg",
+            duration: "60 min",
+            overview: "Herc's soft-duty job with the mayor takes an unexpectedly hard turn. Despite the potential damage to her career, Pearlman provides Freamon and Sydnor with subpoena ammunition for their 'grizzly bear' hunt in City Hall."
+          },
+          {
+            episode: 3,
+            title: "Home Rooms",
+            airDate: "2006-09-24",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236975.jpg",
+            duration: "60 min",
+            overview: "With his lead dwindling, Royce resorts to extreme measures to stall Carcetti's momentum. At Bodie's corner, Michael proves adept as a runner, with Bodie and Marlo taking notice. A re-up bodega is put under surveillance by Omar and Greggs."
+          },
+          {
+            episode: 4,
+            title: "Refugees",
+            airDate: "2006-10-01",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236976.jpg",
+            duration: "60 min",
+            overview: "With Freamon and Greggs moved to Homicide, Herc and Dozerman join Marimow in the stripped-down Major Crimes Unit. Cutty gets a 'custodial' job at Tilghman School mopping up truants, but can't make headway in his efforts to mentor Michael."
+          },
+          {
+            episode: 5,
+            title: "Alliances",
+            airDate: "2006-10-08",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236977.jpg",
+            duration: "60 min",
+            overview: "The ensuing negative attention turns Royce against Burrell, who takes the heat while Rawls comes to the rescue. At school, Prez's reward/punishment program meets with mixed results, and Colvin looks to restore order by separating disruptive \"corner\" kids from more attentive \"stoop\" ones. Chris tries to enlist Michael into Marlo's ranks, spooking Randy along the way. Dukie debunks Randy's \"special dead\" theory."
+          },
+          {
+            episode: 6,
+            title: "Margin of Error",
+            airDate: "2006-10-15",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236978.jpg",
+            duration: "60 min",
+            overview: "With Election Day approaching, the three mayoral candidates make last-minute appeals. Carcetti wrangles for votes as he responds to a potentially devastating smear. Norris and Greggs get a lead on the Braddock case, but end up being detoured."
+          },
+          {
+            episode: 7,
+            title: "Unto Others",
+            airDate: "2006-10-29",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236979.jpg",
+            duration: "60 min",
+            overview: "With a bounty on him, Omar calls in a favor to Bunk. The election over, Royce and Carcetti make peace and contemplate their futures. At school, Prez tricks his students into learning math. Finally, Greggs uses 'soft eyes' at a crime scene."
+          },
+          {
+            episode: 8,
+            title: "Corner Boys",
+            airDate: "2006-11-05",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236980.jpg",
+            duration: "60 min",
+            overview: "To monitor the pulse on the street, Carcetti makes the rounds with members of the force. While Proposition Joe shows off his vocal range, Chris shows Snoop how to expose, and dispose of, New York infiltrators. Colvin uses \"corner\" logic in class. A newly sober McNulty attends an Irish cop wake - with a not-so-sober Bunk. Michael is dismayed by the unexpected return of a missing family member."
+          },
+          {
+            episode: 9,
+            title: "Know Your Place",
+            airDate: "2006-11-12",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236981.jpg",
+            duration: "60 min",
+            overview: "Poot returns to the corner after a stint in prison--and is welcomed back. Carcetti engages in a testy budget battle with City Council President Campbell, promotes Daniels, and hits a snag in his efforts to relieve Burrell of his duties."
+          },
+          {
+            episode: 10,
+            title: "Misgivings",
+            airDate: "2006-11-19",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236982.jpg",
+            duration: "60 min",
+            overview: "Acting on Clay Davis' advice, Burrell seeks to burnish his reputation by ordering the department to double their street arrests. The mandate does not sit well with McNulty, who sets his sights instead on cracking a string of church robberies."
+          },
+          {
+            episode: 11,
+            title: "A New Day",
+            airDate: "2006-11-26",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236983.jpg",
+            duration: "60 min",
+            overview: "After flexing his muscles around the city, Carcetti faces his first dilemma when a group of ministers protests Herc's mistreatment of one of their own. Randy gets the cold shoulder at school. Omar and Reynaldo pay a menacing visit to Proposition Joe, with their own proposition. Freamon has a revelation at a crime scene that promises to blow the lid off an unsolved mystery."
+          },
+          {
+            episode: 12,
+            title: "That's Got His Own",
+            airDate: "2006-12-03",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236984.jpg",
+            duration: "60 min",
+            overview: "On the trail of missing bodies, Freamon turns to a higher authority after being rebuked by Landsman. Carcetti finds his promises of prosperity undermined by the school debt, forcing him to contemplate groveling before the Governor in Annapolis."
+          },
+          {
+            episode: 13,
+            title: "Final Grades",
+            airDate: "2006-12-10",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236985.jpg",
+            duration: "60 min",
+            overview: "In the Season Four finale, the bodies from the vacants pile up while Burrell offers his support to Daniels and admonishes Rawls for crossing him. A distraught Bubbles finds himself at his wit's end after his revenge plan backfires."
+          }
+        ]
+      },
+      {
+        season: 5,
+        episodes: [
+          {
+            episode: 1,
+            title: "More with Less",
+            airDate: "2008-01-06",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236986.jpg",
+            duration: "60 min",
+            overview: "Season Five premiere. As McNulty and the detail continue staking out Marlo's crew, recently promoted Sergeant Carver is welcomed by a cauldron of discontent from officers coping with unpaid overtime."
+          },
+          {
+            episode: 2,
+            title: "Unconfirmed Reports",
+            airDate: "2008-01-13",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236987.jpg",
+            duration: "60 min",
+            overview: "Although he tells Sydnor the Davis investigation could be a 'career case,' Freamon keeps a wary eye out for Marlo, who takes care of some unfinished business and strikes a business deal with Barksdale."
+          },
+          {
+            episode: 3,
+            title: "Not for Attribution",
+            airDate: "2008-01-20",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236988.jpg",
+            duration: "60 min",
+            overview: "Carcetti's master plan for the police department is leaked to the press, sending the brass into a panic. Marlo turns to Proposition Joe to help with an enviable problem. Whiting and Klebanow drop a bombshell on the newspaper staff."
+          },
+          {
+            episode: 4,
+            title: "Transitions",
+            airDate: "2008-01-27",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236989.jpg",
+            duration: "60 min",
+            overview: "Campbell tries to smooth out the transitions in the police department. The newspaper scrambles to confirm surprising news from City Hall, but lose out to the TV media in scooping a high-profile Grand Jury appearance."
+          },
+          {
+            episode: 5,
+            title: "React Quotes",
+            airDate: "2008-02-03",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236990.jpg",
+            duration: "60 min",
+            overview: "Marlo forges an alliance with a drug connect, who shows him a new communications trick. McNulty's case gets increased attention from the newspaper, in large part thanks to the addition of Templeton to the reporting team."
+          },
+          {
+            episode: 6,
+            title: "The Dickensian Aspect",
+            airDate: "2008-02-10",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236991.jpg",
+            duration: "60 min",
+            overview: "Mystified by Omar's disappearance, Marlo and Chris ramp up their efforts to locate their nemesis. After a sparsely attended waterfront ceremony, Carcetti fires away at a larger press event--and recasts himself as a champion for the homeless."
+          },
+          {
+            episode: 7,
+            title: "Took",
+            airDate: "2008-02-17",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236992.jpg",
+            duration: "60 min",
+            overview: "An unexpected call puts Templeton back in the spotlight--and gets McNulty more attention than he expected. Bunk bucks at Landsman when ordered to help with the force's most recent red ball."
+          },
+          {
+            episode: 8,
+            title: "Clarifications",
+            airDate: "2008-02-24",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236993.jpg",
+            duration: "60 min",
+            overview: "Baltimore's renewed police commitment brings fresh recruits to Daniels and McNulty, starting with Carver. Facing a new political challenge, Carcetti is forced to make dangerous political deals."
+          },
+          {
+            episode: 9,
+            title: "Late Editions",
+            airDate: "2008-03-02",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236994.jpg",
+            duration: "60 min",
+            overview: "With Steintorf ordering Rawls to initiate 'creative' remedies for the rising crime rate, Freamon's vigilance pays off with a promising lead, sending Sydnor and the department into overdrive."
+          },
+          {
+            episode: 10,
+            title: "-30-",
+            airDate: "2008-03-09",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/94/236995.jpg",
+            duration: "60 min",
+            overview: "Carcetti maps out a damage-control scenario with the police brass in the wake of a startling revelation from Pearlman and Daniels. Their choice: clean up the mess...or hide the dirt."
           }
         ]
       }

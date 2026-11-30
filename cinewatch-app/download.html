@@ -22,23 +22,22 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --red: #e50914;
+      --red:        #e50914;
       --red-bright: #ff3b44;
-      --red-glow: rgba(229, 9, 20, 0.4);
-      --bg: #040508;
-      --surface: rgba(15, 18, 28, 0.72);
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --dim: #64748b;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --red-glow:   rgba(229,9,20,0.45);
+      --bg:         #03040a;
+      --text:       #f1f5f9;
+      --muted:      #94a3b8;
+      --dim:        #64748b;
+      --ease:       cubic-bezier(0.16,1,0.3,1);
+      --ease-back:  cubic-bezier(0.34,1.56,0.64,1);
     }
 
     html, body {
       min-height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -47,10 +46,12 @@
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      position: relative;
+      perspective: 1200px;
     }
 
-    /* ── Ambient Animated Backdrop ── */
+    /* ═══════════════════════════════════════
+       DEEP-SPACE BACKGROUND
+    ═══════════════════════════════════════ */
     .bg-stage {
       position: fixed;
       inset: 0;
@@ -59,77 +60,87 @@
       pointer-events: none;
     }
 
+    /* perspective grid floor */
     .bg-grid {
       position: absolute;
-      inset: -40px;
+      bottom: -20%;
+      left: -10%;
+      right: -10%;
+      height: 70%;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(circle at 50% 45%, #000 10%, transparent 72%);
-      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 10%, transparent 72%);
-      animation: gridDrift 22s linear infinite;
+        linear-gradient(rgba(229,9,20,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(229,9,20,0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+      transform: rotateX(55deg);
+      transform-origin: bottom center;
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+      animation: gridScroll 6s linear infinite;
     }
 
-    .orb-red {
+    /* top horizon glow */
+    .bg-horizon {
       position: absolute;
-      top: 12%;
-      left: 50%;
-      width: min(760px, 95vw);
-      height: 520px;
-      transform: translateX(-50%);
-      background: radial-gradient(circle, rgba(229, 9, 20, 0.22) 0%, rgba(229, 9, 20, 0.05) 48%, transparent 72%);
-      filter: blur(80px);
-      animation: orbBreathe 7s ease-in-out infinite alternate;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55%;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(229,9,20,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 30%, rgba(100,30,220,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 30%, rgba(0,160,255,0.06) 0%, transparent 60%);
+      animation: horizonPulse 8s ease-in-out infinite alternate;
     }
 
-    .orb-blue {
+    /* floating particle dots */
+    .particles {
       position: absolute;
-      bottom: -140px;
-      right: -120px;
-      width: 520px;
-      height: 520px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.09) 0%, transparent 65%);
-      filter: blur(90px);
-      animation: orbDrift 11s ease-in-out infinite alternate;
+      inset: 0;
+    }
+    .p-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      animation: particleFloat linear infinite;
     }
 
-    /* ── Header ── */
+    /* ═══════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════ */
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      height: 70px;
-      padding: 0 clamp(16px, 4vw, 40px);
+      z-index: 100;
+      height: 68px;
+      padding: 0 clamp(16px,4vw,44px);
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      background: rgba(4, 5, 8, 0.72);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(3,4,10,0.65);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255,255,255,0.055);
     }
 
     .btn-go-back {
       justify-self: start;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
+      gap: 7px;
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
       color: var(--text);
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.22s var(--ease);
     }
-
     .btn-go-back:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.25);
-      transform: translateX(-2px);
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.22);
+      transform: translateX(-3px);
     }
 
     .brand-logo {
@@ -138,21 +149,21 @@
       gap: 9px;
       text-decoration: none;
       color: #fff;
-      font-family: 'Outfit', 'Inter', sans-serif;
+      font-family: 'Outfit', sans-serif;
       font-weight: 800;
       font-size: 1.4rem;
       letter-spacing: -0.02em;
     }
-
     .brand-logo ion-icon {
       color: var(--red-bright);
       font-size: 1.55rem;
       filter: drop-shadow(0 0 12px var(--red-glow));
     }
-
     .brand-logo .accent { color: var(--red-bright); }
 
-    /* ── Center Coming Soon Stage ── */
+    /* ═══════════════════════════════════════
+       MAIN STAGE
+    ═══════════════════════════════════════ */
     .stage {
       flex: 1;
       display: flex;
@@ -160,330 +171,448 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: clamp(36px, 6vh, 72px) 20px;
+      padding: clamp(40px,7vh,80px) 24px clamp(40px,5vh,60px);
       position: relative;
     }
 
-    /* Orbital Animated Emblem */
-    .emblem-wrap {
-      position: relative;
-      width: 170px;
-      height: 170px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 28px;
-      animation: stageEnter 0.8s var(--ease) both;
-    }
-
-    .orbit-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1px dashed rgba(255, 59, 68, 0.35);
-      animation: orbitSpin 16s linear infinite;
-    }
-
-    .orbit-ring::before {
-      content: '';
-      position: absolute;
-      top: -4px;
-      left: 50%;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--red-bright);
-      box-shadow: 0 0 14px var(--red-bright);
-      transform: translateX(-50%);
-    }
-
-    .orbit-ring.inner {
-      inset: 18px;
-      border-style: solid;
-      border-color: rgba(255, 255, 255, 0.08);
-      border-top-color: rgba(255, 255, 255, 0.5);
-      animation: orbitSpinReverse 9s linear infinite;
-    }
-
-    .orbit-ring.inner::before {
-      width: 6px;
-      height: 6px;
-      background: #fbbf24;
-      box-shadow: 0 0 12px #fbbf24;
-      top: auto;
-      bottom: -3px;
-    }
-
-    .pulse-wave {
-      position: absolute;
-      inset: 26px;
-      border-radius: 50%;
-      border: 1px solid rgba(229, 9, 20, 0.45);
-      animation: waveExpand 3.2s ease-out infinite;
-    }
-
-    .pulse-wave.delay {
-      animation-delay: 1.6s;
-    }
-
-    .emblem-core {
-      position: relative;
-      z-index: 2;
-      width: 88px;
-      height: 88px;
-      border-radius: 26px;
-      background: linear-gradient(145deg, rgba(255, 59, 68, 0.22), rgba(16, 19, 30, 0.92));
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow:
-        0 20px 45px rgba(0, 0, 0, 0.6),
-        0 0 36px rgba(229, 9, 20, 0.28),
-        inset 0 1px 1px rgba(255, 255, 255, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.35rem;
-      color: #fff;
-      backdrop-filter: blur(16px);
-      animation: floatBob 4.2s ease-in-out infinite;
-    }
-
-    /* Status Pill */
+    /* ── STATUS PILL ── */
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 7px 16px;
+      gap: 8px;
+      padding: 6px 18px;
       border-radius: 999px;
-      background: rgba(229, 9, 20, 0.12);
-      border: 1px solid rgba(229, 9, 20, 0.35);
-      color: #ff8a90;
-      font-size: 0.78rem;
+      background: rgba(229,9,20,0.1);
+      border: 1px solid rgba(229,9,20,0.3);
+      color: #ff9ea3;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      margin-bottom: 18px;
-      animation: stageEnter 0.8s var(--ease) 0.1s both;
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s var(--ease) 0.05s both;
     }
-
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px; height: 7px;
       border-radius: 50%;
       background: #fbbf24;
       box-shadow: 0 0 10px #fbbf24;
-      animation: dotBlink 1.6s ease-in-out infinite;
+      animation: blink 1.8s ease-in-out infinite;
     }
 
-    /* Shimmer Title */
-    .coming-title {
-      font-family: 'Outfit', 'Inter', sans-serif;
-      font-size: clamp(2.8rem, 8vw, 5.4rem);
+    /* ── 3D TITLE ── */
+    .title-3d-wrap {
+      position: relative;
+      margin-bottom: 10px;
+      animation: fadeUp 0.8s var(--ease) 0.12s both;
+    }
+
+    .title-3d {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(3.4rem, 10vw, 7rem);
       font-weight: 900;
       letter-spacing: -0.04em;
-      line-height: 1.03;
-      margin-bottom: 18px;
-      background: linear-gradient(110deg, #ffffff 20%, #ff4d57 45%, #ffffff 55%, #cbd5e1 80%);
-      background-size: 240% auto;
+      line-height: 1;
+      /* 3D layered text shadow */
+      color: #ffffff;
+      text-shadow:
+        /* red depth layers going "into" the screen */
+        0px  1px 0px rgba(229,9,20,0.9),
+        0px  2px 0px rgba(200,8,18,0.8),
+        0px  3px 0px rgba(170,7,15,0.7),
+        0px  4px 0px rgba(140,6,12,0.65),
+        0px  5px 0px rgba(110,5,10,0.5),
+        0px  6px 0px rgba(80,4,7,0.4),
+        0px  7px 0px rgba(50,3,5,0.3),
+        0px  8px 0px rgba(20,1,2,0.2),
+        /* soft outer glow */
+        0px 14px 30px rgba(229,9,20,0.35),
+        0px 20px 60px rgba(229,9,20,0.2);
+      animation: title3dFloat 5s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    /* subtitle line */
+    .title-sub {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.3rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      /* gradient chrome text */
+      background: linear-gradient(100deg, #cbd5e1 10%, #ff4d57 40%, #ffffff 55%, #94a3b8 85%);
+      background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      text-shadow: none;
+      margin-bottom: 24px;
       animation:
-        stageEnter 0.85s var(--ease) 0.16s both,
-        shimmerSweep 5.5s linear infinite;
+        fadeUp 0.8s var(--ease) 0.2s both,
+        shimmer 5s linear infinite;
     }
 
     .coming-desc {
-      max-width: 560px;
-      font-size: clamp(1rem, 2vw, 1.14rem);
+      max-width: 520px;
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
       color: var(--muted);
-      line-height: 1.68;
-      margin-bottom: 28px;
-      animation: stageEnter 0.85s var(--ease) 0.24s both;
+      line-height: 1.72;
+      margin-bottom: 36px;
+      animation: fadeUp 0.8s var(--ease) 0.28s both;
     }
 
-    /* Animated Build Progress Bar */
-    .progress-wrap {
-      width: min(340px, 86vw);
-      margin-bottom: 32px;
-      animation: stageEnter 0.85s var(--ease) 0.3s both;
+    /* ── 3D FLOATING CARD ── */
+    .card-3d-scene {
+      perspective: 900px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.85s var(--ease) 0.34s both;
     }
 
-    .progress-meta {
+    .card-3d {
+      width: min(380px, 90vw);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      background: linear-gradient(145deg,
+        rgba(30,20,40,0.85) 0%,
+        rgba(14,16,26,0.95) 60%,
+        rgba(8,8,16,0.98) 100%
+      );
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow:
+        0 2px 0 rgba(255,255,255,0.08) inset,
+        0 0 0 1px rgba(229,9,20,0.15),
+        0 20px 60px rgba(0,0,0,0.7),
+        0 0 40px rgba(229,9,20,0.12),
+        0 0 100px rgba(229,9,20,0.06);
+      transform: rotateX(6deg) rotateY(-2deg);
+      transform-style: preserve-3d;
+      transition: transform 0.5s var(--ease), box-shadow 0.5s ease;
+      animation: card3dFloat 7s ease-in-out infinite;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* sheen sweep across card */
+    .card-3d::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255,255,255,0.055) 50%,
+        transparent 60%
+      );
+      animation: sheenPass 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* red bottom edge glow */
+    .card-3d::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e50914 40%, #ff5961 60%, transparent);
+      border-radius: 0 0 20px 20px;
+    }
+
+    .card-3d:hover {
+      transform: rotateX(0deg) rotateY(0deg) translateY(-6px);
+      box-shadow:
+        0 2px 0 rgba(255,255,255,0.1) inset,
+        0 0 0 1px rgba(229,9,20,0.3),
+        0 32px 80px rgba(0,0,0,0.8),
+        0 0 60px rgba(229,9,20,0.2);
+    }
+
+    /* icon inside card */
+    .card-icon-wrap {
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(229,9,20,0.25), rgba(10,10,20,0.9));
+      border: 1px solid rgba(229,9,20,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 18px;
+      box-shadow:
+        0 8px 24px rgba(229,9,20,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+      transform: translateZ(20px);
+      animation: iconBob 4s ease-in-out infinite;
+    }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+      transform: translateZ(14px);
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+      transform: translateZ(10px);
+      margin-bottom: 20px;
+    }
+
+    /* progress bar inside card */
+    .prog-wrap { position: relative; }
+    .prog-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--dim);
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      color: var(--dim);
+      margin-bottom: 7px;
     }
-
-    .progress-meta span.state {
-      color: #fbbf24;
-    }
-
-    .progress-track {
-      height: 6px;
+    .prog-labels .prog-state { color: #fbbf24; }
+    .prog-track {
+      height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255,255,255,0.07);
       overflow: hidden;
-      position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255,255,255,0.05);
     }
-
-    .progress-bar {
+    .prog-bar {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 44%;
+      top: 0; bottom: 0;
+      width: 42%;
       border-radius: 999px;
       background: linear-gradient(90deg, transparent, #e50914, #ff5961, #fbbf24);
-      box-shadow: 0 0 14px rgba(229, 9, 20, 0.65);
-      animation: progressSlide 2.6s ease-in-out infinite;
+      box-shadow: 0 0 12px rgba(229,9,20,0.6);
+      animation: progSlide 2.8s ease-in-out infinite;
     }
 
-    /* Action Buttons */
+    /* ── ACTION BUTTONS ── */
     .actions {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      animation: stageEnter 0.85s var(--ease) 0.36s both;
+      animation: fadeUp 0.85s var(--ease) 0.42s both;
     }
 
-    .btn-web {
+    .btn-primary-3d {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 13px 24px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #06070c;
-      font-size: 0.96rem;
-      font-weight: 700;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
       text-decoration: none;
-      box-shadow: 0 12px 32px rgba(255, 255, 255, 0.16);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.01em;
+      /* 3D red button */
+      background: linear-gradient(165deg, #ff4d57 0%, #e50914 55%, #b5000d 100%);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.2) inset,
+        0 -4px 0 rgba(0,0,0,0.35) inset,
+        0 6px 0 rgba(130,0,8,0.9),
+        0 10px 28px rgba(229,9,20,0.45),
+        0 20px 50px rgba(229,9,20,0.2);
+      transform: translateY(0);
+      transition: transform 0.15s var(--ease), box-shadow 0.15s ease;
+    }
+    .btn-primary-3d:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.25) inset,
+        0 -4px 0 rgba(0,0,0,0.35) inset,
+        0 9px 0 rgba(130,0,8,0.9),
+        0 14px 36px rgba(229,9,20,0.6),
+        0 24px 60px rgba(229,9,20,0.3);
+    }
+    .btn-primary-3d:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.15) inset,
+        0 -1px 0 rgba(0,0,0,0.3) inset,
+        0 2px 0 rgba(130,0,8,0.9),
+        0 4px 14px rgba(229,9,20,0.4);
     }
 
-    .btn-web:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 18px 42px rgba(255, 255, 255, 0.24);
-    }
-
-    .btn-ghost {
+    .btn-ghost-3d {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
+      padding: 13px 24px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.045);
       color: var(--text);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.22s ease, border-color 0.22s ease;
+      transition: all 0.22s var(--ease);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.08) inset,
+        0 4px 16px rgba(0,0,0,0.3);
+    }
+    .btn-ghost-3d:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.25);
+      transform: translateY(-2px);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.1) inset,
+        0 8px 24px rgba(0,0,0,0.4);
     }
 
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.28);
+    /* ── PLATFORM CHIPS ── */
+    .platform-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+      animation: fadeUp 0.85s var(--ease) 0.5s both;
+    }
+    .platform-label {
+      font-size: 0.72rem;
+      color: var(--dim);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+    .platform-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.65);
+      transition: all 0.2s ease;
+    }
+    .platform-chip:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-color: rgba(255,255,255,0.22);
     }
 
-    /* ── Footer ── */
+    /* ── FOOTER ── */
     .cw-footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 22px 16px;
+      border-top: 1px solid rgba(255,255,255,0.055);
+      padding: 20px 16px;
       text-align: center;
       color: var(--dim);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
-
     .cw-footer a {
       color: var(--muted);
       text-decoration: none;
       margin: 0 8px;
       transition: color 0.18s ease;
     }
-
     .cw-footer a:hover { color: #fff; }
 
-    /* ── Keyframes ── */
-    @keyframes stageEnter {
-      from { opacity: 0; transform: translateY(18px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    /* ═══════════════════════════════════════
+       KEYFRAMES
+    ═══════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(22px) scale(0.97); }
+      to   { opacity:1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes orbitSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    @keyframes title3dFloat {
+      0%,100% { transform: rotateX(0deg) rotateY(0deg) translateY(0); }
+      25%     { transform: rotateX(2deg) rotateY(-1.5deg) translateY(-3px); }
+      75%     { transform: rotateX(-1.5deg) rotateY(1.5deg) translateY(3px); }
     }
 
-    @keyframes orbitSpinReverse {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
+    @keyframes shimmer {
+      from { background-position: 0% center; }
+      to   { background-position: 220% center; }
     }
 
-    @keyframes waveExpand {
-      0% { transform: scale(0.75); opacity: 0.7; }
-      100% { transform: scale(1.45); opacity: 0; }
+    @keyframes card3dFloat {
+      0%,100% { transform: rotateX(6deg) rotateY(-2deg) translateY(0); }
+      33%     { transform: rotateX(4deg) rotateY(2deg) translateY(-6px); }
+      66%     { transform: rotateX(8deg) rotateY(-1deg) translateY(4px); }
     }
 
-    @keyframes floatBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+    @keyframes sheenPass {
+      0%   { transform: translateX(-80%) skewX(-15deg); }
+      60%,100% { transform: translateX(280%) skewX(-15deg); }
     }
 
-    @keyframes shimmerSweep {
-      0% { background-position: 0% center; }
-      100% { background-position: 240% center; }
+    @keyframes iconBob {
+      0%,100% { transform: translateZ(20px) translateY(0); }
+      50%     { transform: translateZ(20px) translateY(-5px); }
     }
 
-    @keyframes progressSlide {
-      0% { left: -45%; }
-      50% { left: 62%; }
-      100% { left: -45%; }
+    @keyframes progSlide {
+      0%   { left:-44%; }
+      50%  { left:68%; }
+      100% { left:-44%; }
     }
 
-    @keyframes dotBlink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
+    @keyframes blink {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%     { opacity:0.4; transform:scale(0.75); }
     }
 
-    @keyframes orbBreathe {
-      0% { opacity: 0.72; transform: translateX(-50%) scale(0.96); }
-      100% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+    @keyframes gridScroll {
+      from { background-position: 0 0; }
+      to   { background-position: 0 60px; }
     }
 
-    @keyframes orbDrift {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(-45px, -35px); }
+    @keyframes horizonPulse {
+      from { opacity: 0.7; }
+      to   { opacity: 1; }
     }
 
-    @keyframes gridDrift {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(56px); }
+    @keyframes particleFloat {
+      from { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.5; }
+      to   { transform: translateY(-100vh) translateX(var(--tx,20px)); opacity: 0; }
     }
 
+    /* ── Mobile ── */
     @media (max-width: 600px) {
       .navbar { padding: 0 14px; }
       .btn-go-back span { display: none; }
-      .emblem-wrap { width: 144px; height: 144px; margin-bottom: 22px; }
-      .emblem-core { width: 74px; height: 74px; font-size: 2rem; border-radius: 22px; }
+      .card-3d { padding: 22px 20px 20px; }
+      .title-3d { text-shadow:
+        0px 1px 0px rgba(229,9,20,0.9),
+        0px 2px 0px rgba(170,7,15,0.7),
+        0px 3px 0px rgba(80,4,7,0.4),
+        0px 5px 0px rgba(20,1,2,0.2),
+        0px 10px 24px rgba(229,9,20,0.3);
+      }
     }
   </style>
 </head>
 <body>
+
+  <!-- ══ BACKGROUND ══ -->
   <div class="bg-stage" aria-hidden="true">
+    <div class="bg-horizon"></div>
     <div class="bg-grid"></div>
-    <div class="orb-red"></div>
-    <div class="orb-blue"></div>
+    <div class="particles" id="particlesContainer"></div>
   </div>
 
+  <!-- ══ NAVBAR ══ -->
   <header class="navbar">
     <button class="btn-go-back" type="button" onclick="navigateBack()" aria-label="Go Back">
       <ion-icon name="arrow-back-outline"></ion-icon>
@@ -498,50 +627,71 @@
     <div></div>
   </header>
 
+  <!-- ══ MAIN STAGE ══ -->
   <main class="stage">
-    <div class="emblem-wrap" aria-hidden="true">
-      <div class="pulse-wave"></div>
-      <div class="pulse-wave delay"></div>
-      <div class="orbit-ring"></div>
-      <div class="orbit-ring inner"></div>
-      <div class="emblem-core">
-        <ion-icon name="desktop-outline"></ion-icon>
-      </div>
-    </div>
 
-    <div class="status-pill" id="comingSoonPill">
+    <!-- status pill -->
+    <div class="status-pill">
       <span class="status-dot"></span>
       <span>CineWatch Desktop App &bull; In Development</span>
     </div>
 
-    <h1 class="coming-title" id="comingSoonHeading">Coming Soon</h1>
+    <!-- 3D TITLE -->
+    <div class="title-3d-wrap">
+      <h1 class="title-3d" id="comingSoonHeading">Coming Soon</h1>
+    </div>
+
+    <p class="title-sub">The App Experience</p>
 
     <p class="coming-desc">
-      Our dedicated CineWatch app version is not finished yet and is still being crafted. Until it launches, you can stream everything smoothly right in your browser.
+      The dedicated CineWatch app is being crafted with care.
+      Until it launches, stream everything smoothly right in your browser — zero install required.
     </p>
 
-    <div class="progress-wrap" aria-label="Development Progress">
-      <div class="progress-meta">
-        <span>App Build</span>
-        <span class="state">In Progress</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-bar"></div>
+    <!-- 3D FLOATING CARD -->
+    <div class="card-3d-scene" id="card3dScene">
+      <div class="card-3d" id="card3d">
+        <div class="card-icon-wrap">
+          <ion-icon name="desktop-outline"></ion-icon>
+        </div>
+        <div class="card-title">App Build Status</div>
+        <div class="card-desc">
+          A native experience for Windows and Android is actively being built from the ground up.
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-labels">
+            <span>Build Progress</span>
+            <span class="prog-state">In Progress</span>
+          </div>
+          <div class="prog-track" style="position:relative;">
+            <div class="prog-bar"></div>
+          </div>
+        </div>
       </div>
     </div>
 
+    <!-- ACTION BUTTONS -->
     <div class="actions">
-      <a href="index.html" class="btn-web" id="watchOnWebBtn">
+      <a href="index.html" class="btn-primary-3d" id="watchOnWebBtn">
         <ion-icon name="play"></ion-icon>
         <span>Watch on Web</span>
       </a>
-      <a href="news.html" class="btn-ghost">
+      <a href="news.html" class="btn-ghost-3d">
         <ion-icon name="newspaper-outline"></ion-icon>
         <span>Latest News</span>
       </a>
     </div>
+
+    <!-- platform chips -->
+    <div class="platform-row">
+      <span class="platform-label">Coming to</span>
+      <span class="platform-chip"><ion-icon name="logo-windows"></ion-icon> Windows</span>
+      <span class="platform-chip"><ion-icon name="logo-android"></ion-icon> Android</span>
+    </div>
+
   </main>
 
+  <!-- ══ FOOTER ══ -->
   <footer class="cw-footer">
     <p>
       &copy; 2026 CineWatch &bull;
@@ -553,13 +703,72 @@
   </footer>
 
   <script>
+    /* ── Back navigation ── */
     function navigateBack() {
-      if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.host) !== -1) {
+      if (window.history.length > 1 && document.referrer &&
+          document.referrer.indexOf(window.location.host) !== -1) {
         window.history.back();
       } else {
         window.location.href = 'index.html';
       }
     }
+
+    /* ── Spawn floating particles ── */
+    (function spawnParticles() {
+      const container = document.getElementById('particlesContainer');
+      if (!container) return;
+      const count = 38;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'p-dot';
+        const size   = Math.random() * 2.5 + 0.8;
+        const left   = Math.random() * 100;
+        const bottom = Math.random() * 20;
+        const dur    = Math.random() * 18 + 10;
+        const delay  = Math.random() * 20;
+        const tx     = (Math.random() - 0.5) * 80;
+        const opacity = Math.random() * 0.5 + 0.15;
+        dot.style.cssText = `
+          width:${size}px; height:${size}px;
+          left:${left}%; bottom:${bottom}%;
+          opacity:${opacity};
+          animation-duration:${dur}s;
+          animation-delay:-${delay}s;
+          --tx:${tx}px;
+        `;
+        container.appendChild(dot);
+      }
+    })();
+
+    /* ── 3D card mouse-tilt on desktop ── */
+    (function initTilt() {
+      const scene = document.getElementById('card3dScene');
+      const card  = document.getElementById('card3d');
+      if (!scene || !card) return;
+      let raf = null;
+
+      scene.addEventListener('mousemove', (e) => {
+        const rect   = scene.getBoundingClientRect();
+        const cx     = rect.left + rect.width  / 2;
+        const cy     = rect.top  + rect.height / 2;
+        const dx     = (e.clientX - cx) / (rect.width  / 2);   // -1 → 1
+        const dy     = (e.clientY - cy) / (rect.height / 2);   // -1 → 1
+        const rotY   = dx * 14;   // degrees
+        const rotX   = -dy * 10;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          card.style.animation = 'none';
+          card.style.transform =
+            `rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
+        });
+      });
+
+      scene.addEventListener('mouseleave', () => {
+        cancelAnimationFrame(raf);
+        card.style.transform = '';
+        card.style.animation = '';
+      });
+    })();
   </script>
 </body>
 </html>

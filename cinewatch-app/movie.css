@@ -15488,3 +15488,141 @@ body.cw-ads-hidden script[src*="highrevenueformat"] {
   from { opacity: 0; transform: translateX(-50%) translateY(3px); }
   to   { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
+
+/* ==========================================
+   MOVIE COLLECTION / SEQUELS SECTION
+   ========================================== */
+.details-collection-section {
+  width: 100%;
+  margin-top: 1.5rem;
+  margin-bottom: 2.25rem;
+  padding-bottom: 0.5rem;
+}
+
+.details-collection-section .collection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.details-collection-section .collection-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.collection-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  letter-spacing: 0.02em;
+}
+
+/* Poster Grid (no horizontal slide) */
+#detailsCollectionGrid.browse-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 1.4rem 1rem !important;
+  width: 100% !important;
+  overflow: visible !important;
+  margin-bottom: 0 !important;
+}
+
+#detailsCollectionGrid .card-poster-wrap {
+  aspect-ratio: 2 / 3 !important;
+  width: 100% !important;
+}
+
+#detailsCollectionGrid .card-poster-wrap picture,
+#detailsCollectionGrid .card-poster {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  #detailsCollectionGrid.browse-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #detailsCollectionGrid.browse-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.8rem !important;
+  }
+}
+
+.collection-part-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 6;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: rgba(10, 12, 18, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.collection-current-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 6;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(229, 9, 20, 0.92);
+  border: 1px solid rgba(255, 130, 130, 0.45);
+  box-shadow: 0 2px 10px rgba(229, 9, 20, 0.45);
+  pointer-events: none;
+}
+
+.movie-card.is-current-collection-card .card-poster-wrap {
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.9), 0 10px 26px rgba(229, 9, 20, 0.25);
+}
+
+.movie-card.is-current-collection-card .card-title {
+  color: #ff6b6b;
+}
+
+@media (max-width: 768px) {
+  .details-collection-section {
+    margin-top: 1.1rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .collection-part-badge {
+    top: 6px;
+    left: 6px;
+    font-size: 0.68rem;
+    padding: 2px 6px;
+  }
+
+  .collection-current-badge {
+    top: 6px;
+    right: 6px;
+    font-size: 0.64rem;
+    padding: 2px 6px;
+  }
+}

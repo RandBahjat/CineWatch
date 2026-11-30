@@ -3337,6 +3337,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://cinewatch.watch/?v=meet-the-fockers</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cinewatch.watch/?v=little-fockers</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://cinewatch.watch/?v=the-body-2026</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -3691,6 +3703,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://cinewatch.watch/?v=the-lord-of-the-rings-the-rings-of-power-2022</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cinewatch.watch/?v=percy-jackson-and-the-olympians-2023</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://cinewatch.watch/?v=off-campus</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -3710,6 +3734,12 @@
   </url>
   <url>
     <loc>https://cinewatch.watch/?v=friends</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cinewatch.watch/?v=two-and-a-half-men-2003</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -3836,6 +3866,12 @@
   </url>
   <url>
     <loc>https://cinewatch.watch/?v=wednesday</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cinewatch.watch/?v=the-wire-2002</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

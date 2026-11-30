@@ -89,34 +89,33 @@ let TOP_10_TRENDING_TODAY = [
   "The Social Reckoning"
 ];
 let TRENDING_THIS_WEEK_MOVIES = [
-  "Model Citizen",
-  "The Oddyssey",
-  "Resident Evil",
-  "Heart of the Beast",
-  "Godzilla Minus Zero",
-  "Primetime",
-  "Possible Love",
-  "The Mongoose",
-  "Verity",
+  "Avengers: Doomsday",
+  "Street Fighter",
+  "The Hunger Games: Sunrise on the Reaping",
+  "The Odyssey",
+  "Spider-Man: Brand New Day",
+  "Way of the Warrior Kid",
+  "You Can See Everything",
+  "The Social Reckoning",
+  "Dune: Part Three",
   "ClayFace",
   "The Dog Stars",
-  "Model Citizen",
   "A Dog's Perfect Christmas",
   "Obsession",
   "Wildwood"
 ];
 let TRENDING_THIS_WEEK_SERIES = [
-  "The Greatest",
-  "Tulsa King",
-  "VisionQuest",
+  "Blade Runner 2099",
+  "The Lord of the Rings: The Rings of Power ",
+  "The Hunting Wives",
+  "The Body",
   "Dexter: Resurrection",
-  "Neagley",
   "Reacher",
-  "Lupin",
-  "The Greatest",
-  "Slow Horses",
-  "One Piece",
-  "Ted Lasso",
+  "VisionQuest",
+  "MobLand",
+  "Tulsa King",
+  "One Piece(1999)",
+  "12 12 12",
 ];
 const POPULAR_MOVIES = [
   "Spider-Man: Brand New Day",
@@ -1587,18 +1586,21 @@ function updateHeroBanner() {
   }
 }
 
-function createMovieCardHTML(movie, rank = null, forcePoster = false) {
+function createMovieCardHTML(movie, rank = null, forcePoster = false, cardOptions = null) {
   const fav = isFavorite(movie.id);
   const primaryGenre = movie.genres && movie.genres.length > 0 ? translateGenre(movie.genres[0]) : "";
   const displayType = movie.isAnime ? "Anime" : (movie.type || (movie.seasons ? "TV Show" : "Movie"));
   const isSeriesOrAnime = movie.isAnime || displayType === 'Anime' || displayType === 'Series' || displayType === 'TV Show' || (Array.isArray(movie.seasons) && movie.seasons.length > 0) || movie.category === 'series' || movie.category === 'anime' || state.activeView === 'series' || state.activeView === 'anime';
-  const show4KBadge = !isSeriesOrAnime && (state.activeView === '4k' || (movie.is4k && state.activeView === '4k'));
+  const force4kBadge = Boolean(cardOptions && cardOptions.force4kBadge);
+  const show4KBadge = !isSeriesOrAnime && (force4kBadge || state.activeView === '4k' || (movie.is4k && state.activeView === '4k'));
   const rankHtml = rank !== null ? `
     <div class="top10-rank-badge">
       <span class="top10-rank-text">TOP</span>
       <span class="top10-rank-num">${formatNumber(rank.toString().padStart(2, '0'))}</span>
     </div>
   ` : "";
+  const extraBadgesHtml = (cardOptions && cardOptions.topBadgesHtml) ? cardOptions.topBadgesHtml : "";
+  const extraCardClass = (cardOptions && cardOptions.extraCardClass) ? ` ${cardOptions.extraCardClass}` : "";
 
   const posterImg = movie.poster || movie.backdrop || "";
   const backdropImg = movie.backdrop || movie.poster || "";
@@ -1606,9 +1608,10 @@ function createMovieCardHTML(movie, rank = null, forcePoster = false) {
   const mobileImg = posterImg; // Mobile screens are strictly poster view only
 
   return `
-    <div class="movie-card ${forcePoster ? 'card-poster-mode' : ''}" data-id="${movie.id}">
+    <div class="movie-card ${forcePoster ? 'card-poster-mode' : ''}${extraCardClass}" data-id="${movie.id}">
       <div class="card-poster-wrap ${forcePoster ? 'force-poster-wrap' : ''}">
         ${rankHtml}
+        ${extraBadgesHtml}
         <picture>
           <source media="(max-width: 768px)" srcset="${mobileImg}">
           <source media="(min-width: 769px)" srcset="${desktopImg}">
@@ -4626,6 +4629,920 @@ window.submitComment = async function (movieId) {
   }
 };
 
+function normalizeCollectionTitle(title) {
+  return String(title || '')
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u201B\u02BC]/g, "'")
+    .replace(/[\u2013\u2014]/g, '-')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractSequelBaseTitle(title) {
+  const norm = normalizeCollectionTitle(title);
+  if (!norm) return '';
+  const stripped = norm
+    .replace(/\s*[:\-]\s*(?:part\s+(?:one|two|three|four|five|1|2|3|4|5)|chapter\s+(?:one|two|three|four|1|2|3|4)|vol\.?\s*\d+).*$/i, '')
+    .replace(/\s+(?:part\s+(?:one|two|three|four|five|1|2|3|4|5)|chapter\s+(?:1|2|3|4)|\b(?:ii|iii|iv|v)\b|\b[2-9]\b(?:\s*[:\-].*)?)$/i, '')
+    .trim();
+  return stripped.length >= 4 ? stripped : '';
+}
+
+const MOVIE_COLLECTION_DEFS = [
+  {
+    name: "After Collection",
+    items: [
+      { titles: ["after"] },
+      { titles: ["after: we collided"] },
+      { titles: ["after: we fell"] },
+      { titles: ["after ever happy"] },
+      { titles: ["after everything"] }
+    ]
+  },
+  {
+    name: "Ant-Man Collection",
+    items: [
+      { titles: ["ant-man"] },
+      { titles: ["ant-man and the wasp"] },
+      { titles: ["ant-man and the wasp: quantumania"] }
+    ]
+  },
+  {
+    name: "Aquaman Collection",
+    items: [
+      { titles: ["aquaman"] },
+      { titles: ["aquaman: the lost kingdom"] }
+    ]
+  },
+  {
+    name: "Avatar Collection",
+    items: [
+      { titles: ["avatar"] },
+      { titles: ["avatar: the way of water"] },
+      { titles: ["avatar: fire and ash"] }
+    ]
+  },
+  {
+    name: "The Avengers Collection",
+    items: [
+      { titles: ["the avengers"] },
+      { titles: ["avengers: age of ultron"] },
+      { titles: ["avengers: infinity war"] },
+      { titles: ["avengers: endgame"] },
+      { titles: ["avengers: doomsday"] }
+    ]
+  },
+  {
+    name: "Back to the Future Collection",
+    items: [
+      { titles: ["back to the future"] },
+      { titles: ["back to the future ii", "back to the future part ii"] },
+      { titles: ["back to the future iii", "back to the future part iii"] }
+    ]
+  },
+  {
+    name: "Batman (1989–1997) Collection",
+    items: [
+      { titles: ["batman"], year: 1989 },
+      { titles: ["batman returns"] },
+      { titles: ["batman forever"] }
+    ]
+  },
+  {
+    name: "The Dark Knight Collection",
+    items: [
+      { titles: ["batman begins"] },
+      { titles: ["the dark knight"] },
+      { titles: ["the dark knight rises"] }
+    ]
+  },
+  {
+    name: "Batman: The Dark Knight Returns Collection",
+    items: [
+      { titles: ["batman: the dark knight return - part 1", "batman: the dark knight returns, part 1"] },
+      { titles: ["batman: the dark knight return - part 2", "batman: the dark knight returns, part 2"] }
+    ]
+  },
+  {
+    name: "Batman: The Long Halloween Collection",
+    items: [
+      { titles: ["batman: the long halloween, part 1", "batman: the long halloween - part 1"] },
+      { titles: ["batman: the long halloween, part 2", "batman: the long halloween - part 2"] }
+    ]
+  },
+  {
+    name: "Batman (DC Animated) Collection",
+    items: [
+      { titles: ["son of batman"] },
+      { titles: ["batman vs. robin"] },
+      { titles: ["batman: bad blood"] },
+      { titles: ["batman: hush"] }
+    ]
+  },
+  {
+    name: "Black Panther Collection",
+    items: [
+      { titles: ["black panther"] },
+      { titles: ["black panther: wakanda forever"] }
+    ]
+  },
+  {
+    name: "Jason Bourne Collection",
+    items: [
+      { titles: ["the bourne identity"] },
+      { titles: ["the bourne supremacy"] },
+      { titles: ["the bourne ultimatum"] },
+      { titles: ["the bourne legacy"] },
+      { titles: ["jason bourne"] }
+    ]
+  },
+  {
+    name: "Captain America Collection",
+    items: [
+      { titles: ["captain america: the first avenger"] },
+      { titles: ["captain america: the winter soldier"] },
+      { titles: ["captain america: civil war"] },
+      { titles: ["captain america: brave new world"] }
+    ]
+  },
+  {
+    name: "Captain Marvel Collection",
+    items: [
+      { titles: ["captain marvel"] },
+      { titles: ["the marvels"] }
+    ]
+  },
+  {
+    name: "Cars Collection",
+    items: [
+      { titles: ["cars"] },
+      { titles: ["cars 2"] },
+      { titles: ["cars 3"] }
+    ]
+  },
+  {
+    name: "James Bond (Daniel Craig) Collection",
+    items: [
+      { titles: ["casino royal", "casino royale"] },
+      { titles: ["quantum of solace"] },
+      { titles: ["skyfall"] },
+      { titles: ["spectre"] },
+      { titles: ["no time to die"] }
+    ]
+  },
+  {
+    name: "Deadpool Collection",
+    items: [
+      { titles: ["deadpool"] },
+      { titles: ["deadpool 2"] },
+      { titles: ["deadpool & wolverine"] }
+    ]
+  },
+  {
+    name: "Doctor Strange Collection",
+    items: [
+      { titles: ["doctor strange"] },
+      { titles: ["doctor strange in the multiverse of madness"] }
+    ]
+  },
+  {
+    name: "Dragon Ball Movie Collection",
+    items: [
+      { titles: ["dragon ball: curse of the blood rubies"] },
+      { titles: ["dragon ball z: the tree of might"] },
+      { titles: ["dragon ball z: lord slug"] },
+      { titles: ["dragon ball z: cooler's revenge"] },
+      { titles: ["dragon ball z: the return of cooler"] },
+      { titles: ["dragon ball z: super android 13!"] },
+      { titles: ["dragon ball z: broly - the legendary super saiyan"] },
+      { titles: ["dragon ball z: bojack unbound"] },
+      { titles: ["dragon ball z: broly - second coming"] },
+      { titles: ["dragon ball z: bio-broly"] },
+      { titles: ["dragon ball z: fusion reborn"] },
+      { titles: ["dragon ball z: wrath of the dragon"] },
+      { titles: ["dragon ball z: battle of gods"] },
+      { titles: ["dragon ball z: resurrection 'f'"] },
+      { titles: ["dragon ball super: broly"] },
+      { titles: ["dragon ball super: super hero"] }
+    ]
+  },
+  {
+    name: "Dune Collection",
+    items: [
+      { titles: ["dune: part one", "dune"] },
+      { titles: ["dune: part two"] },
+      { titles: ["dune: part three"] }
+    ]
+  },
+  {
+    name: "Evil Dead Collection",
+    items: [
+      { titles: ["evil dead rise"] },
+      { titles: ["evil dead burn"] }
+    ]
+  },
+  {
+    name: "Extraction Collection",
+    items: [
+      { titles: ["extraction"] },
+      { titles: ["extraction 2"] }
+    ]
+  },
+  {
+    name: "Fantastic Four (2005–2007) Collection",
+    items: [
+      { titles: ["fantastic four"], year: 2005 },
+      { titles: ["fantastic four: rise of the silver surfer"] }
+    ]
+  },
+  {
+    name: "Fifty Shades Collection",
+    items: [
+      { titles: ["fifty shades of grey"] },
+      { titles: ["fifty shades darker"] },
+      { titles: ["fifty shades freed"] }
+    ]
+  },
+  {
+    name: "Ghost Rider Collection",
+    items: [
+      { titles: ["ghost rider"] },
+      { titles: ["ghost rider: spirit of vengeance"] }
+    ]
+  },
+  {
+    name: "Gladiator Collection",
+    items: [
+      { titles: ["gladiator"] },
+      { titles: ["gladiator ii", "gladiator 2"] }
+    ]
+  },
+  {
+    name: "The Godfather Collection",
+    items: [
+      { titles: ["the godfather"] },
+      { titles: ["the godfather part ii", "the godfather: part ii"] },
+      { titles: ["the godfather part iii", "the godfather: part iii"] }
+    ]
+  },
+  {
+    name: "Grown Ups Collection",
+    items: [
+      { titles: ["grown ups"] },
+      { titles: ["grown ups 2"] }
+    ]
+  },
+  {
+    name: "Guardians of the Galaxy Collection",
+    items: [
+      { titles: ["guardians of the galaxy"] },
+      { titles: ["guardians of the galaxy: vol.2", "guardians of the galaxy vol. 2"] },
+      { titles: ["guardians of the galaxy: vol.3", "guardians of the galaxy vol. 3"] }
+    ]
+  },
+  {
+    name: "Harry Potter Collection",
+    items: [
+      { titles: ["harry potter and the sorcerer's stone", "harry potter and the philosopher's stone"] },
+      { titles: ["harry potter and the chamber of secrets"] },
+      { titles: ["harry potter and the prisoner of azkaban"] },
+      { titles: ["harry potter and the goblet of fire"] },
+      { titles: ["harry potter and the order of the phoenix"] },
+      { titles: ["harry potter and the half blood prince", "harry potter and the half-blood prince"] },
+      { titles: ["harry potter and the deathly hallows part 1", "harry potter and the deathly hallows: part 1"] },
+      { titles: ["harry potter and the deathly hallows part 2", "harry potter and the deathly hallows: part 2"] }
+    ]
+  },
+  {
+    name: "Home Alone Collection",
+    items: [
+      { titles: ["home alone"] },
+      { titles: ["home alone 2: lost in new york"] }
+    ]
+  },
+  {
+    name: "Hotel Transylvania Collection",
+    items: [
+      { titles: ["hotel transylvania"] },
+      { titles: ["hotel transylvania 2"] },
+      { titles: ["hotel transylvania 3: summer vacation"] }
+    ]
+  },
+  {
+    name: "How to Train Your Dragon Collection",
+    items: [
+      { titles: ["how to train your dragon"], year: 2010 },
+      { titles: ["how to train your dragon 2"] },
+      { titles: ["how to train your dragon: the hidden world"] }
+    ]
+  },
+  {
+    name: "Indiana Jones Collection",
+    items: [
+      { titles: ["raiders of the lost ark"] },
+      { titles: ["indiana jones and the temple of doom"] },
+      { titles: ["indiana jones and the last crusade"] },
+      { titles: ["indiana jones and the kingdom of the crystal skull"] },
+      { titles: ["indiana jones and the dial of destiny"] }
+    ]
+  },
+  {
+    name: "Iron Man Collection",
+    items: [
+      { titles: ["iron man"] },
+      { titles: ["iron man 2"] },
+      { titles: ["iron man 3"] }
+    ]
+  },
+  {
+    name: "Jack Reacher Collection",
+    items: [
+      { titles: ["jack reacher"] },
+      { titles: ["jack reacher: never go back"] }
+    ]
+  },
+  {
+    name: "John Wick Collection",
+    items: [
+      { titles: ["john wick"] },
+      { titles: ["john wick: chapter 2"] },
+      { titles: ["john wick: chapter 3 - parabellum"] },
+      { titles: ["john wick: chapter 4"] },
+      { titles: ["ballerina"] }
+    ]
+  },
+  {
+    name: "Joker Collection",
+    items: [
+      { titles: ["joker"] },
+      { titles: ["joker: folie à deux", "joker: folie a deux"] }
+    ]
+  },
+  {
+    name: "Jumanji Collection",
+    items: [
+      { titles: ["jumanji: welcome to the jungle"] },
+      { titles: ["jumanji: the next level"] }
+    ]
+  },
+  {
+    name: "Justice League: Crisis on Infinite Earths Collection",
+    items: [
+      { titles: ["justice league: crisis on infinite earths part one", "justice league: crisis on infinite earths - part one"] },
+      { titles: ["justice league: crisis on infinite earths - part two", "justice league: crisis on infinite earths part two"] },
+      { titles: ["justice league: crisis on infinite earths - part three", "justice league: crisis on infinite earths part three"] }
+    ]
+  },
+  {
+    name: "Karate Kid Collection",
+    items: [
+      { titles: ["the karate kid"], year: 2010 },
+      { titles: ["karate kid: legends"] }
+    ]
+  },
+  {
+    name: "Kung Fu Panda Collection",
+    items: [
+      { titles: ["kung fu panda"] },
+      { titles: ["kung fu panda 2"] },
+      { titles: ["kung fu panda 3"] },
+      { titles: ["kung fu panda 4"] }
+    ]
+  },
+  {
+    name: "Mad Max Collection",
+    items: [
+      { titles: ["mad max: fury road"] },
+      { titles: ["furiosa: a mad max saga"] }
+    ]
+  },
+  {
+    name: "Madagascar Collection",
+    items: [
+      { titles: ["madagascar"] },
+      { titles: ["madagascar: escape 2 africa"] },
+      { titles: ["madagascar 3: europe's most wanted"] }
+    ]
+  },
+  {
+    name: "The Matrix Collection",
+    items: [
+      { titles: ["the matrix"] },
+      { titles: ["the matrix reloaded"] },
+      { titles: ["the matrix revolutions"] },
+      { titles: ["the matrix resurrections"] }
+    ]
+  },
+  {
+    name: "Mean Girls Collection",
+    items: [
+      { titles: ["mean girls"] },
+      { titles: ["mean girls 2"] }
+    ]
+  },
+  {
+    name: "Meet the Parents Collection",
+    items: [
+      { titles: ["meet the parents"] },
+      { titles: ["meet the fockers"] },
+      { titles: ["little fockers"] },
+      { titles: ["focker in-law"] }
+    ]
+  },
+  {
+    name: "The Meg Collection",
+    items: [
+      { titles: ["the meg"] },
+      { titles: ["meg 2: the trench"] }
+    ]
+  },
+  {
+    name: "Men in Black Collection",
+    items: [
+      { titles: ["men in black"] },
+      { titles: ["men in black ii"] },
+      { titles: ["men in black iii"] }
+    ]
+  },
+  {
+    name: "Miraculous World Collection",
+    items: [
+      { titles: ["miraculous world: new york, united heroez"] },
+      { titles: ["miraculous world: paris, tales of shadybug and claw noir"] },
+      { titles: ["miraculous world: london, at the edge of time"] },
+      { titles: ["miraculous: ladybug & cat noir, the movie"] }
+    ]
+  },
+  {
+    name: "Mission: Impossible Collection",
+    items: [
+      { titles: ["mission: impossible"] },
+      { titles: ["mission: impossible ii"] },
+      { titles: ["mission: impossible iii"] },
+      { titles: ["mission: impossible - ghost protocol"] },
+      { titles: ["mission: impossible - rogue nation"] },
+      { titles: ["mission: impossible - fallout"] },
+      { titles: ["mission: impossible - dead reckoning part one"] },
+      { titles: ["mission: impossible - the final reckoning"] }
+    ]
+  },
+  {
+    name: "Moana Collection",
+    items: [
+      { titles: ["moana"], year: 2016 },
+      { titles: ["moana 2"] }
+    ]
+  },
+  {
+    name: "Naruto Movie Collection",
+    items: [
+      { titles: ["naruto the movie: ninja clash in the land of snow"] },
+      { titles: ["naruto the movie: legend of the stone of gelel"] },
+      { titles: ["naruto the movie: guardians of the crescent moon kingdom"] },
+      { titles: ["naruto shippuden the movie"] },
+      { titles: ["naruto shippuden the movie: bonds"] },
+      { titles: ["naruto shippuden the movie: the will of fire"] },
+      { titles: ["naruto shippuden the movie: the lost tower"] },
+      { titles: ["naruto shippuden the movie: blood prison"] },
+      { titles: ["road to ninja: naruto the movie"] },
+      { titles: ["the last: naruto the movie"] },
+      { titles: ["boruto: naruto the movie"] }
+    ]
+  },
+  {
+    name: "Now You See Me Collection",
+    items: [
+      { titles: ["now you see me"] },
+      { titles: ["now you see me 2"] },
+      { titles: ["now you see me: now you don't"] }
+    ]
+  },
+  {
+    name: "The Nun Collection",
+    items: [
+      { titles: ["the nun"] },
+      { titles: ["the nun ii"] }
+    ]
+  },
+  {
+    name: "One Piece Movie Collection",
+    items: [
+      { titles: ["one piece: clockwork island adventure"] },
+      { titles: ["one piece: dead end adventure"] },
+      { titles: ["one piece special: protect! the last great stage"] },
+      { titles: ["one piece episode of alabasta prologue"] },
+      { titles: ["one piece: episode of chopper plus: bloom in the winter, miracle cherry blossom"] },
+      { titles: ["one piece film: strong world"] },
+      { titles: ["one piece film: z"] },
+      { titles: ["one piece episode of nami: tears of a navigator and the bonds of friends"] },
+      { titles: ["one piece 3d2y: overcome ace's death! luffy's vow to his friends"] },
+      { titles: ["one piece episode of sabo: the three brothers' bond - the miraculous reunion and the inherited will"] },
+      { titles: ["one piece: adventure of nebulandia"] },
+      { titles: ["one piece: heart of gold"] },
+      { titles: ["one piece film: gold"] },
+      { titles: ["one piece film gold: episode 0"] },
+      { titles: ["one piece episode of east blue"] },
+      { titles: ["one piece: episode of skypiea"] },
+      { titles: ["one piece: stampede"] },
+      { titles: ["one piece film red"] }
+    ]
+  },
+  {
+    name: "Pirates of the Caribbean Collection",
+    items: [
+      { titles: ["pirates of the caribbean: the curse of the black pearl"] },
+      { titles: ["pirates of the caribbean: dead man's chest"] },
+      { titles: ["pirates of the caribbean: at world's end"] },
+      { titles: ["pirates of the caribbean: on stranger tides"] },
+      { titles: ["pirates of the caribbean: dead men tell no tales"] }
+    ]
+  },
+  {
+    name: "Puss in Boots Collection",
+    items: [
+      { titles: ["puss in boots"] },
+      { titles: ["puss in boots: the last wish"] }
+    ]
+  },
+  {
+    name: "Resident Evil Animated Collection",
+    items: [
+      { titles: ["resident evil: degeneration"] },
+      { titles: ["resident evil: damnation"] },
+      { titles: ["resident evil: death island"] }
+    ]
+  },
+  {
+    name: "Ride Along Collection",
+    items: [
+      { titles: ["ride along"] },
+      { titles: ["ride along 2"] }
+    ]
+  },
+  {
+    name: "Rocky Collection",
+    items: [
+      { titles: ["rocky"] },
+      { titles: ["rocky ii"] },
+      { titles: ["rocky iii"] },
+      { titles: ["rocky iv"] },
+      { titles: ["rocky v"] }
+    ]
+  },
+  {
+    name: "Rush Hour Collection",
+    items: [
+      { titles: ["rush hour"] },
+      { titles: ["rush hour 2"] },
+      { titles: ["rush hour 3"] }
+    ]
+  },
+  {
+    name: "Scary Movie Collection",
+    items: [
+      { titles: ["scary movie"], vid: "4247" },
+      { titles: ["scary movie 2"] },
+      { titles: ["scary movie 3"] },
+      { titles: ["scary movie 4"] },
+      { titles: ["scary movie 5"] },
+      { titles: ["scary movie"], vid: "1273221" }
+    ]
+  },
+  {
+    name: "Shrek Collection",
+    items: [
+      { titles: ["shrek"] },
+      { titles: ["shrek 2"] },
+      { titles: ["shrek the third"] },
+      { titles: ["shrek forever after"] }
+    ]
+  },
+  {
+    name: "Sinister Collection",
+    items: [
+      { titles: ["sinister"] },
+      { titles: ["sinister 2"] }
+    ]
+  },
+  {
+    name: "The Social Network Collection",
+    items: [
+      { titles: ["the social network"] },
+      { titles: ["the social reckoning"] }
+    ]
+  },
+  {
+    name: "Sonic the Hedgehog Collection",
+    items: [
+      { titles: ["sonic the hedgehog"] },
+      { titles: ["sonic the hedgehog 2"] },
+      { titles: ["sonic the hedgehog 3"] }
+    ]
+  },
+  {
+    name: "Spider-Man (Sam Raimi) Collection",
+    items: [
+      { titles: ["spider-man"] },
+      { titles: ["spider-man 2"] },
+      { titles: ["spider-man 3"] }
+    ]
+  },
+  {
+    name: "The Amazing Spider-Man Collection",
+    items: [
+      { titles: ["the amazing spider-man"] },
+      { titles: ["the amazing spider-man 2"] }
+    ]
+  },
+  {
+    name: "Spider-Man (MCU) Collection",
+    items: [
+      { titles: ["spider-man: homecoming"] },
+      { titles: ["spider-man: far from home"] },
+      { titles: ["spider-man: no way home"] },
+      { titles: ["spider-man: brand new day"] }
+    ]
+  },
+  {
+    name: "Spider-Verse Collection",
+    items: [
+      { titles: ["spider-man: into the spider verse", "spider-man: into the spider-verse"] },
+      { titles: ["spider-man: across the spider verse", "spider-man: across the spider-verse"] }
+    ]
+  },
+  {
+    name: "Taken Collection",
+    items: [
+      { titles: ["taken"] },
+      { titles: ["taken 2"] },
+      { titles: ["taken 3"] }
+    ]
+  },
+  {
+    name: "Ted Collection",
+    items: [
+      { titles: ["ted"] },
+      { titles: ["ted 2"] }
+    ]
+  },
+  {
+    name: "Teenage Mutant Ninja Turtles Collection",
+    items: [
+      { titles: ["teenage mutant ninja turtles"] },
+      { titles: ["teenage mutant ninja turtles: out of the shadows"] }
+    ]
+  },
+  {
+    name: "The Devil Wears Prada Collection",
+    items: [
+      { titles: ["the devil wears prada"] },
+      { titles: ["the devil wears prada 2"] }
+    ]
+  },
+  {
+    name: "The Family Plan Collection",
+    items: [
+      { titles: ["the family plan"] },
+      { titles: ["the family plan 2"] }
+    ]
+  },
+  {
+    name: "Thor Collection",
+    items: [
+      { titles: ["thor"] },
+      { titles: ["thor: the dark world"] },
+      { titles: ["thor: ragnarok"] },
+      { titles: ["thor: love and thunder"] }
+    ]
+  },
+  {
+    name: "Tom and Jerry Movie Collection",
+    items: [
+      { titles: ["tom and jerry cowboy up!"] },
+      { titles: ["tom and jerry: forbidden compass"] }
+    ]
+  },
+  {
+    name: "Top Gun Collection",
+    items: [
+      { titles: ["top gun"] },
+      { titles: ["top gun: mavrick", "top gun: maverick"] }
+    ]
+  },
+  {
+    name: "Toy Story Collection",
+    items: [
+      { titles: ["toy story"] },
+      { titles: ["toy story 2"] },
+      { titles: ["toy story 3"] },
+      { titles: ["toy story 4"] },
+      { titles: ["toy story 5"] }
+    ]
+  },
+  {
+    name: "Transformers Collection",
+    items: [
+      { titles: ["transformers"] },
+      { titles: ["transformers: revenge of the fallen"] },
+      { titles: ["transformers: dark of the moon"] },
+      { titles: ["transformers: age of extinction"] },
+      { titles: ["transformers: the last knight"] },
+      { titles: ["transformers: rise of the beast", "transformers: rise of the beasts"] },
+      { titles: ["transformers one"] }
+    ]
+  },
+  {
+    name: "The Transporter Collection",
+    items: [
+      { titles: ["the transporter"] },
+      { titles: ["the transporter 2"] },
+      { titles: ["transporter 3"] }
+    ]
+  },
+  {
+    name: "Venom Collection",
+    items: [
+      { titles: ["venom"] },
+      { titles: ["venom: let there be carnage"] },
+      { titles: ["venom: the last dance"] }
+    ]
+  },
+  {
+    name: "Wolverine Collection",
+    items: [
+      { titles: ["x-men origin: wolverine", "x-men origins: wolverine"] },
+      { titles: ["the wolverine"] },
+      { titles: ["logan"] }
+    ]
+  },
+  {
+    name: "X-Men Collection",
+    items: [
+      { titles: ["x-men"] },
+      { titles: ["x-men united", "x2"] },
+      { titles: ["x-men: the last stand"] },
+      { titles: ["x-men: first class"] },
+      { titles: ["x-men: days of future past"] },
+      { titles: ["x-men: apocalypse"] },
+      { titles: ["dark phoenix"] },
+      { titles: ["the new mutant", "the new mutants"] }
+    ]
+  },
+  {
+    name: "Zootopia Collection",
+    items: [
+      { titles: ["zootopia"] },
+      { titles: ["zootopia 2"] }
+    ]
+  }
+];
+
+function doesMovieMatchCollectionSpec(m, spec) {
+  if (!m || !spec) return false;
+  const norm = normalizeCollectionTitle(m.title);
+  if (!spec.titles || !spec.titles.includes(norm)) return false;
+  if (spec.year && Number(m.year) !== Number(spec.year)) return false;
+  if (spec.vid && String(m.videoUrl || '').trim() !== String(spec.vid)) return false;
+  return true;
+}
+
+function getMovieCollection(movie, is4kContext = false) {
+  if (!movie) return null;
+  const isTvOrAnime = Boolean(
+    movie.isAnime ||
+    movie.type === 'TV Show' ||
+    movie.type === 'Series' ||
+    movie.type === 'Anime' ||
+    (Array.isArray(movie.seasons) && movie.seasons.length > 0)
+  );
+  if (isTvOrAnime) return null;
+
+  const pool = is4kContext
+    ? get4kList()
+    : MOVIES.filter(m => !m.isAnime && m.type !== 'TV Show' && m.type !== 'Series' && (!m.seasons || m.seasons.length === 0));
+
+  const seenIds = new Set();
+  const dedupe = (list) => list.filter(m => {
+    if (!m || !m.id || seenIds.has(m.id)) return false;
+    seenIds.add(m.id);
+    return true;
+  });
+
+  // 1. Explicit movie.collection property on data entries
+  if (movie.collection && typeof movie.collection === 'string') {
+    const colName = movie.collection.trim();
+    const matched = dedupe(
+      pool.filter(m => m.collection && String(m.collection).trim().toLowerCase() === colName.toLowerCase())
+        .sort((a, b) => (Number(a.year) || 0) - (Number(b.year) || 0) || String(a.title || '').localeCompare(String(b.title || '')))
+    );
+    if (matched.length >= 2) {
+      return { name: colName, items: matched };
+    }
+  }
+
+  // 2. Curated ordered franchise definitions
+  for (let i = 0; i < MOVIE_COLLECTION_DEFS.length; i++) {
+    const def = MOVIE_COLLECTION_DEFS[i];
+    if (def.items.some(spec => doesMovieMatchCollectionSpec(movie, spec))) {
+      const ordered = [];
+      def.items.forEach(spec => {
+        const match = pool.find(m => doesMovieMatchCollectionSpec(m, spec));
+        if (match && !seenIds.has(match.id)) {
+          seenIds.add(match.id);
+          ordered.push(match);
+        }
+      });
+      if (ordered.length >= 2) {
+        return { name: def.name, items: ordered };
+      }
+      return null;
+    }
+  }
+
+  // 3. Smart auto-sequel fallback for future additions
+  const base = extractSequelBaseTitle(movie.title);
+  if (base) {
+    const autoMatches = dedupe(
+      pool.filter(m => extractSequelBaseTitle(m.title) === base)
+        .sort((a, b) => (Number(a.year) || 0) - (Number(b.year) || 0) || String(a.title || '').localeCompare(String(b.title || '')))
+    );
+    if (autoMatches.length >= 2) {
+      const displayBase = autoMatches[0].title.replace(/\s*[:\-].*$/, '').trim();
+      return { name: `${displayBase} Collection`, items: autoMatches };
+    }
+  }
+
+  return null;
+}
+
+function renderMovieCollectionSection(movie, is4kContext = false) {
+  const section = document.getElementById("detailsCollectionSection");
+  const grid = document.getElementById("detailsCollectionGrid");
+  const heading = document.getElementById("detailsCollectionHeading");
+  const countBadge = document.getElementById("detailsCollectionCount");
+
+  if (!section || !grid) return null;
+
+  const collection = getMovieCollection(movie, is4kContext);
+  if (!collection || !collection.items || collection.items.length < 2) {
+    section.classList.add("hidden");
+    grid.innerHTML = "";
+    return null;
+  }
+
+  const cookies = document.cookie || "";
+  const isCkb = cookies.includes("googtrans=/en/ckb");
+  const isAr = cookies.includes("googtrans=/en/ar");
+
+  if (heading) {
+    heading.textContent = isCkb
+      ? `کۆلێکشنی ${collection.name.replace(/\s*Collection$/i, '')}`
+      : (isAr
+        ? `سلسلة ${collection.name.replace(/\s*Collection$/i, '')}`
+        : collection.name);
+  }
+  if (countBadge) {
+    const n = collection.items.length;
+    countBadge.textContent = isCkb
+      ? `${formatNumber(n)} فیلم`
+      : (isAr ? `${formatNumber(n)} أفلام` : `${n} Movies`);
+  }
+
+  const currentLabel = isCkb ? "ئێستا" : (isAr ? "الحالي" : "Current");
+  grid.innerHTML = collection.items.map((item, idx) => {
+    const isCurrent = item.id === movie.id;
+    const partText = isCkb ? `بەشی ${formatNumber(idx + 1)}` : (isAr ? `الجزء ${formatNumber(idx + 1)}` : `Part ${idx + 1}`);
+    const topBadgesHtml = `
+      <span class="collection-part-badge notranslate" translate="no">${partText}</span>
+      ${isCurrent ? `<span class="collection-current-badge notranslate" translate="no">${currentLabel}</span>` : ""}
+    `;
+    return createMovieCardHTML(item, null, true, {
+      force4kBadge: is4kContext,
+      topBadgesHtml,
+      extraCardClass: isCurrent ? "is-current-collection-card" : ""
+    });
+  }).join("");
+
+  grid.querySelectorAll(".movie-card").forEach((card) => {
+    card.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const targetId = card.dataset.id;
+      if (!targetId) return;
+      if (targetId === movie.id) {
+        const detailsEl = document.getElementById("detailsSection");
+        if (detailsEl) detailsEl.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      openDetailsModal(targetId, is4kContext);
+    };
+  });
+
+  section.classList.remove("hidden");
+  return collection;
+}
+
 function openDetailsModal(movieId, from4k = null) {
   if (state.activeView && state.activeView !== 'details') {
     state.previousView = state.activeView;
@@ -4983,12 +5900,19 @@ function openDetailsModal(movieId, from4k = null) {
       serverSelector.style.display = "none";
     }
 
+    const activeCollection = renderMovieCollectionSection(movie, is4kContext);
+    const collectionIds = new Set(
+      (activeCollection && Array.isArray(activeCollection.items))
+        ? activeCollection.items.map(item => item.id)
+        : []
+    );
+
     renderCommentsSection(movie.id);
 
     const similarsGrid = document.getElementById("detailsSimilarsGrid");
     const similarsSection = document.getElementById("detailsSimilarsSection");
     if (similarsGrid && similarsSection) {
-      let similarMovies = MOVIES.filter(m => m.id !== movie.id)
+      let similarMovies = MOVIES.filter(m => m.id !== movie.id && !collectionIds.has(m.id))
         .map(m => {
           const matchScore = m.genres.filter(g => movie.genres.includes(g)).length;
           return { movie: m, matchScore };
@@ -7890,6 +8814,16 @@ function bindEventListeners() {
         return;
       }
 
+      // Collection cards manage their own navigation & current-item handling
+      if (card.closest('#detailsCollectionGrid')) {
+        return;
+      }
+
+      // Collection cards manage their own navigation & current-item handling
+      if (card.closest('#detailsCollectionGrid')) {
+        return;
+      }
+
       const in4kDom = card.closest('#fourkGrid') !== null || card.closest('#fourkSection') !== null;
       const inStandardDom = card.closest('#moviesGrid, #moviesSection, #seriesGrid, #seriesSection, #animeGrid, #animeSection, #actorFilmographyGrid, #actorsSection, #filteredGrid, #watchlistGrid, #continueGrid, #defaultShelves, #heroBanner, #detailsSimilarsGrid') !== null;
       const is4kCard = in4kDom || (!inStandardDom && state.activeView === '4k');
@@ -9538,6 +10472,7 @@ const ANIME_MAL_MAP = {
   '20695': 3972,     // Yu-Gi-Oh! 5D's
   '73223': 34572,    // Black Clover
   '63367': 63367,    // Dragon Ball Super: Beerus
+  '37885': 37885,    // Super Dragon Ball Heroes
 };
 
 const ANIME_ANILIST_MAP = {
@@ -9546,6 +10481,7 @@ const ANIME_ANILIST_MAP = {
   '236994': 170083,  // Dragon Ball DAIMA
   '62715': 21175,    // Dragon Ball Super
   '63367': 206814,   // Dragon Ball Super: Beerus
+  '37885': 102352,   // Super Dragon Ball Heroes
   '12697': 225,      // Dragon Ball GT
   '61709': 6033,     // Dragon Ball Z Kai
   '46260': 20,       // Naruto
@@ -9586,6 +10522,7 @@ function getAnimeAniListId(refMovie, dataId) {
       return 2156;
     }
     if (t.includes('beerus')) return 206814;
+    if (t.includes('dragon ball heroes')) return 102352;
     if (t.includes('5d')) return 3972;
     if (t.includes('gx')) return 482;
     if (t.includes('daima')) return 170083;
@@ -9669,6 +10606,7 @@ function getAnimeMalId(refMovie, dataId, epData) {
     return 22319;
   }
   if (t.includes('beerus')) return 63367;
+  if (t.includes('dragon ball heroes')) return 37885;
   if (t.includes('5d')) return 3972;
   if (t.includes('gx')) return 482;
   if (t.includes('daima')) return 56894;

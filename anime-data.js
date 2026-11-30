@@ -122,7 +122,7 @@ window._ANIME_DATA = [
     duration: "24m",
     genres: ["Animation", "Action", "Adventure", "Comedy", "Fantasy"],
     poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/dB4EDhre2dsC2kxYDavyKWqLQwi.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/v38qp4bySLTXYu3MF8r5GD51FN3.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/gJRIiZ1UvYtkg4fsEIJ9yQniQRn.jpg",
     videoUrl: "37854",
     trailerUrl: "https://youtu.be/ZcsbhQxhFqU?si=GLtHLrEtroQsBfpN",
     animeSlug: "one-piece",
@@ -13746,6 +13746,544 @@ window._ANIME_DATA = [
             episode: 89,
             title: "Episode 98",
             absoluteEpisode: 98
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // Super Dragon Ball Heroes (2018)
+  // ============================================================
+  {
+    id: "super-dragon-ball-heroes-2018",
+    title: "Super Dragon Ball Heroes",
+    type: "TV Show",
+    isAnime: true,
+    year: 2018,
+    rating: 6.4,
+    age: "TV-14",
+    duration: "10m",
+    genres: ["Animation", "Action", "Adventure", "Fantasy"],
+    tags: ["Animation", "Action", "Adventure", "Fantasy"],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/157/394166.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/222/556499.jpg",
+    videoUrl: "37885",
+    trailerUrl: "",
+    animeSlug: "super-dragon-ball-heroes",
+    malId: 37885,
+    anilistId: 102352,
+    overview: "After Future Trunks disappears, Goku and Vegeta are summoned by Fu to the Prison Planet—a mysterious battleground trapping warriors across alternate timelines and universes, forcing them to fight alongside Xeno Goku and Time Patrol allies against overwhelming cosmic threats.",
+    overviewKurdish: "دوای ونبوونی ترەنکسی داهاتوو، گۆکۆ و ڤیجیتا لەلایەن «فو»وە بانگهێشت دەکرێن بۆ هەسارەی زیندان کە جەنگاوەرانی کات و گەردوونە جیاوازەکانی تێدا زیندانی کراون، و ناچار دەبن هاوشانی زینۆ گۆکۆ بجەنگن دژی هەڕەشە گەردوونییەکان.",
+    director: "Masakazu Hashimoto",
+    cast: ["Masako Nozawa", "Ryo Horikawa", "Takeshi Kusao", "Kappei Yamaguchi"],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Goku vs. Goku! A Transcendent Battle Begins on the Prison Planet!",
+            absoluteEpisode: 1,
+            airDate: "2018-07-01",
+            rating: 5.3,
+            duration: "10m",
+            overview: "Goku and Vegeta's training with Whis and Beerus is interrupted by the arrival of Future Mai, who tells them that Future Trunks has been captured. A mysterious figure emerges, introducing himself as Fu; he tells Goku, Vegeta and Mai that Future Trunks is trapped on a world called the \"Prison Planet\", a planet where warriors from alternate timelines and dimensions fight as part of an experiment conducted by Fu. The trio arrive on the planet and meet an alternate version of Goku, who is revealed to be part of a group called the Time Patrol. This Goku, referred to as \"Xeno Goku\", sees Fu and assumes that the trio are working for him; he immediately transforms into Super Saiyan 4 and attacks Goku, who reacts by transforming into Super Saiyan Blue. During the fight, Goku discovers that there is an invisible barrier around the Prison Planet that prevents them from escaping. The two Gokus engage in a Kamehameha clash, but their blasts cancel each other out. Fu deduces that Xeno Goku was trying to use the combined Kamehameha waves to break through the barrier, and explains that the Prison Planet is inescapable unless the group searches for a set of Dragon Balls (one of which is in Xeno Goku's possession) that they can use to escape. Fu disappears, and the two Gokus agree to work with each other to escape the planet. Meanwhile, Future Trunks is in a prison cell elsewhere on the planet. After escaping his cell, Future Trunks is confronted by Cooler, who demands a Dragon Ball from him. As Fu observes the planet, he tells a seemingly evil Saiyan that his time will come."
+          },
+          {
+            episode: 2,
+            title: "Goku goes Berserk! The Evil Saiyan's rampage!",
+            absoluteEpisode: 2,
+            airDate: "2018-07-16",
+            rating: 8,
+            duration: "10m",
+            overview: "The evil Saiyan escapes his prison cell and attacks Goku, Vegeta and Future Mai. Goku and Vegeta attack the evil Saiyan, but his aura drives Goku berserk, causing him to attack Vegeta. Fu reveals that the evil Saiyan's name is \"Cumber\", and explains that his energy can turn people into a berserk state by just touching his aura. Goku continues attacking Vegeta; Future Mai is almost caught in the crossfire, but Future Trunks appears and saves her. Vegeta orders Future Trunks to fight Goku while he goes to battle Cumber, but he's interrupted by Cooler, who now appears to be working with Future Trunks. Cooler begins fighting Goku and transforms into his own Golden form, which he calls \"Golden Cooler\". Using this form, he defeats Goku, snapping him out of his berserk state and returning him to normal. Cooler then launches a Supernova attack at Cumber, but the evil Saiyan survives unscathed, breaks free of his restraints, and attacks the group once again. Future Mai reveals that the Supreme Kai gave her his Potara earrings before they left Beerus' world, and gives them to Goku and Vegeta. Future Trunks and Cooler distract Cumber, who easily defeats Future Trunks; however, this gives Goku and Vegeta enough time to fuse into Vegito. Vegito powers up to Super Saiyan Blue and prepares to fight Cumber."
+          },
+          {
+            episode: 3,
+            title: "The Mightiest Radiance! Vegito Blue Kaio-ken Explodes!",
+            absoluteEpisode: 3,
+            airDate: "2018-09-06",
+            rating: 8,
+            duration: "10m",
+            overview: "Just before Cumber can kill Future Trunks, Vegito transforms into Super Saiyan Blue and saves Future Trunks from the blast. When Cumber weakens Vegito, he transforms into Super Saiyan Blue Kaio-ken x20 and continues to fight Cumber while Cooler observes, noticing that the chains around the Prison Planet have begun to break due to Vegito and Cumber's fight. As Cumber prepares to fire a ki blast, Vegito attempts to counter it with a Final Kamehameha but fails. Cumber then creates an artificial moon and uses it to transform into a Golden Great Ape. In this transformation, Cumber attacks Vegito, who defuses back into Goku and Vegeta after using up too much energy. Goku and Vegeta then prepare to battle Cumber one last time."
+          },
+          {
+            episode: 4,
+            title: "Rage! Super Fu Appears!",
+            absoluteEpisode: 4,
+            airDate: "2018-09-27",
+            rating: 8,
+            duration: "10m",
+            overview: "Having defused back into Goku and Vegeta, Goku suggests cutting off Cumber's tail to revert him back to normal. As Cumber fires yet another blast at the Saiyan pair, Goku and Vegeta avoid it and fly directly upward, transforming into Super Saiyan in the process and attempt to get to Cumber's tail but even at his great size he proves to be swift enough to defend himself. As he steps on Goku, Future Trunks rushes in to help and tries to cut off the Golden Great Ape's tail with his sword but is struck hard to the ground. Vegeta and Future Trunks fire a volley of blasts at Cumber, but they do no damage to him. Even when Golden Cooler fires blasts of his own, Cumber is still unfazed. Meanwhile, Fu continues to watch the battle from his laboratory, smitten by the current events, until a nearby computer informs him of the damage to the Prison Planet's barrier and he decides to go to the battle himself to control matters. Goku still remains under the foot of Cumber, struggling to get free but is them seemingly crushed. However, Goku transforms into a Super Saiyan Blue and throws Cumber's foot off of him. Charging directly towards Cumber, Goku uses the Super Saiyan Blue Kaio-ken x20 and strikes Cumber in the face though he is unmoved. Goku fires a Kamehameha though the move is blocked. The ongoing battle causes the barrier to break down even more when suddenly Fu arrives, telling Cumber to watch what he's doing as he declares that he will rein him in. Fu powers up into an empowered state and gathers the energy from the artificial moon to his sword, before striking at Cumber and causing him to revert to his normal state. Cumber throws a punch at Fu but he easily avoids it. While the others comment on what he just did, Fu tells them to continue their battle as he teleports away, avoiding Cooler's blast in the process. Cumber powers up once more and Goku vows to take him on; he transforms into a Super Saiyan God, and Cumber appears to recognize it."
+          },
+          {
+            episode: 5,
+            title: "The Mightiest Warrior! Super Saiyan 4 Vegito!!",
+            absoluteEpisode: 5,
+            airDate: "2018-10-28",
+            rating: 8,
+            duration: "10m",
+            overview: "Cumber and Goku's battle breaks the seal around the Prison Planet, while Fu is enraged to discover that his laboratory has been destroyed. Cumber defeats Super Saiyan God Goku and knocks him unconscious. Just before Cumber can kill Goku, Xeno Goku and Xeno Vegeta arrive as Super Saiyan 4s and save Goku. They challenge Cumber, who transforms into Super Saiyan 3, so Xeno Vegeta suggests that he and Xeno Goku use Potara fusion. They put on the earrings and fuse into Xeno Vegito. Xeno Vegito battles Cumber and manages to subdue him using a Kamehameha, before separating back into Xeno Goku and Xeno Vegeta. The resulting explosion breaks the seal completely. Fu returns, now furious over the destruction of his lab, and attacks Xeno Goku and Xeno Vegeta, who manage to block the attack. They then charge at Fu."
+          },
+          {
+            episode: 6,
+            title: "I'll Settle This!! Activation! Ultra Instinct!",
+            absoluteEpisode: 6,
+            airDate: "2018-12-22",
+            rating: 9,
+            duration: "10m",
+            overview: "The Prison Planet has been destabilized by the destruction of the shield. Fu battles Xeno Goku and Xeno Vegeta, but their fight is interrupted when Cumber recovers and returns to the battle, attacking everyone on the field. Satisfied that he has achieved his objective, Fu opens a portal and escapes. Cooler pursues him through the portal before it closes, stranding everyone else on the Prison Planet. Cumber launches a massive energy blast at the group; Xeno Goku, Xeno Vegeta, Vegeta and Future Trunks attempt to block it, without success. Suddenly, Goku awakens, reawakens Ultra Instinct, and easily deflects Cumber's blast. Goku begins fighting Cumber again, while Xeno Goku teleports the rest of the group to safety. Goku overpowers Cumber and finally defeats him, knocking him unconscious with a Kamehameha. Five mysterious figures suddenly appear in the sky; one of them reveals himself as Fusion Zamasu, now wearing an eyepatch over his right eye. Zamasu collects the unconscious Cumber before the group teleports away, leaving Goku alone on the Prison Planet as it explodes."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Zamasu Revived?! The Curtain Rises on the Universal Conflict Arc!",
+            absoluteEpisode: 7,
+            airDate: "2019-01-10",
+            rating: 7.5,
+            duration: "10m",
+            overview: "The rest of the group from the Prison Planet have made it safely back to Beerus's planet, where they regroup with Whis. Xeno Goku and Xeno Vegeta return to their own universe, wishing the others good luck. Suddenly, the Supreme Kai of Universe 6 appears and informs the group that his universe has been invaded, and that Champa and the other Destroyers have not responded to his attempts to contact them. Vegeta declares that he will take care of these enemies. Meanwhile, in Universe 6, Hit, Cabba, Caulifla and Kale find themselves outmatched by the invaders: a pair of Tuffle Neo Machine siblings named Oren and Kamin, who were among the escapees from the Prison Planet. Oren and Kamin have the advantage due to their regeneration and their knowledge of their opponents' abilities, and are overpowering them until Vegeta and Future Trunks join the fray. Elsewhere, Zamasu discusses the situation with the group's leader Hearts, who reveals that their ultimate plan is to defeat the Omni-King. Vegeta and Trunks are able to turn the tables on Oren and Kamin, so they decide to reveal a secret technique."
+          },
+          {
+            episode: 2,
+            title: "The Ultimate, Worst Warrior Invades! Universe 6 Demolished!",
+            absoluteEpisode: 8,
+            airDate: "2019-02-24",
+            rating: 8,
+            duration: "10m",
+            overview: "Oren and Kamin suddenly convert their bodies into energy and possess Kale and Caulifla, using their bodies to attack the others. Vegeta, Trunks and Hit develop a plan; Trunks and Hit fight and immobilize Oren and Kamin, with the siblings forced to abandon their host bodies when Vegeta fires a Final Flash at them. Before the battle can continue, Hearts appears with a strange crystal and immobilizes all of them with his psychic powers. He reveals that the crystal is a Universe Seed, explaining that it will give him the powers to destroy the Omni-King, the Supreme Kais, and the Gods of Destruction. Hearts creates a strange crystal cube, which he uses to destroy a nearby planet, and prepares to do the same to the group of fighters, but Oren and Kamin insist on fighting them again. Zamasu also reveals himself, which shocks Trunks and Vegeta. Hearts reads Hit's mind, determining that he believes Jiren to be the strongest fighter in all the universes. Meanwhile, in Universe 11, Jiren and Toppo are facing off against Cumber. Elsewhere, it is revealed that Goku is alive and with the Grand Minister."
+          },
+          {
+            episode: 3,
+            title: "Goku Revived!! Strongest vs. Strongest Collide!",
+            absoluteEpisode: 9,
+            airDate: "2019-03-07",
+            rating: 8.5,
+            duration: "10m",
+            overview: "Vegeta and Trunks arrive in Universe 11, and discover that Hearts and his gang are already there attacking. Oren catches the Saiyans off-guard and possesses Vegeta's body, gaining his immense power for himself. Trunks attacks Oren, but he is easily defeated. Meanwhile, Jiren is fighting Cumber: they appear to be evenly matched, so Cumber transforms into a Super Saiyan, but Jiren is still holding his own until Hearts appears and calls off the fight. Oren takes over fighting Jiren, while Hearts sends Cumber to attack Universe 3 instead. Kamin and Zamasu join the battle against Jiren; Trunks tries to help by attacking Zamasu, but Oren swiftly wins him again. Just as Oren is about to finish off Trunks, Goku arrives with the Grand Minister. The Grand Minister departs, and Goku demonstrates that he now has some control over Ultra Instinct. Zamasu tries to attack Goku, but Jiren intercepts him. Goku easily defeats Oren and Kamin, expelling Oren from Vegeta's body in the process, before turning his attention to Hearts."
+          },
+          {
+            episode: 4,
+            title: "Counterattack! Fierce Attack! Goku and Vegeta!",
+            absoluteEpisode: 10,
+            airDate: "2019-04-18",
+            rating: 8.5,
+            duration: "10m",
+            overview: "After freeing Vegeta's body from Oren's control, Goku confronts Hearts. Oren and Kamin attack Goku again, but he easily overpowers them both. Realizing that they can't beat Goku separately, the two fuse into \"Kamioren\" to take him on. Meanwhile, Jiren throws a massive energy blast at Zamasu, but Zamasu survives unscathed thanks to his immortality. As Goku is winning against Kamioren, Hearts uses his powers to launch a crystal from the Universe Seed at Goku. Unable to hold its shape under the pressure of Goku's and the Universe Seed's power, the crystal shatters and reveals a being called \"Rags\", the final member of Hearts's gang. Goku loses Ultra Instinct and reverts to his base form, exhausted by the effort of blocking the crystal. Rags then uses the broken pieces of the crytal to injure him, slicing him repeatedly and knocking him out. With Goku unconscious and unable to continue the fight, Vegeta powers up to his evolved form of Super Saiyan Blue and gets ready to fight Kamioren."
+          },
+          {
+            episode: 5,
+            title: "Fierce Fight! Universe 11's Decisive Battle!",
+            absoluteEpisode: 11,
+            airDate: "2019-05-09",
+            rating: 8.5,
+            duration: "10m",
+            overview: "Vegeta begins fighting Kamioren, and seems to have the advantage. Rags attempts to finish off Goku, but Trunks intervenes and takes her on instead. Vegeta begins winning against Kamioren, and defeats them with a Final Flash that forces Kamin and Oren to separate. Meanwhile, Jiren continues to overpower Zamasu and injures him, but Zamasu's injuries quickly heal. Rags attacks Trunks with her glass crystals, but Goku knocks him out of the way and takes the attack himself. Hearts steps in and sends Rags to join Cumber in Universe 3, before confronting Goku himself. He reads Goku's mind and discerns that he hasn't perfected Ultra Instinct yet, but decides to try and draw out Goku's full power so that he can defeat him at his strongest. Goku, Trunks and Vegeta all attack Hearts, but he uses his psychic powers to immobilize them. Goku begins fighting to resist Hearts's powers, but Universe 7's Kaioshin suddenly appears and rescues the three Saiyans. Hearts decides that the villains have absorbed enough energy from Universe 11, and that it's time for them to move on to their next target. Jiren tries to intercept them, but Hearts temporarily traps him inside a crystal cube and the villains escape, leaving Jiren and Toppo alone. Elsewhere, Fu is hidden in a new laboratory and has been observing the recent battles; he tells a robotic version of Cooler that it's now his turn to join the fray."
+          },
+          {
+            episode: 6,
+            title: "Super Warriors Gather! Universe 7's Decisive Battle!",
+            absoluteEpisode: 12,
+            airDate: "2019-06-22",
+            rating: 8.5,
+            duration: "10m",
+            overview: "Hearts, Zamasu, Oren and Kamin arrive in Universe 7 to destroy it, but are confronted by Goku, Vegeta, Future Trunks, Android 17 and Piccolo. Oren and Kamin head for Vegeta, but are intercepted by 17 and Piccolo, while Vegeta and Trunks take on Zamasu. Goku repeatedly attempts to attack Hearts, but keeps getting pulled down by Hearts' gravity manipulation before he can get near him. Meanwhile, in Universe 3, Cooler, who is now a \"Meta Cooler\" cyborg, has defeated Rags and is fighting Cumber. After having some difficulty with Cumber's Super Saiyan form, Cooler transforms into his Golden form and overpowers Cumber; he begins charging up three Supernova attacks to end the battle, but his systems begin to overheat. Cooler launches the blasts, knocking Cumber out, but his overheating circuits are damaged and he is forced to retreat before he can finish Cumber off. Back in Universe 7, Oren and Kamin fuse into Kamioren and Hearts powers up as Goku stands up, ready to keep fighting."
+          },
+          {
+            episode: 7,
+            title: "Super Hearts Joins the Fight! An All-Out Earth-Shaking Battle!",
+            absoluteEpisode: 13,
+            airDate: "2019-07-11",
+            rating: 8.5,
+            duration: "10m",
+            overview: "After powering up, Hearts attacks Goku and their battle intensifies, with Hearts holding the advantage until Goku powers up to Super Saiyan Blue, after which they appear to be evenly matched. However, they both acknowledge that neither of them is fighting all-out yet. Goku is able to gain the upper hand and overpowers Hearts with a Kamehameha. Meanwhile, Trunks and Vegeta continue their battle with Zamasu, while Android 17 and Piccolo are able to catch Kamioren off guard, with 17 holding off their attacks while Piccolo charges up a Special Beam Cannon that wounds them. However, Kamioren regenerates and powers up wildly, enraged by the possibility that they could lose. Hearts gets back up and powers up again, using his control of gravity against Goku; Goku is able to withstand his attacks, so Hearts powers up even further."
+          },
+          {
+            episode: 8,
+            title: "The Menacing Universe Seed! Kamioren's Rampage!!",
+            absoluteEpisode: 14,
+            airDate: "2019-07-28",
+            rating: 8,
+            duration: "10m",
+            overview: "After powering up, Hearts uses his gravity cubes to further enhance his strength and defeats Goku with a single blow. Meanwhile, Piccolo and 17 are able to injure Kamioren again; Kamioren appears to be off-balance, so Hearts decides to assist them as the Universe Seed is nearly ready. He shrinks the Universe Seed to a small size using his gravity cubes and implants it into Kamioren, causing them to undergo a monstrous transformation that increases their power even further. In this state, Kamioren easily defeats Piccolo and 17, so Vegeta and Trunks go to assist them. All four fighters attack Kamioren together, but are unsuccessful. Kamioren is about to finish off Vegeta, but Goku goes to help him and is able to reach Ultra Instinct again, allowing him to withstand Kamioren's attacks."
+          },
+          {
+            episode: 9,
+            title: "Send Kamioren Flying! Overwhelming! Ultra Instinct!",
+            absoluteEpisode: 15,
+            airDate: "2019-09-05",
+            rating: 9,
+            duration: "10m",
+            overview: "Goku begins fighting Kamioren, and the two seem to be fairly evenly matched in terms of power, until Goku transforms further into the mastered level of Ultra Instinct and easily deflects Kamioren's attacks. He overwhelms Kamioren with help from the others, damaging them with a Kamehameha and a barrage of energy blasts before shattering their core with a final punch, causing their body to disintegrate. Goku drops out of Ultra Instinct again, while Hearts expresses sorrow over the deaths of Kamin and Oren, before retrieving the now fully-charged Universe Seed from Kamioren's remains. Hearts begins absorbing the power of the Universe Seed, surrounding himself in a huge cloud of gravity cubes, which coalesces into a single gigantic cube. Meanwhile, Zamasu looks on in satisfaction, declaring that he had been waiting for this moment."
+          },
+          {
+            episode: 10,
+            title: "Zamasu vs Universe 7! Ambition's End!",
+            absoluteEpisode: 16,
+            airDate: "2019-10-10",
+            rating: 9.3,
+            duration: "10m",
+            overview: "Vegeta and the others try to attack Hearts while he is absorbing the Universe Seed, but Zamasu stands in their way as he reveals that he is only aiding Hearts so he can resume his scheme to exterminate all mortal life without the Zenos' interference. Zamasu overpowers Goku after quickly incapacitating the others, before Jiren and Hit arrive to join the fight, having been sent by their universes' Supreme Kais to deal with Hearts and his allies. Goku, Jiren, and Hit are about to attack Zamasu again when Hearts suddenly emerges from his enormous gravity cube, having assimilated the Universe Seed and its power into his body, and gaining a new form in the process. Hearts uses his new power to easily immobilize Zamasu, then traps him in another gravity cube and obliterates him completely after revealing that his goal is to destroy all the gods. The Grand Minister is disturbed after sensing Zamasu's death and Hearts' immense power, as Hearts proclaims himself to be \"the Ultimate Godslayer.\""
+          },
+          {
+            episode: 11,
+            title: "The Ultimate Godslayer! Hearts is Born!",
+            absoluteEpisode: 17,
+            airDate: "2019-10-27",
+            rating: 8,
+            duration: "10m",
+            overview: "Hearts launches a simultaneous attack on all of the Z-Fighters, who struggle to fight back. Goku powers up to Super Saiyan Blue and attacks him, but Hearts easily knocks him away and then uses a massive gravity attack to take down all of the fighters at once. As the others recover, Jiren and Hit go after Hearts again, while Goku suggests that he and Vegeta use the Fusion Dance to make themselves strong enough to take on Hearts' new power. Trunks, Piccolo, and 17 rejoin the battle to buy time, while Goku and Vegeta perform the dance successfully and fuse into Gogeta. The other fighters stand down for the time being, as Gogeta prepares to battle Hearts."
+          },
+          {
+            episode: 12,
+            title: "Super Showdown! Gogeta vs Hearts!",
+            absoluteEpisode: 18,
+            airDate: "2019-12-21",
+            rating: 8,
+            duration: "10m",
+            overview: "Gogeta powers up to Super Saiyan Blue and launches an attack on Hearts. As the fight gets more intense Hearts powers up to his maximum as well, but Gogeta takes no damage and quickly gains the upper hand. Hearts then uses his powers to pull a gigantic meteor into the Earth's atmosphere, infusing it with his own energy before launching it at Gogeta. Gogeta powers up and prepares to stop the meteor."
+          },
+          {
+            episode: 13,
+            title: "Ultimate Conclusion! The Universal Conflict Ends!",
+            absoluteEpisode: 19,
+            airDate: "2020-01-09",
+            rating: 8,
+            duration: "10m",
+            overview: "Gogeta launches an energy blast at the meteor, slowing it down and temporarily holding it in place. Hearts uses his full strength and overpowers Gogeta's blast, propelling the meteor forwards again, so Gogeta powers up even more, charges up a Kamehameha and fires it at the meteor instead. Trunks is worried that the Earth will be destroyed, as it appears that Gogeta is unable to match Hearts' full power, but Piccolo refuses to give up. Hit and Jiren join Gogeta and add their own blasts to the Kamehameha, increasing its power and ultimately shattering the meteor. Trunks, Piccolo, and 17 shield the Earth from the meteor's fragments, while Gogeta and Hearts engage in a final clash. Gogeta overpowers Hearts and delivers a finishing blow that shatters the Universe Seed embedded in Hearts' chest, causing his body to disintegrate. As he dies, Hearts explains that he was merely trying to free all mortals by defeating the Omni-Kings, as their power to destroy entire universes on a whim prevents mortals from ever being truly free. Hearts congratulates Gogeta and the others on surpassing their limits to defeat him, and then dies peacefully. Meanwhile, it is revealed that the Omni-Kings have been playing hide-and-seek with the Gods of Destruction throughout the battles, but the Grand Minister was observing the fight and thanks the heroes for defeating the threat. Elsewhere, Fu expresses his satisfaction with the outcome of the battle and declares that it is time for his next experiment to begin."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "The Gods of Destruction Invade! The Beginning of a New Battle!",
+            absoluteEpisode: 20,
+            airDate: "2020-03-05",
+            rating: 7.7,
+            duration: "10m",
+            overview: "In the Time Nest, headquarters of the Time Patrol, the Supreme Kai of Time informs Xeno Trunks and Xeno Pan that her mystical bird Toki-Toki has disappeared. She sends the two of them to find him, while also being worried about a supposed \"Bird of Catastrophe\" that has been released. Meanwhile, Toki-Toki has appeared on Earth in the main timeline, where Goku finds him while training with Vegeta, Gohan, Piccolo, Krillin, and Android 17. Xeno Trunks and Xeno Pan arrive and are happy to see that Toki-Toki is safe, with Xeno Pan explaining that his existence is very important for the inner workings of the multiverse. Suddenly, the group is interrupted by the arrival of all twelve Gods of Destruction. Champa identifies Toki-Toki and Beerus promptly attempts to destroy him, but Toki-Toki uses his magic to defuse Beerus's attack. Goku asks Beerus what's going on, and Beerus explains that he has received a premonition that a mysterious bird will appear in Universe 7 and destroy the entire multiverse. Xeno Trunks protests that this couldn't be possible, and Xeno Pan quickly escapes back to the Time Nest with Toki-Toki. Quitela, Champa and the other Gods of Destruction are angered by the mortals' defiance, and immediately prepare to destroy Earth in response, but Beerus tells them to stand down, saying that as Universe 7's God of Destruction, he will discipline the mortals himself. Goku, Vegeta, Xeno Trunks and the others all power up and prepare to fight against Beerus. Meanwhile, Fu observes the scene from an unknown location, saying that this is the start of his new experiment. He now possesses a strange, glowing tree, and a strange bird called \"Doki-Doki\", the true target of the Gods of Destruction, which appears to be an evil version of Toki-Toki."
+          },
+          {
+            episode: 2,
+            title: "Fu's Plan! The Threat of the Dreadful Universal Tree!",
+            absoluteEpisode: 21,
+            airDate: "2020-04-09",
+            rating: 7.3,
+            duration: "10m",
+            overview: "Goku, Vegeta and Xeno Trunks are fighting against Beerus, while Gohan, Piccolo, 17, Krillin, and the other Gods of Destruction look on. Beerus has the upper hand, until their battle is interrupted by the arrival of Xeno Goku and Xeno Vegeta, who warn them that they need to stop the fight. Suddenly, a mass of giant tree roots appears in the sky around the Earth and begins draining the planet's energy. The other Gods of Destruction sense that the same thing is happening on other planets all over their own universes, with the affected planets eventually being consumed entirely. The other gods all rush back to their own universes to protect them, leaving Beerus, the Earth's heroes, and the Time Patrollers behind. They are then confronted by Fu, who is accompanied by Doki-Doki. Fu confirms that Doki-Doki is the \"Bird of Catastrophe\" that Beerus was worried about, and explains that the tree roots are part of the Universe Tree, which grew from the Universe Seed that Hearts was developing. By draining energy from all twelve universes using the Tree, he claims that he will be able to create a new universe. Fu and Doki-Doki escape through a portal, while Krillin, Piccolo, and the other inhabitants of Earth begin to weaken as a result of the Tree's draining their energy. Beerus rises into the sky and powers up, shielding the Earth by allowing the Tree to feed on his energy instead; however, he warns the others that he will not be able to keep this up for long, and that he cannot destroy the Tree by himself. Xeno Goku and Xeno Vegeta teleport away to search for Fu elsewhere, while Goku, Vegeta, and Xeno Trunks head out in their own attempt to track him down."
+          },
+          {
+            episode: 3,
+            title: "Rematch with Formidable Foes! Turles and Bojack!",
+            absoluteEpisode: 22,
+            airDate: "2020-05-22",
+            rating: 7,
+            duration: "10m",
+            overview: "Fu, accompanied by an unknown female companion, meets with a group of villains - Meta Cooler, Turles, Bojack, Super Android 17, and a mysterious humanoid scientist known as Dr. W - on the Universe Tree, where he reveals that he rescued all the villains from the moments before their deaths at the hands of the Z-Fighters and convinces them to help him in exchange for places in the new universe that he is creating. Meanwhile, Goku, Vegeta, Xeno Trunks and Xeno Pan are searching for Fu, when they are attacked by Turles and Bojack. The two villains reveal that Fu has been able to increase their power immensely, as they are now strong enough to fight on par with Goku and Vegeta's Super Saiyan Blue forms and have auras similar to Cumber's. As the battle rages, Xeno Trunks spots Fu observing the fight: Goku and Vegeta try to engage him instead, but Turles and Bojack block their way. Elsewhere, Xeno Goku and Xeno Vegeta arrive in Hell, and are confronted by the mysterious Dr. W."
+          },
+          {
+            episode: 4,
+            title: "Sneaking Up Shadow: The Mysterious Man, Dr.W",
+            absoluteEpisode: 23,
+            airDate: "2020-06-10",
+            rating: 8,
+            duration: "10m",
+            overview: "Dr. W begins what he calls an \"analysis\" of Xeno Goku and Xeno Vegeta by attacking them with strange, teleporting energy blasts. They both power up to Super Saiyan 3 and engage him in combat, but he is able to hold them both off with his strange attacks and high-speed reflexes. After having difficulty overpowering him, they power up to Super Saiyan 4 and land a powerful combined blast on him; however, Dr. W deliberately takes their attacks head-on, and emerges from the smoke with a glowing golden aura identical to theirs. Having completed his analysis, he then opens a portal and escapes. Meanwhile, Fu is observing the battle between Goku, Vegeta, Turles and Bojack. He releases Doki-Doki, who generates waves of dark energy that immobilize Goku, Vegeta, Xeno Trunks and Xeno Pan. Toki-Toki tries to defuse the dark energy, but Fu traps him and throws him through a portal, before recalling Doki-Doki and escaping through one himself. Turles and Bojack also escape through portals, leaving the four heroes alone. Back in Hell, Dr. W delivers the data that he collected on Xeno Goku and Xeno Vegeta to a strange machine, which he refers to as \"Janemba.\""
+          },
+          {
+            episode: 5,
+            title: "Big Decisive Battle in Hell! A New Janemba!",
+            absoluteEpisode: 24,
+            airDate: "2020-07-31",
+            rating: 8.3,
+            duration: "10m",
+            overview: "In Hell, Xeno Goku & Xeno Vegeta, both at Super Saiyan 4, struggle against the reborn Janemba, who is aware of all of their abilities and tactics, which enables him to easily overwhelm them both. Just when Janemba is about to finish them off, Goku, Vegeta, Xeno Trunks and Xeno Pan arrive in Hell through a portal and join the fight. Xeno Trunks powers up to Super Saiyan 3, while Goku and Vegeta both power up to Super Saiyan Blue. Super Saiyan Blue Goku and Super Saiyan 4 Xeno Goku then team up and begin to overpower Janemba with their simultaneous attacks. Janemba is about to continue the battle, but the fight is interrupted when two mysterious figures interfere by knocking him away, enraging Dr. W. Xeno Trunks and Xeno Pan identify the new arrivals as Majin Salsa and Putine."
+          },
+          {
+            episode: 6,
+            title: "Dragon Fist Explosion! Super Full Power Saiyan 4: Limit Break!",
+            absoluteEpisode: 25,
+            airDate: "2020-08-27",
+            rating: 9,
+            duration: "10m",
+            overview: "Xeno Trunks identifies the new arrivals, Majin Salsa and Putine, as demons and old enemies of the Time Patrol. However, the demons offer to help the heroes in their efforts to destroy Fu's Universe Tree, warning that the Tree is continuing its work of consuming countless planets across the multiverse. Janemba attacks them all again before the two groups can come to an agreement, and the battle resumes, with Xeno Trunks powering up to Super Saiyan God. Majin Salsa suggests that Xeno Goku and Xeno Vegeta use a mysterious technique that they have employed in the past, so the other Saiyans all power up and channel their energy into the pair while the two demons hold off Janemba. By absorbing the others' energy, Xeno Goku and Xeno Vegeta break through their limits and achieve a higher level of strength, known as Full-Power Super Saiyan 4. They attack Janemba together, succeed in overpowering him, and are finally able to destroy him using their ultimate technique, the Double Dragon Fist. Dr. W flees by teleporting away, while the Saiyans and demons reconvene. Putine teleports the group away, promising to take them to the Universe Tree. Meanwhile, elsewhere in Hell, Hearts' spirit is locked up in a prison cell."
+          },
+          {
+            episode: 7,
+            title: "Rampaging Terror! The Return of Evil Aura!",
+            absoluteEpisode: 26,
+            airDate: "2020-09-30",
+            rating: 7.7,
+            duration: "10m",
+            overview: "Goku, Vegeta, Xeno Goku, Xeno Vegeta, Xeno Trunks, Xeno Pan, Majin Salsa and Putine arrive on the Universe Tree, which is still absorbing energy from the multiverse. Vegeta attempts to destroy the Tree with a large ki blast, but it absorbs the energy instead. Fu then appears and confronts the group, informing them that he plans to create a new universe using the Tree. Xeno Goku, Xeno Vegeta, Xeno Trunks and Xeno Pan are suddenly teleported away by Fu's female companion, who is revealed to be Towa; she tells Fu that she is doing something for him, and then teleports away along with Majin Salsa and Putine. Vegeta powers up to Super Saiyan Blue and attacks Fu, but Fu reveals that he now has access to Cumber's energy and channels Cumber's aura through his own body, using its effects to corrupt Vegeta's ki and drive him berserk. Goku tries to intervene, but Fu corrupts his ki as well; however, even in their berserk state, Goku and Vegeta refuse to fight each other and continue attacking Fu instead. Fu lands a solid hit on them both with his sword, which reverts them back to their base forms but also negates the effects of Cumber's aura and returns them to normal. As Fu waits for the Tree to finish developing, Goku and Vegeta use a pair of Potara earrings given to them by Majin Salsa and fuse into Vegito. Fu tries to corrupt Vegito too, but Vegito uses a barrier to repel his attack before powering up to Super Saiyan Blue."
+          },
+          {
+            episode: 8,
+            title: "Fierce Battle in the Space of Time! Vegito vs. Super Fu",
+            absoluteEpisode: 27,
+            airDate: "2020-10-25",
+            rating: 9,
+            duration: "10m",
+            overview: "Towa restrained Xeno Goku, Xeno Vegeta, Xeno Trunks, and Xeno Pan in her artificial space using Cumber's dark ki, and proceeds to reveal Fu's nature as her creation using data from previous Dragon Ball fighters and villains. She explains that her plan is to make Fu as the new Demon King using Mechikabura's ki she stored in a dark energy orb upon his death. Xeno Goku manages to break free and attacks Towa, only to be blocked by Mira. Towa teleports Xeno Gohan and Xeno Goten into the space, both unconscious as their ki has been drained before, then teleports Mira and herself out as the space breaks, pulling all inside into something like a black hole. Meanwhile, Vegito in Super Saiyan Blue is fighting Fu in the front of Universe Tree and seemingly getting the upper hand. Fu powers up to Super Fu and manages to land a blow, only to be blocked and further beaten by Vegito. Just then, the Universe Tree glows brightly, signifying its mature phase and creation of the universe Fu wanted, but suddenly starts withering. It is revealed that Beerus, Champa, Whis, and Vados used the Super Dragon Balls to wish for the destruction of the Universe Tree's roots."
+          },
+          {
+            episode: 9,
+            title: "Reborn Evil - Birth of Dark King Fu!",
+            absoluteEpisode: 28,
+            airDate: "2020-12-20",
+            rating: 9,
+            duration: "10m",
+            overview: "Fu is horrified by the Universe Tree's death, until Towa and Mira arrive to help him. Towa infuses Mechikabura's energy into Fu, dramatically increasing his power and causing him to undergo a transformation into the new Demon King. However, Fu expresses no interest in this, and begins using his new powers to restore the Tree instead. Vegito tries to stop him and their fight resumes, but Towa and Mira intervene to help Fu and buy time for him by attacking Vegito. Before Fu can finish restoring the Tree, however, a portal opens and Xeno Vegito emerges, now powered up to Full-Power Super Saiyan 4 and accompanied by the Demon God Demigra. Xeno Vegito attacks Fu, and the battle resumes. Meanwhile, in an unknown location, an alternate version of Broly awakens."
+          },
+          {
+            episode: 10,
+            title: "The Worst Limit Break! Broly Revived!",
+            absoluteEpisode: 29,
+            airDate: "2021-01-20",
+            rating: 8.3,
+            duration: "10m",
+            overview: "Xeno Vegito begins fighting Fu; the two of them seem to be evenly matched, until Fu uses his dark magic to change the area around them. He manifests a large combat arena for them to fight in, and prepares to engage both Vegitos in battle, until the three of them are interrupted by the sudden arrival of the alternate Broly in his Legendary Super Saiyan form. Xeno Vegito overpowers Broly, until Broly also transforms into a Full-Power Super Saiyan 4. The main timeline's Vegito joins the fight, and the two Vegitos battle Broly together, but even the two of them together struggle against his monstrous power. Meanwhile, Fu uses his magic to fully revive the Universe Tree. The main-timeline Vegito continues fighting Broly, while Xeno Vegito goes after Fu, but the Tree suddenly releases a massive wave of light that engulfs Fu, Broly, and the main-timeline Vegito. Xeno Vegito narrowly escapes, while Majin Salsa, Putine, Dr. W, Turles, the captive Cumber, and Hearts's spirit body are all enveloped by the energy wave."
+          },
+          {
+            episode: 11,
+            title: "The Universe Creation Ends - The Birth of a New World!",
+            absoluteEpisode: 30,
+            airDate: "2021-02-25",
+            rating: 8.7,
+            duration: "10m",
+            overview: "Xeno Vegito outruns the energy wave before it dissipates, leaving the area around the Tree unscathed; he returns to find Fu holding the miniaturized form of the new universe created by the Tree. However, Fu is disappointed by his creation, as the new universe is flawed because Fu had to use his own demonic power to refuel the Tree rather than the pure energy of a normal universe. A furious Xeno Vegito attacks Fu, determined to stop him from doing anything else, and their battle resumes. Towa challenges Demigra, but his female companion takes her on instead, while Demigra uses a mystical technique known as \"Time Labyrinth\" to freeze both Xeno Vegito and Fu in time. Towa claims that Fu will be able to escape the frozen-time bubble, but Demigra is confident that he will not. On Beerus's planet in the Seventh Universe, Whis and Vados sense the creation of the flawed new universe. Meanwhile, in the new universe, Goku awakens alone, in a strange, empty version of West City."
+          }
+        ]
+      },
+      {
+        season: 4,
+        episodes: [
+          {
+            episode: 1,
+            title: "New Space-Time War! The Ultimate Fierce Battle Begins!",
+            absoluteEpisode: 31,
+            airDate: "2021-03-17",
+            rating: 8.7,
+            duration: "10m",
+            overview: "A mysterious figure looks out over the new universe's version of West City. Nearby, Goku has been attacked by Frieza and Meta Cooler. In the process, he is contacted by Xeno Trunks, who is at the Time Nest with Xeno Pan, Xeno Gohan, Xeno Goten, and the Supreme Kai of Time. Xeno Trunks informs Goku that what Fu has actually created is merely a copy of the Seventh Universe; interestingly, any damage inflicted on the buildings in the alternate West City is also transferred over to the real West City. Goku tries to find a way to escape, but he is tracked down and attacked again by Frieza and Cooler. However, Hearts appears and rescues him. Goku is shocked, but Hearts explains that Demigra pulled his spirit body out of Hell, and that he wants Goku to help him destroy Fu for misusing the Universe Seed. Goku and Hearts form a tentative alliance against Frieza and Cooler, who both transform into their Golden forms. Hearts battles Cooler, while Goku briefly taps into Ultra Instinct and uses its power to subdue Frieza. However, a mysterious masked Saiyan with hair similar to Goku's appears and implants two red Dark Dragon Balls into Frieza and Cooler, granting them a significant powerup."
+          },
+          {
+            episode: 2,
+            title: "The Warrior in Black Appears! A New Adventure Starts!",
+            absoluteEpisode: 32,
+            airDate: "2021-04-15",
+            rating: 9,
+            duration: "10m",
+            overview: "Goku and Hearts struggle against the newly-empowered Frieza and Cooler, until their battle is interrupted by the arrival of the alternate Broly in his Legendary Super Saiyan form. Broly attacks all four combatants, overpowering them all, as the masked Saiyan looks on. Suddenly, a mysterious cloaked figure arrives on the scene and attacks both Cooler and Frieza, removing the Dark Dragon Balls from both of them. Broly attacks the cloaked figure, who leads him away. Hearts reveals that he is unable to read the minds of either the cloaked figure or the masked Saiyan, who teleports away. Hearts gives Goku a duplicate Senzu bean to heal his injuries, and reveals that duplicates of the normal Dragon Balls also exist in this universe. Goku theorizes that if they gather all of the duplicate Dragon Balls, they may be able to use them to escape. Using a duplicate of the Dragon Radar, they track one of the other Dragon Balls to a nearby planet. On that planet, the masked Saiyan observes Vegeta, Turles and Cumber, and orders them to begin fighting each other."
+          },
+          {
+            episode: 3,
+            title: "The Pride of the Warrior Race! Vegeta, Awakening!!",
+            absoluteEpisode: 33,
+            airDate: "2021-05-09",
+            rating: 8.7,
+            duration: "10m",
+            overview: "On the unknown planet, Vegeta, Turles and Cumber begin fighting each other. Cumber temporarily disables Vegeta and continues fighting Turles, while Goku and Hearts arrive to help Vegeta. They are confronted by the masked Saiyan, who reveals himself as Goku Black; he powers up to Super Saiyan Rosé and begins fighting Goku. Turles tries to corrupt Vegeta's ki using the evil energy that he absorbed from Cumber, but Vegeta is able to resist the effects of the corruption and absorbs the dark energy for himself. Using this newly-enhanced strength, Vegeta easily defeats Turles and then knocks Cumber unconscious with a Gallick Gun. He advises Turles to leave and train before challenging him again, but is then horrified to see that Black has overpowered Goku and Hearts."
+          },
+          {
+            episode: 4,
+            title: "Super Saiyan Rosé vs. Ultra Instinct! A Great Planet-Shaking Duel!",
+            absoluteEpisode: 34,
+            airDate: "2021-06-20",
+            rating: 9,
+            duration: "10m",
+            overview: "Vegeta intervenes to protect Goku, but his new power runs out before he can deal with Black. Black reveals to Vegeta that he is an alternate version originating from before he was destroyed by Future Zeno: Fu told Black about his future, which prompted him to study Goku by fighting versions of him in 99 other timelines. Just before Black can kill Vegeta, Goku taps into Ultra Instinct and quickly overpowers Black. However, Black fires an energy blast into the planet, destabilizing it. Goku tries to teleport the others to safety, but is unable to do so. Turles returns and attacks Black, but is swiftly defeated and is seemingly killed. Suddenly, Cell appears (also in a spirit body) and saves Goku, Vegeta, Hearts, and the unconscious Cumber. Black also teleports away before the planet explodes. Goku and Vegeta interrogate Cell, who explains that he was pulled out of Hell by Demigra for the same reason as Hearts. Before Cell can explain the situation further, several mysterious figures appear that shock Goku and Vegeta."
+          },
+          {
+            episode: 5,
+            title: "Warrior in Black vs. Goku Black! The Dark Plot Becomes Clear!",
+            absoluteEpisode: 35,
+            airDate: "2021-07-11",
+            rating: 8.7,
+            duration: "10m",
+            overview: "The new arrivals are revealed to be Gohan, Krillin, Android 17, and Android 18, who have been transported into the new universe. Majin Salsa and Putine also join the group, accompanied by Shurum, a former Demon God and an ally of Demigra, who helped to retrieve Cell and Hearts from Hell. Cell secretly vows to get his vengeance on the Z-Fighters for killing him; Hearts reads his thoughts, but doesn't say anything to the others. Goku explains that he and Vegeta could defeat Black with Ultra Instinct and with Vegeta's new power, but that neither of them can properly control those powers yet. Shurum, Majin Salsa, and Putine open a portal to a pocket dimension similar to the Hyperbolic Time Chamber, which will give Goku and Vegeta some time to train and master their new powers. Shurum assures them that he has another partner who will keep Black occupied while they are training. Goku and Vegeta enter the pocket dimension, where they are confronted by shadowy duplicates of some of their past enemies. Elsewhere, Black observes the new universe, until he is ambushed by the cloaked figure from earlier, who reveals himself as a powerful Super Saiyan. The others prepare to go and help, but they are intercepted by Bojack, Super Android 17, and Dr. W, who reveals himself as Dr. Wheelo. Black powers up even further into a form resembling Super Saiyan 3 and defeats the cloaked Super Saiyan, but he is interrupted by the arrival of Goku and Vegeta, who have completed their training and mastered their full powers."
+          },
+          {
+            episode: 6,
+            title: "The Final Battle in Fake Universe! Clash of Blue and Scarlet",
+            absoluteEpisode: 36,
+            airDate: "2021-09-15",
+            rating: 9,
+            duration: "10m",
+            overview: "The cloaked Saiyan teleports away as Goku and Vegeta overpower Black; however, Goku drops out of Ultra Instinct, and Black powers up to his full strength by using his mask to absorb more energy from the false universe. In this new state, he swiftly defeats Vegeta. Frieza and Meta-Cooler arrive in their Golden forms and challenge Black, but he uses a mystical scroll to summon a Majin-powered version of Omega Shenron, who easily defeats them. Hearts and Cumber arrive and battle Omega, while Black makes short work of Frieza and Meta-Cooler: however, Goku and Vegeta use the opportunity to fuse into Gogeta and power up to Super Saiyan Blue. Gogeta and Black begin fighting, and Gogeta appears to have the upper hand until Black uses his mask's power to heal his injuries and continues powering up by absorbing more energy. Gogeta then powers up to his own maximum by accessing Super Saiyan Blue Evolved and easily defeats Black, finishing him off by shattering his mask. The destruction of Black's mask causes him to disintegrate, and Omega disappears along with him. The cloaked Saiyan then returns, having used the time the others bought him to assemble all seven of the false universe's Dragon Balls. He activates them, and Goku is suddenly teleported back to the Universe Tree, where he encounters a younger version of Fu."
+          },
+          {
+            episode: 7,
+            title: "The Obstructing Threat of Fu! Birth of the Miraculous Strongest Combination",
+            absoluteEpisode: 37,
+            airDate: "2021-10-24",
+            rating: 8.7,
+            duration: "10m",
+            overview: "Fu reveals that his new, youthful appearance is a result of his merging with Doki-Doki, which allowed him to break free of Demigra's Time Labyrinth. Goku is joined by Vegeta, Xeno Goku, and Xeno Vegeta, the latter two having also escaped from the Time Labyrinth. The alternate Broly arrives and attacks the other Saiyans, but Hearts and Cumber arrive to intercept him. Goku and Vegeta fuse back into Gogeta, while Xeno Goku and Xeno Vegeta fuse into Xeno Gogeta; they then power up to Super Saiyan Blue Evolved and Limit Breaker Super Saiyan 4, respectively, before challenging Fu. They have the advantage at first, until Fu powers up even further and hits them with a massive ki blast that forces them to defuse. Fu then teleports both Vegeta and Xeno Vegeta away, preventing the Saiyans from fusing again, before preparing to destroy Goku and Xeno Goku. The Supreme Kai of Time suddenly appears and saves the two Gokus from another blast, before using her powers to help them combine their energies. The two Gokus power up to maximum and their energies merge together, giving them a massive power boost as they prepare to battle Fu again."
+          },
+          {
+            episode: 8,
+            title: "The Last Full Power! Fierce Battle for the Future, Finally Settled!",
+            absoluteEpisode: 38,
+            airDate: "2021-12-18",
+            rating: 8.3,
+            duration: "10m",
+            overview: "Fu tries to shield himself with an energy barrier, but the two Gokus blast through it and land a powerful hit on him: however, he survives unscathed. Fu begins draining energy from the Universe Tree to power himself up even further. Goku blocks one of Fu's attacks when he tries to kill the Supreme Kai of Time, but the Tree's energy begins overwhelming him: however, he's able to use his Spirit Bomb technique to absorb the Tree's energy for himself, cutting Fu off from it. Using the Tree's power, Goku gets the upper hand against Fu, and they engage in a final beam-clash. Thanks to the Tree's energy, Goku is able to overpower Fu's blast, and the resulting explosion kills Fu and drains all the remaining energy from the Tree, destroying the fake universe. Toki-Toki returns with the two Vegetas, while Hearts also returns and reports that both Cumber and Broly have disappeared. With Fu defeated, the Supreme Kai of Time uses Toki-Toki's power to repair the damage done to the multiverse. Elsewhere, the cloaked Saiyan reports back to his master, a mysterious alien woman, who claims that her time has come."
+          }
+        ]
+      },
+      {
+        season: 5,
+        episodes: [
+          {
+            episode: 1,
+            title: "A Plan In Motion - The Mightiest Warriors From Across Space-Time Gather!",
+            absoluteEpisode: 39,
+            airDate: "2022-02-23",
+            rating: 9.5,
+            duration: "10m",
+            overview: "In the Time Nest, Chronoa (the current Supreme Kai of Time) is confronted by the mysterious alien woman, who is revealed to be Aios, a former Supreme Kai of Time. On Earth, Goku is visited by a strange being who invites him to participate in the \"Super Space-Time Tournament,\" a grand martial arts tournament involving many other timelines. Goku accepts the invitation and is transported to another realm, where he discovers that Gohan, Piccolo, Vegeta, Hit, Jiren, and Yamcha have also been invited to compete in the tournament as a team. They are introduced to the other teams, and it's revealed that there are twelve teams in total, each with seven members. The tournament announcer explains that the first round of the tournament will last 24 minutes and will be a battle among all twelve teams, where the objective is to either capture one of three Time Fairies, or to defeat all the members of the other teams. As the tournament begins, all seven members of the main timeline's team are transported to different locations on an unknown world. Goku is confronted by Xeno Goku, who reveals that Aios is hosting the tournament and that the Time Patrol have sent a team to participate because they have business with her. The two Gokus are attacked by a group of fighters from another team, and prepare to deal with them. As many other battles begin across the tournament grounds with 14 minutes remaining in the first round, Aios observes the proceedings from afar."
+          },
+          {
+            episode: 2,
+            title: "Fierce Battle in the Super Space-Time Tournament! The Warriors in Black Invade!",
+            absoluteEpisode: 40,
+            airDate: "2022-03-31",
+            rating: 9.5,
+            duration: "10m",
+            overview: "With 7 minutes remaining in the first round, many battles continue raging throughout the tournament grounds. After defeating their attackers, the two Gokus begin fighting each other instead, while Yamcha manages to capture one of the three Time Fairies. This automatically qualifies the main timeline's team to move on to the next round, and they are all returned to the starting area, where they are greeted by the teams who managed to capture the two other Time Fairies: the Time Patrol team, and a team that includes Hearts and Cumber. The rest of the participating teams, however, do not return. Several mysterious warriors in black cloaks suddenly appear, and their leader explains that the losing teams have been erased from existence, along with their entire timelines. The cloaked leader explains that Aios is responsible for this, and instructs the remaining teams to prepare for the second round. However, Xeno Trunks is enraged by this revelation and attacks the cloaked leader, demanding that Aios return the Scroll of Eternity to the Time Patrol. Xeno Trunks begins fighting the cloaked leader, while Goku and Piccolo notice that the cloaked leader seems strangely familiar. Xeno Trunks and the cloaked leader each fire a powerful ki blast at each other, but Aios suddenly appears and negates both attacks. Xeno Trunks explains that Aios is a former Supreme Kai of Time, and Aios introduces herself as \"the Selector of Space-Time.\""
+          },
+          {
+            episode: 3,
+            title: "Fierce Battle From Across Time! The Threat of the Warriors in Black!",
+            absoluteEpisode: 41,
+            airDate: "2022-06-30",
+            rating: 9,
+            duration: "10m",
+            overview: "Aios explains that there are now too many timelines, and that she wishes to eliminate most of them to restore balance. She brings in a number of new fighters from other timelines and universes before beginning the next round of the tournament, in which the fighters are scattered across a pocket dimension and confronted by the four cloaked warriors, each of whom possesses another Time Fairy: whoever takes the Fairy from each cloaked warrior will ensure that their team can move on to the next round. The cloaked warriors are revealed to be alternate versions of Piccolo, Future Gohan, and Bardock, as well as an unknown alien woman, who have all been empowered by Aios using the Dark Dragon Balls. Gohan and Piccolo are challenged by the alternate Piccolo, while Vegeta, Hit and Yamcha face off against the unknown female warrior. Xeno Trunks continues battling the alternate Future Gohan, who reveals that Aios recruited him from a timeline where Future Bulma and Future Trunks were killed by the androids. Xeno Trunks manages to overpower Future Gohan and tries to reason with him, while Goku and Jiren are confronted by the alternate Bardock, who powers up into an empowered version of Super Saiyan 3."
+          },
+          {
+            episode: 4,
+            title: "Goku vs. the Warrior in Black! The Outcome of Each Battle!",
+            absoluteEpisode: 42,
+            airDate: "2022-09-01",
+            rating: 9,
+            duration: "10m",
+            overview: "Goku asks Jiren to let him fight Bardock first, and powers up into Ultra Instinct as they begin fighting. Elsewhere, Vegeta, Hit and Yamcha are battling against the unknown female warrior, who displays the ability to create clones of herself. Vegeta defeats one of the clones, while Hit overpowers the female warrior's main body and prepares to kill her, but Yamcha intervenes in an act of mercy to spare her life. Touched by Yamcha's kindness, the female warrior develops a crush on him while continuing her battle with Hit. Goku and Bardock continue their battle and engage in a beam-clash, which Goku wins. However, Bardock seems to be pleased by this and is proud of how strong Goku has become. Meanwhile, Aeos is confronted by Chronoa, who demands that she return the stolen Time Scrolls."
+          },
+          {
+            episode: 5,
+            title: "Decisive Battle in the Divine Realm! The Power of Time Approaches!",
+            absoluteEpisode: 43,
+            airDate: "2022-10-23",
+            rating: 9,
+            duration: "10m",
+            overview: "Aeos places the Time Scrolls into an enchanted box, before she and Chronoa both unleash their true forms and begin fighting each other. Chronoa tries to talk Aeos out of her plan by arguing that while the growing number of timelines does present a problem, many of those timelines are all worthy of existence due to their potential. Aeos refuses to change her mind, declaring that there must only be one timeline, and overpowers Chronoa. Goku arrives with the Time Fairy that he obtained from Bardock, and also asks Aeos not to erase the defeated timelines. When Aeos refuses and attacks him, he taps into Ultra Instinct again and begins fighting her. Goku and Aeos prove to be fairly evenly-matched; Aeos surrounds Goku with energy blasts to keep him from dodging and fires a powerful beam attack at him, but he dodges using Instant Transmission and lands a direct hit on her with a Kamehameha. Aeos is shocked that Goku was able to break through her defenses, so she decides that he must be eliminated and begins to power up. Meanwhile, it's revealed that Mechikabura's spirit is still alive among the remains of the Universe Tree. He declares that he will have his revenge, but he's suddenly ambushed and impaled by Demigra, who begins absorbing Mechikabura's Dark Factor for himself."
+          },
+          {
+            episode: 6,
+            title: "The New Dark King Invade! The Terrifying Decisive Battle Begins!",
+            absoluteEpisode: 44,
+            airDate: "2022-12-17",
+            rating: 9,
+            duration: "10m",
+            overview: "As Goku and Aeos prepare to continue their battle, they're suddenly interrupted by the arrival of Demigra, who has become the new Dark King by absorbing Mechikabura's Dark Factor. He launches a massive energy blast that destroys Aeos's headquarters, which is seen by all the fighters across the tournament grounds. Goku, Chronoa and Aeos all survive the blast, but Demigra steals the box containing the Time Scrolls and uses it to summon an alternate version of Omega Shenron. Demigra explains his plan to destroy all other gods and create a new age of terror across all of time and space. Goku challenges Demigra, but Omega steps up to fight first. Fortunately, Xeno Gogeta arrives as a Full-Power Super Saiyan 4 just in time to deflect Omega's first attack, and easily overpowers Omega. Omega uses his strongest technique, the Negative Karma Ball, but Xeno Gogeta counters with a Big Bang Kamehameha that repels Omega's blast and destroys him. Aeos agrees to a truce with Goku, Chronoa and the others so they can deal with Demigra. Undeterred, Demigra summons his demon companion Robel, as well as the alternate Broly."
+          },
+          {
+            episode: 7,
+            title: "Dark King Demigra's Evil Hand - A Turbulent Super Space-Time Battle!",
+            absoluteEpisode: 45,
+            airDate: "2023-02-12",
+            rating: 8.5,
+            duration: "10m"
+          },
+          {
+            episode: 8,
+            title: "A Bond From Across Space-Time! The Fist of Justice that Crushes Evil!",
+            absoluteEpisode: 46,
+            airDate: "2023-04-13",
+            rating: 8.5,
+            duration: "10m"
+          },
+          {
+            episode: 9,
+            title: "The Strongest VS The Deadliest! Unleashing Power Beyond Limits!",
+            absoluteEpisode: 47,
+            airDate: "2023-06-10",
+            rating: 9,
+            duration: "10m"
+          },
+          {
+            episode: 10,
+            title: "A Light of Hope that Will Not Be Wiped Out! And A Miracle Fight!",
+            absoluteEpisode: 48,
+            airDate: "2023-08-24",
+            rating: 9.5,
+            duration: "10m"
+          }
+        ]
+      },
+      {
+        season: 6,
+        episodes: [
+          {
+            episode: 1,
+            title: "The Demon Invader Saga Begins! A Black Shadow Strikes the Earth!",
+            absoluteEpisode: 49,
+            airDate: "2023-10-22",
+            rating: 8,
+            duration: "10m"
+          },
+          {
+            episode: 2,
+            title: "The God Hunting Continues Two Intertwined Battles!",
+            absoluteEpisode: 50,
+            airDate: "2023-12-16",
+            rating: 7.5,
+            duration: "10m"
+          },
+          {
+            episode: 3,
+            title: "The Battle on Ozotto's Palace! Explode, Saiyan Power!",
+            absoluteEpisode: 51,
+            airDate: "2024-02-18",
+            rating: 8.5,
+            duration: "10m"
+          },
+          {
+            episode: 4,
+            title: "It's Time To Stop Ozotto! Unleash the Power!",
+            absoluteEpisode: 52,
+            airDate: "2024-04-11",
+            rating: 7.5,
+            duration: "10m"
+          },
+          {
+            episode: 5,
+            title: "Escape from the Ozotto Mansion! Goku's Soul Awakens!",
+            absoluteEpisode: 53,
+            airDate: "2024-06-10",
+            rating: 8,
+            duration: "10m"
+          },
+          {
+            episode: 6,
+            title: "Unleash! An All-Out Attack! A Silver Meteor Streaks Through The Heavens!",
+            absoluteEpisode: 54,
+            airDate: "2024-08-09",
+            rating: 8,
+            duration: "10m"
           }
         ]
       }
