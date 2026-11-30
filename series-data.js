@@ -126670,8 +126670,8 @@ window._SERIES_DATA = [
       "Mystery",
       "Thriller"
     ],
-    poster: "https://static.tvmaze.com/uploads/images/original_untouched/342/855397.jpg",
-    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/345/864936.jpg",
+    poster: "https://www.themoviedb.org/t/p/w1280/oEDU7EGbmS6f7kpMmViyGHMfhwp.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/6LwKspPzpaGQFGy2LaxrhZffOmA.jpg",
     videoUrl: "102903",
     trailerUrl: "",
     overview: "When a hacker suddenly begins leaking students' most intimate secrets to the entire high school, the socially isolated but observant Sofía works to uncover their identity before everyone's lives are torn apart.",
@@ -126921,6 +126921,786 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/415/1037536.jpg",
             duration: "44 min",
             overview: "Gerry reaches out to the group when he suspects something is amiss and everyone must decide what to do to save their friends... and their futures."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // 160. The Kardashians (2022)
+  // ============================================================
+  {
+    id: "the-kardashians-2022",
+    title: "The Kardashians",
+    type: "TV Show",
+    year: 2022,
+    rating: 4.5,
+    age: "TV-14",
+    duration: "8 Seasons",
+    genres: [
+      "Reality-TV",
+      "Drama",
+      "Family"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/596/1491488.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/554/1386824.jpg",
+    videoUrl: "154521",
+    trailerUrl: "",
+    overview: "The family you know and love is back with a brand-new series that gives an all-access pass into their lives. Kris, Kourtney, Kim, Khloé, Kendall, and Kylie bring the cameras back to reveal the truth behind the headlines — from running billion-dollar businesses to life and love in the spotlight.",
+    overviewKurdish: "خێزانی کارداشیان و جێنەر بە زنجیرەیەکی نوێ دەگەڕێنەوە کە دەرگای ژیانی ڕاستەقینەیان بە تەواوی دەکاتەوە، لە بەڕێوەبردنی کۆمپانیا ملیار دۆلارییەکانەوە تا ژیانی خێزانی و سۆزداری لە ژێر ڕووناکیی میدیاکاندا.",
+    director: "Ben Winston, Danielle King, Fulwell 73",
+    cast: [
+      "Kris Jenner",
+      "Kim Kardashian",
+      "Khloé Kardashian",
+      "Kourtney Kardashian",
+      "Kendall Jenner",
+      "Kylie Jenner"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Burn Them All to the F*cking Ground",
+            airDate: "2022-04-14",
+            rating: 5.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/403/1009084.jpg",
+            duration: "48 min",
+            overview: "The cameras are back and rolling with everyone's favorite family. They are navigating through their new normal; motherhood, relationships, and career goals. As the family celebrates new ventures, a video from the past resurfaces."
+          },
+          {
+            episode: 2,
+            title: "Did Somebody Tape That?",
+            airDate: "2022-04-21",
+            rating: 5.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/404/1010527.jpg",
+            duration: "46 min",
+            overview: "As Kim rehearses for her Saturday Night Live hosting debut, her past continues to haunt her. Khloé deals with her ongoing anxiety and the scrutiny of being in the public eye. Meanwhile, things with Kourtney and Travis Barker are getting more serious."
+          },
+          {
+            episode: 3,
+            title: "Live From New York",
+            airDate: "2022-04-28",
+            rating: 6.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/454/1136221.jpg",
+            duration: "45 min",
+            overview: "In NYC, As Kim prepares for her SNL debut, an unexpected gesture offers her some much-needed closure. Back in LA, Kris and Khloé learn some details that could put Travis' surprise proposal to Kourtney at risk."
+          },
+          {
+            episode: 4,
+            title: "We're Celebrating Sex",
+            airDate: "2022-05-05",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/454/1136222.jpg",
+            duration: "45 min",
+            overview: "Travis Barker and the whole Kardashian family surprise Kourtney with a marriage proposal in Santa Barbara. With love in the air, Khloe and Kim discuss the next phases of their relationships."
+          },
+          {
+            episode: 5,
+            title: "Who is Kim K?",
+            airDate: "2022-05-12",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/454/1136223.jpg",
+            duration: "44 min",
+            overview: "While the whole family celebrates different milestones, one person is feeling left out. Scott must come to terms with his new role in the family dynamic. Kim anxiously prepares for her final attempt at the bar exam."
+          },
+          {
+            episode: 6,
+            title: "This is a Life or Death Situation",
+            airDate: "2022-05-19",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/454/1136224.jpg",
+            duration: "43 min",
+            overview: "Kim awaits her bar exam results as she fights to save the life of a man on death row. Kourtney and Travis continue blending their families while Kendall is caught in the middle with Scott."
+          },
+          {
+            episode: 7,
+            title: "Where I've Been and Where I Wanna Go",
+            airDate: "2022-05-26",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/409/1023895.jpg",
+            duration: "42 min",
+            overview: "Kim's newfound independence takes her to amazing heights in the world of fashion. Kris faces a challenge as a mom and manager while Kourtney and Travis explore new avenues on their fertility journey."
+          },
+          {
+            episode: 8,
+            title: "Never Go Against the Family",
+            airDate: "2022-06-02",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/410/1025682.jpg",
+            duration: "40 min",
+            overview: "Khloé coaches Kris through her MasterClass taping while Kim finally opens up about her love life. Kourtney Pooshes her business to the next level with a Goop collab."
+          },
+          {
+            episode: 9,
+            title: "Bucket List Goals",
+            airDate: "2022-06-09",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/411/1027501.jpg",
+            duration: "44 min",
+            overview: "Kim lands in paradise to shoot a highly anticipated cover, while Khloé and Kourtney focus on their brands. Shocking news about Tristan is revealed."
+          },
+          {
+            episode: 10,
+            title: "Enough is Enough",
+            airDate: "2022-06-16",
+            rating: 5.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/412/1031672.jpg",
+            duration: "44 min",
+            overview: "As the season wraps up, Kris embarks on yet another new business venture. Khloé faces gut-wrenching news that throws her plans for a bright future into turmoil."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "I Have Something to Tell You...",
+            airDate: "2022-09-22",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/422/1057175.jpg",
+            duration: "49 min",
+            overview: "As the Kardashians return for season two, Khloé reveals shocking news that will change the family forever."
+          },
+          {
+            episode: 2,
+            title: "Prada You!",
+            airDate: "2022-09-29",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/423/1057515.jpg",
+            duration: "45 min",
+            overview: "Kylie welcomes baby number two while Kourtney plans her dream wedding. Khloé sees how her past trauma has affected her brain. Kim and Kendall head to Milan to attend and walk in the Prada show."
+          },
+          {
+            episode: 3,
+            title: "Life Can Change On A Dime",
+            airDate: "2022-10-06",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/424/1061808.jpg",
+            duration: "43 min",
+            overview: "In Palm Springs, Kris experiments with an herbal treatment to help her hip pain as Khloé hopes the desert's healing properties help mend her wounds. Kim and Kendall take over Milan for the Prada runway show."
+          },
+          {
+            episode: 4,
+            title: "We're Built For This",
+            airDate: "2022-10-13",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/425/1063415.jpg",
+            duration: "48 min",
+            overview: "While Kris awaits surgery, she enlists Martha Stewart to cheer up Khloé. Kim faces backlash from a Variety interview and Kendall dabbles in real estate."
+          },
+          {
+            episode: 5,
+            title: "One Night In Miami",
+            airDate: "2022-10-20",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/427/1068173.jpg",
+            duration: "44 min",
+            overview: "Kris undergoes hip surgery and begins her road to recovery while Khloé and Kim embark on a much-needed girls trip to Miami. Kendall invites Kylie to an event in Las Vegas and faces her fears of being in the public eye."
+          },
+          {
+            episode: 6,
+            title: "You Have No Idea How Iconic This Is!",
+            airDate: "2022-10-27",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/427/1068506.jpg",
+            duration: "43 min",
+            overview: "Khloé must relive past drama at a big event where her anxiety resurfaces on the red carpet. Kim meets some of her idols and is inspired to find the perfect balance between work, family, and her personal life."
+          },
+          {
+            episode: 7,
+            title: "What's more American than Marilyn Monroe?",
+            airDate: "2022-11-03",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/427/1068507.jpg",
+            duration: "39 min",
+            overview: "For the upcoming Met gala, Kim aims to wear Marilyn Monroe's dress but obstacles stand in her way. Kourtney plans her Italian wedding while her family prepares for a trial."
+          },
+          {
+            episode: 8,
+            title: "I Never Thought I'd See The Day",
+            airDate: "2022-11-10",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/429/1072806.jpg",
+            duration: "45 min",
+            overview: "In Milan, Kourtney sees her wedding dress for the first time while Kim makes one last attempt to wear the Marilyn Monroe dress. The family preps for the Met Ball as the trial comes to a close."
+          },
+          {
+            episode: 9,
+            title: "It's Met Monday!",
+            airDate: "2022-11-17",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/430/1077462.jpg",
+            duration: "39 min",
+            overview: "For the first time, the entire family attends the Met Ball, but the pending trial verdict threatens to put a damper on the momentous event."
+          },
+          {
+            episode: 10,
+            title: "Here's to Paris",
+            airDate: "2022-11-24",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/431/1077821.jpg",
+            duration: "45 min",
+            overview: "In the season finale, Kim strikes a balance between family and work at Paris Fashion Week. Kylie takes a trip of her own while the family meets Khloé's new baby."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "Can Everyone Get Their Sh*t Together?",
+            airDate: "2023-05-25",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/462/1155728.jpg",
+            duration: "44 min",
+            overview: "The Kardashians are back for season three! A newly single Kim attempts to have a more drama-free life but an ex continues to make things more complicated. Kendall and Kylie enjoy some sisterly bonding. Meanwhile, Khloé has a potential health scare."
+          },
+          {
+            episode: 2,
+            title: "Don't Want It, Don't Need It, I'm Done.",
+            airDate: "2023-06-01",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/463/1158020.jpg",
+            duration: "43 min",
+            overview: "Amidst personal drama, Kim pursues a career-changing fashion endeavor. While recovering from her health scare, Khloé has a heart-to-heart with a close friend. Meanwhile, Kylie travels to Europe to check in on her beauty empire."
+          },
+          {
+            episode: 3,
+            title: "Everything is My Fault!",
+            airDate: "2023-06-08",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/463/1158856.jpg",
+            duration: "47 min",
+            overview: "The countdown to Milan Fashion Week begins, but an unforeseen circumstance puts Kim's D&G collaboration in jeopardy. The launch of Kourtney's new business pushes her to confront her anxieties, and Khloé reveals the nature of her relationship with Tristan."
+          },
+          {
+            episode: 4,
+            title: "Ciao, Kim",
+            airDate: "2023-06-15",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/463/1159917.jpg",
+            duration: "47 min",
+            overview: "Kim is in the final stages of prep for her creative directorial debut with Dolce & Gabbana, but her focus is pulled back as tensions with Kourtney arise. Kylie and Kendall swap the glitz and glam of fashion week to saddle up."
+          },
+          {
+            episode: 5,
+            title: "You Think I Need Your Permission?",
+            airDate: "2023-06-22",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/465/1163100.jpg",
+            duration: "44 min",
+            overview: "In Milan, Kim attempts to reach new career goals in the world of fashion, and Khloé is met with an unexpected romantic surprise. Back in California, Kourtney and Travis celebrate their love in a very familiar setting."
+          },
+          {
+            episode: 6,
+            title: "The Tension is Brewing",
+            airDate: "2023-06-29",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/465/1164002.jpg",
+            duration: "40 min",
+            overview: "Khloé plans a surprise birthday party for Kim, but outside forces get in the way. Kris worries that the life she built for her family can be a curse, while Kourtney contemplates when to confront Kim."
+          },
+          {
+            episode: 7,
+            title: "Deeper Than Dolce",
+            airDate: "2023-07-06",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/467/1167945.jpg",
+            duration: "57 min",
+            overview: "Kourtney and Kim attempt to clear the air as Kris prepares for her birthday bash. Kim's patience and stability are put to the test after her ex-husband is in the news."
+          },
+          {
+            episode: 8,
+            title: "I Have Some Very Important News",
+            airDate: "2023-07-13",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/467/1169363.jpg",
+            duration: "49 min",
+            overview: "Kourtney gathers the family to record a holiday album in hopes of bringing them closer. Khloé taps into her maternal instincts to assist her young niece, while a big announcement from Kim catches the family off guard."
+          },
+          {
+            episode: 9,
+            title: "Feel, Deal, Heal",
+            airDate: "2023-07-20",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/468/1171745.jpg",
+            duration: "46 min",
+            overview: "Kim sorts through heaps of memories from her past, while Kylie and Kourtney open up about beauty standards. Khloé is nominated for a big award."
+          },
+          {
+            episode: 10,
+            title: "What Just Happened?",
+            airDate: "2023-07-27",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/469/1174628.jpg",
+            duration: "49 min",
+            overview: "As the season comes to an end, the family celebrates the holidays together. Meanwhile, shocking news changes things forever."
+          }
+        ]
+      },
+      {
+        season: 4,
+        episodes: [
+          {
+            episode: 1,
+            title: "You're A Witch And I Hate You",
+            airDate: "2023-09-28",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/477/1193162.jpg",
+            duration: "49 min",
+            overview: "The Kardashians are back for season 4! The family heads to Cabo San Lucas, but Kourtney and Kim get into a heated argument that changes the dynamic of the trip."
+          },
+          {
+            episode: 2,
+            title: "When Is Being Me Gonna Be Okay?",
+            airDate: "2023-10-05",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/480/1200068.jpg",
+            duration: "54 min",
+            overview: "Kim shares her business acumen on a cross-country trip and ponders second chances. Kris takes some time to refocus on her relationship and herself, while Khloé navigates her new normal with Tristan."
+          },
+          {
+            episode: 3,
+            title: "A Step in the Right Direction",
+            airDate: "2023-10-12",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/480/1200069.jpg",
+            duration: "40 min",
+            overview: "Kim heads back to Milan as her relationship with Kourtney gets to a better place. Khloé helps Scott remedy his back pain and a midlife crisis, meanwhile Kris assists Tristan in landing a dream job."
+          },
+          {
+            episode: 4,
+            title: "London Here We Come",
+            airDate: "2023-10-19",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/480/1200070.jpg",
+            duration: "43 min",
+            overview: "Kim heads to London for a soccer moms' trip with her son and friends. Kris wants everyone to find love, so she and Khloé set up Scott on a blind date. Later, Kris worries how Khloé will react if Tristan moves on."
+          },
+          {
+            episode: 5,
+            title: "It Takes A Village",
+            airDate: "2023-10-26",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/480/1202115.jpg",
+            duration: "48 min",
+            overview: "Khloé navigates her increasingly complicated living situation while throwing a birthday party for True. Kim continues her European soccer trip and meets a potential date for the Met Gala. Meanwhile, the family helps Scott with his back problems."
+          },
+          {
+            episode: 6,
+            title: "You're Spiraling",
+            airDate: "2023-11-02",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/481/1204892.jpg",
+            duration: "51 min",
+            overview: "The family celebrates Easter weekend in Palm Springs. Later, Malika accompanies Kim on an important trip, while Khloé's frustration with her management team leads to a heated conversation with Kris."
+          },
+          {
+            episode: 7,
+            title: "A Short-Term Fight",
+            airDate: "2023-11-09",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/483/1209140.jpg",
+            duration: "48 min",
+            overview: "Kim heads to Vegas to officiate a wedding but forgets to invite someone. Meanwhile, Kris tries to mend things with Khloé with a futuristic surprise. Later, Kim tries to get Khloé out of the house for a night on the town."
+          },
+          {
+            episode: 8,
+            title: "Not Forgotten, Not Forgiven",
+            airDate: "2023-11-16",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/485/1212550.jpg",
+            duration: "49 min",
+            overview: "Tristan has one on one chats with Khloé's sisters to finally confront his transgressions. Kim over-exerts herself and turns to Kris for advice. Meanwhile Kourtney goes on tour with her husband."
+          },
+          {
+            episode: 9,
+            title: "You Have Ruined Our Family",
+            airDate: "2023-11-23",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/488/1221344.jpg",
+            duration: "47 min",
+            overview: "Kim, Kendall & Kylie attend the Met Gala while North gives critiques. Kris meets with Oscar winner Brian Grazer about a documentary, as Khloé interviews her cousin Cici about their family history. Kourtney has a big surprise to share."
+          },
+          {
+            episode: 10,
+            title: "Buckle Up and Let's Go",
+            airDate: "2023-11-30",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/490/1225715.jpg",
+            duration: "50 min",
+            overview: "In the season finale, Kourtney takes Kris and Khloé on tour to San Diego. Kim struggles with the pressures of acting in a TV show, and the family gathers to celebrate Kourtney and Travis at their gender reveal."
+          }
+        ]
+      },
+      {
+        season: 5,
+        episodes: [
+          {
+            episode: 1,
+            title: "Welcome to my Mind",
+            airDate: "2024-05-23",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/518/1296320.jpg",
+            duration: "51 min",
+            overview: "Kourtney navigates her pregnancy while Kris plans the perfect baby shower. Khloé is presented with a fresh start while facing pressure from Kim to change her ways. Kendall and Kylie make time for an overdue sisterly catch up in Paris."
+          },
+          {
+            episode: 2,
+            title: "Get it Together",
+            airDate: "2024-05-30",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/521/1303801.jpg",
+            duration: "44 min",
+            overview: "Kris joins Kendall in Paris, to support her as she steps into a new role. Kourtney is at home preparing for baby Barker's arrival. Meanwhile, Kim has an exciting new offer, but can she add another thing to her plate?"
+          },
+          {
+            episode: 3,
+            title: "This is Going to be Really Hot Tea",
+            airDate: "2024-06-06",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/522/1306143.jpg",
+            duration: "45 min",
+            overview: "It's Kim's birthday week but before she can celebrate, she is summoned to Jury Duty. Kris and Kendall hang out with new bestie, The Golden Bachelor, who comforts Kris as she worries about a new ailment. Khloé gets real about her romantic life and Tristan."
+          },
+          {
+            episode: 4,
+            title: "I'm the Man of the Year!",
+            airDate: "2024-06-13",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/522/1306144.jpg",
+            duration: "46 min",
+            overview: "Kris helps Kourtney to prepare for the arrival of her son, while Malika looks to Khloé as she navigates the idea of having another child. Kim leans into being labeled ‘cringey' by her kids while being honored by a magazine as Man of the Year."
+          },
+          {
+            episode: 5,
+            title: "Baby Rocky",
+            airDate: "2024-06-20",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/523/1309700.jpg",
+            duration: "49 min",
+            overview: "In her acting era, Kim pursues yet another project while Khloé finally leaves her bubble. Kylie opens up to Kendall about how online comments affect her. Kourtney and Travis share personal footage of the birth of their son."
+          },
+          {
+            episode: 6,
+            title: "Stick Up Your Ass",
+            airDate: "2024-06-27",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/523/1309701.jpg",
+            duration: "46 min",
+            overview: "As a new mom, Kourtney passes the Christmas Eve party torch to Kim, who goes big. The family heads to Aspen on vacation where the vibe turns frosty after mom shaming each other."
+          },
+          {
+            episode: 7,
+            title: "The Peak and The Pit",
+            airDate: "2024-07-04",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/526/1315337.jpg",
+            duration: "44 min",
+            overview: "In Aspen, Khloé is annoyed when Kim keeps telling her to be present during their ski trip. Meanwhile Kourtney temporarily steps out of her baby bubble to support Travis, and Kris gets emotional sharing news about her health."
+          },
+          {
+            episode: 8,
+            title: "This Is My Most Important Job",
+            airDate: "2024-07-11",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/526/1315338.jpg",
+            duration: "47 min",
+            overview: "Kim and Kourtney face new chapters of motherhood, while Kris struggles to process her upcoming surgery. The whole family gets together for a photoshoot before Kim heads to New Orleans to meet with Gypsy Rose Blanchard."
+          },
+          {
+            episode: 9,
+            title: "Second Chances",
+            airDate: "2024-07-18",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/526/1316505.jpg",
+            duration: "47 min",
+            overview: "Kris recovers from her surgery, while Kourtney and her kids go on tour with Travis in Australia. Kim takes Khloé to a prison to see how rehabilitation and therapy can work."
+          },
+          {
+            episode: 10,
+            title: "I Can't Do This",
+            airDate: "2024-07-25",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/528/1322067.jpg",
+            duration: "46 min",
+            overview: "Kim, Khloé, Kris, and Scott take a test to find out what their biological age actually is, while Kourtney wraps up her Australia trip. The family gathers at Kylie's house to reflect on their incredible year."
+          }
+        ]
+      },
+      {
+        season: 6,
+        episodes: [
+          {
+            episode: 1,
+            title: "Literally Falling Apart",
+            airDate: "2025-02-06",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/553/1383692.jpg",
+            duration: "56 min",
+            overview: "The family is back! Before Khloé turns 40, she is on mission to shed her painful past. Kim stresses over a trip to the White House to discuss prison reform, and Kourtney celebrates her 45th birthday at a familiar restaurant."
+          },
+          {
+            episode: 2,
+            title: "I Don't Erase What Happened",
+            airDate: "2025-02-13",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/555/1389496.jpg",
+            duration: "59 min",
+            overview: "Kim faces the MET gala after dealing with backlash from the night before, while Khloé is leaving the burdens of her past behind her. Kourtney organizes a surprise family dinner that isn't an easy ride."
+          },
+          {
+            episode: 3,
+            title: "I Just Can't Wait to be King",
+            airDate: "2025-02-20",
+            rating: 5.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/555/1389497.jpg",
+            duration: "50 min",
+            overview: "Kim follows in Kris' footsteps and takes on the Momager role when North is presented with an opportunity. Kendall and Kylie bring their new collaboration to Sin City, while Khloé tries to help Scott find a new assistant."
+          },
+          {
+            episode: 4,
+            title: "She Said Yes!",
+            airDate: "2025-02-27",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/555/1389498.jpg",
+            duration: "50 min",
+            overview: "Kim is terrified of opening old wounds with Kourtney when a new business opportunity arises. Kris, Khloé, and Kim have dinner with a renowned longevity specialist, before ending the week at a concert for an epic night!"
+          },
+          {
+            episode: 5,
+            title: "Khloéwood",
+            airDate: "2025-03-06",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/568/1420137.jpg",
+            duration: "47 min",
+            overview: "Khloé is ready to celebrate as she nears her 40th birthday! While she takes a road trip to Santa Barbara, Kim goes all out planning a show-stopping bash for Khloé, but her sisters don't see eye to eye on the vision for the party."
+          },
+          {
+            episode: 6,
+            title: "Kim and Khloé Take India",
+            airDate: "2025-03-13",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/568/1420138.jpg",
+            duration: "49 min",
+            overview: "Kim and Khloé head to India for an extravagant wedding. Back in LA, Kourtney supports Travis in a 5k race, meanwhile Kris deals with the loss of someone close to her."
+          },
+          {
+            episode: 7,
+            title: "Payback’s a Bitch",
+            airDate: "2025-03-20",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/568/1420139.jpg",
+            duration: "53 min",
+            overview: "Kim and Khloé end their travels with a stop in Italy, and Kris throws MJ's 90th birthday party, all while stressing over a bear roaming the neighborhood. Kendall and Kylie open up about Khloé and Lamar's meeting."
+          },
+          {
+            episode: 8,
+            title: "She Is So Elle Woods",
+            airDate: "2025-03-27",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/568/1420140.jpg",
+            duration: "45 min",
+            overview: "Khloé wakes up sick on the morning of her first podcast while Kim shares her passion with Kendall and Scott at a prison fire camp. Kris gathers all her grandkids together for a trip to the farm."
+          },
+          {
+            episode: 9,
+            title: "We’re Going Camping!",
+            airDate: "2025-04-03",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/568/1420141.jpg",
+            duration: "50 min",
+            overview: "The family gets together to celebrate a milestone birthday, but it takes an unexpected turn. Kris, Kim, and Khloé head out to Joshua Tree for a \"glamping\" trip, while Kendall goes on a college tour to promote her brand."
+          },
+          {
+            episode: 10,
+            title: "Get the Hell Out of Dodge",
+            airDate: "2025-04-10",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/568/1420142.jpg",
+            duration: "49 min",
+            overview: "On the season six finale, Khloé heads to London with Kris to launch her new fragrance. Before she leaves, Kendall and Kylie sit down with her to talk about Lamar. Back in LA, the family gathers to celebrate Kim's birthday."
+          }
+        ]
+      },
+      {
+        season: 7,
+        episodes: [
+          {
+            episode: 1,
+            title: "Feels Like the Old Days",
+            airDate: "2025-10-23",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/595/1487610.jpg",
+            duration: "52 min",
+            overview: "The family returns for Season 7! Kris is selling their iconic family home and wants to host one final dinner party. Kourtney voices strong opinions about her sisters' choices, meanwhile Kim is working on a new project, but her past continues to haunt her."
+          },
+          {
+            episode: 2,
+            title: "She Was Such a Hater",
+            airDate: "2025-10-30",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/595/1487611.jpg",
+            duration: "52 min",
+            overview: "Caitlyn is back to say goodbye to the family house, after Kris extends an olive branch. Kris meets Glenn Close on the set of Kim's new tv show and has an invitation for her. Kourtney works with Julia Fox, meanwhile a fishy feud is cooking with Khloé."
+          },
+          {
+            episode: 3,
+            title: "I’m About to Lose My Shit",
+            airDate: "2025-11-06",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/597/1492980.jpg",
+            duration: "50 min",
+            overview: "Tension grows between Kourtney and Khloé over drama in the group chat. Kim bonds with the cast of her series All's Fair while balancing work and motherhood, meanwhile Kris aims for zen, but chaos puts her patience to the test."
+          },
+          {
+            episode: 4,
+            title: "A Tragedy in Reality TV",
+            airDate: "2025-11-13",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/597/1492981.jpg",
+            duration: "54 min",
+            overview: "Khloé and Kris shop for a family home in the afterlife, while Kourtney protests to protect their current homes. Kim wraps on set of her first leading role, but it's cut short when scary new information comes to light, threatening everything she's built."
+          },
+          {
+            episode: 5,
+            title: "The Love That You Once Had",
+            airDate: "2025-11-20",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/609/1523098.jpg",
+            duration: "46 min",
+            overview: "Kim tries to open up to Kourtney about the overwhelming stress she's been facing. The family gathers in Palm Springs to celebrate Easter, and Khloé reflects on memories of their late father as she takes a heartfelt trip down memory lane."
+          },
+          {
+            episode: 6,
+            title: "If It Doesn’t Fit, We Must Acquit",
+            airDate: "2025-11-27",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/609/1523099.jpg",
+            duration: "50 min",
+            overview: "Kim, Kendall and Kylie head to New York for The Met, but Kim has her upcoming Paris robbery trial and the bar exam on her mind. Kourtney works on her sacred family bubble, while Khloé navigates parenthood with her expanding business empire."
+          },
+          {
+            episode: 7,
+            title: "The Verdict Is In",
+            airDate: "2025-12-04",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/609/1523100.jpg",
+            duration: "55 min",
+            overview: "Nine years after her Paris robbery, Kim returns to face the men who changed her life forever. With her childhood friend sharing her testimony and Kris by her side, Kim confronts her past in an emotional reckoning."
+          },
+          {
+            episode: 8,
+            title: "Stay The F*** Away From Me",
+            airDate: "2025-12-11",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/609/1523101.jpg",
+            duration: "54 min",
+            overview: "Kylie celebrates 10 years as a beauty mogul, meanwhile tensions rise between Kim, Khloé and Kourtney. When they come together to celebrate Kim's Law School graduation, 6 years in the making, the friction is palpable."
+          },
+          {
+            episode: 9,
+            title: "Dolly Freaking Parton",
+            airDate: "2025-12-18",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/609/1523102.jpg",
+            duration: "49 min",
+            overview: "Kylie has an unexpected visitor and needs backup from Kris and Scott, while Kim breaks down over her impending bar exam. Kourtney brings in a power player to make changes in her city, as Khloé goes to Nashville to interview her biggest idol!"
+          },
+          {
+            episode: 10,
+            title: "So, Breaking News…",
+            airDate: "2025-12-25",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/609/1523103.jpg",
+            duration: "59 min",
+            overview: "In the season finale, Kim's long journey reaches its peak as she takes the bar exam and awaits her results. Meanwhile, months of building tension push Kourtney and Khloé's relationship to its breaking point."
+          }
+        ]
+      },
+      {
+        season: 8,
+        episodes: [
+          {
+            episode: 1,
+            title: "Slap the S*** Outta Her",
+            airDate: "2026-10-08",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/645/1612546.jpg",
+            duration: "45 min",
+            overview: "The Kardashians are back! Kim, Kris and Khloé head to New York for a major product launch. Back home, Kourtney navigates the fallout from last season and helps Landon Barker achieve an important milestone."
+          },
+          {
+            episode: 2,
+            title: "Never Say Never, Right?",
+            airDate: "2026-10-15",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/646/1615438.jpg",
+            duration: "45 min",
+            overview: "Khloé expands her brand but may have lost her groove when it comes to men. Kourtney helps Landon grow more independent, and Kim balances negative press with bringing a little magic back into Kris's life."
+          },
+          {
+            episode: 3,
+            title: "She Has a Vision",
+            airDate: "2026-10-22",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/647/1617573.jpg",
+            duration: "45 min",
+            overview: "While Khloé reflects on her patterns in relationships, Kourtney supports her stepkids through big events in their lives. Kim manifests her dream man while starring in a new film, and Kendall reaches a major life goal: buying her dream home."
+          },
+          {
+            episode: 4,
+            title: "Not a Cheater, Not a Liar",
+            airDate: "2026-10-29",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/648/1621172.jpg",
+            duration: "45 min",
+            overview: "Kim, Khloé and Kendall juggle busy work projects alongside a health issue, a trip to Vegas, a new snack line and the potential for romance. In Palm Springs, Kourtney and three generations of the Barker family gather to watch Landon."
+          },
+          {
+            episode: 5,
+            title: "Don't Try This at Home",
+            airDate: "2026-11-05",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/649/1624697.jpg",
+            duration: "45 min",
+            overview: "Kim, Kris, and Khloé bond with Kim's co-stars during a trip to Palm Springs before Kim faces her health struggles. Meanwhile, Kourtney continues navigating life with her blended family while overseeing her home construction project."
+          },
+          {
+            episode: 6,
+            title: "Blame the Dead Man",
+            airDate: "2026-11-12",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/651/1627800.jpg",
+            duration: "45 min",
+            overview: "Kris is hurt when Kim moves forward with a biography without her longtime manager's guidance, threatening to derail the family Easter celebration in Palm Springs."
+          },
+          {
+            episode: 7,
+            title: "Eye for an Eye",
+            airDate: "2026-11-19",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/652/1630941.jpg",
+            duration: "45 min",
+            overview: "Tension builds between Kris and Kim as the release of Kim's book approaches. Khloé reacts to Lamar's documentary and press tour and turns to an expert for answers to her burning questions. Meanwhile, Kourtney teams up with Alabama."
+          },
+          {
+            episode: 8,
+            title: "The Next Drama",
+            airDate: "2026-11-26",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1633787.jpg",
+            duration: "45 min",
+            overview: "Coachella weekend is upon the Kardashian clan. Kourtney makes it a family affair in the desert and really lets loose with Kylie and Kendall. Kris faces her feelings on Kim's book, meanwhile, after a busy week of business, Khloé has some fun."
           }
         ]
       }
