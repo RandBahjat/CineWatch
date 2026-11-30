@@ -42,8 +42,7 @@ window._ANIME_DATA = [
             absoluteEpisode: 1,
             thumbnail: "https://media.kitsu.app/episode/393369/thumbnail/6564e0c3506571ff3ece5982b6552323.jpg",
             duration: "24m",
-            overview: "Beerus, the God of Destruction, awakens from his decades-long slumber after having a prophetic dream of a powerful warrior known as the Super Saiyan God. Accompanied by Whis, Beerus sets off across the cosmos in search of the legendary fighter.",
-            hasDub: true
+            overview: "Beerus, the God of Destruction, awakens from his decades-long slumber after having a prophetic dream of a powerful warrior known as the Super Saiyan God. Accompanied by Whis, Beerus sets off across the cosmos in search of the legendary fighter."
           },
           {
             episode: 2,
