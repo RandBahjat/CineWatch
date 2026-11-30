@@ -125462,7 +125462,7 @@ window._SERIES_DATA = [
       "Drama",
       "Sci-Fi"
     ],
-    poster: "https://static.tvmaze.com/uploads/images/original_untouched/457/1143752.jpg",
+    poster: "https://www.themoviedb.org/t/p/w1280/8e6QiSexmYKaiHGPvbhaFMmQEhc.jpg",
     backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/457/1144205.jpg",
     videoUrl: "75450",
     trailerUrl: "",
@@ -125943,6 +125943,711 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/460/1151523.jpg",
             duration: "52 min",
             overview: "With Brother Blood at full power and Conner left in critical condition, the Titans join forces to find and defeat Sebastian once and for all."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // 158. iZombie (2015)
+  // ============================================================
+  {
+    id: "izombie-2015",
+    title: "iZombie",
+    type: "TV Show",
+    year: 2015,
+    rating: 7.8,
+    age: "TV-14",
+    duration: "5 Seasons",
+    genres: [
+      "Comedy",
+      "Crime",
+      "Drama",
+      "Horror"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/477/1194487.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/399/998786.jpg",
+    videoUrl: "60866",
+    trailerUrl: "",
+    overview: "Medical student Liv Moore is turned into a zombie after attending a party that goes horribly wrong. Taking a job in the coroner's office to access human brains and keep her humanity, she discovers that eating a victim's brain lets her absorb their memories — helping a homicide detective solve their murders.",
+    overviewKurdish: "قوتابی پزیشکی لیڤ مور دوای ئاهەنگێک دەگۆڕدرێت بۆ زۆمبی. بۆ ئەوەی مرۆڤایەتیی خۆی بپارێزێت، لە پزیشکی دادوەری کار دەکات تا مێشکی قوربانییەکان بخوات، کە بەهۆیەوە یادەوەرییەکانیان وەردەگرێت و یارمەتیی پشکنەرێکی پۆلیس دەدات لە چارەسەرکردنی تاوانەکانی کوشتن.",
+    director: "Rob Thomas, Diane Ruggiero-Wright",
+    cast: [
+      "Rose McIver",
+      "Malcolm Goodwin",
+      "Rahul Kohli",
+      "Robert Buckley",
+      "David Anders",
+      "Alyson Michalka",
+      "Bryce Hodgson",
+      "Robert Knepper"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Pilot",
+            airDate: "2015-03-17",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/548/1371676.jpg",
+            duration: "60 min",
+            overview: "Olivia \"Liv\" Moore was a disciplined, over achieving medical resident who had her life path completely mapped out... until she is turned into a zombie. Now stuck somewhere between half alive and undead, Liv loses her drive and ambition. She breaks off her engagement with charming soul mate Major, fearful of infecting him with her condition. Liv transfers her medical residency to the city morgue in order to access the only form of sustenance left available to her - the only thing that allows her to maintain her humanity - brains. There are side effects to Liv's new diet: With each brain Liv consumes, she experiences \"visions\" - flashes of the corpse's memories - which often provide clues as to how they were killed. Her boss, the brilliant but eccentric Dr. Ravi Chakrabarti, encourages her to embrace this gift and to work with unproven homicide detective, Clive Babineaux,, to help solve these murders. In doing so, Liv finds a measure of peace, and a new sense of purpose in what her \"life\" has now become."
+          },
+          {
+            episode: 2,
+            title: "Brother, Can You Spare a Brain?",
+            airDate: "2015-03-24",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/9/24355.jpg",
+            duration: "60 min",
+            overview: "Liv, Ravi and Clive work together to solve the mysterious death of a well-known painter. Liv finds herself consumed with passion after eating his brain, and can't resist trying to seduce Major. Meanwhile, Blaine makes a surprise visit to the morgue."
+          },
+          {
+            episode: 3,
+            title: "The Exterminator",
+            airDate: "2015-03-31",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/271/679468.jpg",
+            duration: "60 min",
+            overview: "As Liv and Detective Babineaux investigate a hit and run case, they discover the victim was a sociopathic hit man responsible for the murder of a tech entrepreneur, a case that Peyton is prosecuting. Liv and Ravi dig deeper into a supposed zombie sighting that was posted on line which leads Liv to make a surprising discovery about someone from her past. Major moves on with his life and Peyton is shocked by Liv's reaction."
+          },
+          {
+            episode: 4,
+            title: "Liv and Let Clive",
+            airDate: "2015-04-07",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/10/25227.jpg",
+            duration: "60 min",
+            overview: "When Clive identifies a John Doe in the morgue as one of his former criminal contacts from his days on the vice squad, Liv is surprised that Clive is so quick to refuse her help in solving the murder. Liv and Ravi investigate on their own which puts them in a precarious situation. Liv's problems continue to mount when Major begins searching for a roommate and she believes he's considering a cute co-ed."
+          },
+          {
+            episode: 5,
+            title: "Flight of the Living Dead",
+            airDate: "2015-04-14",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/10/25786.jpg",
+            duration: "60 min",
+            overview: "Liv reluctantly eats the brains of her recently murdered sorority sister Holly to help gain insight into her murder. This case takes Liv and Clive into Holly's world of extreme sporting where they meet professional snowboarder Carson McComb, a murder suspect who appears to be hiding a secret. Meanwhile, Liv has a strange connection with one of the other murder suspects and Major voices his concern to Clive over a young boy's disappearance."
+          },
+          {
+            episode: 6,
+            title: "Virtual Reality Bites",
+            airDate: "2015-04-21",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/10/26239.jpg",
+            duration: "60 min",
+            overview: "Liv, Clive and Ravi work together to investigate the murder of a computer-hacker. Liv inherits intense agoraphobia after consuming his brains along with mad skills at computer gaming. This delights Ravi, who urges her to play and offers to help her from inside the game, as they continue to search for the killer. Meanwhile, Blaine becomes acquainted with someone close to Liv."
+          },
+          {
+            episode: 7,
+            title: "Maternity Liv",
+            airDate: "2015-04-28",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/10/26531.jpg",
+            duration: "60 min",
+            overview: "Group of teens get a scare when a disheveled young pregnant woman approaches them muttering for help. Unfortunately, the woman doesn't survive but her baby does. Liv and Clive begin questioning suspects in her murder, and after consuming the victim's brain, a fierce maternal instinct kicks in for Liv. Meanwhile, Major makes a shocking discovery."
+          },
+          {
+            episode: 8,
+            title: "Dead Air",
+            airDate: "2015-05-05",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/10/26946.jpg",
+            duration: "60 min",
+            overview: "Liv and Clive work together to solve the murder of a morning radio talk show host who specialized in relationship straight talk. Liv becomes filled to the brim with insight after consuming the brains, making Clive extremely uncomfortable when Liv starts getting personal. Meanwhile, Peyton steps in to help Major, and Blaine issues a warning. Lastly, Ravi's unexpected romantic connection has the potential to make things awkward for Liv."
+          },
+          {
+            episode: 9,
+            title: "Patriot Brains",
+            airDate: "2015-05-12",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/549/1373138.jpg",
+            duration: "60 min",
+            overview: "Liv and Clive investigate the mysterious death of a former sniper, Everett, who has been working as an instructor at a paintball facility. They begin questioning family members including Everett's ex-wife and her new husband Sean and realize things are not what they seem. Meanwhile, Major continues to get closer and closer to the truth, and Blaine does the unthinkable."
+          },
+          {
+            episode: 10,
+            title: "Mr. Berserk",
+            airDate: "2015-05-19",
+            rating: 6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/549/1373140.jpg",
+            duration: "60 min",
+            overview: "Liv and Clive investigate the murder of a journalist working on a story linking psychotic episodes in a small number of consumers to the energy drink Max Rager. Liv goes straight to the top at Max Rager HQ and questions the man in charge, Vaughn Du Clark. Meanwhile, Ravi tries to help Major who continues to believe he's going crazy."
+          },
+          {
+            episode: 11,
+            title: "Astroburger",
+            airDate: "2015-05-26",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/11/28282.jpg",
+            duration: "60 min",
+            overview: "When someone close to Major dies of an apparent suicide, Liv consumes the brains resulting in a mix of reality and paranoia. Clive questions Major and learns of a secret computer file that may contain important details in the investigation - and finding the killer."
+          },
+          {
+            episode: 12,
+            title: "Dead Rat, Live Rat, Brown Rat, White Rat",
+            airDate: "2015-06-02",
+            rating: 6.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/549/1373401.jpg",
+            duration: "60 min",
+            overview: "High School Redux - A group of drunken teenagers take a late night joyride with disastrous consequences. As they cover up the accident, the man mysteriously comes back to life and attacks one of the girls. After Liv consumes the girl's brain, she is taken back to high school as she and Clive investigate the case. A surprise death of one of the victim's friends raises some serious questions about the case. Major believes Blaine's deli is not all it seems to be."
+          },
+          {
+            episode: 13,
+            title: "Blaine's World",
+            airDate: "2015-06-09",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/549/1373424.jpg",
+            duration: "60 min",
+            overview: "After discovering new evidence in the Max Rager case, Liv and Clive pay a visit to Vaughn Du Clark at Max Rager HQ. Ravi continues his search for a cure. Meanwhile, Blaine makes Liv an offer she can't refuse. Lastly, Major finds himself in an unbelievable situation."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Grumpy Old Liv",
+            airDate: "2015-10-06",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/549/1373429.jpg",
+            duration: "60 min",
+            overview: "Liv deals with the aftermath of Major's death, Blaine's cure, and Evan's injuries in the explosion. Meanwhile, she consumes the brain of an old man and takes on his worst traits while trying to figure out who murdered him."
+          },
+          {
+            episode: 2,
+            title: "Zombie Bro",
+            airDate: "2015-10-13",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/550/1376615.jpg",
+            duration: "60 min",
+            overview: "While Liv eats the brain of a frat boy to help Clive solve his murder, Major agrees to go with Ravi to a club and observe him on Utopium. Meanwhile, Blaine turns to his father Angus for money so he can pay off the DA to go after a rival drug dealer."
+          },
+          {
+            episode: 3,
+            title: "Real Dead Housewife of Seattle",
+            airDate: "2015-10-20",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/25/64164.jpg",
+            duration: "60 min",
+            overview: "Liv eats the brain of a rich dead housewife to try and solve her murder, and learns that she's connected to Vaughn. Meanwhile, Major meets Gilda, and Peyton returns to Seattle."
+          },
+          {
+            episode: 4,
+            title: "Even Cowgirls Get the Black and Blues",
+            airDate: "2015-10-27",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/23/57721.jpg",
+            duration: "60 min",
+            overview: "Liv works a case of a dead country-and-western-singer and the eaten brain begins to awaken feelings in her about how Major has been treating her. Meanwhile, Peyton crashes at Major and Ravi's place, Clive makes the acquaintance of a female FBI agent, and Major hits rock bottom."
+          },
+          {
+            episode: 5,
+            title: "Love & Basketball",
+            airDate: "2015-11-03",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/27/69607.jpg",
+            duration: "60 min",
+            overview: "A moonlighting kid's basketball coach is shot while working as a security guard. Liv eats his brain and takes on his personality as a take-no-prisoners coach, just in time to deal with Major's depression. Meanwhile, Blaine gives Ravi some of the tainted Utopium so he can develop a cure, and Gilda begins to question Major's commitment to Max Rager's anti-zombie efforts."
+          },
+          {
+            episode: 6,
+            title: "Max Wager",
+            airDate: "2015-11-10",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/29/73447.jpg",
+            duration: "60 min",
+            overview: "Liv's newest brain is an inveterate gambler and his death may be connected to his habit. Meanwhile, Blaine pays a visit to his grandfather after Angus takes over Blaine's funeral home, and Ravi tries to find a condom strong enough so that Liv and Major can have sex."
+          },
+          {
+            episode: 7,
+            title: "Abra Cadaver",
+            airDate: "2015-11-17",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/30/76766.jpg",
+            duration: "60 min",
+            overview: "A magician at a magician's convention turns up dead, and Liv eats his brain. She soon discovers that he was obsessed with death, and his fascination bleeds into her love life. Meanwhile, Blaine asks Liv for help breaking into Dale's apartment to learn what she knows about the Meat Cute murders, and Ravi breaks up with his girlfriend."
+          },
+          {
+            episode: 8,
+            title: "The Hurt Stalker",
+            airDate: "2015-12-01",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/32/82489.jpg",
+            duration: "60 min",
+            overview: "A woman that Clive used to date turns up dead... shot with his police firearm. While Liv and Ravi try to find the real killer, Liv eats the planner's brain and picks up her obsessive stalking habits, which threaten her relaitionship with Major."
+          },
+          {
+            episode: 9,
+            title: "Cape Town",
+            airDate: "2015-12-08",
+            rating: 8.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/551/1379239.jpg",
+            duration: "60 min",
+            overview: "It's Christmas in Seattle, and Liv is called in on the case of a shop teacher who pursues criminals at night as a costumed vigilante... and turns up dead. Meanwhile, Major makes the acquaintance of a new zombie."
+          },
+          {
+            episode: 10,
+            title: "Method Head",
+            airDate: "2016-01-12",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/551/1379240.jpg",
+            duration: "60 min",
+            overview: "Liv gets in touch with her inner actor when she finds herself investigating the murder of a genre star in a zombie TV show to track down the killer. Meanwhile, Vaughn decides to test Major's loyalty to Max Rager, and Ravi continues his search for the tainted Utopium."
+          },
+          {
+            episode: 11,
+            title: "Fifty Shades of Grey Matter",
+            airDate: "2016-02-02",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/551/1379244.jpg",
+            duration: "60 min",
+            overview: "Liv and Clive investigate the poisoning death of a librarian who wrote erotic literature. Meanwhile, Clive and Dale tie Blaine to the Meat Cute Massacre and the Chaos Killer... but Peyton gets him released because of his testimony against Boss."
+          },
+          {
+            episode: 12,
+            title: "Physician, Heal Thy Selfie",
+            airDate: "2016-02-09",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/43/107821.jpg",
+            duration: "60 min",
+            overview: "Liv eats the brain of a social media maven after Seattle's three most recent murder victims turn up without any brains... or heads. While she and Clive try to solve the triple-homicide, Liv grows closer to Drake but realizes that he's not being honest. Meanwhile, Ravi comforts Peyton, and Vaughn questions Major's loyalty to Max Rager."
+          },
+          {
+            episode: 13,
+            title: "The Whopper",
+            airDate: "2016-02-16",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/45/112533.jpg",
+            duration: "60 min",
+            overview: "Ravi and Major find a fresh corpse in the field where the Utopium-tainted bodies are hidden, and the dead man's brain provides Liv with a lead to find them. Meanwhile, Blaine has Major brought in and makes him a deal he can't refuse."
+          },
+          {
+            episode: 14,
+            title: "Eternal Sunshine of the Caffeinated Mind",
+            airDate: "2016-02-23",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/46/115288.jpg",
+            duration: "60 min",
+            overview: "While Liv and Clive investigate the murder of an overly-positive coffee shop owner, Boss discovers who has been moving in on his business. Meanwhile, the police arrest Drake and bring him in for interrogation."
+          },
+          {
+            episode: 15,
+            title: "He Blinded Me... with Science",
+            airDate: "2016-03-22",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/49/124521.jpg",
+            duration: "60 min",
+            overview: "After eating the brain of a dead researcher with connections to Max Rager, Liv goes undercover to find out what Vaughn is up to. Meanwhile, Ravi creates a new cure and gives it to a newly rezombied Blaine, and Liv discovers that Drake is working for Boss."
+          },
+          {
+            episode: 16,
+            title: "Pour Some Sugar, Zombie",
+            airDate: "2016-03-29",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/50/127393.jpg",
+            duration: "60 min",
+            overview: "To help Peyton get the goods on Boss, Liv eats the brain of a dead stripper who knew where a major stash house was. Meanwhile, Ravi breaks into Major's safe, and Blaine loses his memories after taking the zombie cure."
+          },
+          {
+            episode: 17,
+            title: "Reflections of the Way Liv Used to Be",
+            airDate: "2016-04-05",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/51/129829.jpg",
+            duration: "60 min",
+            overview: "A college student turns up dead, and Liv discovers that she was a hyper-active overachieve... just like Liv was before she became a zombie. Liv eats the student's brain both to help solve her murder and to take her mind off of Drake's disappearance. Meanwhile, Major and Ravi work out a plan to determine if the zombie cure causes complete memory loss... by turning Vaughn into a zombie and then trying the cure on him."
+          },
+          {
+            episode: 18,
+            title: "Dead Beat",
+            airDate: "2016-04-12",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/52/132111.jpg",
+            duration: "60 min",
+            overview: "Dale arrests Major for the Chaos Killer murders, but she doesn't have any forensic evidence to connect him to the crimes. Meanwhile, Major is running out of time before he goes Romero, and Liv is forced to tell someone the truth about zombies to get him out of jail before it's too late."
+          },
+          {
+            episode: 19,
+            title: "Salivation Army",
+            airDate: "2016-04-12",
+            rating: 9.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/52/132117.jpg",
+            duration: "60 min",
+            overview: "Liv, Major, and Clive infiltrate a Max Rager party to get to the secret basement and find the missing zombies... including Liv's boyfriend Drake. Meanwhile, Boss sends men after Blaine, who turns to Peyton and Ravi for help."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "Heaven Just Got a Little Bit Smoother",
+            airDate: "2017-04-04",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/105/263670.jpg",
+            duration: "60 min",
+            overview: "In the aftermath of the Max Rager massacre, Liv and her friends talk to Vivian to see what she has in mind for a zombie homeland. Meanwhile, Ravi's old boss shows up, Peyton asks Blaine to come over and play cards, and Major finds it hard to get work after being suspect of killing people."
+          },
+          {
+            episode: 2,
+            title: "Zombie Knows Best",
+            airDate: "2017-04-11",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/106/267034.jpg",
+            duration: "60 min",
+            overview: "After eating the father's brain in a father-and-daughter murder, Liv gives Ravi some fatherly advice. Meanwhile, Clive remembers the past as he tries to find the person who killed Wally and his mother Anna."
+          },
+          {
+            episode: 3,
+            title: "Eat, Pray, Liv",
+            airDate: "2017-04-18",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/355/887839.jpg",
+            duration: "60 min",
+            overview: "Clive and Liv try to solve the murder of a mindfulness guru. Meanwhile, Major's condition worsens and his only chance is for Blaine to volunteer as a guinea pig."
+          },
+          {
+            episode: 4,
+            title: "Wag the Tongue Slowly",
+            airDate: "2017-04-25",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/355/887844.jpg",
+            duration: "60 min",
+            overview: "Liv and Clive investigate the apparent murder of an office gossip at a dental supply company. Meanwhile, Peyton waits with Blaine to see if the memory serum works, and Major continues trying to find Natalie."
+          },
+          {
+            episode: 5,
+            title: "Spanking the Zombie",
+            airDate: "2017-05-02",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/110/275428.jpg",
+            duration: "60 min",
+            overview: "Liv takes on the brain of a dominatrix, infused with the memory serum that Ravi has been working on. Meanwhile, Major's condition continues to worsen."
+          },
+          {
+            episode: 6,
+            title: "Some Like It Hot Mess",
+            airDate: "2017-05-09",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/355/887863.jpg",
+            duration: "60 min",
+            overview: "To help Clive solve the murder of an irresponsible narcissist, Liv consumes her brain and literally becomes a hot mess. Meanwhile, Peyton learns some shocking news. Lastly, Ravi experiences a major setback."
+          },
+          {
+            episode: 7,
+            title: "Dirt Nap Time",
+            airDate: "2017-05-16",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/355/887871.jpg",
+            duration: "60 min",
+            overview: "While Liv tries to track down who stole the cure, she and Clive investigate the murder of an aggressively cheerful preschool teacher who was a womanizer on the side. Meanwhile, Major discovers the downside of being human after he has to pretend to be a zombie to stay employed at Fillmore Graves."
+          },
+          {
+            episode: 8,
+            title: "Eat a Knievel",
+            airDate: "2017-05-23",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/113/283467.jpg",
+            duration: "60 min",
+            overview: "An online prankster is killed, and Liv eats his brain and becomes just as obnoxious. Meanwhile, Blaine schemes to reclaim his business from his father Angus, and Liv and Ravi prepare to infiltrate a zombie truther meeting."
+          },
+          {
+            episode: 9,
+            title: "Twenty-Sided, Die",
+            airDate: "2017-05-30",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/114/286391.jpg",
+            duration: "60 min",
+            overview: "Liv and Clive investigate the murder of a D^D dungeon master who lived a secret life. Meanwhile, a woman who understands Major's issues reaches out to him, and Ravi convinces the zombie truthers that he's working on a vaccine."
+          },
+          {
+            episode: 10,
+            title: "Return of the Dead Guy",
+            airDate: "2017-06-06",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/115/289030.jpg",
+            duration: "60 min",
+            overview: "Peyton convinces Liv to eat some of Weckler's blue brain to learn how he died. Meanwhile, Boss pays Blaine a visit, and the truthers have Ravi keep Don E sedated until they're ready to show the world that he's a zombie."
+          },
+          {
+            episode: 11,
+            title: "Conspiracy Weary",
+            airDate: "2017-06-13",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/116/291558.jpg",
+            duration: "60 min",
+            overview: "After Liv and Blaine rescue Don E, Liv eats one of the truthers' brains to try and find out where oldest brother Harley is. Meanwhile, Peyton digs further into the Weckler case, and Ravi explains the facts of death to Rachel."
+          },
+          {
+            episode: 12,
+            title: "Looking for Mr. Goodbrain (1)",
+            airDate: "2017-06-20",
+            rating: 7.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/117/293971.jpg",
+            duration: "60 min",
+            overview: "Ravi's ex-boss and lover Katty turns up dead, and Liv consumes her brain to learn how she died. She soon finds herself dealing with visions of Katty and Ravi being intimate, as well as Katty's impulse to pick up strange men at hotel bars. Meanwhile, Major is outed as a human, and Baracus makes Peyton a job offer."
+          },
+          {
+            episode: 13,
+            title: "Looking for Mr. Goodbrain (2)",
+            airDate: "2017-06-27",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/118/296245.jpg",
+            duration: "60 min",
+            overview: "The zombie apocalypse begins as the killer in the Tuttle-Reid murders is revealed. Meanwhile, Major rejoins the fold and Malcolm tells the truth to Dale."
+          }
+        ]
+      },
+      {
+        season: 4,
+        episodes: [
+          {
+            episode: 1,
+            title: "Are You Ready for Some Zombies?",
+            airDate: "2018-02-26",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/145/364180.jpg",
+            duration: "60 min",
+            overview: "In New Seattle, a Seahawks superfan is killed and Liv eats his brain to find out who is responsible. Meanwhile, Ravi deals with the side effects of the vaccine and Angus escapes from the well."
+          },
+          {
+            episode: 2,
+            title: "Blue Bloody",
+            airDate: "2018-03-05",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/146/366274.jpg",
+            duration: "60 min",
+            overview: "Olivia eats the brain of a murdered dowager and becomes just as obnoxious as she and Clive try to figure out who murdered the woman. Meanwhile, Clive tries to figure a way around his intimacy issues with Dale, and Major has to choose between his friends and his duty when he discovers they're smuggling humans out of Seattle."
+          },
+          {
+            episode: 3,
+            title: "Brainless in Seattle (1)",
+            airDate: "2018-03-12",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/147/368808.jpg",
+            duration: "60 min",
+            overview: "Liv's newest brain is a helpless romantic who was killed while trying to find her soulmate in Seattle. The trail leads to a vicious coyote who is less than trustworthy. Meanwhile, Fillmore Graves faces a brain shortage and Chase goes to Blaine for help."
+          },
+          {
+            episode: 4,
+            title: "Brainless in Seattle (2)",
+            airDate: "2018-03-19",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/147/369427.jpg",
+            duration: "60 min",
+            overview: "Olivia and Clive enlist Ravi to help them trap the coyote serial killer. Meanwhile, Blaine eats the brain of an honest man to learn Renegade's whereabouts, and Major enters dangerous territory meets a familiar face."
+          },
+          {
+            episode: 5,
+            title: "Goon Struck",
+            airDate: "2018-03-26",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/148/370756.jpg",
+            duration: "60 min",
+            overview: "Clive and Liv track the murder of a hockey player, and discover that he was connected to Renegade's human-smuggling operation... and that Blaine killed him. Meanwhile, Peyton discovers first-hand that the brain-tube supply is decreasing, and Major and Don E abduct a young girl."
+          },
+          {
+            episode: 6,
+            title: "My Really Fair Lady",
+            airDate: "2018-04-09",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/150/376052.jpg",
+            duration: "60 min",
+            overview: "Liv sets out to take on Mama Leone's role smuggling humans into Seattle, and her newfound acting talents after eating a theater actor's brains prove invaluable. Meanwhile, Ravi eats a heroin addict's brain to help Liv, and Angus finally pays Blaine a visit."
+          },
+          {
+            episode: 7,
+            title: "Don't Hate the Player, Hate the Brain",
+            airDate: "2018-04-16",
+            rating: 6.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/152/380397.jpg",
+            duration: "60 min",
+            overview: "To solve the murder of a wingman-for-hire, Liv eats his brain and starts hitting on everyone in sight. Meanwhile, Clive tests his open relationship with Dale, and Chase orders Major to get close to Russ."
+          },
+          {
+            episode: 8,
+            title: "Chivalry Is Dead",
+            airDate: "2018-04-23",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/152/380399.jpg",
+            duration: "60 min",
+            overview: "While Clive and Liv try to determine how a medieval LARPer died, Stacey returns to Seattle to find a stash of money... unaware that Petyon has it."
+          },
+          {
+            episode: 9,
+            title: "Mac-Liv-Moore",
+            airDate: "2018-04-30",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/152/380403.jpg",
+            duration: "60 min",
+            overview: "While Blaine begins a new scheme to make money from the zombie cure, the city goes into lockdown when a serial killer escapes. Liv, Ravi, Peyton, and Clive are trapped in the station and make the best of it, while Major tries to find the killer."
+          },
+          {
+            episode: 10,
+            title: "Yipee Ki Brain, Motherscratcher!",
+            airDate: "2018-05-07",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/155/387680.jpg",
+            duration: "60 min",
+            overview: "While Liv continues leading the human smuggling underground, Ravi agrees to act as father to Isobel while trying to find a zombie vaccine."
+          },
+          {
+            episode: 11,
+            title: "Insane in the Germ Brain",
+            airDate: "2018-05-14",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/155/389344.jpg",
+            duration: "60 min",
+            overview: "Angus' church continues to grow in power and influence with the zombie community, while Clive and Liv investigate the murder of a man posing as a woman. Meanwhile, Major meets with the head of the braintube-skimming operation, and Chase loses it."
+          },
+          {
+            episode: 12,
+            title: "You've Got to Hide Your Liv Away",
+            airDate: "2018-05-21",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/156/390958.jpg",
+            duration: "60 min",
+            overview: "Major abducts Liv‒but in a nice way‒so Ravi helps Clive with a case. Meanwhile, Blaine tries to convince his father to take his preachings nationwide, and Ravi makes a breakthrough with his anti-zombie vaccine."
+          },
+          {
+            episode: 13,
+            title: "And He Shall Be a Good Man",
+            airDate: "2018-05-28",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/156/392365.jpg",
+            duration: "60 min",
+            overview: "Fillmore-Graves prepares to execute Liv and Levon, while Ravi, Liv, and Peyton try to organize a rebellion. Meanwhile, Angus leads his followers against the U.S. Army encircling Seattle."
+          }
+        ]
+      },
+      {
+        season: 5,
+        episodes: [
+          {
+            episode: 1,
+            title: "Thug Death",
+            airDate: "2019-05-02",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/194/485927.jpg",
+            duration: "60 min",
+            overview: "A zombie murder of a human woman raises tensions between the two sides in Seattle. Clive and Liv investigate the murder, while Ravi works with the CDC to find a cure and Blaine worries that he'll lose access to brains to feed the starving zombie population."
+          },
+          {
+            episode: 2,
+            title: "Dead Lift",
+            airDate: "2019-05-09",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/195/489838.jpg",
+            duration: "60 min",
+            overview: "In the aftermath of the convenience store murder, human-zombie tensions continue to rise, and Major and Peyton both have to make tough decisions. Clive and Liv try to identify the victim, and Ravi gets advice on his sex life from a guru-brained Liv."
+          },
+          {
+            episode: 3,
+            title: "Five, Six, Seven, Ate!",
+            airDate: "2019-05-16",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/197/493228.jpg",
+            duration: "60 min",
+            overview: "To find out who killed two dancers, Liv eats one of their brains and goes undercover with Ravi to find out who the murderer is. Fillmore-Graves is accused of drawing guns on elementary school students after they discover that the staff are conducting \"lice checks\" and segregating zombie children."
+          },
+          {
+            episode: 4,
+            title: "Dot Zom",
+            airDate: "2019-05-23",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/198/497051.jpg",
+            duration: "60 min",
+            overview: "When a tech guru died, the trail leads to several suspects and Liv eats the guru's brain to find out who murdered him. Peyton and Ravi try to get Hi, Zombie off the ground, and a reporter interviews Blaine."
+          },
+          {
+            episode: 5,
+            title: "Death Moves Pretty Fast",
+            airDate: "2019-05-30",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/199/499952.jpg",
+            duration: "60 min",
+            overview: "Clive injures himself during a case, leaving Liv and Ravi to find out who murdered a wealthy high school student. Al finishes her story on Blaine after getting some comments from Peyton, Major deals with dissension in the ranks, and the information about Freylich being a zombie cure gets out."
+          },
+          {
+            episode: 6,
+            title: "The Scratchmaker",
+            airDate: "2019-06-06",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/200/502425.jpg",
+            duration: "60 min",
+            overview: "When Al's story goes viral, Blaine's reputation is ruined, forcing him to take drastic measures. Don E partners with Stacey to supply brains to Fillmore-Graves, forcing Major to come up with an alternate supplier. Liv and Clive investigate the death of a matchmaker."
+          },
+          {
+            episode: 7,
+            title: "Filleted to Rest",
+            airDate: "2019-06-13",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/201/504872.jpg",
+            duration: "60 min",
+            overview: "Liv isn't happy with the perfectionist brain that she eats to solve the murder of a gourmet chef. Clive pays Michelle a visit at the hospital, Major tries to find the traitor within Fillmore-Graves, and Ravi helps Charlie bond with her twin sister."
+          },
+          {
+            episode: 8,
+            title: "Death of a Car Salesman",
+            airDate: "2019-06-20",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/202/506668.jpg",
+            duration: "60 min",
+            overview: "A car salesman is murdered, and Ravi and Liv both eat his brain and become uber-competitive. Blaine puts the finishing touches on his Freylich-smuggling operation, Don E meets his soul mate, and Liv meets her father."
+          },
+          {
+            episode: 9,
+            title: "The Fresh Princess",
+            airDate: "2019-06-27",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/203/508034.jpg",
+            duration: "60 min",
+            overview: "Liv tries to look out for Martin and deal with Evan's medical problems, while working on a case with Clive about a beauty-queen contestant who was given spiked makeup, went into anaphylactic shock 20 years ago, and recently died. Major searches for the missing Sloane, and Ravi and Peyton track down Beanpole Bob."
+          },
+          {
+            episode: 10,
+            title: "Night and the Zombie City",
+            airDate: "2019-07-11",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/204/512222.jpg",
+            duration: "60 min",
+            overview: "Liv eats the brain of a murdered PI and goes noir on Clive, Ravi, and Blaine. Peyton goes to karaoke night at Don E B Goodz, and the Chairwoman casts the deciding vote on whether to bomb Seattle."
+          },
+          {
+            episode: 11,
+            title: "Killer Queen",
+            airDate: "2019-07-18",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/205/513876.jpg",
+            duration: "60 min",
+            overview: "While Liv and Clive investigate the death of a drag queen strangled with a pearl necklace, Ravi asks Major to pose as \"gigolo bait\" to help track down some missing Freylich's kids."
+          },
+          {
+            episode: 12,
+            title: "Bye, Zombies",
+            airDate: "2019-07-25",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/206/515680.jpg",
+            duration: "60 min",
+            overview: "Liv, Ravi, and Clive set out to recover the Utopium formula from the CDC. Major deals with a zombie uprising, and Blaine and Don E get a lead on the missing Freylich kids."
+          },
+          {
+            episode: 13,
+            title: "All's Well That Ends Well",
+            airDate: "2019-08-01",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/207/517513.jpg",
+            duration: "60 min",
+            overview: "Liv, Ravi, and Clive head back to Seattle with the cure. Blaine and Don E get in deep, and Major leaves a message for Liv as the human-zombie conflict comes to a head."
           }
         ]
       }
