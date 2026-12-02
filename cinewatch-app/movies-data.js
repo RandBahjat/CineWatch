@@ -23,7 +23,9 @@ window._MOVIES_DATA = [
     cast: ["Arnold Schwarzenegger, Alan Ritchson, Awkwafina, Berkeley James, Liza Koshy, Kyle Mooney, Adrian Martinez, Jane Krakowski, Ken Jeong"],
     trending: true,
     featured: false,
-    is4k: false,
+    fourkVideoUrl: "https://pub-8831c11f477044598f386d280daece6c.r2.dev/The_Man_with_the_Bag_2026_4K_UHD.mp4",
+    is4k: true,
+    subtitles: [{"label":"English","file":"https://pub-8831c11f477044598f386d280daece6c.r2.dev/The_Man_with_the_Bag_2026_English.vtt","srclang":"en","default":true}],
     seasons: []
   },
   {

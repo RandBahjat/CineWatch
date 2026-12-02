@@ -4,6 +4,32 @@
 
 window._FOURK_DATA = [
 
+  {
+    id: "the-man-with-the-bag-2026",
+    title: "The Man with the Bag",
+    type: "Movie",
+    year: 2026,
+    rating: "TBR",
+    age: "PG",
+    duration: "1h 53m",
+    genres: ["Action", "Adventure", "Comedy", "Family"],
+    poster: "https://www.themoviedb.org/t/p/w1280/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/7SGz2lSS2JC2vIsoyfjX9ubYntD.jpg",
+    videoUrl: "https://pub-8831c11f477044598f386d280daece6c.r2.dev/The_Man_with_the_Bag_2026_4K_UHD.mp4",
+    trailerUrl: "https://youtu.be/PEVkJHLq4rQ?si=V89cQj2KofPJwbqn",
+    overview: "When Santa Claus's enchanted sack of presents is stolen by Swizzle—a disgruntled, shiny-obsessed elf—Santa recruits Vance, a local thief on the Naughty List, to help get it back. With his magic fading and Christmas at risk, Santa teams up with Vance and a crew of quirky misfits to pull off a high-stakes heist and save the holiday.",
+    overviewKurdish: "کاتێک تورەگە سیحراوییەکەی بابانوئێل لەلایەن «سویزڵ»ەوە دەدزرێت—کە جینێکی تووڕە و حەزی لە شتە بریقەدارەکانە—بابانوئێل داوای یارمەتی لە «ڤانس» دەکات، دزێکی ناوچەکە کە ناوی لە لیستی خراپەکاندایە، بۆ ئەوەی بیدۆزنەوە. لە کاتێکدا هێزە سیحراوییەکەی بابانوئێل کەم دەکات و کریسمس دەکەوێتە مەترسییەوە، لەگەڵ ڤانس و کۆمەڵێک هاوکاری جیاوازدا هەوڵی ئەنجامدانی دزییەکی مەترسیدار دەدەن بۆ گەڕاندنەوەی تورەگەکە و ڕزگارکردنی جەژنەکە.",
+    director: "Adam Shankman",
+    cast: ["Arnold Schwarzenegger", "Alan Ritchson", "Awkwafina", "Berkeley James", "Liza Koshy", "Kyle Mooney", "Adrian Martinez", "Jane Krakowski", "Ken Jeong"],
+    trending: true,
+    featured: true,
+    is4k: true,
+    seasons: [],
+    subtitles: [{"label":"English","file":"https://pub-8831c11f477044598f386d280daece6c.r2.dev/The_Man_with_the_Bag_2026_English.vtt","srclang":"en","default":true}]
+  },
+
+
+
  
 
   // ============================================================
