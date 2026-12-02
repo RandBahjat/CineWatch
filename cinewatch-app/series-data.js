@@ -128626,7 +128626,7 @@ window._SERIES_DATA = [
       "Thriller"
     ],
     poster: "https://static.tvmaze.com/uploads/images/original_untouched/652/1631194.jpg",
-    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/649/1624492.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/mlOTB1YfrXxDBxlZLwJWF5CG1GM.jpg",
     videoUrl: "294607",
     trailerUrl: "",
     overview: "A heroic female naval officer becomes involved with the outwardly charismatic U.S. Secretary of Defense, only to discover he may be at the heart of a dangerous political conspiracy.",
@@ -128713,6 +128713,156 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/654/1635495.jpg",
             duration: "36 min",
             overview: "With the USS Kansas under attack from all sides, Decker, Preston and the crew face a fight for survival as Trinity fails to distinguish peace from war."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // 167. Bad Monkey (2024)
+  // ============================================================
+  {
+    id: "bad-monkey-2024",
+    title: "Bad Monkey",
+    type: "TV Show",
+    year: 2024,
+    rating: 7.4,
+    age: "TV-MA",
+    duration: "2 Seasons",
+    genres: [
+      "Comedy",
+      "Crime",
+      "Drama"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/649/1623869.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/649/1623871.jpg",
+    videoUrl: "130853",
+    trailerUrl: "",
+    overview: "Andrew Yancy, a one-time detective demoted to restaurant inspector in Southern Florida, is pulled into a world of greed and corruption across Florida and the Bahamas after a tourist out fishing reels in a severed human arm — and yes, there's a monkey.",
+    overviewKurdish: "ئەندرۆ یانسی، پشکنەرێکی پێشووی پۆلیس کە ئێستا بووەتە پشکنەری چێشتخانەکان لە باشووری فلۆریدا، دوای دۆزینەوەی قۆڵێکی بڕاو دەکەوێتە نێو جیهانێکی پڕ لە چاوچنۆکی و گەندەڵییەوە.",
+    director: "Bill Lawrence",
+    cast: [
+      "Vince Vaughn",
+      "Michelle Monaghan",
+      "Jodie Turner-Smith",
+      "Meredith Hagner",
+      "Natalie Martinez",
+      "Rob Delaney",
+      "L. Scott Caldwell",
+      "Ronald Peet",
+      "Alex Moffat"
+    ],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "The Floating-Human-Body-Parts Capital of America",
+            airDate: "2024-08-14",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/531/1328510.jpg",
+            duration: "56 min",
+            overview: "When tourists on a fishing charter in Key West, Florida, discover a human arm, suspended detective Andrew Yancy takes the case."
+          },
+          {
+            episode: 2,
+            title: "A Hundred Bucks Says You Won't",
+            airDate: "2024-08-14",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/531/1328511.jpg",
+            duration: "45 min",
+            overview: "Caitlin meets with Yancy to discuss her suspicions about her stepmother Eve. Yancy learns of Eve's secret boyfriend."
+          },
+          {
+            episode: 3,
+            title: "Nobody Said He Was Alvin Einstein",
+            airDate: "2024-08-21",
+            rating: 7.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/531/1328512.jpg",
+            duration: "50 min",
+            overview: "Yancy and Rosa continue their search for more information about Nick. Caitlin confronts Eve, leading to a shocking revelation."
+          },
+          {
+            episode: 4,
+            title: "Nothing's Wrong With It, I Just Don't Need It Anymore",
+            airDate: "2024-08-28",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/532/1330726.jpg",
+            duration: "57 min",
+            overview: "A flashback reveals Eve and Nick's origins, how Yancy got suspended, and Nick and Izzy's nefarious business dealings."
+          },
+          {
+            episode: 5,
+            title: "That Damn Arm Is Back",
+            airDate: "2024-09-04",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/533/1334972.jpg",
+            duration: "41 min",
+            overview: "Yancy makes a crucial realization as he goes into hiding. The Dragon Queen asks Egg about Neville."
+          },
+          {
+            episode: 6,
+            title: "Yo, Would You Tell Ms. Chase I Still Love Her Like Crazy",
+            airDate: "2024-09-11",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/533/1334973.jpg",
+            duration: "46 min",
+            overview: "In need of help, Yancy turns to Rogelio. Bonnie goes on the run. The Dragon Queen confronts Nick and Eve"
+          },
+          {
+            episode: 7,
+            title: "A Total Cat Person",
+            airDate: "2024-09-18",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/535/1337685.jpg",
+            duration: "42 min",
+            overview: "Rogelio and Yancy find themselves in an explosive situation. Eve negotiates with the Dragon Queen."
+          },
+          {
+            episode: 8,
+            title: "The Russian Mob Is Very Active in Key West",
+            airDate: "2024-09-25",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/535/1339967.jpg",
+            duration: "43 min",
+            overview: "With Caitlin and Rosa's help, Yancy cooks up a new plan to get Nick and Eve back to Miami."
+          },
+          {
+            episode: 9,
+            title: "You Really Don't Want to Kill This Scrumptious Little Puppy",
+            airDate: "2024-10-02",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/537/1344360.jpg",
+            duration: "39 min",
+            overview: "Yancy learns that his plan has gone awry, leaving Rosa in danger. Eve and the Dragon Queen have a reckoning."
+          },
+          {
+            episode: 10,
+            title: "We're in the Memory-Making Business",
+            airDate: "2024-10-09",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/537/1344361.jpg",
+            duration: "39 min",
+            overview: "Season finale. The aftermath of the reckoning has shocking repercussions."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "You Can't Save All the Turtles",
+            airDate: "2026-12-02",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/649/1623871.jpg",
+            duration: "52 min",
+            overview: "Yancy's inspection of a suspicious restaurant takes a turn when an employee is murdered."
           }
         ]
       }
