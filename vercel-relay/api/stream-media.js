@@ -26,10 +26,10 @@ async function handleMedia(request) {
   }
 
   const range = request.headers.get('range');
-  const isHakuna = targetUrl.includes('hakunaymatata.com');
+  const isBcdnNoRef = targetUrl.includes('hakunaymatata.com') && !targetUrl.includes('bcdnxw.');
   const origin = referer.replace(/\/$/, '');
 
-  const headerAttempts = isHakuna
+  const headerAttempts = isBcdnNoRef
     ? [
         { 'User-Agent': 'okhttp/4.12.0' },
         { 'User-Agent': 'curl/8.21.0' },
@@ -38,6 +38,8 @@ async function handleMedia(request) {
       ]
     : [
         { 'User-Agent': BROWSER_UA, Referer: referer, Origin: origin },
+        { 'User-Agent': 'okhttp/4.12.0', Referer: referer },
+        { 'User-Agent': BROWSER_UA, Referer: referer },
         { 'User-Agent': 'okhttp/4.12.0' },
         { 'User-Agent': 'curl/8.21.0' },
       ];

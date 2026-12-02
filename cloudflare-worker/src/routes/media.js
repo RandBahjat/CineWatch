@@ -193,7 +193,7 @@ export async function handleStreamMedia(request, url) {
   }
 
   const range = request.headers.get('range');
-  const isBcdnNoRef = targetUrl.includes('hakunaymatata.com');
+  const isBcdnNoRef = targetUrl.includes('hakunaymatata.com') && !targetUrl.includes('bcdnxw.');
   const cleanOrigin = referer.replace(/\/$/, '');
   const headerAttempts = isBcdnNoRef
     ? [
@@ -204,6 +204,7 @@ export async function handleStreamMedia(request, url) {
       ]
     : [
         { 'User-Agent': DEFAULT_UA, Referer: referer, Origin: cleanOrigin },
+        { 'User-Agent': 'okhttp/4.12.0', Referer: referer },
         { 'User-Agent': 'okhttp/4.12.0' },
         { 'User-Agent': 'curl/8.21.0' },
       ];

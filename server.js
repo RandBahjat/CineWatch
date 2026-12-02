@@ -1493,7 +1493,7 @@ const server = http.createServer((req, res) => {
     }
 
     const range = req.headers.range;
-    const isBcdnNoXw = targetUrl.includes('hakunaymatata.com');
+    const isBcdnNoXw = targetUrl.includes('hakunaymatata.com') && !targetUrl.includes('bcdnxw.');
     const headerAttempts = isBcdnNoXw
       ? [
           { 'User-Agent': 'curl/8.21.0' },
