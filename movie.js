@@ -63,6 +63,7 @@ try {
 // 1. HIGHLIGHTS & TRENDING
 // ==========================================
 let FEATURED_TITLES = [
+  "The Man with the Bag",
   "Focker In-Law",
   "I Play Rocky",
   "Blade Runner 2099",
@@ -70,7 +71,6 @@ let FEATURED_TITLES = [
   "Model Citizen",
   "Blade Runner 2099",
   "The Dog Stars",
-  "By Any Means",
   "A Dog's Perfect Christmas",
   "Dragon Ball Super: Beerus",
   "VisionQuest"
@@ -1277,8 +1277,6 @@ async function initApp() {
       setTimeout(() => openDetailsModal(deepLinkMovie, is4kDeepLink), 300); // slight delay for smooth UI
     } else if (shouldOpenReport && typeof openReportModal === 'function') {
       setTimeout(() => openReportModal(), 250);
-    } else {
-      checkAutoAuthPrompt();
     }
   }
 }
@@ -7126,40 +7124,12 @@ function openAuthModal() {
 window.openAuthModal = openAuthModal;
 
 function checkAutoAuthPrompt() {
-  try {
-    // 0. Skip if returning from an OAuth redirect, OAuth is pending, or password recovery
-    if (window.CW_PENDING_RECOVERY) return;
-    if (sessionStorage.getItem("cw_oauthPending")) return;
-    const locSearch = window.location.search || "";
-    const locHash = window.location.hash || "";
-    if (locSearch.includes("code=") || locSearch.includes("error=") || locHash.includes("access_token=") || locHash.includes("type=recovery")) return;
-
-    // 0b. Skip if user chose Guest or dismissed login in this current browser tab session
-    if (sessionStorage.getItem("cw_auth_dismissed") === "1") return;
-
-    // 1. If user is already authenticated, do not prompt
-    const savedUser = localStorage.getItem("cinewatch_user") || sessionStorage.getItem("cinewatch_user");
-    if (savedUser) {
-      try {
-        const u = JSON.parse(savedUser);
-        if (u && (u.id || u.email)) return;
-      } catch (e) {}
-    }
-    if (typeof state !== 'undefined' && state && state.user) return;
-
-    // 2. Show login page immediately first thing when visiting the site
-    const modal = document.getElementById("authModal");
-    if (!modal || !modal.classList.contains("hidden")) return;
-    openAuthModal();
-  } catch (err) {
-    console.warn("[CineWatch] Error checking auto auth prompt:", err);
-  }
+  // Auto-opening login on initial visit is disabled so users enter the site directly.
 }
 window.checkAutoAuthPrompt = checkAutoAuthPrompt;
 
 function closeAuthModal() {
   stopAuthSlideshow();
-  // Mark dismissed only for this tab session so fresh visits show login first thing
   try {
     sessionStorage.setItem("cw_auth_dismissed", "1");
     localStorage.setItem("cw_auth_prompt_last_shown", Date.now().toString());
@@ -7170,17 +7140,8 @@ function closeAuthModal() {
   document.documentElement.style.overflow = "";
   document.body.style.overflow = "";
 
-  const triggerPendingCookies = () => {
-    try {
-      if (window.CineWatchCookies && typeof window.CineWatchCookies.getPreferences === 'function' && !window.CineWatchCookies.getPreferences()) {
-        setTimeout(() => window.CineWatchCookies.show(), 300);
-      }
-    } catch (e) {}
-  };
-
   if (typeof window.hideAuth === 'function') {
     window.hideAuth();
-    triggerPendingCookies();
     return;
   }
   const modal = document.getElementById("authOverlay") || document.getElementById("authModal");
@@ -7190,7 +7151,6 @@ function closeAuthModal() {
   modal.style.visibility = "hidden";
   modal.style.pointerEvents = "none";
   modal.style.display = "none";
-  triggerPendingCookies();
 }
 window.closeAuthModal = closeAuthModal;
 
@@ -10508,10 +10468,6 @@ function safeInitMovieApp() {
   // Only run website initialization if the website DOM elements exist
   if (!document.getElementById("heroBanner") && !document.getElementById("appLoader")) {
     return;
-  }
-  const params = new URLSearchParams(window.location.search);
-  if (!params.get('v') && params.get('report') !== '1') {
-    checkAutoAuthPrompt();
   }
   initApp();
   trackVisit();

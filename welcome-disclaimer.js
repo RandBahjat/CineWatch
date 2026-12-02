@@ -298,15 +298,9 @@
       });
     });
 
-    // If user has not chosen cookies yet, show only when login screen is not active first
+    // If user has not chosen cookies yet, show immediately
     if (!stored) {
-      setTimeout(() => {
-        const authModal = document.getElementById('authModal');
-        const authOpen = (authModal && !authModal.classList.contains('hidden')) || document.documentElement.classList.contains('auth-modal-open');
-        if (!authOpen) {
-          showModal();
-        }
-      }, 300);
+      showModal();
     }
   }
 
