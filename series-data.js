@@ -128466,7 +128466,7 @@ window._SERIES_DATA = [
       "Mystery",
       "Thriller"
     ],
-    poster: "https://static.tvmaze.com/uploads/images/original_untouched/606/1515144.jpg",
+    poster: "https://www.themoviedb.org/t/p/w1280/1MccRnw41qQjREuZkovqP2UX1i3.jpg",
     backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/606/1515146.jpg",
     videoUrl: "61859",
     trailerUrl: "",
@@ -128604,6 +128604,115 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/611/1528227.jpg",
             duration: "58 min",
             overview: "Pine works with Teddy to bring down Gilberto Hanson's Colombia coup from the inside. But Hanson has found a new ally of his own. It's winner takes all."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
+  // 166. Trinity (2026)
+  // ============================================================
+  {
+    id: "trinity-2026",
+    title: "Trinity",
+    type: "TV Show",
+    year: 2026,
+    rating: 6.3,
+    age: "TV-MA",
+    duration: "1 Season",
+    genres: [
+      "Drama",
+      "Thriller"
+    ],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/652/1631194.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/649/1624492.jpg",
+    videoUrl: "294607",
+    trailerUrl: "",
+    overview: "A heroic female naval officer becomes involved with the outwardly charismatic U.S. Secretary of Defense, only to discover he may be at the heart of a dangerous political conspiracy.",
+    overviewKurdish: "ئەفسەرێکی ئازای هێزی دەریایی دەکەوێتە پەیوەندییەوە لەگەڵ وەزیری بەرگریی ئەمریکا، بەڵام دواتر بۆی دەردەکەوێت کە ڕەنگە ئەو لە ناوەندی پیلانگێڕییەکی مەترسیداری سیاسیدا بێت.",
+    director: "Jed Mercurio",
+    cast: [
+      "Gugu Mbatha-Raw",
+      "Richard Madden",
+      "J.D. Pardo",
+      "Marcia Gay Harden",
+      "Bruce Greenwood",
+      "Robert Wisdom",
+      "Kirk Acevedo",
+      "Ben Cotton",
+      "James Remar",
+      "Jason Ralph"
+    ],
+    trending: true,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "The Boat Comes First",
+            airDate: "2026-12-01",
+            rating: 5.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/654/1635489.jpg",
+            duration: "34 min",
+            overview: "After a crisis aboard her nuclear submarine, Cmdr. Katherine Decker faces pressure to close ranks as Defense Secretary Webb Preston digs for answers."
+          },
+          {
+            episode: 2,
+            title: "Follow the Code",
+            airDate: "2026-12-01",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/654/1635490.jpg",
+            duration: "36 min",
+            overview: "Decker turns to her evasive friend, York, for answers as Preston draws her closer. On the USS Kansas, a stress test raises doubts about a return to sea."
+          },
+          {
+            episode: 3,
+            title: "The Rest of the World",
+            airDate: "2026-12-01",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/654/1635491.jpg",
+            duration: "50 min",
+            overview: "A trip to Annapolis gives Decker new insight into Preston's plans. A key figure with critical intel emerges ahead of a globe-rattling presidential order."
+          },
+          {
+            episode: 4,
+            title: "Our Greatest Act of Violence",
+            airDate: "2026-12-01",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/654/1635492.jpg",
+            duration: "43 min",
+            overview: "Following a deadly strike at sea, Decker urges Preston to unleash his brainchild to halt further attacks. But the White House sees its potential for war."
+          },
+          {
+            episode: 5,
+            title: "The Holy Ghost",
+            airDate: "2026-12-01",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/654/1635493.jpg",
+            duration: "31 min",
+            overview: "A near-miss nuclear attack sparks worldwide panic. On edge, the White House sends Decker after Preston — and the linchpin of his powerful superweapon."
+          },
+          {
+            episode: 6,
+            title: "Remember These Words",
+            airDate: "2026-12-01",
+            rating: null,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/654/1635494.jpg",
+            duration: "32 min",
+            overview: "In the wake of the explosion, Decker and Preston face different reckonings: He loses his life's work, while she discovers a troubling family secret."
+          },
+          {
+            episode: 7,
+            title: "Bigger Than Countries",
+            airDate: "2026-12-01",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/654/1635495.jpg",
+            duration: "36 min",
+            overview: "With the USS Kansas under attack from all sides, Decker, Preston and the crew face a fight for survival as Trinity fails to distinguish peace from war."
           }
         ]
       }
