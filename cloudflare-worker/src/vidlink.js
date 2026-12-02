@@ -1,6 +1,7 @@
 import './vidlink-engine/polyfills.js';
 import './vidlink-engine/wasm_exec.js';
 import fuWasm from './vidlink-engine/fu.wasm';
+import vidsrcWasm from './vidsrc.wasm';
 import nacl from 'tweetnacl';
 import miraculousS6Cache from './miraculous_s6_cache.json';
 import { DEFAULT_UA, fetchWithTimeout } from './utils.js';
@@ -187,6 +188,111 @@ async function getMiraculousHostToken() {
     cachedHostToken = { token, host, expiresAt: now + 3 * 3600 };
   }
   return token || null;
+}
+
+export async function resolveVidsrcShStream(tmdbId, season = null, episode = null, debugOut = null) {
+  const step = (k, v) => { if (debugOut) debugOut[k] = v; };
+  const isTv = Boolean(season);
+  const vsSrcUrl = isTv
+    ? `https://vidsrc.sh/vs_src.php?type=tv&id=${tmdbId}&season=${season}&episode=${episode || 1}`
+    : `https://vidsrc.sh/vs_src.php?type=movie&id=${tmdbId}`;
+  const refUrl = isTv
+    ? `https://vidsrc.sh/embed/tv/${tmdbId}/${season}-${episode || 1}`
+    : `https://vidsrc.sh/embed/movie/${tmdbId}`;
+
+  const res1 = await fetchWithTimeout(vsSrcUrl, { headers: { 'User-Agent': DEFAULT_UA, Referer: refUrl } }, 7000);
+  step('s1', res1.status);
+  if (!res1.ok) return null;
+  const data1 = await res1.json();
+  if (!data1?.src) return null;
+
+  const res2 = await fetchWithTimeout(
+    data1.src,
+    { headers: { 'User-Agent': DEFAULT_UA, Referer: 'https://vidsrc.sh/' } },
+    7000
+  );
+  step('s2', res2.status);
+  if (!res2.ok) return null;
+  const html2 = await res2.text();
+  const playerUrlMatch = html2.match(/"playerUrl":"([^"]+)"/);
+  step('hasPlayerUrl', Boolean(playerUrlMatch));
+  if (!playerUrlMatch) return null;
+
+  const playerOrigin = new URL(data1.src).origin;
+  const fullPlayerUrl = playerOrigin + playerUrlMatch[1].replace(/\\u0026/g, '&');
+  const res3 = await fetchWithTimeout(
+    fullPlayerUrl,
+    { headers: { 'User-Agent': DEFAULT_UA, Referer: data1.src } },
+    7000
+  );
+  step('s3', res3.status);
+  if (!res3.ok) return null;
+  const html3 = await res3.text();
+  const configMatch = html3.match(/window\.CONFIG\s*=\s*({[\s\S]*?});/);
+  step('hasConfig', Boolean(configMatch));
+  if (!configMatch) return null;
+  const config = JSON.parse(configMatch[1]);
+  if (!config?.apiToken) return null;
+
+  const metaUrl = config.api
+    ? `${config.api}&api_token=${encodeURIComponent(config.apiToken)}`
+    : `${config.streamBase}&season=${season}&episode=${episode || 1}&stream_urls&api_token=${encodeURIComponent(config.apiToken)}`;
+
+  const res4 = await fetchWithTimeout(metaUrl, { headers: { 'User-Agent': DEFAULT_UA, Referer: fullPlayerUrl } }, 7000);
+  step('s4', res4.status);
+  if (!res4.ok) return null;
+  const meta = await res4.json();
+  step('hasUrls', Boolean(meta?.data?.stream_urls));
+  if (!meta?.data?.stream_urls) return null;
+
+  const inst = await WebAssembly.instantiate(vidsrcWasm, {});
+  const ex = inst.exports;
+  const binStr = atob(meta.data.stream_urls);
+  const enc = new Uint8Array(binStr.length);
+  for (let i = 0; i < binStr.length; i++) enc[i] = binStr.charCodeAt(i);
+  const ptr = ex.alloc(enc.length);
+  new Uint8Array(ex.memory.buffer, ptr, enc.length).set(enc);
+  const outLen = ex.decrypt(ptr, enc.length);
+  const decrypted = new TextDecoder().decode(new Uint8Array(ex.memory.buffer, ptr + 12, outLen));
+  const rawUrls = decrypted.split('\n').filter(Boolean);
+  step('rawCount', rawUrls.length);
+  if (rawUrls.length === 0) return null;
+
+  const host = meta.data.stream_urls_api_host || 'saffronandsky.space';
+  step('host', host);
+  const res5 = await fetchWithTimeout(
+    `https://${host}/generate.php?api_token=${encodeURIComponent(config.apiToken)}`,
+    { headers: { 'User-Agent': DEFAULT_UA, Referer: fullPlayerUrl } },
+    7000
+  );
+  step('s5', res5.status);
+  if (!res5.ok) return null;
+  const token = (await res5.text()).trim();
+  step('hasTok', Boolean(token));
+  if (!token) return null;
+
+  const streams = rawUrls.map((u) => {
+    const full = u.startsWith('http') ? u : `https://${host}${u}`;
+    return full + (full.includes('?') ? '&' : '?') + 'token=' + token;
+  });
+
+  const tracks = (meta.default_subs || []).map((s) => ({
+    label: s.lang || s.code || 'English',
+    file: s.url,
+    srclang: s.code || 'en',
+  }));
+
+  return {
+    success: true,
+    primaryStreamUrl: streams[0],
+    referer: `${playerOrigin}/`,
+    qualities: streams.map((url, i) => ({
+      quality: i === 0 ? 'Auto (1080p)' : `Backup ${i}`,
+      url,
+      rawUrl: url,
+    })),
+    tracks,
+  };
 }
 
 export async function resolveMiraculousS6Stream(episode = 1) {

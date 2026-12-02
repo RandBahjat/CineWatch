@@ -1,5 +1,5 @@
 import { CORS_HEADERS, DEFAULT_UA, jsonResponse, textResponse } from '../utils.js';
-import { resolveMiraculousS6Stream, resolveVidlinkStream } from '../vidlink.js';
+import { resolveMiraculousS6Stream, resolveVidlinkStream, resolveVidsrcShStream } from '../vidlink.js';
 
 function getBaseUrl(request, url) {
   const host = request.headers.get('host') || url.host;
@@ -49,8 +49,64 @@ export async function handleStream(request, url, env) {
       } catch {}
     }
 
-    const data = await resolveVidlinkStream(tmdbId, isTv ? season || 1 : null, isTv ? episode || 1 : null);
+    let data = null;
+    try {
+      data = await resolveVidlinkStream(tmdbId, isTv ? season || 1 : null, isTv ? episode || 1 : null);
+    } catch {}
+
     const qualitiesObj = data?.stream?.qualities;
+    const allQualUrls = qualitiesObj ? Object.values(qualitiesObj).map((q) => q?.url || '') : [];
+    const needsAltHlsFallback =
+      !data?.stream?.playlist &&
+      (!env?.MEDIA_PROXY_BASE && (allQualUrls.length === 0 || allQualUrls.every((u) => u.includes('hakunaymatata.com'))));
+
+    if (needsAltHlsFallback) {
+      const vsData = await resolveVidsrcShStream(tmdbId, isTv ? season || 1 : null, isTv ? episode || 1 : null).catch(() => null);
+      if (vsData?.primaryStreamUrl) {
+        const ref = vsData.referer || 'https://stellarconductornexus.com/';
+        const streamM3u8Url = `${baseUrl}/api/stream-m3u8?url=${encodeURIComponent(vsData.primaryStreamUrl)}&referer=${encodeURIComponent(ref)}`;
+        const vsQualities = (vsData.qualities || []).map((q, idx) => ({
+          quality: q.quality || (idx === 0 ? 'Auto' : `Backup ${idx}`),
+          url: `${baseUrl}/api/stream-m3u8?url=${encodeURIComponent(q.url)}&referer=${encodeURIComponent(ref)}`,
+          rawUrl: q.url,
+        }));
+        const allCaptions = [...(data?.stream?.captions || [])];
+        const tracks = [];
+        const enCap = allCaptions.find((c) => (c.language || '').toLowerCase().includes('eng')) ||
+          (vsData.tracks || []).find((t) => (t.label || '').toLowerCase().includes('eng'));
+        const enCapUrl = enCap?.url || enCap?.file || '';
+        if (title) {
+          let kuApi = `${baseUrl}/api/movie-sub?title=${encodeURIComponent(title)}&type=${isTv ? 'series' : 'movie'}`;
+          if (isTv) kuApi += `&season=${season || 1}&ep=${episode || 1}`;
+          if (enCapUrl) kuApi += `&enUrl=${encodeURIComponent(enCapUrl)}`;
+          tracks.push({ label: 'Kurdish (Sorani)', file: kuApi, srclang: 'ku', default: true });
+        }
+        for (const cap of allCaptions) {
+          if (cap.url) {
+            tracks.push({
+              label: cap.language || 'English',
+              file: `${baseUrl}/api/sub-proxy?url=${encodeURIComponent(cap.url)}`,
+              srclang: (cap.language || '').toLowerCase().slice(0, 2) || 'en',
+            });
+          }
+        }
+        for (const t of vsData.tracks || []) {
+          if (t.file) {
+            tracks.push({
+              label: t.label || 'English',
+              file: `${baseUrl}/api/sub-proxy?url=${encodeURIComponent(t.file)}`,
+              srclang: t.srclang || 'en',
+            });
+          }
+        }
+        return jsonResponse({
+          success: true,
+          streamUrl: streamM3u8Url,
+          qualities: vsQualities.length > 0 ? vsQualities : [{ quality: 'Auto', url: streamM3u8Url }],
+          tracks,
+        });
+      }
+    }
 
     let primaryStreamUrl = '';
     let qualities = [];
