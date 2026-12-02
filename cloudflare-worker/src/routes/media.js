@@ -7,7 +7,7 @@ function getBaseUrl(request, url) {
   return `${proto}://${host}`;
 }
 
-export async function handleStream(request, url) {
+export async function handleStream(request, url, env) {
   const tmdbId = url.searchParams.get('tmdbId') || url.searchParams.get('id');
   const title = url.searchParams.get('title') || '';
   const type = url.searchParams.get('type') || 'movie';
@@ -15,6 +15,7 @@ export async function handleStream(request, url) {
   const episode = url.searchParams.get('episode') || '';
   const isTv = type !== 'movie' && (type === 'tv' || type === 'series' || Boolean(season));
   const baseUrl = getBaseUrl(request, url);
+  const mediaProxyBase = (env?.MEDIA_PROXY_BASE || baseUrl).replace(/\/$/, '');
 
   if (!tmdbId) {
     return jsonResponse({ success: false, error: 'Missing tmdbId' }, 400);
@@ -60,7 +61,7 @@ export async function handleStream(request, url) {
         const referer = qData.headers?.referer || 'https://filmboom.top/';
         return {
           quality: `${k}p`,
-          url: `${baseUrl}/api/stream-media?url=${encodeURIComponent(qData.url)}&referer=${encodeURIComponent(referer)}`,
+          url: `${mediaProxyBase}/api/stream-media?url=${encodeURIComponent(qData.url)}&referer=${encodeURIComponent(referer)}`,
           rawUrl: qData.url,
         };
       });

@@ -60,7 +60,7 @@ export default {
       return handleSendSms(request, env);
     }
     if (path === '/api/stream') {
-      return handleStream(request, url);
+      return handleStream(request, url, env);
     }
     if (path === '/api/stream-media') {
       return handleStreamMedia(request, url);
