@@ -240,7 +240,7 @@ const server = http.createServer((req, res) => {
       return;
     }
     // Forward to Render proxy for high-fidelity extraction & Sorani Kurdish translation
-    const renderSubUrl = `https://cinewatch-maaa.onrender.com/api/anime-sub?url=${encodeURIComponent(subTarget)}${targetLang ? `&lang=${encodeURIComponent(targetLang)}` : ''}`;
+    const renderSubUrl = `https://cinewatch-api.randbahjat88.workers.dev/api/anime-sub?url=${encodeURIComponent(subTarget)}${targetLang ? `&lang=${encodeURIComponent(targetLang)}` : ''}`;
     fetch(renderSubUrl)
       .then(async r => {
         if (!r.ok) {
@@ -265,7 +265,7 @@ const server = http.createServer((req, res) => {
 
   // Direct Stream Extractor API endpoint (Proxied to Render VidLink stream resolver)
   if (pathname === '/api/stream') {
-    const renderStreamUrl = `https://cinewatch-maaa.onrender.com/api/stream?${parsedUrl.searchParams.toString()}`;
+    const renderStreamUrl = `https://cinewatch-api.randbahjat88.workers.dev/api/stream?${parsedUrl.searchParams.toString()}`;
     fetch(renderStreamUrl, { signal: AbortSignal.timeout(10000) })
       .then(async r => {
         const text = await r.text();

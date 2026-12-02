@@ -1,3 +1,6 @@
+// CineWatch Cloudflare Worker API Base
+const CW_API_BASE = 'https://cinewatch-api.randbahjat88.workers.dev';
+
 // Capture recovery hash immediately before Supabase clears it
 if (window.location.hash.includes("type=recovery")) {
   window.CW_PENDING_RECOVERY = true;
@@ -77,16 +80,16 @@ let FEATURED_TITLES = [
   
 ];
 let TOP_10_TRENDING_TODAY = [
-  "Street Fighter",
-  "Blade Runner 2099",
+  "The Man with the Bag",
   "Avengers: Doomsday",
-  "The Odyssey",
-  "The Hunger Games: Sunrise on the Reaping",
-  "Way of the Warrior Kid",
-  "Dexter: Resurrection",
+  "Whalefall",
+  "In a Holidaze",
+  "Trinity",
   "Spider-Man: Brand New Day",
-  "The Hunting Wives",
-  "The Social Reckoning"
+  "Dune: Part Three",
+  "The Odyssey",
+  "Street Fighter",
+  "The Hunger Games: Sunrise on the Reaping"
 ];
 let TRENDING_THIS_WEEK_MOVIES = [
   "Avengers: Doomsday",
@@ -10894,7 +10897,7 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
       subtitleUrl = defaultSub.file;
     }
   } else if (cleanName) {
-    const subBase = (curOrigin && curOrigin.includes(':3000')) ? curOrigin : 'https://cinewatch-maaa.onrender.com';
+    const subBase = (curOrigin && curOrigin.includes(':3000')) ? curOrigin : CW_API_BASE;
     let kuApi = `${subBase}/api/movie-sub?title=${encodeURIComponent(cleanName)}&type=${isTv ? 'series' : 'movie'}&lang=ckb`;
     let enApi = `${subBase}/api/movie-sub?title=${encodeURIComponent(cleanName)}&type=${isTv ? 'series' : 'movie'}&lang=en`;
     if (isTv || isAnime) {
@@ -10918,12 +10921,12 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
       ? [
           `${curOrigin}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}`,
           `${curOrigin}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}&noax=1`,
-          `https://cinewatch-maaa.onrender.com/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}`,
-          `https://cinewatch-maaa.onrender.com/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}&noax=1`
+          `${CW_API_BASE}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}`,
+          `${CW_API_BASE}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}&noax=1`
         ]
       : [
-          `https://cinewatch-maaa.onrender.com/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}`,
-          `https://cinewatch-maaa.onrender.com/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}&noax=1`,
+          `${CW_API_BASE}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}`,
+          `${CW_API_BASE}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}&noax=1`,
           (curOrigin && !curOrigin.includes('file:') ? `${curOrigin}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}` : null)
         ].filter(Boolean);
 
@@ -10986,13 +10989,15 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
             srcData.tracks.forEach(t => {
               if (t.file && t.file.includes('cinewatch-maaa.onrender.com')) {
                 t.file = t.file.replace('https://cinewatch-maaa.onrender.com', window.location.origin);
+              } else if (t.file && t.file.includes(CW_API_BASE)) {
+                t.file = t.file.replace(CW_API_BASE, window.location.origin);
               }
             });
           }
           if (window.location.protocol === 'https:') {
             srcData.tracks.forEach(t => {
               if (t.file && (t.file.startsWith('http://localhost:3000') || t.file.startsWith('http://127.0.0.1:3000'))) {
-                t.file = t.file.replace(/^http:\/\/(localhost|127\.0\.0\.1):3000/, 'https://cinewatch-maaa.onrender.com');
+                t.file = t.file.replace(/^http:\/\/(localhost|127\.0\.0\.1):3000/, CW_API_BASE);
               }
             });
           }
@@ -11022,7 +11027,7 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
             t.default = Boolean(defaultTrack && t.file === defaultTrack.file);
           });
         } else if (cleanName) {
-          const subBase = (window.location.origin && window.location.origin.includes(':3000')) ? window.location.origin : 'https://cinewatch-maaa.onrender.com';
+          const subBase = (window.location.origin && window.location.origin.includes(':3000')) ? window.location.origin : CW_API_BASE;
           const kuSub = `${subBase}/api/movie-sub?title=${encodeURIComponent(cleanName)}&type=series&season=${season}&ep=${rawEp}&lang=ckb`;
           const enSub = `${subBase}/api/movie-sub?title=${encodeURIComponent(cleanName)}&type=series&season=${season}&ep=${rawEp}&lang=en`;
           srcData.tracks = [
@@ -11047,10 +11052,10 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
     const endpoints = isLocal3000
       ? [
           `${curOrigin}/api/stream?${cleanQuery}`,
-          `https://cinewatch-maaa.onrender.com/api/stream?${cleanQuery}`
+          `${CW_API_BASE}/api/stream?${cleanQuery}`
         ]
       : [
-          `https://cinewatch-maaa.onrender.com/api/stream?${cleanQuery}`,
+          `${CW_API_BASE}/api/stream?${cleanQuery}`,
           (curOrigin && !curOrigin.includes('file:') ? `${curOrigin}/api/stream?${cleanQuery}` : null)
         ].filter(Boolean);
     const uniqueEndpoints = [...new Set(endpoints)];
@@ -11330,7 +11335,7 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
           const curHost = (typeof window !== 'undefined' && window.location.hostname && !window.location.hostname.includes('null')) ? window.location.hostname : 'localhost';
           const endpoints = [
             `${curOrigin}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${route}`,
-            `https://cinewatch-maaa.onrender.com/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${route}`,
+            `${CW_API_BASE}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${route}`,
             `http://${curHost}:3000/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${route}`,
             `http://localhost:3000/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${route}`,
             `http://127.0.0.1:3000/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${route}`,
@@ -11360,13 +11365,15 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
                       d.tracks.forEach(t => {
                         if (t.file && t.file.includes('cinewatch-maaa.onrender.com')) {
                           t.file = t.file.replace('https://cinewatch-maaa.onrender.com', window.location.origin);
+                        } else if (t.file && t.file.includes(CW_API_BASE)) {
+                          t.file = t.file.replace(CW_API_BASE, window.location.origin);
                         }
                       });
                     }
                     if (window.location.protocol === 'https:') {
                       d.tracks.forEach(t => {
                         if (t.file && (t.file.startsWith('http://localhost:3000') || t.file.startsWith('http://127.0.0.1:3000'))) {
-                          t.file = t.file.replace(/^http:\/\/(localhost|127\.0\.0\.1):3000/, 'https://cinewatch-maaa.onrender.com');
+                          t.file = t.file.replace(/^http:\/\/(localhost|127\.0\.0\.1):3000/, CW_API_BASE);
                         }
                       });
                     }
@@ -12496,7 +12503,7 @@ function trackVisit() {
     return;
   }
 
-  fetch('https://cinewatch-maaa.onrender.com/api/page-load', {
+  fetch(`${CW_API_BASE}/api/page-load`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' }
   })
@@ -13825,7 +13832,7 @@ async function fetchAndParseSubtitles() {
     if (currentSubTrackIndex > 0) qs += '&track=' + currentSubTrackIndex;
     
     const candidates = [
-        'https://cinewatch-maaa.onrender.com/api/movie-sub?' + qs,
+        CW_API_BASE + '/api/movie-sub?' + qs,
         'http://127.0.0.1:3000/api/movie-sub?' + qs,
         'http://localhost:3000/api/movie-sub?' + qs,
         '/api/movie-sub?' + qs
