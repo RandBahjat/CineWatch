@@ -10,3 +10,6 @@ enabled = true
 type = "CompiledWasm"
 globs = ["**/*.wasm"]
 fallthrough = true
+
+[vars]
+MEDIA_PROXY_BASE = "https://cinewatch-vercel-relay.vercel.app"
