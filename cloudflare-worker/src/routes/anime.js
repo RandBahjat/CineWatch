@@ -125,13 +125,27 @@ export async function handleAnimeM3u8(request, url) {
 
   const baseUrl = getBaseUrl(request, url);
   try {
-    const response = await fetch(streamTarget, {
-      headers: {
-        Referer: 'https://megavid.buzz/',
-        Origin: 'https://megavid.buzz',
-        'User-Agent': DEFAULT_UA,
-      },
-    });
+    let response = null;
+    let lastErr = null;
+    const attempts = [
+      { Referer: 'https://megavid.buzz/', Origin: 'https://megavid.buzz', 'User-Agent': DEFAULT_UA },
+      { Referer: 'https://megavid.buzz/', Origin: 'https://megavid.buzz', 'User-Agent': DEFAULT_UA },
+      { Referer: 'https://megavid.buzz/', 'User-Agent': DEFAULT_UA },
+    ];
+    for (let i = 0; i < attempts.length; i++) {
+      if (i > 0) await new Promise((r) => setTimeout(r, 250 * i));
+      try {
+        const res = await fetchWithTimeout(streamTarget, { headers: attempts[i] }, 10000);
+        response = res;
+        if (res.ok) break;
+        if (res.status < 500 && res.status !== 429) break;
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    if (!response) {
+      throw lastErr || new Error('Upstream fetch failed');
+    }
     if (!response.ok) {
       return textResponse(`Upstream error: ${response.status}`, response.status);
     }
