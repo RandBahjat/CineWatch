@@ -12622,6 +12622,7 @@ window._SERIES_DATA = [
             airDate: "2026-10-30",
             rating: 9.1,
             thumbnail: "https://image.tmdb.org/t/p/w1280/lH22EnM0ofC7GsVGU8dAA2RXV1c.jpg",
+            videoUrl: "https://pub-8831c11f477044598f386d280daece6c.r2.dev/Miraculous_Ladybug_S07E02_1080p.mp4",
             duration: "22 min",
             overview: "In the second part of The Right Time premiere event, Chrysalis unleashes a high-stakes assault on Paris that pushes the heroes to their absolute limits. Ladybug, Cat Noir, and the united Miraculous holders must race against time to overcome their doubts, unravel Chrysalis's calculated traps, and safeguard the miraculous kwamis."
           },
