@@ -12641,6 +12641,7 @@ window._SERIES_DATA = [
             airDate: "2026-11-21",
             rating: 8.5,
             thumbnail: "https://image.tmdb.org/t/p/w1280/lH22EnM0ofC7GsVGU8dAA2RXV1c.jpg",
+            videoUrl: "https://pub-8831c11f477044598f386d280daece6c.r2.dev/Miraculous_Ladybug_S07E04_1080p.mp4",
             duration: "22 min",
             overview: "Under overwhelming bureaucratic and school pressure, an overbearing villain named Manageman attempts to micro-manage the entire city of Paris."
           },
