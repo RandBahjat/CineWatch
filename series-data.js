@@ -12612,6 +12612,7 @@ window._SERIES_DATA = [
             airDate: "2026-10-30",
             rating: 8.8,
             thumbnail: "https://image.tmdb.org/t/p/w1280/lH22EnM0ofC7GsVGU8dAA2RXV1c.jpg",
+            videoUrl: "https://pub-8831c11f477044598f386d280daece6c.r2.dev/Miraculous_Ladybug_S07E01_1080p.mp4",
             duration: "22 min",
             overview: "While Marinette and Adrien independently search for the right moment to share an important revelation with one another, their classmate Aglaé vanishes after an accidental misunderstanding. Fearing she will be targeted and akumatized, Ladybug and Cat Noir rush into action as Chrysalis initiates an audacious scheme using past memories to uncover Ladybug's identity."
           },
