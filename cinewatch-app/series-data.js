@@ -20,8 +20,8 @@ window._SERIES_DATA = [
     backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/220/551561.jpg",
     videoUrl: "64840",
     trailerUrl: "",
-    overview: "A mysterious walkie-talkie allows a criminal profiler in the present day to communicate with a determined detective from the past, enabling them to work together across time to solve long-buried cold cases—while facing the unpredictable consequences of altering history.",
-    overviewKurdish: "ئامێرێکی بێتەلی سەیر ڕێگە بە شیکەرەوەیەکی تاوان لە سەردەمی ئێستادا دەدات پەیوەندی بە لێکۆڵەرێکەوە لە ڕابردوودا بکات، کە پێکەوە هەوڵ دەدەن دۆسیە کۆن و داخراوەکانی تاوان چارەسەر بکەن لە کاتێکدا ڕووبەڕووی لێکەوتە چاوەڕواننەکراوەکانی گۆڕینی ڕابردوو دەبنەوە.",
+    overview: "Criminal profiler Park Hae-young discovers a mysterious, batteryless walkie-talkie that allows him to communicate with Lee Jae-han, a righteous detective from the year 1989. Teaming up with veteran detective Cha Soo-hyun—who spent fifteen years searching for her missing mentor Jae-han—the trio works across time to solve notorious, real-life-inspired cold cases. However, as they alter the past to save lives, they quickly learn that changing history comes with dangerous and unpredictable consequences in the present.",
+    overviewKurdish: "شیکەرەوەی تاوان «پارک هێ-یۆنگ» ئامێرێکی بێتەلی کۆن و سەیر دەدۆزێتەوە کە بەبێ پاتری کار دەکات و دەیبەستێتەوە بە «لی جێ-هان»، لێکۆڵەرێکی دادپەروەری ساڵی ١٩٨٩. بە هاوکاری لێکۆڵەر «چا سوو-هیۆن»—کە پازدە ساڵە بەدوای مامۆستا ونبووەکەیدا (جێ-هان) دەگەڕێت—ئەم سێ کەسە بە تێپەڕاندنی کات پێکەوە کار دەکەن بۆ چارەسەرکردنی کەیسی تاوانە کۆن و بێچارەسەرەکان. بەڵام لەگەڵ گۆڕینی ڕابردوو بۆ ڕزگارکردنی ژیانی قوربانییەکان، تێدەگەن کە دەستکاریکردنی مێژوو دەرەنجامی مەترسیدار و چاوەڕواننەکراوی لە ئێستادا لێ دەکەوێتەوە.",
     director: "Kim Won-seok",
     cast: ["Lee Je-hoon", "Kim Hye-soo", "Cho Jin-woong", "Jang Hyun-sung", "Kim Won-hae", "Jung Hae-kyun"],
     trending: true,
@@ -12641,6 +12641,33 @@ window._SERIES_DATA = [
             thumbnail: "https://image.tmdb.org/t/p/w1280/lH22EnM0ofC7GsVGU8dAA2RXV1c.jpg",
             duration: "22 min",
             overview: "Under overwhelming bureaucratic and school pressure, an overbearing villain named Manageman attempts to micro-manage the entire city of Paris."
+          },
+          {
+            episode: 5,
+            title: "Marinette Dupain-Cheng",
+            airDate: "2026-11-22",
+            rating: 8.7,
+            thumbnail: "https://image.tmdb.org/t/p/w1280/lH22EnM0ofC7GsVGU8dAA2RXV1c.jpg",
+            duration: "22 min",
+            overview: "As Marinette scrambles to handle a tough personal situation and Adrien uncovers something deeply worrying, erratic behavior and mounting paranoia lead the Miraculers down a tense trail—putting Marinette herself under suspicion."
+          },
+          {
+            episode: 6,
+            title: "Glaciator Extreme",
+            airDate: "2026-11-29",
+            rating: 8.8,
+            thumbnail: "https://image.tmdb.org/t/p/w1280/lH22EnM0ofC7GsVGU8dAA2RXV1c.jpg",
+            duration: "22 min",
+            overview: "Devastated after losing faith in his ability to spot true love, André is akumatized by Chrysalis into Glaciator Extreme—forcing Ladybug, Cat Noir, Rena Rouge, and Carapace to confront dangerous new Antikuma tech and appeal to the heart beneath the ice."
+          },
+          {
+            episode: 7,
+            title: "Camilo",
+            airDate: "2026-12-06",
+            rating: 8.9,
+            thumbnail: "https://image.tmdb.org/t/p/w1280/lH22EnM0ofC7GsVGU8dAA2RXV1c.jpg",
+            duration: "22 min",
+            overview: "On Parents' Day in Paris, Nathalie's estranged father Camilo makes an unwelcome return with ties to a dark ancient threat. When Chrysalis akumatizes him into a villain who bends every teenager in Paris to his will, Tom and Sabine step up to help turn the tide."
           }
         ]
       }
