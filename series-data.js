@@ -5,6 +5,203 @@
 window._SERIES_DATA = [
 
   // ============================================================
+  // Signal (2016)
+  // ============================================================
+  {
+    id: "signal-2016",
+    title: "Signal",
+    type: "TV Show",
+    year: 2016,
+    rating: 8.4,
+    age: "TV-14",
+    duration: "2 Seasons",
+    genres: ["Crime", "Drama", "Mystery", "Sci-Fi", "Thriller"],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/139/349655.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/220/551561.jpg",
+    videoUrl: "64840",
+    trailerUrl: "",
+    overview: "A mysterious walkie-talkie allows a criminal profiler in the present day to communicate with a determined detective from the past, enabling them to work together across time to solve long-buried cold cases—while facing the unpredictable consequences of altering history.",
+    overviewKurdish: "ئامێرێکی بێتەلی سەیر ڕێگە بە شیکەرەوەیەکی تاوان لە سەردەمی ئێستادا دەدات پەیوەندی بە لێکۆڵەرێکەوە لە ڕابردوودا بکات، کە پێکەوە هەوڵ دەدەن دۆسیە کۆن و داخراوەکانی تاوان چارەسەر بکەن لە کاتێکدا ڕووبەڕووی لێکەوتە چاوەڕواننەکراوەکانی گۆڕینی ڕابردوو دەبنەوە.",
+    director: "Kim Won-seok",
+    cast: ["Lee Je-hoon", "Kim Hye-soo", "Cho Jin-woong", "Jang Hyun-sung", "Kim Won-hae", "Jung Hae-kyun"],
+    trending: true,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "You're Doomed",
+            airDate: "2016-01-22",
+            rating: 9.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/122/306311.jpg",
+            duration: "60 min",
+            overview: "Haunted by a classmate's kidnapping 15 years ago, Park Hae-young becomes a police profiler who has lost faith in the police force. Everything changes when he stumbles upon an old radio receiving transmissions from the past."
+          },
+          {
+            episode: 2,
+            title: "We Still Have a Chance",
+            airDate: "2016-01-23",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/122/306345.jpg",
+            duration: "60 min",
+            overview: "After the Kim Yoon-jung kidnapping case, the Chief of Police creates a cold case squad. Their first assignment is the infamous Gyeonggi Nambu serial murders."
+          },
+          {
+            episode: 3,
+            title: "We Can Prevent the Killings",
+            airDate: "2016-01-29",
+            rating: 9.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/125/313345.jpg",
+            duration: "60 min",
+            overview: "During the investigation of the serial murders, Park Hae-young discovers that the radio transmissions are genuinely connecting him to the past."
+          },
+          {
+            episode: 4,
+            title: "We Found the Killer",
+            airDate: "2016-01-30",
+            rating: 9.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/125/314935.jpg",
+            duration: "60 min",
+            overview: "The cold case squad figures out who the serial killer is, but not before the wrong suspect turns himself in."
+          },
+          {
+            episode: 5,
+            title: "Changing the Past Alters the Present",
+            airDate: "2016-02-05",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/138/345116.jpg",
+            duration: "60 min",
+            overview: "Park Hae-young begins asking questions about Lee Jae-han. Meanwhile, the police force in Lee Jae-han's era struggles with a string of high-profile larceny cases."
+          },
+          {
+            episode: 6,
+            title: "Catch Him by All Means",
+            airDate: "2016-02-06",
+            rating: 9.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/138/345128.jpg",
+            duration: "60 min",
+            overview: "Park Hae-young figures out that Oh Kyung-tae's true target is the father of the girl he kidnapped."
+          },
+          {
+            episode: 7,
+            title: "We Must Dig Deeper",
+            airDate: "2016-02-12",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/138/345134.jpg",
+            duration: "60 min",
+            overview: "Lee Jae-han catches the real culprit behind the burglaries, unwittingly altering the past with devastating consequences."
+          },
+          {
+            episode: 8,
+            title: "How Are You Alive?",
+            airDate: "2016-02-13",
+            rating: 10.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/138/346682.jpg",
+            duration: "60 min",
+            overview: "The cold case squad tracks down Shin Da-hye, who has been living under the murder victim's identity."
+          },
+          {
+            episode: 9,
+            title: "Hongwon Dong Case",
+            airDate: "2016-02-19",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/138/347056.jpg",
+            duration: "60 min",
+            overview: "Park Hae-young uncovers another layer to Lee Jae-han's disappearance while an old trauma from Cha Soo-hyun's past resurfaces."
+          },
+          {
+            episode: 10,
+            title: "Someone Has to Stop the Bad Guys",
+            airDate: "2016-02-20",
+            rating: 10.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/138/347067.jpg",
+            duration: "60 min",
+            overview: "The Cold Case Squad is assigned to a serial murder investigation with an unidentified final victim, forcing Cha Soo-hyun to confront her past trauma."
+          },
+          {
+            episode: 11,
+            title: "The One Last Case",
+            airDate: "2016-02-26",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/138/347417.jpg",
+            duration: "75 min",
+            overview: "The Cold Case Squad catches the Hongwon-dong serial killer, but Lee Jae-han's determination changes the past once again."
+          },
+          {
+            episode: 12,
+            title: "The Case Was Manipulated",
+            airDate: "2016-02-27",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/139/347667.jpg",
+            duration: "75 min",
+            overview: "Park Hae-young becomes the prime suspect for the Section Chief's murder. Meanwhile, Lee Jae-han races to uncover the truth before it is too late."
+          },
+          {
+            episode: 13,
+            title: "The Real Assailant",
+            airDate: "2016-03-04",
+            rating: 10.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/139/349216.jpg",
+            duration: "75 min",
+            overview: "The Cold Case Squad secretly reinvestigates the Injoo case as Lee Jae-han discovers Park Hae-young's personal connection to it."
+          },
+          {
+            episode: 14,
+            title: "Not Now, But Maybe in the Past",
+            airDate: "2016-03-05",
+            rating: 9.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/139/349414.jpg",
+            duration: "75 min",
+            overview: "Following the trail left by the Section Chief, Park Hae-young uncovers the truth behind his brother's death while Cha Soo-hyun finds Lee Jae-han's radio."
+          },
+          {
+            episode: 15,
+            title: "Is It Really You?",
+            airDate: "2016-03-11",
+            rating: 10.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/139/349429.jpg",
+            duration: "75 min",
+            overview: "Park Hae-young is framed and arrested for the Section Chief's murder. Cha Soo-hyun sets out to save Lee Jae-han and locate the key witness."
+          },
+          {
+            episode: 16,
+            title: "If You Don't Give Up",
+            airDate: "2016-03-12",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/139/349636.jpg",
+            duration: "75 min",
+            overview: "Lee Jae-han is determined to bring down Kim Bum-joo despite knowing the fate awaiting him, until one final transmission changes everything."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode 1",
+            airDate: "2026-12-07",
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/220/551561.jpg",
+            duration: "60 min",
+            overview: "Ten years after the mysterious radio transmissions changed their fates, Park Hae-young and Cha Soo-hyun face a new conspiracy as the walkie-talkie crackles back to life."
+          },
+          {
+            episode: 2,
+            title: "Episode 2",
+            airDate: "2026-12-07",
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/220/551561.jpg",
+            duration: "105 min",
+            overview: "As past and present collide once more, the Cold Case Squad uncovers a deeper thread linking the new wave of crimes to Lee Jae-han's unfinished battle."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
   // 1. The Body (2026)
   // ============================================================
   {
