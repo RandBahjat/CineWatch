@@ -259,32 +259,31 @@
 }
 .cwf-clear:hover { color: #fff; }
 
-/* ---------- Panel (desktop popover) ---------- */
+/* ---------- Panel (centered glass modal on desktop) ---------- */
 .cwf-panel {
-  position: absolute;
-  top: calc(100% + 10px);
-  inset-inline-start: 0;
-  z-index: 80;
-  width: min(680px, calc(100vw - 2rem));
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 9999;
+  width: min(720px, calc(100vw - 2.5rem));
   display: flex;
   flex-direction: column;
-  max-height: min(72vh, 640px);
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(16, 17, 24, 0.97);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  max-height: min(86vh, 720px);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 16, 23, 0.96);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(229, 9, 20, 0.12);
   opacity: 0;
-  transform: translateY(-6px) scale(0.985);
-  transform-origin: top left;
-  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translate(-50%, -48%) scale(0.96);
+  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
   overflow: hidden;
 }
 .cwf-panel[hidden] { display: none !important; }
 .cwf-panel.show {
   opacity: 1;
-  transform: none;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 .cwf-panel-head {
@@ -472,17 +471,17 @@
   box-shadow: none;
 }
 
-/* Backdrop (mobile sheet only) */
+/* Full-screen blurred backdrop (desktop modal + mobile sheet) */
 .cwf-backdrop {
   position: fixed;
   inset: 0;
   z-index: 9998;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  background: rgba(5, 6, 10, 0.72);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.22s ease;
 }
 .cwf-backdrop.show {
   opacity: 1;

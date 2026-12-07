@@ -154,7 +154,7 @@ const POPULAR_SERIES = [
   "Game of Thrones",
   "The Sopranos",
 ];
-let UPCOMING_MOVIES = ["Avengers: Doomsday", "Dune: Part Three", "Harry Potter"];
+let UPCOMING_MOVIES = ["Spider-Man: Beyond the Spider-Verse","Avengers: Doomsday", "Dune: Part Three", "Harry Potter"];
 
 // Expose globally so apps & modules can sync seamlessly with movie.js
 window.FEATURED_TITLES = FEATURED_TITLES;

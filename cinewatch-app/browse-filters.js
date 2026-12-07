@@ -14,7 +14,7 @@
 
   const SECTIONS = ['movies', 'series', 'anime'];
   const CURRENT_YEAR = new Date().getFullYear();
-  const MAX_QUICK_PILLS = 7; // "All Genres" + 6 quick genres; all genres live in Filters panel
+  const MAX_QUICK_PILLS = 9; // "All Genres" + 8 quick genres; all genres live in Filters panel
 
   // ---------- i18n ----------
   const I18N = {
@@ -387,17 +387,13 @@
     if (!e) return;
     openSection = section;
     renderPanel(section);
+    if (e.panel.parentNode !== document.body) document.body.appendChild(e.panel);
     e.panel.hidden = false;
+    e.panel.setAttribute('aria-modal', 'true');
     e.btn.setAttribute('aria-expanded', 'true');
     e.btn.classList.add('is-open');
-    if (isMobile()) {
-      ensureBackdrop().classList.add('show');
-      document.body.classList.add('cwf-lock');
-      e.panel.setAttribute('aria-modal', 'true');
-      if (e.panel.parentNode !== document.body) document.body.appendChild(e.panel);
-    } else if (e.panel.parentNode !== e.row) {
-      e.row.appendChild(e.panel);
-    }
+    ensureBackdrop().classList.add('show');
+    document.body.classList.add('cwf-lock');
     requestAnimationFrame(() => e.panel.classList.add('show'));
     const first = e.panel.querySelector('.cwf-opt:not([disabled])');
     if (first && !isMobile()) setTimeout(() => first.focus({ preventScroll: true }), 30);
@@ -607,22 +603,11 @@
         closeSortMenu();
       }
     }
-    if (!openSection) return;
-    const ee = els[openSection];
-    if (ee && (ee.panel.contains(e.target) || ee.btn.contains(e.target))) return;
-    if (isMobile()) return; // backdrop handles it
-    closePanel();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (openSortSection) closeSortMenu(true);
       if (openSection) closePanel(true);
-    }
-  });
-  window.addEventListener('resize', () => {
-    if (openSection && !isMobile()) {
-      if (backdrop) backdrop.classList.remove('show');
-      document.body.classList.remove('cwf-lock');
     }
   });
 
