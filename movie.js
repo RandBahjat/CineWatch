@@ -67,34 +67,34 @@ try {
 // ==========================================
 let FEATURED_TITLES = [
   "The Man with the Bag",
+  "Avengers: Doomsday",
   "Focker In-Law",
   "I Play Rocky",
+  "Trinity",
   "Blade Runner 2099",
+  "Spider-Man: Brand New Day",
   "The Oddyssey",
   "Model Citizen",
   "Blade Runner 2099",
-  "The Dog Stars",
-  "A Dog's Perfect Christmas",
-  "Dragon Ball Super: Beerus",
-  "VisionQuest"
+  "A Dog's Perfect Christmas"
   
 ];
 let TOP_10_TRENDING_TODAY = [
-  "The Man with the Bag",
+  "ClayFace",
   "Avengers: Doomsday",
-  "Whalefall",
-  "In a Holidaze",
+  "The Gallerist",
+  "The Man with the Bag",
   "Trinity",
-  "Spider-Man: Brand New Day",
-  "Dune: Part Three",
   "The Odyssey",
-  "Street Fighter",
-  "The Hunger Games: Sunrise on the Reaping"
+  "Dune: Part Three",
+  "Spider-Man: Brand New Day",
+  "Whalefall",
+  "Dexter: Resurrection"
 ];
 let TRENDING_THIS_WEEK_MOVIES = [
+  "The Man with the Bag",
   "Avengers: Doomsday",
   "Street Fighter",
-  "The Hunger Games: Sunrise on the Reaping",
   "The Odyssey",
   "Spider-Man: Brand New Day",
   "Way of the Warrior Kid",
@@ -122,11 +122,11 @@ let TRENDING_THIS_WEEK_SERIES = [
 ];
 const POPULAR_MOVIES = [
   "Spider-Man: Brand New Day",
-  "Resident Evil",
-  "The Dark Knight",
-  "Project Hail Mary",
-  "Apocalypse Z: New World",
+  "The Hunger Games: Sunrise on the Reaping",
   "The Odysessey",
+  "The Dark Knight",
+  "Street Fighter",
+  "Heart of the Beast",
   "Mutiny",
   "Verity",
   "The Runner",
@@ -175,7 +175,7 @@ function extractYouTubeId(urlOrId) {
   const str = String(urlOrId).trim();
   if (!str) return null;
   if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
-  const match = str.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/i);
+  const match = str.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/)|themoviedb\.org\/video\/play\?(?:.+&)?key=)([\w-]{11})/i);
   return match && match[1] ? match[1] : null;
 }
 
@@ -2573,8 +2573,11 @@ function getAnimeList() {
   return MOVIES.filter((m) => m.isAnime || String(m.type || '').toLowerCase() === "anime" || (m.genres && m.genres.some(g => String(g).toLowerCase() === "anime")));
 }
 
-/** Apply the active genre filter to a list */
-function applyBrowseFilter(list, genre) {
+/** Apply the active genre filter to a list (delegates to Smart Filters when available) */
+function applyBrowseFilter(list, genre, section) {
+  if (section && window.CWFilters && typeof window.CWFilters.apply === "function") {
+    return window.CWFilters.apply(list, section);
+  }
   if (!genre || genre === "all") return list;
   return list.filter((m) => m.genres && m.genres.includes(genre));
 }
@@ -2582,7 +2585,7 @@ function applyBrowseFilter(list, genre) {
 /** Render (or re-render) the full Movies browse section */
 function renderMoviesSection() {
   const allMovies = getMoviesList();
-  const filtered = applyBrowseFilter(allMovies, state.moviesFilter);
+  const filtered = applyBrowseFilter(allMovies, state.moviesFilter, "movies");
   const totalPages = Math.max(1, Math.ceil(filtered.length / BROWSE_PAGE_SIZE));
 
   // Clamp page in case filter change reduced total
@@ -2603,7 +2606,8 @@ function renderMoviesSection() {
   }
 
   // Sync active filter button
-  document.querySelectorAll("#moviesFilterBar .browse-filter-btn").forEach((btn) => {
+  if (window.CWFilters) window.CWFilters.sync("movies");
+  else document.querySelectorAll("#moviesFilterBar .browse-filter-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.genre === state.moviesFilter);
   });
 
@@ -2617,7 +2621,7 @@ function renderMoviesSection() {
 /** Render (or re-render) the full Series browse section */
 function renderSeriesSection() {
   const allSeries = getSeriesList();
-  const filtered = applyBrowseFilter(allSeries, state.seriesFilter);
+  const filtered = applyBrowseFilter(allSeries, state.seriesFilter, "series");
   const totalPages = Math.max(1, Math.ceil(filtered.length / BROWSE_PAGE_SIZE));
 
   if (state.seriesPage > totalPages) state.seriesPage = totalPages;
@@ -2635,7 +2639,8 @@ function renderSeriesSection() {
     labelEl.textContent = isCkb ? `ناونیشانەکان: ${formatNumber(filtered.length)}` : (isAr ? `العناوين: ${filtered.length}` : `Titles: ${filtered.length}`);
   }
 
-  document.querySelectorAll("#seriesFilterBar .browse-filter-btn").forEach((btn) => {
+  if (window.CWFilters) window.CWFilters.sync("series");
+  else document.querySelectorAll("#seriesFilterBar .browse-filter-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.genre === state.seriesFilter);
   });
 
@@ -3541,7 +3546,7 @@ function renderActorsSection() {
 
 function renderAnimeSection() {
   const allAnime = getAnimeList();
-  const filtered = applyBrowseFilter(allAnime, state.animeFilter);
+  const filtered = applyBrowseFilter(allAnime, state.animeFilter, "anime");
   const totalPages = Math.max(1, Math.ceil(filtered.length / BROWSE_PAGE_SIZE));
 
   if (state.animePage > totalPages) state.animePage = totalPages;
@@ -3558,7 +3563,8 @@ function renderAnimeSection() {
     labelEl.textContent = isCkb ? `ناونیشانەکان: ${formatNumber(filtered.length)}` : (isAr ? `العناوين: ${filtered.length}` : `Titles: ${filtered.length}`);
   }
 
-  document.querySelectorAll("#animeFilterBar .browse-filter-btn").forEach((btn) => {
+  if (window.CWFilters) window.CWFilters.sync("anime");
+  else document.querySelectorAll("#animeFilterBar .browse-filter-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.genre === state.animeFilter);
   });
 
@@ -8542,6 +8548,10 @@ function bindEventListeners() {
 
     const section = filterBtn.dataset.section; // "movies" or "series" or "anime"
     const genre = filterBtn.dataset.genre;
+    if (window.CWFilters && (section === "movies" || section === "series" || section === "anime")) {
+      window.CWFilters.quickGenre(section, genre);
+      return;
+    }
     if (section === "movies") {
       state.moviesFilter = genre;
       state.moviesPage = 1; // reset to first page on filter change

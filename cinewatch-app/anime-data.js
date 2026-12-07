@@ -102,6 +102,15 @@ window._ANIME_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1634985.jpg",
             duration: "24m",
             overview: "Resurrected by his loyal remnants, Frieza vows total revenge against the Saiyans and trains relentlessly to unlock an overwhelming new evolution. Four months later, he invades Earth alongside his army—leaving Gohan, Piccolo, and the remaining Z-Fighters to hold the line while Goku and Vegeta train with Whis on Beerus's planet."
+          },
+          {
+            episode: 9,
+            title: "Clash 'F'",
+            absoluteEpisode: 9,
+            airDate: "2026-12-06",
+            thumbnail: "https://media.kitsu.app/episode/409175/thumbnail/2b455bd00b06c44c950f1d262cc24de2.jpg",
+            duration: "24m",
+            overview: "Sensing Gohan's desperate burst of Ki, Goku and Vegeta return to Earth! Seeing his target for revenge, Frieza unleashes an overwhelming power that blows away even his own men. At last, the fated battle begins!"
           }
         ]
       }
