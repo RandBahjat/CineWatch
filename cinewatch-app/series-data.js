@@ -12651,6 +12651,7 @@ window._SERIES_DATA = [
             airDate: "2026-11-22",
             rating: 8.7,
             thumbnail: "https://image.tmdb.org/t/p/w1280/lH22EnM0ofC7GsVGU8dAA2RXV1c.jpg",
+            videoUrl: "https://pub-8831c11f477044598f386d280daece6c.r2.dev/Miraculous_Ladybug_S07E05_1080p.mp4",
             duration: "22 min",
             overview: "As Marinette scrambles to handle a tough personal situation and Adrien uncovers something deeply worrying, erratic behavior and mounting paranoia lead the Miraculers down a tense trail—putting Marinette herself under suspicion."
           },
