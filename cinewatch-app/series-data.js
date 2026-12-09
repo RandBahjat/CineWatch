@@ -5,6 +5,172 @@
 window._SERIES_DATA = [
 
   // ============================================================
+  // Maxton Hall — The World Between Us (2024)
+  // ============================================================
+  {
+    id: "maxton-hall-the-world-between-us-2024",
+    title: "Maxton Hall — The World Between Us",
+    type: "TV Show",
+    year: 2024,
+    rating: 7.5,
+    age: "TV-MA",
+    duration: "3 Seasons",
+    genres: ["Drama", "Romance"],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/652/1630934.jpg",
+    backdrop: "https://images.metahub.space/background/large/tt27792190/img",
+    videoUrl: "250670",
+    trailerUrl: "",
+    overview: "When quick-witted scholarship student Ruby Bell unwittingly witnesses an explosive secret at the elite Maxton Hall Private School, arrogant millionaire heir James Beaufort is determined to buy her silence. Instead, their heated clash ignites an unexpected spark that threatens to upend both of their worlds.",
+    overviewKurdish: "کاتێک قوتابییەکی زیرەک بە ناوی ڕوبی بێڵ بەبێ ویستی خۆی دەبێتە شایەتحاڵی نهێنییەکی گەورە لە قوتابخانەی تایبەتی ماکستۆن هۆڵ، میراتگرە دەوڵەمەندە لووتبەرزەکە جەیمس بیوفۆرت هەوڵ دەدات بێدەنگی بکات؛ بەڵام ناکۆکییەکەیان دەبێتە هۆی هەڵگیرسانی خۆشەویستییەکی چاوەڕواننەکراو.",
+    director: "Martin Schreier, Tarek Roehlinger",
+    cast: ["Harriet Herbig-Matten", "Damian Hardung", "Justus Riesner", "Ben Felipe", "Runa Greiner", "Eidin Jalali", "Sonja Weißer", "Fedja van Huêt"],
+    trending: true,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Under the Radar",
+            airDate: "2024-05-09",
+            rating: 6.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/518/1295741.jpg",
+            duration: "47 min",
+            overview: "When reserved scholarship student Ruby Bell witnesses an explosive secret, she finds herself in the crosshairs of privileged and arrogant millionaire heir James Beaufort, throwing her lifelong dream of studying at Oxford into turmoil."
+          },
+          {
+            episode: 2,
+            title: "Noblesse Oblige",
+            airDate: "2024-05-09",
+            rating: 7.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/518/1295742.jpg",
+            duration: "45 min",
+            overview: "After the ruined welcome party, Ruby works to make sure the upcoming fundraiser runs smoothly—until James is forced onto the committee and a heated exchange pushes Ruby past her own limits."
+          },
+          {
+            episode: 3,
+            title: "Exposed",
+            airDate: "2024-05-09",
+            rating: 9.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/518/1295743.jpg",
+            duration: "53 min",
+            overview: "Ruby and James grow closer at the Beaufort Store in London, but a surprise encounter with James's parents and a scandal at school push Ruby to cut ties—something James is no longer willing to accept."
+          },
+          {
+            episode: 4,
+            title: "The Moment of Truth",
+            airDate: "2024-05-09",
+            rating: 9.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/518/1295744.jpg",
+            duration: "45 min",
+            overview: "After Cyril's party, rumors swirl and Ruby's feelings intensify. Pressured by his father Mortimer, James must choose between his family's new Young Beaufort launch and Ruby's fundraising gala."
+          },
+          {
+            episode: 5,
+            title: "In the Eye of the Storm",
+            airDate: "2024-05-09",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/518/1295745.jpg",
+            duration: "48 min",
+            overview: "After the fundraiser's triumph brings Ruby and James together, Mortimer catches them at the worst possible moment and issues a dangerous threat that forces James to make an unthinkable sacrifice."
+          },
+          {
+            episode: 6,
+            title: "A Piece of Happiness",
+            airDate: "2024-05-09",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/518/1295746.jpg",
+            duration: "45 min",
+            overview: "Oxford interviews finally arrive and Ruby's dream is within reach—if only she could avoid James. Despite trying to keep their distance, the tension between them soon explodes."
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Devastated",
+            airDate: "2025-11-07",
+            rating: 8.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/596/1492082.jpg",
+            duration: "48 min",
+            overview: "After a magical night together, Ruby is walking on air—unaware that a sudden blow of fate has shattered James's world and pushed him to the brink."
+          },
+          {
+            episode: 2,
+            title: "Wish to the Universe",
+            airDate: "2025-11-07",
+            rating: 8.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/596/1492083.jpg",
+            duration: "55 min",
+            overview: "Ruby earns the honor of organizing the prestigious Campbell Gala, but James's return to Maxton Hall—determined to win back her trust at any cost—complicates everything."
+          },
+          {
+            episode: 3,
+            title: "Emotional Rollercoaster",
+            airDate: "2025-11-07",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/596/1492084.jpg",
+            duration: "52 min",
+            overview: "An intimate moment in a photo booth leaves Ruby conflicted right before the Campbell Gala. When disaster strikes the event, James risks everything to save Ruby's big night."
+          },
+          {
+            episode: 4,
+            title: "Secrets",
+            airDate: "2025-11-14",
+            rating: 8.0,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/598/1495491.jpg",
+            duration: "43 min",
+            overview: "After James defies him at the gala, Mortimer forbids him from seeing Ruby. Determined to protect their love in secret, the pair face a new threat at Elaine's White Party."
+          },
+          {
+            episode: 5,
+            title: "Deceptive Lightness",
+            airDate: "2025-11-21",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/599/1499040.jpg",
+            duration: "48 min",
+            overview: "Mortimer's sudden return interrupts a romantic evening at the Beaufort Villa, and a shocking message from Alice Campbell threatens to derail Ruby's Oxford dreams."
+          },
+          {
+            episode: 6,
+            title: "Reaching for the Stars",
+            airDate: "2025-11-28",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/600/1502024.jpg",
+            duration: "45 min",
+            overview: "An explosive rumor rocks the lacrosse final while Ruby prepares for her scholarship exams and James fights for justice through his mother's will—until another setback hits."
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "Through the Fire",
+            airDate: "2026-12-09",
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/656/1642158.jpg",
+            duration: "42 min",
+            overview: "Ruby is suspended from Maxton Hall College after a compromising photo puts her Oxford dream in jeopardy, while James stops at nothing to uncover the real culprit."
+          },
+          {
+            episode: 2,
+            title: "The Price of Truth",
+            airDate: "2026-12-09",
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/656/1642159.jpg",
+            duration: "47 min",
+            overview: "As Ruby and James race to expose the plot against her, an unexpected chance to clear her name sparks a public confrontation between Ruby, Mortimer, and James."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
   // Signal (2016)
   // ============================================================
   {
@@ -21,7 +187,7 @@ window._SERIES_DATA = [
     videoUrl: "64840",
     trailerUrl: "",
     overview: "Criminal profiler Park Hae-young discovers a mysterious, batteryless walkie-talkie that allows him to communicate with Lee Jae-han, a righteous detective from the year 1989. Teaming up with veteran detective Cha Soo-hyun—who spent fifteen years searching for her missing mentor Jae-han—the trio works across time to solve notorious, real-life-inspired cold cases. However, as they alter the past to save lives, they quickly learn that changing history comes with dangerous and unpredictable consequences in the present.",
-    overviewKurdish: "شیکەرەوەی تاوان «پارک هێ-یۆنگ» ئامێرێکی بێتەلی کۆن و سەیر دەدۆزێتەوە کە بەبێ پاتری کار دەکات و دەیبەستێتەوە بە «لی جێ-هان»، لێکۆڵەرێکی دادپەروەری ساڵی ١٩٨٩. بە هاوکاری لێکۆڵەر «چا سوو-هیۆن»—کە پازدە ساڵە بەدوای مامۆستا ونبووەکەیدا (جێ-هان) دەگەڕێت—ئەم سێ کەسە بە تێپەڕاندنی کات پێکەوە کار دەکەن بۆ چارەسەرکردنی کەیسی تاوانە کۆن و بێچارەسەرەکان. بەڵام لەگەڵ گۆڕینی ڕابردوو بۆ ڕزگارکردنی ژیانی قوربانییەکان، تێدەگەن کە دەستکاریکردنی مێژوو دەرەنجامی مەترسیدار و چاوەڕواننەکراوی لە ئێستادا لێ دەکەوێتەوە.",
+    overviewKurdish: "شیکەرەوەی تاوان «پارک هێ-یۆنگ» ئامێرێکی بێتەلی کۆن و سەیر دەدۆزێتەوە کە بەبێ پاتری کار دەکات و دەیبەستێتەوە بە «لی جێ-هان»، لێکۆڵەرێکی دادپەروەری ساڵی ١٩٨٩. بە هاوکاری لێکۆڵەر «چا سوو-هیۆن»—کە پازدە ساڵە بەدوای مامۆستا ونبووەکەیدا (جێ-هان) دەگەڕێت—ئەم سێ کەسە بە تێپەڕاندنی کات پێکەوە کار دەکەن بۆ چارەسەرکردنی کەیسی تاوانە کۆن و بێچارەسەرەکان. بەڵام لەگەڵ گۆڕینی ڕابردوو بۆ ڕزگارکردنی ژیانی قوربانییەکان، تێدەگەن کە دەستکاریکردنی مێژوو دەرەنجامی مەترسیدار و چاوەڕواننەکراوی لە ئێستادا لێ دەکەوێتەوە.",  
     director: "Kim Won-seok",
     cast: ["Lee Je-hoon", "Kim Hye-soo", "Cho Jin-woong", "Jang Hyun-sung", "Kim Won-hae", "Jung Hae-kyun"],
     trending: true,
