@@ -53953,6 +53953,86 @@ window._SERIES_DATA = [
             rating: 9.3,
             duration: "22 min",
             overview: "The Loyalists and their Elemental Monster army take their battle into the streets, and the Ninja cannot combat the threat. A last minute ally delivers hope and turns the tide of battle - but will it be enough? Without the Source Dragons on their side, the Ninja must rely on each other to save the Merged Lands."
+          },
+          {
+            episode: 11,
+            title: "Monster in the Monastery",
+            airDate: "2026-09-03",
+            thumbnail: "https://episodes.metahub.space/tt27502465/4/11/w780.jpg",
+            duration: "22 min",
+            overview: "When the Weapon of Desolation proves too dangerous to keep in the Monastery, the team must split up to go on a mission to destroy it."
+          },
+          {
+            episode: 12,
+            title: "The Mech Master 10,000",
+            airDate: "2026-09-03",
+            thumbnail: "https://episodes.metahub.space/tt27502465/4/12/w780.jpg",
+            duration: "22 min",
+            overview: "A race through Ninjago City with unexpected stakes provides Sora and Arin an opportunity to strengthen their bond."
+          },
+          {
+            episode: 13,
+            title: "In the Pits",
+            airDate: "2026-09-03",
+            thumbnail: "https://episodes.metahub.space/tt27502465/4/13/w780.jpg",
+            duration: "22 min",
+            overview: "A detour inspired by Jay's lost memories leads the Ninja to a gladiator pit and a new mission."
+          },
+          {
+            episode: 14,
+            title: "Ancient History",
+            airDate: "2026-09-03",
+            thumbnail: "https://episodes.metahub.space/tt27502465/4/14/w780.jpg",
+            duration: "22 min",
+            overview: "While the young Ninja struggle with their public perception, Frak investigates the possible return of a villain."
+          },
+          {
+            episode: 15,
+            title: "A Frozen Scar",
+            airDate: "2026-09-03",
+            thumbnail: "https://episodes.metahub.space/tt27502465/4/15/w780.jpg",
+            duration: "22 min",
+            overview: "Crossing into the Never Kingdoms to destroy the Weapon of Desolation, Lloyd's team meets old friends and encounters new dangers."
+          },
+          {
+            episode: 16,
+            title: "100 Eyes to See Your Soul",
+            airDate: "2026-09-03",
+            thumbnail: "https://episodes.metahub.space/tt27502465/4/16/w780.jpg",
+            duration: "22 min",
+            overview: "As delegates arrive for the peace talks, the young Ninja handle a threat behind the scenes with a shocking assist."
+          },
+          {
+            episode: 17,
+            title: "All Wizards Are Liars",
+            airDate: "2026-09-03",
+            thumbnail: "https://episodes.metahub.space/tt27502465/4/17/w780.jpg",
+            duration: "22 min",
+            overview: "The young Ninja's chance to figure out the Loyalist plan hinges on Sora, meanwhile the Ninja's new ally is tempted by the Weapon of Desolation."
+          },
+          {
+            episode: 18,
+            title: "The Summit",
+            airDate: "2026-09-03",
+            thumbnail: "https://episodes.metahub.space/tt27502465/4/18/w780.jpg",
+            duration: "22 min",
+            overview: "Tensions mount at the peace talks, and the new Ninja must foil a kidnapping plot without derailing negotiations."
+          },
+          {
+            episode: 19,
+            title: "Desperately Seeking Sora",
+            airDate: "2026-09-03",
+            thumbnail: "https://episodes.metahub.space/tt27502465/4/19/w780.jpg",
+            duration: "22 min",
+            overview: "The young Ninja scramble to find their captured friend, while at the abyss of Eternal Night, the Ninja's ally faces the ultimate choice."
+          },
+          {
+            episode: 20,
+            title: "Dangerous Connections",
+            airDate: "2026-09-03",
+            thumbnail: "https://episodes.metahub.space/tt27502465/4/20/w780.jpg",
+            duration: "22 min",
+            overview: "Loyalists disrupt the Merged Lands Summit, as the Weapon of Desolation resists its own destruction."
           }
         ]
       }
