@@ -80,13 +80,13 @@ let FEATURED_TITLES = [
   
 ];
 let TOP_10_TRENDING_TODAY = [
-  "ClayFace",
   "Avengers: Doomsday",
+  "ClayFace",
+  "Dune: Part Three",
   "The Gallerist",
+  "The Odyssey",
   "The Man with the Bag",
   "Trinity",
-  "The Odyssey",
-  "Dune: Part Three",
   "Spider-Man: Brand New Day",
   "Whalefall",
   "Dexter: Resurrection"
@@ -6424,6 +6424,54 @@ async function fetchRawStream(tmdbId, type, season = null, episode = null) {
   }
 }
 
+// ── Fallback iframe servers (used only when the custom ArtPlayer stream is unavailable/fails) ──
+function cwRemoveFallbackSwitch() {
+  const old = document.getElementById('cwFallbackSwitch');
+  if (old) old.remove();
+}
+
+function cwApplyFallbackIframe(iframe, primaryUrl, ctx) {
+  if (!iframe || !primaryUrl) return;
+  ctx = ctx || {};
+  const servers = [{ name: 'Server 1', url: primaryUrl }];
+  const isDrive = String(primaryUrl).includes('drive.google.com');
+  if (ctx.tmdbId && !ctx.isAnime && !isDrive) {
+    const vrUrl = ctx.isTv
+      ? `https://vidrock.to/tv/${ctx.tmdbId}/${ctx.season || 1}/${ctx.epNum || 1}`
+      : `https://vidrock.to/movie/${ctx.tmdbId}`;
+    servers.push({ name: 'Server 2', url: vrUrl });
+  }
+
+  let idx = 0;
+  const apply = () => {
+    iframe.src = servers[idx].url;
+    iframe.classList.remove('hidden');
+    const btn = document.getElementById('cwFallbackSwitch');
+    if (btn) btn.textContent = `\u21BB Switch server (${idx + 1}/${servers.length})`;
+  };
+
+  cwRemoveFallbackSwitch();
+  apply();
+
+  if (servers.length > 1) {
+    const modal = document.getElementById('videoModal');
+    if (!modal) return;
+    const btn = document.createElement('button');
+    btn.id = 'cwFallbackSwitch';
+    btn.type = 'button';
+    btn.className = 'notranslate';
+    btn.setAttribute('translate', 'no');
+    btn.style.cssText = 'position:absolute;bottom:18px;right:18px;z-index:60;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:rgba(10,11,16,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:600 0.8rem Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.5);';
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      idx = (idx + 1) % servers.length;
+      apply();
+    };
+    modal.appendChild(btn);
+    btn.textContent = `\u21BB Switch server (1/${servers.length})`;
+  }
+}
+
 function syncServerPillsUI(server) {
   let activeSrv = server || localStorage.getItem("cw_selected_server_v2") || "vidlink";
   if (activeSrv === 'artplayer') activeSrv = 'vidlink';
@@ -10677,6 +10725,7 @@ function getAnimeMalId(refMovie, dataId, epData) {
 
 
 async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
+  cwRemoveFallbackSwitch();
   const artContainer = document.getElementById("artplayerApp");
   const video = document.getElementById("videoElement");
   const iframe = document.getElementById("iframeElement");
@@ -11182,8 +11231,7 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
         artContainer.innerHTML = "";
         artContainer.classList.add("hidden");
       }
-      iframe.src = fallbackEmbedUrl;
-      iframe.classList.remove("hidden");
+      cwApplyFallbackIframe(iframe, fallbackEmbedUrl, { tmdbId, isTv, isAnime, season, epNum });
       return;
     }
     if (artContainer) {
@@ -11865,8 +11913,7 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
                           artContainer.innerHTML = '';
                           artContainer.classList.add('hidden');
                         }
-                        iframe.src = fallbackEmbedUrl;
-                        iframe.classList.remove('hidden');
+                        cwApplyFallbackIframe(iframe, fallbackEmbedUrl, { tmdbId, isTv, isAnime, season, epNum });
                         return;
                       }
                       hls.startLoad();
@@ -12150,8 +12197,7 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
             artContainer.innerHTML = '';
             artContainer.classList.add("hidden");
           }
-          iframe.src = fallbackEmbedUrl;
-          iframe.classList.remove("hidden");
+          cwApplyFallbackIframe(iframe, fallbackEmbedUrl, { tmdbId, isTv, isAnime, season, epNum });
         }
       } catch (e) {}
     });
