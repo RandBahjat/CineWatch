@@ -70390,6 +70390,1674 @@ window._SERIES_DATA = [
   },
 
   // ============================================================
+  // The Bugs Bunny and Tweety Show (1986)
+  // ============================================================
+  {
+    id: "the-bugs-bunny-and-tweety-show-1986",
+    title: "The Bugs Bunny and Tweety Show",
+    type: "TV Show",
+    year: 1986,
+    rating: 7.8,
+    age: "TV-Y7",
+    duration: "15 Seasons",
+    genres: ["Animation","Comedy","Family","Kids"],
+    poster: "https://images.metahub.space/poster/large/tt0090405/img",
+    backdrop: "https://images.metahub.space/background/large/tt0090405/img",
+    videoUrl: "26927",
+    trailerUrl: "",
+    overview: "Bugs Bunny, Tweety, Sylvester, Daffy Duck, Porky Pig, Wile E. Coyote, and the Road Runner star in this beloved Saturday-morning compilation series showcasing classic Warner Bros. Looney Tunes and Merrie Melodies theatrical shorts packed with timeless slapstick comedy and cartoon mayhem.",
+    overviewKurdish: "بەگز بەنی، تویتی، سێلڤێستەر، دافی داک و هاوڕێ کارتۆنییەکانیان لەم زنجیرە کلاسیکە بەناوبانگەدا کۆدەبنەوە کە پڕە لە کۆمیدیا و سەرکێشییە خۆشەکانی لوونی تونز و کارتۆنە نەمرەکانی وارنەر برۆس.",
+    director: "Friz Freleng, Chuck Jones",
+    cast: ["Mel Blanc","June Foray","Stan Freberg","Arthur Q. Bryan","Bea Benaderet","Jim Backus"],
+    trending: false,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode 101",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 2,
+            title: "Episode 102",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 3,
+            title: "Episode 103",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 4,
+            title: "Show # 4",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 5,
+            title: "Episode 105",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 6,
+            title: "Episode 106",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 7,
+            title: "Episode 107",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 8,
+            title: "Episode 108",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 9,
+            title: "Episode 109",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 10,
+            title: "Episode 110",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 11,
+            title: "Episode 111",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 12,
+            title: "Episode 112",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 13,
+            title: "Episode 113",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 14,
+            title: "Episode 114",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 15,
+            title: "Episode 115",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 16,
+            title: "Episode 116",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 17,
+            title: "Episode 117",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 18,
+            title: "Episode 118",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 19,
+            title: "Episode 119",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 20,
+            title: "Episode 120",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 21,
+            title: "Episode 121",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 22,
+            title: "Episode 122",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 23,
+            title: "Episode 123",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 24,
+            title: "Episode 124",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 25,
+            title: "Episode 125",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          }
+        ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode 201",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 2,
+            title: "Episode 202",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 3,
+            title: "Episode 203",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 4,
+            title: "Episode 204",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 5,
+            title: "Episode 205",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 6,
+            title: "Episode 206",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 7,
+            title: "Episode 207",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 8,
+            title: "Episode 208",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 9,
+            title: "Episode 209",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 10,
+            title: "Episode 210",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 11,
+            title: "Episode 211",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 12,
+            title: "Episode 212",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 13,
+            title: "Episode 213",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 14,
+            title: "Episode 214",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 15,
+            title: "Episode 215",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 16,
+            title: "Episode 216",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 17,
+            title: "Episode 217",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 18,
+            title: "Episode 218",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 19,
+            title: "Episode 219",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 20,
+            title: "Episode 220",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 21,
+            title: "Episode 221",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 22,
+            title: "Episode 222",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 23,
+            title: "Episode 223",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 24,
+            title: "Episode 224",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 25,
+            title: "Episode 225",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 26,
+            title: "Episode 226",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 27,
+            title: "Episode 227",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 28,
+            title: "Episode 228",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 29,
+            title: "Episode 229",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 30,
+            title: "Episode 230",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 31,
+            title: "Episode 231",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 32,
+            title: "Episode 232",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 33,
+            title: "Episode 233",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 34,
+            title: "Episode 234",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          }
+        ]
+      },
+      {
+        season: 3,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode 301",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 2,
+            title: "Episode 302",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 3,
+            title: "Episode 303",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 4,
+            title: "Episode 304",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 5,
+            title: "Episode 305",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 6,
+            title: "Episode 306",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 7,
+            title: "Episode 307",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 8,
+            title: "Episode 308",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 9,
+            title: "Episode 309",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 10,
+            title: "Episode 310",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 11,
+            title: "Episode 311",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 12,
+            title: "Episode 312",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 13,
+            title: "Episode 313",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 14,
+            title: "Episode 314",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 15,
+            title: "Episode 315",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 16,
+            title: "Episode 316",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 17,
+            title: "Episode 317",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 18,
+            title: "Episode 318",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 19,
+            title: "Episode 319",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 20,
+            title: "Episode 320",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 21,
+            title: "Episode 321",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 22,
+            title: "Episode 322",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 23,
+            title: "Episode 323",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 24,
+            title: "Episode 324",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 25,
+            title: "Episode 325",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 26,
+            title: "Episode 326",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          }
+        ]
+      },
+      {
+        season: 4,
+        episodes: [
+          {
+            episode: 1,
+            title: "Season 4",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          }
+        ]
+      },
+      {
+        season: 5,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode 501",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 2,
+            title: "Episode 502",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 3,
+            title: "Episode 503",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 4,
+            title: "Episode 504",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 5,
+            title: "Episode 505",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 6,
+            title: "Episode 506",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 7,
+            title: "Episode 507",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 8,
+            title: "Episode 508",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 9,
+            title: "Episode 509",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 10,
+            title: "Episode 510",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 11,
+            title: "Episode 511",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 12,
+            title: "Episode 512",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 13,
+            title: "Episode 513",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 14,
+            title: "Episode 514",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 15,
+            title: "Episode 515",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 16,
+            title: "Episode 516",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 17,
+            title: "Episode 517",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 18,
+            title: "Episode 518",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 19,
+            title: "Episode 519",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 20,
+            title: "Episode 520",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 21,
+            title: "Episode 521",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 22,
+            title: "Episode 522",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 23,
+            title: "Episode 523",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 24,
+            title: "Episode 524",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 25,
+            title: "Episode 525",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 26,
+            title: "Episode 526",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          }
+        ]
+      },
+      {
+        season: 6,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode 601",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 2,
+            title: "Episode 602",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 3,
+            title: "Episode 603",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 4,
+            title: "Episode 604",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 5,
+            title: "Episode 605",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 6,
+            title: "Episode 606",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 7,
+            title: "Episode 607",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 8,
+            title: "Episode 608",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 9,
+            title: "Episode 609",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 10,
+            title: "Episode 610",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 11,
+            title: "Episode 611",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 12,
+            title: "Episode 612",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 13,
+            title: "Episode 613",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 14,
+            title: "Episode 614",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 15,
+            title: "Episode 615",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 16,
+            title: "Episode 616",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 17,
+            title: "Episode 617",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 18,
+            title: "Episode 618",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 19,
+            title: "Episode 619",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 20,
+            title: "Episode 620",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 21,
+            title: "Episode 621",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 22,
+            title: "Episode 622",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 23,
+            title: "Episode 623",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 24,
+            title: "Episode 624",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 25,
+            title: "Episode 625",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 26,
+            title: "Episode 626",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          }
+        ]
+      },
+      {
+        season: 7,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode 701",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 2,
+            title: "Episode 702",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 3,
+            title: "Episode 703",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 4,
+            title: "Episode 704",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 5,
+            title: "Episode 705",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 6,
+            title: "Episode 706",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 7,
+            title: "Episode 707",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 8,
+            title: "Episode 708",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 9,
+            title: "Episode 709",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 10,
+            title: "Episode 710",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 11,
+            title: "Episode 711",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 12,
+            title: "Episode 712",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 13,
+            title: "Episode 713",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 14,
+            title: "Episode 714",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 15,
+            title: "Episode 715",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 16,
+            title: "Episode 716",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 17,
+            title: "Episode 717",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 18,
+            title: "Episode 718",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 19,
+            title: "Episode 719",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 20,
+            title: "Episode 720",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 21,
+            title: "Episode 721",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 22,
+            title: "Episode 722",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 23,
+            title: "Episode 723",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 24,
+            title: "Episode 724",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 25,
+            title: "Episode 725",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 26,
+            title: "Episode 726",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          }
+        ]
+      },
+      {
+        season: 8,
+        episodes: [
+          {
+            episode: 1,
+            title: "Season 8",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          }
+        ]
+      },
+      {
+        season: 9,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode 901",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 2,
+            title: "Episode 902",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 3,
+            title: "Episode 903",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 4,
+            title: "Episode 904",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 5,
+            title: "Episode 905",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 6,
+            title: "Episode 906",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 7,
+            title: "Episode 907",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 8,
+            title: "Episode 908",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 9,
+            title: "Episode 909",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 10,
+            title: "Episode 910",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 11,
+            title: "Episode 911",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 12,
+            title: "Episode 912",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 13,
+            title: "Episode 913",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 14,
+            title: "Episode 914",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 15,
+            title: "Episode 915",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 16,
+            title: "Episode 916",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 17,
+            title: "Episode 917",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 18,
+            title: "Episode 918",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 19,
+            title: "Episode 919",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 20,
+            title: "Episode 920",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 21,
+            title: "Episode 921",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 22,
+            title: "Episode 922",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 23,
+            title: "Episode 923",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 24,
+            title: "Episode 924",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 25,
+            title: "Episode 925",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 26,
+            title: "Episode 926",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          }
+        ]
+      },
+      {
+        season: 10,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode 1001",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 2,
+            title: "Episode 1002",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 3,
+            title: "Episode 1003",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 4,
+            title: "Episode 1004",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 5,
+            title: "Episode 1005",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 6,
+            title: "Episode 1006",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 7,
+            title: "Episode 1007",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 8,
+            title: "Episode 1008",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 9,
+            title: "Episode 1009",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 10,
+            title: "Episode 1010",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 11,
+            title: "Episode 1011",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 12,
+            title: "Episode 1012",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 13,
+            title: "Episode 1013",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 14,
+            title: "Episode 1014",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 15,
+            title: "Episode 1015",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 16,
+            title: "Episode 1016",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 17,
+            title: "Episode 1017",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 18,
+            title: "Episode 1018",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 19,
+            title: "Episode 1019",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 20,
+            title: "Episode 1020",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 21,
+            title: "Episode 1021",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 22,
+            title: "Episode 1022",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 23,
+            title: "Episode 1023",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 24,
+            title: "Episode 1024",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 25,
+            title: "Episode 1025",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          },
+          {
+            episode: 26,
+            title: "Episode 1026",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          }
+        ]
+      },
+      {
+        season: 11,
+        episodes: [
+          {
+            episode: 1,
+            title: "Season 11",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          }
+        ]
+      },
+      {
+        season: 12,
+        episodes: [
+          {
+            episode: 1,
+            title: "Season 12",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          }
+        ]
+      },
+      {
+        season: 13,
+        episodes: [
+          {
+            episode: 1,
+            title: "Season 13",
+            airDate: "1986-09-13",
+            duration: "60 min"
+          }
+        ]
+      },
+      {
+        season: 14,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode 1401",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 2,
+            title: "Episode 1402",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 3,
+            title: "Episode 1403",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 4,
+            title: "Episode 1404",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 5,
+            title: "Episode 1405",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 6,
+            title: "Episode 1406",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 7,
+            title: "Episode 1407",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 8,
+            title: "Episode 1408",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 9,
+            title: "Episode 1409",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 10,
+            title: "Episode 1410",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 11,
+            title: "Episode 1411",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 12,
+            title: "Episode 1412",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 13,
+            title: "Episode 1413",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 14,
+            title: "Episode 1414",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 15,
+            title: "Episode 1415",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 16,
+            title: "Episode 1416",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 17,
+            title: "Episode 1417",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 18,
+            title: "Episode 1418",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 19,
+            title: "Episode 1419",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 20,
+            title: "Episode 1420",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 21,
+            title: "Episode 1421",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 22,
+            title: "Episode 1422",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 23,
+            title: "Episode 1423",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 24,
+            title: "Episode 1424",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 25,
+            title: "Episode 1425",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 26,
+            title: "Episode 1426",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 27,
+            title: "Episode 1427",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          }
+        ]
+      },
+      {
+        season: 15,
+        episodes: [
+          {
+            episode: 1,
+            title: "Episode 1501",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 2,
+            title: "Episode 1502",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 3,
+            title: "Episode 1503",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 4,
+            title: "Episode 1504",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 5,
+            title: "Episode 1505",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 6,
+            title: "Episode 1506",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 7,
+            title: "Episode 1507",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 8,
+            title: "Episode 1508",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 9,
+            title: "Episode 1509",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 10,
+            title: "Episode 1510",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 11,
+            title: "Episode 1511",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 12,
+            title: "Episode 1512",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 13,
+            title: "Episode 1513",
+            airDate: "1986-09-13",
+            duration: "30 min"
+          },
+          {
+            episode: 14,
+            title: "Episode 1514",
+            airDate: "2000-03-25",
+            duration: "30 min"
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
   // 104. The Tom and Jerry Show (2014)
   // ============================================================
   {
