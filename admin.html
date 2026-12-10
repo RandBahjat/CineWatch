@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="movie.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="api.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="aed82f9a-f28d-4e21-95cf-0ffc15c1a725" data-auto-track="false"></script>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
     window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -238,6 +239,39 @@
   <script>
     const API_BASE = "https://cinewatch-api.randbahjat88.workers.dev/api";
 
+    // Track confirmed VIP revenue in Umami (deduplicated per order_id)
+    function trackUmamiVipRevenue(order) {
+      if (!order) return;
+      const oid = String(order.order_id || order.id || '');
+      const rawPrice = String(order.price || '');
+      const match = rawPrice.match(/(\d+(?:\.\d+)?)/);
+      const amount = match ? parseFloat(match[1]) : 0;
+      if (!amount || amount <= 0) return;
+
+      try {
+        const seen = JSON.parse(localStorage.getItem('cw_umami_tracked_orders') || '[]');
+        if (oid && seen.includes(oid)) return;
+        const send = (attempt = 0) => {
+          if (window.umami && typeof window.umami.track === 'function') {
+            window.umami.track('vip-purchase', {
+              revenue: amount,
+              currency: 'USD',
+              plan: order.plan || 'VIP',
+              wallet: order.wallet || 'Manual',
+              orderId: oid
+            });
+            if (oid) {
+              seen.push(oid);
+              localStorage.setItem('cw_umami_tracked_orders', JSON.stringify(seen.slice(-200)));
+            }
+          } else if (attempt < 15) {
+            setTimeout(() => send(attempt + 1), 300);
+          }
+        };
+        send();
+      } catch (e) {}
+    }
+
     document.addEventListener("DOMContentLoaded", async () => {
       document.getElementById("adminContent").classList.remove("hidden");
       
@@ -258,14 +292,17 @@
       if (autoOrder && autoAction) {
         let sbClient = window.CW_API && window.CW_API.supabase;
         if (sbClient) {
-          const { error } = await sbClient
+          const { data: updatedOrder, error } = await sbClient
             .from('vip_orders')
             .update({ status: autoAction })
-            .eq('order_id', autoOrder);
+            .eq('order_id', autoOrder)
+            .select()
+            .maybeSingle();
             
           if (!error) {
             const isApproved = autoAction === 'approved';
             const actionLabel = isApproved ? 'APPROVED' : 'DENIED';
+            if (isApproved && updatedOrder) trackUmamiVipRevenue(updatedOrder);
 
             if (autoPhone) {
               const defaultMsg = isApproved
@@ -659,12 +696,15 @@
         let sbClient = window.CW_API && window.CW_API.supabase;
         if (!sbClient) throw new Error("Supabase not connected");
 
-        const { error } = await sbClient
+        const { data: updatedOrder, error } = await sbClient
           .from('vip_orders')
           .update({ status: newStatus })
-          .eq('id', uuid);
+          .eq('id', uuid)
+          .select()
+          .maybeSingle();
 
         if (error) throw error;
+        if (newStatus === 'approved' && updatedOrder) trackUmamiVipRevenue(updatedOrder);
 
         // Auto send SMS notification if phone is available
         if (phoneTarget && phoneTarget.replace(/[^0-9]/g, '').length >= 6) {
