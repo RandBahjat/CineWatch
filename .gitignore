@@ -22,3 +22,9 @@ cinewatch-app/node_modules/
 .env
 *.bak
 scratch/
+upload_*.js
+encode_and_upload.js
+resume_spiderman2_upload.js
+Check_Upload_*.bat
+Check_Upload_*.ps1
+Run_Upload_*.bat

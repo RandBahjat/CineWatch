@@ -6,55 +6,13 @@ if (window.location.hash.includes("type=recovery")) {
   window.CW_PENDING_RECOVERY = true;
 }
 
-// Ensure Site Owner Account (Rand Bahjat) has Permanent 1-Year Ultimate VIP Pass
-const RAND_BAHJAT_ACCOUNT = {
-  id: "rand-bahjat-owner",
-  name: "Rand Bahjat",
-  username: "RandBahjat",
-  email: "randbahjat88@gmail.com",
-  avatar: "👑",
-  isVip: true,
-  vipTier: "Ultimate",
-  plan: "Ultimate (1 Year)",
-  planDuration: "1 Year",
-  billingCycle: "yearly",
-  vipExpiresAt: "2027-10-21",
-  role: "admin",
-  createdAt: "2024-08-13"
-};
-
-// Immediate synchronous VIP activation for Rand Bahjat
-try {
-  const _savedUserStr = sessionStorage.getItem('cinewatch_user') || localStorage.getItem('cinewatch_user') || localStorage.getItem('cw_user');
-  let _u = null;
-  if (_savedUserStr) {
-    try { _u = JSON.parse(_savedUserStr); } catch(e) {}
+function cwIsVerifiedOwner(userObj) {
+  if (!userObj || typeof userObj !== 'object' || !userObj.email) return false;
+  if (window.CW_API && typeof window.CW_API.isOwnerEmail === 'function') {
+    return window.CW_API.isOwnerEmail(userObj.email);
   }
-  const _uName = (_u && (_u.name || _u.username || '')).toLowerCase();
-  const _uEmail = (_u && (_u.email || '')).toLowerCase();
-  if (_uEmail === 'randbahjat88@gmail.com' || _uEmail.includes('rand') || _uName.includes('rand') || !_u || !_u.email) {
-    localStorage.removeItem('cw_user_cancelled_vip');
-    localStorage.setItem('cw_is_vip', 'true');
-    sessionStorage.setItem('cw_is_vip', 'true');
-    localStorage.setItem('cw_vip_tier', 'Ultimate');
-    sessionStorage.setItem('cw_vip_tier', 'Ultimate');
-    localStorage.setItem('userVipTier', 'ultimate');
-    sessionStorage.setItem('userVipTier', 'ultimate');
-    window.userVipTier = 'ultimate';
-    if (_u) {
-      _u.isVip = true;
-      _u.vipTier = 'Ultimate';
-      _u.plan = 'Ultimate (1 Year)';
-      _u.planDuration = '1 Year';
-      _u.billingCycle = 'yearly';
-      _u.vipExpiresAt = '2027-10-21';
-      _u.role = 'admin';
-      localStorage.setItem('cinewatch_user', JSON.stringify(_u));
-      sessionStorage.setItem('cinewatch_user', JSON.stringify(_u));
-      localStorage.setItem('cw_user', JSON.stringify(_u));
-    }
-  }
-} catch(e) {}
+  return false;
+}
 
 
 /**
@@ -767,14 +725,12 @@ function loadState() {
       try { userObj = typeof savedUser === 'string' ? JSON.parse(savedUser) : savedUser; } catch(e) {}
     }
 
-    if (!userObj) {
-      userObj = { ...RAND_BAHJAT_ACCOUNT };
+    if (userObj && userObj.id === 'rand-bahjat-owner') {
+      userObj = null;
     }
 
     if (userObj) {
-      const uName = (userObj.name || userObj.displayName || userObj.username || '').toLowerCase().trim();
-      const uEmail = (userObj.email || '').toLowerCase().trim();
-      const isOwner = uName === 'rand' || uName === 'rand bahjat' || uName.includes('rand') || uEmail.includes('rand') || uEmail === 'randibajat@github.com' || uName === 'admin';
+      const isOwner = cwIsVerifiedOwner(userObj);
       if (isOwner && localStorage.getItem('cw_user_cancelled_vip') !== 'true') {
         userObj.isVip = true;
         userObj.vipTier = "Ultimate";
@@ -799,9 +755,24 @@ function loadState() {
     }
 
     state.user = userObj;
-    sessionStorage.setItem(KEYS.USER, JSON.stringify(userObj));
-    localStorage.setItem(KEYS.USER, JSON.stringify(userObj));
-    localStorage.setItem('cinewatch_user', JSON.stringify(userObj));
+    if (userObj) {
+      sessionStorage.setItem(KEYS.USER, JSON.stringify(userObj));
+      localStorage.setItem(KEYS.USER, JSON.stringify(userObj));
+      localStorage.setItem('cinewatch_user', JSON.stringify(userObj));
+    } else {
+      sessionStorage.removeItem(KEYS.USER);
+      localStorage.removeItem(KEYS.USER);
+      sessionStorage.removeItem('cinewatch_user');
+      localStorage.removeItem('cinewatch_user');
+      localStorage.removeItem('cw_user');
+      sessionStorage.removeItem('cw_user');
+      localStorage.removeItem('cw_is_vip');
+      sessionStorage.removeItem('cw_is_vip');
+      localStorage.removeItem('cw_vip_tier');
+      sessionStorage.removeItem('cw_vip_tier');
+      localStorage.setItem('userVipTier', 'free');
+      window.userVipTier = 'free';
+    }
 
     if (typeof updateAdsVisibility === 'function') updateAdsVisibility();
     if (typeof renderVipBadges === 'function') renderVipBadges();
@@ -831,9 +802,7 @@ function loadState() {
 
 function saveUser(userObj) {
   if (userObj) {
-    const uName = (userObj.name || userObj.displayName || userObj.username || '').toLowerCase().trim();
-    const uEmail = (userObj.email || '').toLowerCase().trim();
-    const isOwner = uEmail === 'randbahjat88@gmail.com' || uEmail.includes('rand') || uName === 'rand' || uName === 'rand bahjat' || uName.includes('rand') || uEmail === 'randibajat@github.com' || uName === 'admin' || uEmail === 'admin@cinewatch.watch';
+    const isOwner = cwIsVerifiedOwner(userObj);
     if (isOwner) {
       userObj.isVip = true;
       userObj.vipTier = 'Ultimate';
@@ -897,8 +866,8 @@ window.addEventListener("cw:authChanged", async (e) => {
   const { user, cloudData } = e.detail;
 
   if (user) {
-    const isRand = (user.name && user.name.toLowerCase().includes('rand')) || (user.email && user.email.toLowerCase().includes('rand')) || user.email === 'randbahjat88@gmail.com';
-    if (isRand) {
+    const isOwner = cwIsVerifiedOwner(user);
+    if (isOwner) {
       user.isVip = true;
       user.vipTier = 'Ultimate';
       user.plan = 'Ultimate (1 Year)';
@@ -12792,23 +12761,19 @@ function isUserVip() {
       return false;
     }
 
-    // Rand Bahjat Owner ALWAYS has Ultimate VIP — no cancellation can ever revoke it
-    if (user && typeof user === 'object') {
-      const uName = (user.name || user.displayName || user.username || '').toLowerCase().trim();
-      const uEmail = (user.email || '').toLowerCase().trim();
-      if (uEmail === 'randbahjat88@gmail.com' || uEmail.includes('rand') || uName === 'rand' || uName === 'rand bahjat' || uName.includes('rand') || uEmail === 'randibajat@github.com' || uName === 'admin') {
-        localStorage.removeItem('cw_user_cancelled_vip');
-        localStorage.setItem('cw_is_vip', 'true');
-        sessionStorage.setItem('cw_is_vip', 'true');
-        localStorage.setItem('cw_vip_tier', 'Ultimate');
-        localStorage.setItem('userVipTier', 'ultimate');
-        window.userVipTier = 'ultimate';
-        user.isVip = true;
-        user.vipTier = 'Ultimate';
-        user.plan = 'Ultimate (1 Year)';
-        user.vipExpiresAt = '2027-10-21';
-        return true;
-      }
+    // Verified Site Owner ALWAYS has Ultimate VIP
+    if (cwIsVerifiedOwner(user)) {
+      localStorage.removeItem('cw_user_cancelled_vip');
+      localStorage.setItem('cw_is_vip', 'true');
+      sessionStorage.setItem('cw_is_vip', 'true');
+      localStorage.setItem('cw_vip_tier', 'Ultimate');
+      localStorage.setItem('userVipTier', 'ultimate');
+      window.userVipTier = 'ultimate';
+      user.isVip = true;
+      user.vipTier = 'Ultimate';
+      user.plan = 'Ultimate (1 Year)';
+      user.vipExpiresAt = '2027-10-21';
+      return true;
     }
 
     if (localStorage.getItem('cw_user_cancelled_vip') === 'true') {
@@ -12952,12 +12917,8 @@ function getUserVipTierName() {
       if (uStr && uStr !== 'null') user = typeof uStr === 'string' ? JSON.parse(uStr) : uStr;
     }
 
-    if (user && typeof user === 'object') {
-      const uName = (user.name || user.displayName || user.username || '').toLowerCase().trim();
-      const uEmail = (user.email || '').toLowerCase().trim();
-      if (uEmail === 'randbahjat88@gmail.com' || uEmail.includes('rand') || uName === 'rand' || uName === 'rand bahjat' || uName.includes('rand') || uEmail === 'randibajat@github.com' || uName === 'admin') {
-        return 'Ultimate';
-      }
+    if (cwIsVerifiedOwner(user)) {
+      return 'Ultimate';
     }
 
     let rawTier = (user && (user.vipTier || user.plan)) ||
@@ -12976,7 +12937,7 @@ function getUserVipTierName() {
       return rawTier.charAt(0).toUpperCase() + rawTier.slice(1);
     }
   } catch(e) {}
-  return 'Ultimate';
+  return 'Free';
 }
 window.getUserVipTierName = getUserVipTierName;
 

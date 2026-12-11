@@ -30,7 +30,7 @@
   </style>
   <link rel="stylesheet" href="movie.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="api.js"></script>
+  <script src="api.js?v=20261212_012500"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="aed82f9a-f28d-4e21-95cf-0ffc15c1a725" data-auto-track="false"></script>
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
@@ -52,9 +52,19 @@
   <h1>🎬 CineWatch Admin Panel</h1>
   
   <div id="authWarning" class="card" style="border: 2px solid #ff6b6b; display: none;">
-    <h3 style="color: #ff6b6b; margin-bottom: 0.5rem;">Access Denied</h3>
-    <p>You must be logged into CineWatch as the administrator to view this page.</p>
-    <br><a href="/" style="color: #66fcf1;">← Go to Home to Login</a>
+    <h3 style="color: #ff6b6b; margin-bottom: 0.5rem;">🔒 Administrator Sign-In Required</h3>
+    <p style="margin-bottom: 1rem; color: #c5c6c7;">Sign in with your CineWatch administrator account to manage orders and site settings.</p>
+    <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" style="max-width: 400px;">
+      <label for="adminLoginEmail">Admin Email</label>
+      <input type="email" id="adminLoginEmail" required autocomplete="username" placeholder="Enter admin email..." />
+      <label for="adminLoginPassword">Password</label>
+      <input type="password" id="adminLoginPassword" required autocomplete="current-password" placeholder="Enter password..." />
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <button type="submit" id="adminLoginBtn">Sign In</button>
+        <a href="/" style="color: #66fcf1; font-size: 0.9rem;">← Back to CineWatch</a>
+      </div>
+      <p id="adminLoginStatus" style="margin-top: 0.75rem; font-size: 0.85rem; color: #ff6b6b;"></p>
+    </form>
   </div>
 
   <div id="adminContent" class="hidden">
@@ -272,12 +282,96 @@
       } catch (e) {}
     }
 
-    document.addEventListener("DOMContentLoaded", async () => {
-      document.getElementById("adminContent").classList.remove("hidden");
-      
+    let _adminInitialized = false;
+
+    async function verifyAdminSession() {
+      const deadline = Date.now() + 3000;
+      while ((!window.CW_API || !window.CW_API.supabase) && Date.now() < deadline) {
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      if (!window.CW_API || typeof window.CW_API.getCurrentUser !== 'function') {
+        return { isAdmin: false, user: null };
+      }
+      const user = await window.CW_API.getCurrentUser();
+      const isAdmin = Boolean(
+        user &&
+        user.role === 'admin' &&
+        typeof window.CW_API.isOwnerEmail === 'function' &&
+        window.CW_API.isOwnerEmail(user.email)
+      );
+      return { isAdmin, user };
+    }
+
+    async function handleAdminLogin(event) {
+      if (event) event.preventDefault();
+      const emailEl = document.getElementById('adminLoginEmail');
+      const passEl = document.getElementById('adminLoginPassword');
+      const btn = document.getElementById('adminLoginBtn');
+      const statusEl = document.getElementById('adminLoginStatus');
+      const email = emailEl ? emailEl.value.trim() : '';
+      const password = passEl ? passEl.value : '';
+
+      if (!window.CW_API || typeof window.CW_API.signIn !== 'function') {
+        if (statusEl) statusEl.textContent = 'Authentication service unavailable.';
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      if (statusEl) {
+        statusEl.style.color = '#66fcf1';
+        statusEl.textContent = 'Verifying administrator credentials...';
+      }
+
+      try {
+        const res = await window.CW_API.signIn(email, password);
+        if (res.error || !res.user) {
+          if (statusEl) {
+            statusEl.style.color = '#ff6b6b';
+            statusEl.textContent = res.error || 'Sign-in failed.';
+          }
+          return;
+        }
+        const isAdmin = Boolean(
+          res.user.role === 'admin' &&
+          typeof window.CW_API.isOwnerEmail === 'function' &&
+          window.CW_API.isOwnerEmail(res.user.email)
+        );
+        if (!isAdmin) {
+          if (typeof window.CW_API.signOut === 'function') {
+            await window.CW_API.signOut();
+          }
+          if (statusEl) {
+            statusEl.style.color = '#ff6b6b';
+            statusEl.textContent = 'This account does not have administrator access.';
+          }
+          return;
+        }
+        if (statusEl) statusEl.textContent = '';
+        await initAdminPanel();
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function initAdminPanel() {
+      const warningEl = document.getElementById("authWarning");
+      const contentEl = document.getElementById("adminContent");
+      const { isAdmin } = await verifyAdminSession();
+
+      if (!isAdmin) {
+        if (contentEl) contentEl.classList.add("hidden");
+        if (warningEl) warningEl.style.display = "block";
+        return;
+      }
+
+      if (warningEl) warningEl.style.display = "none";
+      if (contentEl) contentEl.classList.remove("hidden");
+      if (_adminInitialized) return;
+      _adminInitialized = true;
+
       const savedTmdb = localStorage.getItem("tmdb_token");
       if (savedTmdb) document.getElementById("tmdbToken").value = savedTmdb;
-      
+
       fetchAnalytics();
       loadTwilioSettings();
       loadOneSignalSettings();
@@ -298,7 +392,7 @@
             .eq('order_id', autoOrder)
             .select()
             .maybeSingle();
-            
+
           if (!error) {
             const isApproved = autoAction === 'approved';
             const actionLabel = isApproved ? 'APPROVED' : 'DENIED';
@@ -331,7 +425,9 @@
           }
         }
       }
-    });
+    }
+
+    document.addEventListener("DOMContentLoaded", initAdminPanel);
 
     function fetchAnalytics() {
       fetch(`${API_BASE}/stats`).then(r => r.json()).then(data => {
