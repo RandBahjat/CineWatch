@@ -66,8 +66,8 @@ try {
 // 1. HIGHLIGHTS & TRENDING
 // ==========================================
 let FEATURED_TITLES = [
-  "The Man with the Bag",
   "Avengers: Doomsday",
+  "The Man with the Bag",
   "Focker In-Law",
   "I Play Rocky",
   "Trinity",
@@ -81,14 +81,14 @@ let FEATURED_TITLES = [
 ];
 let TOP_10_TRENDING_TODAY = [
   "Avengers: Doomsday",
-  "ClayFace",
+  "How to Rob a Bank",
   "Dune: Part Three",
-  "The Gallerist",
-  "The Odyssey",
-  "The Man with the Bag",
+  "Wildwood",
+  "ClayFace",
+  "Signal",
+  "Maxton Hall – The World Between Us",
   "Trinity",
   "Spider-Man: Brand New Day",
-  "Whalefall",
   "Dexter: Resurrection"
 ];
 let TRENDING_THIS_WEEK_MOVIES = [
@@ -154,7 +154,7 @@ const POPULAR_SERIES = [
   "Game of Thrones",
   "The Sopranos",
 ];
-let UPCOMING_MOVIES = ["Spider-Man: Beyond the Spider-Verse","Avengers: Doomsday", "Dune: Part Three", "Harry Potter"];
+let UPCOMING_MOVIES = ["Sonic the Hedgehog 4","Godzilla x Kong: Supernova","Spider-Man: Beyond the Spider-Verse","Avengers: Doomsday", "Dune: Part Three", "Harry Potter"];
 
 // Expose globally so apps & modules can sync seamlessly with movie.js
 window.FEATURED_TITLES = FEATURED_TITLES;
