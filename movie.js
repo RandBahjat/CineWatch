@@ -2141,44 +2141,142 @@ window.renderWatchlist = renderWatchlist;
 
 function renderContinueWatchingPage() {
   const grid = document.getElementById("continueGrid");
+  const spotlight = document.getElementById("cwHeroSpotlight");
+  const moreDivider = document.getElementById("cwMoreDivider");
+  const toolbarRow = document.getElementById("cwToolbarRow");
+  const filterTabs = document.getElementById("cwFilterTabs");
+  const selectHint = document.getElementById("cwSelectHint");
+  const countPill = document.getElementById("cwTotalCountPill");
   const emptyState = document.getElementById("emptyContinue");
   const selectBtn = document.getElementById("cwSelectBtn");
+  const selectAllBtn = document.getElementById("cwSelectAllBtn");
   const removeBtn = document.getElementById("cwRemoveSelectedBtn");
+  const removeBtnText = document.getElementById("cwRemoveSelectedText");
   const cancelBtn = document.getElementById("cwCancelSelectBtn");
   const exploreBtn = document.getElementById("exploreContinueBtn");
 
   if (!grid) return;
 
-  const items = Object.values(state.continueWatching || {})
-    .filter(item => item && item.movieId && MOVIES.some(m => m.id === item.movieId))
-    .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+  if (!state.cwActiveFilter) state.cwActiveFilter = "all";
+  if (!(state.cwSelectedItems instanceof Set)) state.cwSelectedItems = new Set();
 
-  if (items.length === 0) {
+  const resolveCwMovie = (id) => {
+    if (typeof findWatchlistMediaById === "function") return findWatchlistMediaById(id);
+    return MOVIES.find((m) => String(m.id) === String(id)) || null;
+  };
+
+  const getMediaCategory = (m) => {
+    if (!m) return "movies";
+    if (m.isAnime) return "anime";
+    const t = String(m.type || "").toLowerCase();
+    if (t === "tv show" || t === "series" || (Array.isArray(m.seasons) && m.seasons.length > 0)) return "series";
+    return "movies";
+  };
+
+  const getCategoryLabel = (m) => {
+    if (m.is4k) return "4K UHD";
+    const cat = getMediaCategory(m);
+    if (cat === "anime") return "Anime";
+    if (cat === "series") return "Series";
+    return "Movie";
+  };
+
+  const allEntries = Object.values(state.continueWatching || {})
+    .map((item) => {
+      if (!item || !item.movieId) return null;
+      const movie = resolveCwMovie(item.movieId);
+      if (!movie) return null;
+      return { item, movie, category: getMediaCategory(movie) };
+    })
+    .filter(Boolean)
+    .sort((a, b) => (b.item.timestamp || 0) - (a.item.timestamp || 0));
+
+  if (countPill) {
+    countPill.textContent = `${allEntries.length} ${allEntries.length === 1 ? "Title" : "Titles"}`;
+  }
+
+  // Update filter pill counts & click handlers
+  if (filterTabs) {
+    const counts = {
+      all: allEntries.length,
+      movies: allEntries.filter((e) => e.category === "movies").length,
+      series: allEntries.filter((e) => e.category === "series").length,
+      anime: allEntries.filter((e) => e.category === "anime").length
+    };
+    const labels = { all: "All", movies: "Movies", series: "TV Series", anime: "Anime" };
+    filterTabs.querySelectorAll(".cw-filter-pill").forEach((pill) => {
+      const key = pill.dataset.cwFilter || "all";
+      pill.classList.toggle("active", state.cwActiveFilter === key);
+      pill.innerHTML = `<span>${labels[key]}</span><span class="cw-pill-count">${counts[key]}</span>`;
+      pill.onclick = (e) => {
+        e.stopPropagation();
+        state.cwActiveFilter = key;
+        renderContinueWatchingPage();
+      };
+    });
+  }
+
+  // Empty queue overall
+  if (allEntries.length === 0) {
     grid.innerHTML = "";
+    if (spotlight) { spotlight.innerHTML = ""; spotlight.classList.add("hidden"); }
+    if (moreDivider) moreDivider.classList.add("hidden");
+    if (toolbarRow) toolbarRow.classList.add("hidden");
     if (emptyState) emptyState.classList.remove("hidden");
     if (selectBtn) selectBtn.classList.add("hidden");
+    if (selectAllBtn) selectAllBtn.classList.add("hidden");
     if (removeBtn) removeBtn.classList.add("hidden");
     if (cancelBtn) cancelBtn.classList.add("hidden");
     if (exploreBtn) exploreBtn.onclick = () => switchView("movies");
     return;
   }
 
-  if (emptyState) emptyState.classList.add("hidden");
+  if (toolbarRow) toolbarRow.classList.remove("hidden");
 
+  const filteredEntries = state.cwActiveFilter === "all"
+    ? allEntries
+    : allEntries.filter((e) => e.category === state.cwActiveFilter);
+
+  // Wire up Manage / Select All / Remove Selected / Done buttons
   if (selectBtn && removeBtn && cancelBtn) {
-    selectBtn.classList.remove("hidden");
     if (state.isCwSelectionMode) {
       selectBtn.classList.add("hidden");
+      if (selectAllBtn) selectAllBtn.classList.remove("hidden");
       removeBtn.classList.remove("hidden");
       cancelBtn.classList.remove("hidden");
+      if (selectHint) selectHint.classList.remove("hidden");
+
+      const visibleIds = filteredEntries.map((e) => String(e.movie.id));
+      const allVisibleSelected = visibleIds.length > 0 && visibleIds.every((id) => state.cwSelectedItems.has(id));
+      if (selectAllBtn) {
+        const span = selectAllBtn.querySelector("span");
+        if (span) span.textContent = allVisibleSelected ? "Deselect All" : "Select All";
+        selectAllBtn.classList.toggle("cw-btn-active", allVisibleSelected);
+        selectAllBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (allVisibleSelected) {
+            visibleIds.forEach((id) => state.cwSelectedItems.delete(id));
+          } else {
+            visibleIds.forEach((id) => state.cwSelectedItems.add(id));
+          }
+          renderContinueWatchingPage();
+        };
+      }
+
       const count = state.cwSelectedItems.size;
-      removeBtn.textContent = `Remove Selected (${count})`;
-      removeBtn.style.opacity = count > 0 ? "1" : "0.55";
-      removeBtn.style.cursor = count > 0 ? "pointer" : "not-allowed";
+      if (removeBtnText) {
+        removeBtnText.textContent = `Remove (${count})`;
+      } else {
+        removeBtn.textContent = `Remove (${count})`;
+      }
+      removeBtn.disabled = count === 0;
+      removeBtn.classList.toggle("cw-btn-danger-ready", count > 0);
     } else {
       selectBtn.classList.remove("hidden");
+      if (selectAllBtn) selectAllBtn.classList.add("hidden");
       removeBtn.classList.add("hidden");
       cancelBtn.classList.add("hidden");
+      if (selectHint) selectHint.classList.add("hidden");
     }
 
     selectBtn.onclick = (e) => {
@@ -2198,6 +2296,7 @@ function renderContinueWatchingPage() {
     removeBtn.onclick = (e) => {
       e.stopPropagation();
       if (state.cwSelectedItems.size === 0) return;
+      const removedCount = state.cwSelectedItems.size;
       state.cwSelectedItems.forEach((id) => {
         delete state.continueWatching[id];
         delete state.continueWatching[String(id)];
@@ -2211,74 +2310,263 @@ function renderContinueWatchingPage() {
       state.cwSelectedItems.clear();
       renderContinueWatchingShelf();
       renderContinueWatchingPage();
-      showToast("Removed selected items from Continue Watching");
+      showToast(`Removed ${removedCount} ${removedCount === 1 ? "title" : "titles"} from Continue Watching`);
     };
   }
 
-  grid.innerHTML = items
-    .map((item) => {
-      const movie = MOVIES.find((m) => String(m.id) === String(item.movieId));
-      if (!movie) return "";
+  if (filteredEntries.length === 0) {
+    grid.innerHTML = "";
+    if (spotlight) { spotlight.innerHTML = ""; spotlight.classList.add("hidden"); }
+    if (moreDivider) moreDivider.classList.add("hidden");
+    if (emptyState) {
+      emptyState.classList.remove("hidden");
+      const emptyTitle = document.getElementById("emptyContinueTitle");
+      const emptyText = document.getElementById("emptyContinueText");
+      if (emptyTitle) emptyTitle.textContent = "No matching titles in this category";
+      if (emptyText) emptyText.textContent = "Switch back to All or explore more titles to add to your queue.";
+      if (exploreBtn) {
+        exploreBtn.onclick = (e) => {
+          e.stopPropagation();
+          state.cwActiveFilter = "all";
+          renderContinueWatchingPage();
+        };
+      }
+    }
+    return;
+  }
 
-      const isIframe = item.isIframe;
-      const percent = isIframe ? 50 : Math.min(100, Math.round(((item.currentTime || 0) / (item.duration || 1)) * 100));
-      const cookies = document.cookie || "";
-      const isCkb = cookies.includes("googtrans=/en/ckb");
-      const isAr = cookies.includes("googtrans=/en/ar");
-      const inProgressText = isCkb ? "بەردەوام بە" : (isAr ? "قيد المشاهدة" : "In Progress");
-      const leftText = isCkb ? "خولەک ماوە" : (isAr ? "دقيقة متبقية" : "m left");
-      const metaLabel = isIframe
-        ? `<span class="notranslate" translate="no">${inProgressText}</span>`
-        : `<span class="notranslate" translate="no">${formatNumber(Math.max(1, Math.round(((item.duration || 0) - (item.currentTime || 0)) / 60)))} ${leftText}</span><span class="notranslate" translate="no">${formatNumber(percent)}%</span>`;
+  if (emptyState) emptyState.classList.add("hidden");
 
+  const cookies = document.cookie || "";
+  const isCkb = cookies.includes("googtrans=/en/ckb");
+  const isAr = cookies.includes("googtrans=/en/ar");
+  const inProgressText = isCkb ? "بەردەوام بە" : (isAr ? "قيد المشاهدة" : "In Progress");
+  const leftText = isCkb ? "خولەک ماوە" : (isAr ? "دقيقة متبقية" : "m left");
+
+  const getProgressInfo = (item) => {
+    const isIframe = item.isIframe;
+    const percent = isIframe
+      ? 45
+      : Math.min(100, Math.max(4, Math.round(((item.currentTime || 0) / (item.duration || 1)) * 100)));
+    const minsLeft = Math.max(1, Math.round(((item.duration || 0) - (item.currentTime || 0)) / 60));
+    const statusText = isIframe ? inProgressText : `${formatNumber(minsLeft)} ${leftText}`;
+    const pctText = isIframe ? "" : `${formatNumber(percent)}%`;
+    return { percent, statusText, pctText, resumeSec: isIframe ? 0 : (item.currentTime || 0) };
+  };
+
+  // Helper to remove a single item cleanly
+  const removeSingleItem = (movieId, title) => {
+    delete state.continueWatching[movieId];
+    delete state.continueWatching[String(movieId)];
+    delete state.continueWatching[Number(movieId)];
+    localStorage.setItem(KEYS.CONTINUE, JSON.stringify(state.continueWatching));
+    if (window.CW_API && state.user) {
+      window.CW_API.syncData(state.favorites, state.continueWatching);
+    }
+    renderContinueWatchingShelf();
+    renderContinueWatchingPage();
+    showToast(`Removed "${title}" from Continue Watching`);
+  };
+
+  // Spotlight the #1 most recently watched title when NOT in selection mode
+  const useSpotlight = !state.isCwSelectionMode && spotlight && filteredEntries.length >= 1;
+  const gridEntries = useSpotlight ? filteredEntries.slice(1) : filteredEntries;
+
+  if (useSpotlight) {
+    const lead = filteredEntries[0];
+    const { movie, item } = lead;
+    const prog = getProgressInfo(item);
+    const heroImg = movie.backdrop || movie.poster || "";
+    const catLabel = getCategoryLabel(movie);
+    const overviewSnippet = (movie.overview || "").trim();
+    const ratingChip = movie.rating ? `<span class="cw-spot-chip cw-spot-rating"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>${movie.rating}</span>` : "";
+    const yearChip = movie.year ? `<span class="cw-spot-chip">${movie.year}</span>` : "";
+
+    spotlight.classList.remove("hidden");
+    spotlight.innerHTML = `
+      <div class="cw-spot-bg" style="background-image: url('${heroImg}');"></div>
+      <div class="cw-spot-scrim"></div>
+      <div class="cw-spot-content">
+        <div class="cw-spot-badges">
+          <span class="cw-spot-live-badge"><span class="cw-live-dot"></span>Last Watched</span>
+          <span class="cw-spot-chip cw-spot-type">${catLabel}</span>
+          ${yearChip}
+          ${ratingChip}
+        </div>
+        <h3 class="cw-spot-title notranslate" translate="no">${movie.title}</h3>
+        ${overviewSnippet ? `<p class="cw-spot-overview">${overviewSnippet}</p>` : ""}
+        <div class="cw-spot-progress-wrap">
+          <div class="cw-spot-progress-meta">
+            <span class="notranslate" translate="no">${prog.statusText}</span>
+            ${prog.pctText ? `<span class="cw-spot-pct notranslate" translate="no">${prog.pctText} watched</span>` : ""}
+          </div>
+          <div class="cw-spot-bar">
+            <div class="cw-spot-bar-fill" style="width: ${prog.percent}%"></div>
+          </div>
+        </div>
+        <div class="cw-spot-actions">
+          <button type="button" class="cw-btn cw-btn-resume" id="cwSpotResumeBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            <span>Resume Watching</span>
+          </button>
+          <button type="button" class="cw-btn cw-btn-glass" id="cwSpotDetailsBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span>Details</span>
+          </button>
+          <button type="button" class="cw-btn cw-btn-icon-only" id="cwSpotRemoveBtn" title="Remove from Continue Watching" aria-label="Remove from Continue Watching">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cw-spot-preview" id="cwSpotPreview">
+        <img src="${heroImg}" alt="${movie.title}" loading="eager">
+        <div class="cw-spot-play-ring">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg>
+        </div>
+      </div>
+    `;
+
+    const doResumeLead = (e) => {
+      e.stopPropagation();
+      openVideoPlayer(movie.id, prog.resumeSec, Boolean(movie.is4k));
+    };
+    const spotResume = document.getElementById("cwSpotResumeBtn");
+    const spotPreview = document.getElementById("cwSpotPreview");
+    const spotDetails = document.getElementById("cwSpotDetailsBtn");
+    const spotRemove = document.getElementById("cwSpotRemoveBtn");
+    if (spotResume) spotResume.onclick = doResumeLead;
+    if (spotPreview) spotPreview.onclick = doResumeLead;
+    if (spotDetails) {
+      spotDetails.onclick = (e) => {
+        e.stopPropagation();
+        state.currentDetailsFrom4k = Boolean(movie.is4k);
+        openDetailsModal(movie.id, Boolean(movie.is4k));
+      };
+    }
+    if (spotRemove) {
+      spotRemove.onclick = (e) => {
+        e.stopPropagation();
+        removeSingleItem(movie.id, movie.title);
+      };
+    }
+  } else if (spotlight) {
+    spotlight.innerHTML = "";
+    spotlight.classList.add("hidden");
+  }
+
+  if (moreDivider) {
+    if (useSpotlight && gridEntries.length > 0) {
+      moreDivider.classList.remove("hidden");
+    } else {
+      moreDivider.classList.add("hidden");
+    }
+  }
+
+  grid.innerHTML = gridEntries
+    .map(({ item, movie }) => {
+      const prog = getProgressInfo(item);
+      const catLabel = getCategoryLabel(movie);
       const isSelected = state.isCwSelectionMode && state.cwSelectedItems.has(String(movie.id));
       const selectedClass = isSelected ? "cw-selected" : "";
-      const selectionOverlay = state.isCwSelectionMode
+      const selectModeClass = state.isCwSelectionMode ? "cw-in-select-mode" : "";
+
+      const selectionUI = state.isCwSelectionMode
         ? `<div class="cw-selection-badge ${isSelected ? "selected" : ""}" aria-label="${isSelected ? "Selected" : "Select"}">
              <svg class="cw-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                <polyline points="20 6 9 17 4 12"></polyline>
              </svg>
            </div>
            <div class="cw-selection-overlay ${isSelected ? "active" : ""}"></div>`
-        : "";
+        : `<button type="button" class="cw-card-remove-btn" data-remove-id="${movie.id}" title="Remove from Continue Watching" aria-label="Remove">
+             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+           </button>
+           <button type="button" class="cw-card-play-fab" data-resume-id="${movie.id}" data-resume-sec="${prog.resumeSec}" title="Resume ${movie.title}" aria-label="Resume">
+             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg>
+           </button>`;
 
       return `
-      <div class="movie-card continue-card ${selectedClass}" data-id="${movie.id}">
-        <div class="card-poster-wrap continue-poster-wrap">
-          <picture>
-            <source media="(max-width: 768px)" srcset="${movie.poster}">
-            <img src="${movie.backdrop || movie.poster}" alt="${movie.title}" class="card-poster" loading="lazy">
-          </picture>
-          <div class="card-gradient"></div>
-          ${selectionOverlay}
-          <div class="card-overlay"></div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-fill" style="width: ${percent}%"></div>
+      <div class="movie-card continue-card cw-premium-card ${selectedClass} ${selectModeClass}" data-id="${movie.id}" data-is4k="${movie.is4k ? "1" : "0"}">
+        <div class="card-poster-wrap continue-poster-wrap cw-card-media">
+          <img src="${movie.backdrop || movie.poster}" alt="${movie.title}" class="card-poster" loading="lazy" decoding="async">
+          <div class="cw-card-vignette"></div>
+          <span class="cw-card-type-pill">${catLabel}</span>
+          ${selectionUI}
+          <div class="cw-card-progress-track">
+            <div class="cw-card-progress-fill" style="width: ${prog.percent}%"></div>
           </div>
         </div>
-        <div class="card-details">
-          <h4 class="card-title notranslate" translate="no">${movie.title}</h4>
-          <div class="card-meta">
-            ${metaLabel}
+        <div class="cw-card-body">
+          <div class="cw-card-top-info">
+            <h4 class="cw-card-title notranslate" translate="no">${movie.title}</h4>
+            <div class="cw-card-meta-row">
+              <span class="cw-card-status notranslate" translate="no">${prog.statusText}</span>
+              ${prog.pctText ? `<span class="cw-card-pct-pill notranslate" translate="no">${prog.pctText}</span>` : (movie.year ? `<span class="cw-card-year">${movie.year}</span>` : "")}
+            </div>
           </div>
+          ${!state.isCwSelectionMode ? `
+          <div class="cw-card-actions">
+            <button type="button" class="cw-mini-btn cw-mini-resume" data-resume-id="${movie.id}" data-resume-sec="${prog.resumeSec}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <span>Resume</span>
+            </button>
+            <button type="button" class="cw-mini-btn cw-mini-info" data-info-id="${movie.id}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <span>Details</span>
+            </button>
+          </div>` : ""}
         </div>
       </div>
     `;
     })
     .join("");
 
-  grid.querySelectorAll(".movie-card").forEach((card) => {
-      card.onclick = (e) => {
+  // Bind all card & button click handlers cleanly
+  grid.querySelectorAll(".cw-premium-card").forEach((card) => {
+    const id = card.dataset.id;
+    const is4k = card.dataset.is4k === "1";
+
+    card.querySelectorAll("[data-resume-id]").forEach((btn) => {
+      btn.onclick = (e) => {
         e.stopPropagation();
-        if (gridId === "fourkGrid") {
-          state.currentDetailsFrom4k = true;
-          openDetailsModal(card.dataset.id, true);
-        } else {
-          state.currentDetailsFrom4k = false;
-          openDetailsModal(card.dataset.id, false);
-        }
+        if (state.isCwSelectionMode) return;
+        const sec = parseFloat(btn.dataset.resumeSec || "0") || 0;
+        openVideoPlayer(id, sec, is4k);
       };
     });
+
+    card.querySelectorAll("[data-info-id]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        if (state.isCwSelectionMode) return;
+        state.currentDetailsFrom4k = is4k;
+        openDetailsModal(id, is4k);
+      };
+    });
+
+    card.querySelectorAll("[data-remove-id]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const m = resolveCwMovie(id);
+        removeSingleItem(id, m ? m.title : "Title");
+      };
+    });
+
+    card.onclick = (e) => {
+      e.stopPropagation();
+      if (state.isCwSelectionMode) {
+        const key = String(id);
+        if (state.cwSelectedItems.has(key)) {
+          state.cwSelectedItems.delete(key);
+        } else {
+          state.cwSelectedItems.add(key);
+        }
+        renderContinueWatchingPage();
+        return;
+      }
+      state.currentDetailsFrom4k = is4k;
+      openDetailsModal(id, is4k);
+    };
+  });
 }
 
 function renderFilteredGrid(movieList, titleText, searchQuery = null) {
