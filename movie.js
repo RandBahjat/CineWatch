@@ -2286,6 +2286,15 @@ function renderContinueWatchingPage() {
     countPill.textContent = `${allEntries.length} ${allEntries.length === 1 ? "title" : "titles"}`;
   }
 
+  const subtitleEl = document.getElementById("cwPageSubtitle");
+  if (subtitleEl) {
+    const rawName = state.user && (state.user.username || state.user.name || (state.user.email ? state.user.email.split("@")[0] : ""));
+    const cleanName = rawName ? String(rawName).trim() : "";
+    subtitleEl.textContent = cleanName
+      ? `Welcome back, ${cleanName} — every story held at the exact frame you paused.`
+      : "Your private screening room — every story held at the exact frame you paused.";
+  }
+
   // Wire up Grid / List view switcher
   if (viewToggle) {
     viewToggle.classList.toggle("hidden", allEntries.length === 0);

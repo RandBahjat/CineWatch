@@ -1727,6 +1727,8 @@ body.rtl-layout .hero-slide-counter {
   --cw-s-focus: #ff4d5a;
 
   /* ── Layer 3: Component Tokens ── */
+  --cw-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --cw-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --cw-c-radius-stage: 22px;
   --cw-c-radius-frame: 14px;
   --cw-c-radius-btn: 999px;
@@ -1771,34 +1773,52 @@ body.rtl-layout .hero-slide-counter {
 
 #continueSection .cw-title-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 14px;
   flex-wrap: wrap;
 }
 
 #continueSection .cw-page-title {
   margin: 0 !important;
-  font-size: clamp(1.75rem, 2.7vw, 2.35rem) !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  font-family: var(--cw-font-display) !important;
+  font-size: clamp(2.15rem, 3.3vw, 3rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  background: linear-gradient(180deg, #ffffff 15%, #cfd6e6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--cw-s-text);
   text-wrap: balance;
 }
 
 #continueSection .cw-count-badge {
-  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--cw-font-ui);
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--cw-s-text-secondary);
+  letter-spacing: 0.02em;
+  color: var(--cw-p-gold);
+  background-color: rgba(235, 185, 82, 0.10);
+  border: 1px solid rgba(235, 185, 82, 0.3);
   font-variant-numeric: tabular-nums;
 }
 
 #continueSection .cw-page-subtitle {
-  margin: 0;
-  font-size: 0.94rem;
-  color: var(--cw-s-text-secondary);
-  max-width: 58ch;
-  line-height: 1.45;
+  margin: 2px 0 0;
+  font-family: var(--cw-font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  letter-spacing: 0.005em;
+  color: #c4cbd9;
+  max-width: 62ch;
+  line-height: 1.5;
 }
 
 /* ── Controls Cluster (View Switcher + Action Bar) ── */
@@ -2275,13 +2295,14 @@ body.rtl-layout .hero-slide-counter {
 
 #continueSection .cw-stage-title {
   margin: 0;
-  font-size: clamp(1.65rem, 3.1vw, 2.65rem);
+  font-family: var(--cw-font-display);
+  font-size: clamp(1.95rem, 3.6vw, 3.15rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
   color: #ffffff;
   text-wrap: balance;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.72);
 }
 
 #continueSection .cw-stage-overview {
@@ -2344,9 +2365,11 @@ body.rtl-layout .hero-slide-counter {
 
 #continueSection .cw-queue-heading {
   margin: 0;
-  font-size: 1.08rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--cw-font-display);
+  font-style: italic;
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--cw-s-text);
   white-space: nowrap;
 }
@@ -2354,7 +2377,7 @@ body.rtl-layout .hero-slide-counter {
 #continueSection .cw-queue-rule {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--cw-s-border-strong) 0%, transparent 100%);
+  background: linear-gradient(90deg, rgba(235, 185, 82, 0.35) 0%, rgba(255, 255, 255, 0.08) 45%, transparent 100%);
 }
 
 /* ── 3-Up Breathable Cinema Stills Grid ── */
@@ -2573,11 +2596,12 @@ body.rtl-layout .hero-slide-counter {
 
 #continueSection .cw-still-title {
   margin: 0;
-  font-size: 0.98rem;
+  font-family: var(--cw-font-display);
+  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   color: var(--cw-s-text);
-  line-height: 1.3;
+  line-height: 1.28;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2721,7 +2745,7 @@ body.rtl-layout .hero-slide-counter {
 }
 
 #continueSection .cw-list-heading-row .cw-still-title {
-  font-size: 1.06rem;
+  font-size: 1.2rem;
   max-width: 100%;
 }
 
@@ -2829,9 +2853,10 @@ body.rtl-layout .hero-slide-counter {
 
 #continueSection .cw-empty-card h3 {
   margin: 0;
-  font-size: 1.25rem;
+  font-family: var(--cw-font-display);
+  font-size: 1.45rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   color: var(--cw-s-text);
   text-wrap: balance;
 }
