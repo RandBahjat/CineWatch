@@ -54,11 +54,21 @@ export async function handleStream(request, url, env) {
       data = await resolveVidlinkStream(tmdbId, isTv ? season || 1 : null, isTv ? episode || 1 : null);
     } catch {}
 
+    const isUnusableMp4Url = (u) => {
+      if (!u || typeof u !== 'string') return true;
+      const lower = u.toLowerCase();
+      // Reject non-video decoy HTML pages (e.g. fzmovies.net/*.htm, fzmovies.cms/*.html)
+      if (lower.includes('fzmovies.') || /\.html?(\?|$|\/)/i.test(lower)) return true;
+      // hakunaymatata.com blocks Cloudflare Workers (HTTP 427) unless routed via an external MEDIA_PROXY_BASE
+      if (!env?.MEDIA_PROXY_BASE && lower.includes('hakunaymatata.com')) return true;
+      return false;
+    };
+
     const qualitiesObj = data?.stream?.qualities;
-    const allQualUrls = qualitiesObj ? Object.values(qualitiesObj).map((q) => q?.url || '') : [];
-    const needsAltHlsFallback =
-      !data?.stream?.playlist &&
-      (!env?.MEDIA_PROXY_BASE && (allQualUrls.length === 0 || allQualUrls.every((u) => u.includes('hakunaymatata.com'))));
+    const usableQualKeys = qualitiesObj
+      ? Object.keys(qualitiesObj).filter((k) => !isUnusableMp4Url(qualitiesObj[k]?.url))
+      : [];
+    const needsAltHlsFallback = !data?.stream?.playlist && usableQualKeys.length === 0;
 
     if (needsAltHlsFallback) {
       const vsData = await resolveVidsrcShStream(tmdbId, isTv ? season || 1 : null, isTv ? episode || 1 : null).catch(() => null);
@@ -125,8 +135,8 @@ export async function handleStream(request, url, env) {
     if (data?.stream?.playlist) {
       primaryStreamUrl = data.stream.playlist;
       qualities = [{ quality: 'Auto', url: data.stream.playlist }];
-      if (qualitiesObj && Object.keys(qualitiesObj).length > 0) {
-        const sortedKeys = Object.keys(qualitiesObj)
+      if (usableQualKeys.length > 0) {
+        const sortedKeys = usableQualKeys
           .filter((k) => {
             const u = (qualitiesObj[k].url || '').toLowerCase();
             return !u.includes('h265') && !u.includes('hevc');
@@ -134,14 +144,14 @@ export async function handleStream(request, url, env) {
           .sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
         qualities = [...qualities, ...mapMp4Qualities(sortedKeys)];
       }
-    } else if (qualitiesObj && Object.keys(qualitiesObj).length > 0) {
-      const sortedKeys = Object.keys(qualitiesObj)
+    } else if (usableQualKeys.length > 0) {
+      const sortedKeys = usableQualKeys
         .filter((k) => {
           const u = (qualitiesObj[k].url || '').toLowerCase();
           return !u.includes('h265') && !u.includes('hevc');
         })
         .sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
-      const safeKeys = sortedKeys.length > 0 ? sortedKeys : Object.keys(qualitiesObj).sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
+      const safeKeys = sortedKeys.length > 0 ? sortedKeys : usableQualKeys.sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
       qualities = mapMp4Qualities(safeKeys);
       primaryStreamUrl = qualities[0].url;
     } else {

@@ -11,5 +11,7 @@ type = "CompiledWasm"
 globs = ["**/*.wasm"]
 fallthrough = true
 
-[vars]
-MEDIA_PROXY_BASE = "https://cinewatch-vercel-relay.vercel.app"
+# Optional: set MEDIA_PROXY_BASE only when running an external VPS media-proxy (e.g. Oracle Cloud Free VM).
+# Leave unset so streams automatically resolve via direct HLS through this Cloudflare Worker.
+# [vars]
+# MEDIA_PROXY_BASE = "https://your-media-proxy-host"

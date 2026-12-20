@@ -1,4 +1,8 @@
 {
+  "fiveServer.browser": [
+    "chrome"
+  ],
+  "liveServer.settings.CustomBrowser": "chrome",
   "liveServer.settings.host": "127.0.0.1",
   "liveServer.settings.port": 5500,
   "liveServer.settings.ignoreFiles": [
@@ -25,5 +29,6 @@
     "ckb": true,
     "ku": true
   },
-  "cSpell.enabled": false
+  "cSpell.enabled": false,
+  "editor.wordWrap": "on"
 }

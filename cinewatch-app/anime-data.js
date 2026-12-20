@@ -111,6 +111,23 @@ window._ANIME_DATA = [
             thumbnail: "https://media.kitsu.app/episode/409175/thumbnail/2b455bd00b06c44c950f1d262cc24de2.jpg",
             duration: "24m",
             overview: "Sensing Gohan's desperate burst of Ki, Goku and Vegeta return to Earth! Seeing his target for revenge, Frieza unleashes an overwhelming power that blows away even his own men. At last, the fated battle begins!"
+          },
+          {
+            episode: 10,
+            title: "Gold 'F'",
+            absoluteEpisode: 10,
+            airDate: "2026-12-13",
+            thumbnail: "https://media.kitsu.app/episode/409176/thumbnail/e09b06af50171d84b6f17ff5adbc8e85.jpg",
+            duration: "24m",
+            overview: "Thanks to his training, Goku transforms into \"Super Saiyan God Super Saiyan.\" However, even when facing the power of a god, Frieza's eerie smile never fades as he transforms into his further evolved, ultimate form!"
+          },
+          {
+            episode: 11,
+            title: "Climax 'F'",
+            absoluteEpisode: 11,
+            airDate: "2026-12-20",
+            duration: "24m",
+            overview: "The ultimate clash between Super Saiyan Blue and Golden Frieza reaches its climax as the fate of Earth hangs in the balance."
           }
         ]
       }
@@ -27033,6 +27050,122 @@ window._ANIME_DATA = [
             overviewKurdish: ""
           }
         ]
+      },
+      {
+        season: 8,
+        malId: 60098,
+        episodes: [
+          {
+            episode: 1,
+            title: "Toshinori Yagi: Rising Origin",
+            absoluteEpisode: 160,
+            airDate: "2025-10-04",
+            rating: 9.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/590/1476988.jpg",
+            duration: "24m",
+            overview: "The fierce battle continues between Armored All Might and All For One. Can All Might possibly win?"
+          },
+          {
+            episode: 2,
+            title: "The End of an Era, and the Beginning",
+            absoluteEpisode: 161,
+            airDate: "2025-10-11",
+            rating: 9.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/591/1479737.jpg",
+            duration: "24m",
+            overview: "All Might receives help from an unexpected source when Stain joins him in the battle against All For One."
+          },
+          {
+            episode: 3,
+            title: "The Final Boss",
+            absoluteEpisode: 162,
+            airDate: "2025-10-18",
+            rating: 9.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/593/1483437.jpg",
+            duration: "24m",
+            overview: "Bakugo is back on his feet! Can he rescue All Might from All For One, and defeat the villain in battle?"
+          },
+          {
+            episode: 4,
+            title: "Quirk: Explosion!!",
+            absoluteEpisode: 163,
+            airDate: "2025-10-25",
+            rating: 9.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/594/1486400.jpg",
+            duration: "24m",
+            overview: "The fierce battle with Bakugo reminds All For One of his and his brother Yoichi's origins."
+          },
+          {
+            episode: 5,
+            title: "History's Greatest Villain",
+            absoluteEpisode: 164,
+            airDate: "2025-11-01",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/595/1489367.jpg",
+            duration: "24m",
+            overview: "The balance of power shifts between Izuku and Shigaraki when the latter steals a Quirk from One For All."
+          },
+          {
+            episode: 6,
+            title: "Wrench It Open, Izuku Midoriya!",
+            absoluteEpisode: 165,
+            airDate: "2025-11-08",
+            rating: 9.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/597/1492591.jpg",
+            duration: "24m",
+            overview: "Izuku attempts to forcefully transfer One For All to Shigaraki, as this might prove to be the key to victory."
+          },
+          {
+            episode: 7,
+            title: "From Aizawa",
+            absoluteEpisode: 166,
+            airDate: "2025-11-15",
+            rating: 9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/598/1495892.jpg",
+            duration: "24m",
+            overview: "Izuku dives deep into Shigaraki's mind, in search of the villain's origin: the tragic Tenko Shimura."
+          },
+          {
+            episode: 8,
+            title: "Izuku Midoriya: Rising",
+            absoluteEpisode: 167,
+            airDate: "2025-11-22",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/599/1499197.jpg",
+            duration: "24m",
+            overview: "After All For One takes over Shigaraki's body, the heroes must fight as one big team to defeat him."
+          },
+          {
+            episode: 9,
+            title: "Epilogue / The Hellish Todoroki Family: Final",
+            absoluteEpisode: 168,
+            airDate: "2025-11-29",
+            rating: 9.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/600/1502189.jpg",
+            duration: "24m",
+            overview: "With the long conflict over at last, the time has come to rebuild. Both on a societal and personal level."
+          },
+          {
+            episode: 10,
+            title: "The Girl Who Loves Smiles",
+            absoluteEpisode: 169,
+            airDate: "2025-12-06",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/602/1505570.jpg",
+            duration: "24m",
+            overview: "The struggle against the villains may be over, but Izuku and Ochaco both still have internal demons to face."
+          },
+          {
+            episode: 11,
+            title: "My Hero Academia",
+            absoluteEpisode: 170,
+            airDate: "2025-12-13",
+            rating: 9.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/603/1508465.jpg",
+            duration: "24m",
+            overview: "How has the world changed in the eight years since Izuku and the heroes defeated All For One and Shigaraki?"
+          }
+        ]
       }
     ]
   },
@@ -35611,6 +35744,131 @@ window._ANIME_DATA = [
             title: "The Faraway Future",
             absoluteEpisode: 170,
             rating: 9.6
+          }
+        ]
+      },
+      {
+        season: 5,
+        malId: 61967,
+        episodes: [
+          {
+            episode: 1,
+            title: "The Battle Begins",
+            absoluteEpisode: 171,
+            airDate: "2026-10-03",
+            rating: 9.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/644/1610501.jpg",
+            duration: "24m",
+            overview: "Asta trains with Nacht and the Magic Knights prepare an attack to get Yami and Vangeance back."
+          },
+          {
+            episode: 2,
+            title: "The Door to Hell",
+            absoluteEpisode: 172,
+            airDate: "2026-10-10",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/645/1613610.jpg",
+            duration: "24m",
+            overview: "Mereoleona takes on the ancient demon and the Magic Knights rush to stop the Door to Hell from opening."
+          },
+          {
+            episode: 3,
+            title: "Black Guardian",
+            absoluteEpisode: 173,
+            airDate: "2026-10-17",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/646/1616265.jpg",
+            duration: "24m",
+            overview: "The gate to the underworld finally opens. What will the Magic Knights do?"
+          },
+          {
+            episode: 4,
+            title: "Day of Atonement",
+            absoluteEpisode: 174,
+            airDate: "2026-10-24",
+            rating: 10,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/647/1619129.jpg",
+            duration: "24m",
+            overview: "Nacht recalls his past as he tries to finish his battle with two supreme devils."
+          },
+          {
+            episode: 5,
+            title: "The Highest vs. The Lowest",
+            absoluteEpisode: 175,
+            airDate: "2026-10-31",
+            rating: 10,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/648/1622456.jpg",
+            duration: "24m",
+            overview: "Two unexpected Magic Knights show up to face off with Dante of the Dark Triad."
+          },
+          {
+            episode: 6,
+            title: "The Sacred Valkyrie",
+            absoluteEpisode: 176,
+            airDate: "2026-11-07",
+            rating: 9.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/650/1625706.jpg",
+            duration: "24m",
+            overview: "Noelle and Vanica have their final showdown."
+          },
+          {
+            episode: 7,
+            title: "Beyond Tenacity",
+            absoluteEpisode: 177,
+            airDate: "2026-11-14",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/651/1628619.jpg",
+            duration: "24m",
+            overview: "Noelle and Nozel finally face off with Megicula and try to avenge their mother."
+          },
+          {
+            episode: 8,
+            title: "A Devil's Heart",
+            absoluteEpisode: 178,
+            airDate: "2026-11-21",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/652/1631739.jpg",
+            duration: "24m",
+            overview: "Yuri and Langris face off with Zenon and Zenon recalls his past."
+          },
+          {
+            episode: 9,
+            title: "Yuno Grinberryall",
+            absoluteEpisode: 179,
+            airDate: "2026-11-28",
+            rating: 9.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1634735.jpg",
+            duration: "24m",
+            overview: "Yuno finishes his battle with Zenon."
+          },
+          {
+            episode: 10,
+            title: "Slash of the Unchosen",
+            absoluteEpisode: 180,
+            airDate: "2026-12-05",
+            rating: 10,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/655/1639633.jpg",
+            duration: "24m",
+            overview: "The gate to the second level of the underworld opens."
+          },
+          {
+            episode: 11,
+            title: "Partner",
+            absoluteEpisode: 181,
+            airDate: "2026-12-12",
+            rating: 10,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/657/1643915.jpg",
+            duration: "24m",
+            overview: "Asta and Magic Knights Squad captains battle against Lucifero."
+          },
+          {
+            episode: 12,
+            title: "The King of Devils and the Boys with No Magic",
+            absoluteEpisode: 182,
+            airDate: "2026-12-19",
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/658/1646718.jpg",
+            duration: "24m",
+            overview: "Asta and Liebe have their final showdown with Lucifero."
           }
         ]
       }
