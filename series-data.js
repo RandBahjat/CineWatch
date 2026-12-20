@@ -164,6 +164,22 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/656/1642159.jpg",
             duration: "47 min",
             overview: "As Ruby and James race to expose the plot against her, an unexpected chance to clear her name sparks a public confrontation between Ruby, Mortimer, and James."
+          },
+          {
+            episode: 3,
+            title: "Schatten der Schuld",
+            airDate: "2026-12-16",
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/658/1645784.jpg",
+            duration: "51m",
+            overview: "Ruby has lost faith in justice. Who can she trust now? A fight between James and Ruby is putting a serious strain on their relationship. When the group of friends finally learns the truth, it seems to be too late for one of them."
+          },
+          {
+            episode: 4,
+            title: "Zwischen uns",
+            airDate: "2026-12-16",
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/658/1645785.jpg",
+            duration: "42m",
+            overview: "A surprise trip to Oxford doesn't quite go according to James's plan. After a romantic evening at the lakeside cottage, it becomes clear that James and Ruby's dreams are heading in different directions."
           }
         ]
       }
@@ -361,6 +377,34 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/220/551561.jpg",
             duration: "105 min",
             overview: "As past and present collide once more, the Cold Case Squad uncovers a deeper thread linking the new wave of crimes to Lee Jae-han's unfinished battle."
+          },
+          {
+            episode: 3,
+            title: "Episode 3",
+            airDate: "2026-12-08",
+            duration: "75m",
+            overview: ""
+          },
+          {
+            episode: 4,
+            title: "Episode 4",
+            airDate: "2026-12-14",
+            duration: "75m",
+            overview: ""
+          },
+          {
+            episode: 5,
+            title: "Episode 5",
+            airDate: "2026-12-15",
+            duration: "75m",
+            overview: ""
+          },
+          {
+            episode: 6,
+            title: "Episode 6",
+            airDate: "2026-12-21",
+            duration: "75m",
+            overview: ""
           }
         ]
       }
@@ -1112,6 +1156,33 @@ window._SERIES_DATA = [
             thumbnail: "https://image.tmdb.org/t/p/w780/a7Ofz6lgowoSVajts2FhhQOpNJK.jpg",
             duration: "53 min",
             overview: "A familiar face from Dexter's past resurfaces, challenging his beliefs and reshaping his next move; as Harrison takes on greater responsibility within the NYPD, the hunt for the Five Borough Killer intensifies across New York."
+          },
+          {
+            episode: 6,
+            title: "Panic Attack",
+            airDate: "2026-12-04",
+            rating: 8.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/655/1637589.jpg",
+            duration: "63m",
+            overview: "Dexter plays a dangerous game with the New York Ripper while Harrison finds himself pulled deeper into a dangerous assignment. As fear spreads across the city, the Five Borough Killer strikes again and raises the stakes for everyone."
+          },
+          {
+            episode: 7,
+            title: "Game On",
+            airDate: "2026-12-11",
+            rating: 8.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/657/1642695.jpg",
+            duration: "55m",
+            overview: "Dexter inserts himself into the hunt for the Five Borough Killer, sparking a treacherous game of cat and mouse. Harrison helps Fiona navigate a personal crisis that threatens to reshape her future."
+          },
+          {
+            episode: 8,
+            title: "Rule Number One",
+            airDate: "2026-12-18",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/658/1646342.jpg",
+            duration: "53m",
+            overview: "Dexter and the Five Borough Killer push each other into dangerous territory as their rivalry intensifies. Meanwhile, Harrison and Fiona face mounting pressure when difficult truths come to light."
           }
         ]
       }
@@ -1617,6 +1688,86 @@ window._SERIES_DATA = [
             thumbnail: "https://m.media-amazon.com/images/M/MV5BMWE0NzU5MzctZDY5Zi00MDI5LWI3Y2MtNjRiM2MzMTY2ODZhXkEyXkFqcGc@._V1_.jpg",
             duration: "51 min",
             overview: "Being the Avatar brings immense responsibility. Pavi feels overwhelmed and misses her friends. Jae discovers a secret organization and faces a life-altering decision."
+          },
+          {
+            episode: 4,
+            title: "The Faceless",
+            airDate: "2026-10-16",
+            rating: 7.3,
+            duration: "23m",
+            overview: "Team Avatar looks for a missing bender, leading them into a dangerous confrontation with a team of bandits."
+          },
+          {
+            episode: 5,
+            title: "The One Left Behind",
+            airDate: "2026-10-16",
+            rating: 7.4,
+            duration: "23m",
+            overview: "While Joe and Karthik investigate rumors that endanger the girls, Pavi & Nisha sneak into Karthik's office to look for answers about their parents."
+          },
+          {
+            episode: 6,
+            title: "Night of the Afflicted",
+            airDate: "2026-10-16",
+            rating: 7.7,
+            duration: "23m",
+            overview: "Karthik, Nisha, and Pavi must quell a mass panic amongst the Afllicted in the hospital. Meanwhile, Jae deals with unrest in the Bending Brigade."
+          },
+          {
+            episode: 7,
+            title: "What Lies Beneath",
+            airDate: "2026-10-23",
+            rating: 8.3,
+            duration: "23m",
+            overview: "Who wants to meditate when there's a mystery to solve? Team Avatar follows a hunch down to the Old World Ruins beneath Ellora. They discover a strange Old World facility and an old friend."
+          },
+          {
+            episode: 8,
+            title: "The Envoys: Part One",
+            airDate: "2026-10-23",
+            rating: 8.3,
+            duration: "23m",
+            overview: "Ellora hosts Envoys from other Havens with hopes to receive aid from their estranged neighbors. Nisha takes a Trial to determine her future as an Avatar, while Pavi looks for clues about her past."
+          },
+          {
+            episode: 9,
+            title: "The Envoys: Part Two",
+            airDate: "2026-10-23",
+            rating: 8.3,
+            duration: "23m",
+            overview: "When the Haven Envoys are attacked, Nisha reveals herself as the world's protector, the Avatar. Meanwhile, Pavi desperately fights an Anomaly beneath Ellora."
+          },
+          {
+            episode: 10,
+            title: "Ghosts and Spirits",
+            airDate: "2026-10-30",
+            rating: 8.2,
+            duration: "23m",
+            overview: "With Ellora under lockdown, Pavi steals away to the Eastern Outskirts and finally discovers her old home. Meanwhile, out in the Harshlands, Nisha makes a new spirit friend, who leads her to unlock a memory she wishes she could forget."
+          },
+          {
+            episode: 11,
+            title: "Battle of the Ruins",
+            airDate: "2026-10-30",
+            rating: 8,
+            duration: "23m",
+            overview: "Pavi and Nisha find shelter with the Faceless, but their future with the bandits is quickly left in doubt. Jae discovers Kayoko's disastrous plan and must reach the girls before it's too late!"
+          },
+          {
+            episode: 12,
+            title: "The Dome",
+            airDate: "2026-10-30",
+            rating: 7.7,
+            duration: "23m",
+            overview: "The battle for Ellora begins! Jae frees the White Lotus while Pavi and Nisha work to keep the dangerous Energy Dome from destroying the Haven."
+          },
+          {
+            episode: 13,
+            title: "The Root Chakra",
+            airDate: "2026-10-30",
+            rating: 8.9,
+            duration: "23m",
+            overview: "The fight for Ellora reaches its momentous conclusion, but powerful revelations from the past threaten to tear Pavi and Nisha apart."
           }
         ]
       }
@@ -1651,12 +1802,66 @@ window._SERIES_DATA = [
         episodes: [
           {
             episode: 1,
-            title: "Timshel",
+            title: "Brothers",
             airDate: "2026-10-1",
             rating: 7.7,
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/643/1609930.jpg",
             duration: "51 min",
             overview: "Torn apart by a domineering father, brothers Adam and Charles Trask are forced into opposing paths to adulthood — one far away, one close to home."
+          },
+          {
+            episode: 2,
+            title: "Cathy",
+            airDate: "2026-10-01",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/643/1609931.jpg",
+            duration: "61m",
+            overview: "Cathy revisits her dark past, as her presence in the brothers' home sows discord in the present."
+          },
+          {
+            episode: 3,
+            title: "In the Valley",
+            airDate: "2026-10-01",
+            rating: 6.7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/643/1609934.jpg",
+            duration: "58m",
+            overview: "While Adam pursues his dream of a home and family in California, Cathy has her own ideas about the future."
+          },
+          {
+            episode: 4,
+            title: "Kate",
+            airDate: "2026-10-01",
+            rating: 8.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/643/1609941.jpg",
+            duration: "60m",
+            overview: "Cathy starts over with a new name, a new life and a ruthless plan to achieve financial independence."
+          },
+          {
+            episode: 5,
+            title: "Departure",
+            airDate: "2026-10-01",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/643/1609956.jpg",
+            duration: "57m",
+            overview: "Ten years on, an encounter with Cathy shifts Adam's perspective, as he and Lee clash over telling the boys the truth about their mother."
+          },
+          {
+            episode: 6,
+            title: "The Great Try",
+            airDate: "2026-10-01",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/643/1609966.jpg",
+            duration: "59m",
+            overview: "Adam embarks on a bold new business venture. An alienated Cal is drawn to his family's past, while Cathy's begins to catch up with her."
+          },
+          {
+            episode: 7,
+            title: "Timshel",
+            airDate: "2026-10-01",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/644/1610022.jpg",
+            duration: "68m",
+            overview: "With World War I looming, the family wonders if the sins of the past can ever be erased — and whether a new generation is doomed to repeat them."
           }
         ]
       }
@@ -2752,6 +2957,83 @@ window._SERIES_DATA = [
             overview: "With time running out, the party pulls together for a brave battle to stay alive. Friends have to help friends — because Hawkins' future depends on it."
           }
         ]
+      },
+      {
+        season: 2,
+        episodes: [
+          {
+            episode: 1,
+            title: "Chapter One: A Haunting in Hawkins",
+            airDate: "2026-09-17",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/641/1604540.jpg",
+            duration: "32m",
+            overview: "Just when it seems like the Hawkins Investigators Club is completely out of cases, a series of strange new events pulls them into a paranormal mystery."
+          },
+          {
+            episode: 2,
+            title: "Chapter Two: The Mine",
+            airDate: "2026-09-17",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/641/1604541.jpg",
+            duration: "28m",
+            overview: "After hearing Charlie's ghost story, the guys start filming their video history report in the woods. The girls go into business for Valentine's Day."
+          },
+          {
+            episode: 3,
+            title: "Chapter Three: The Curse of Bloodaxe Bill",
+            airDate: "2026-09-17",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/641/1604542.jpg",
+            duration: "25m",
+            overview: "Glowing flowers, Hate Sprites and a skeleton inside a spooky mine. Are ghosts real, or is the Upside Down at it again? Time for the H.I.C. to investigate."
+          },
+          {
+            episode: 4,
+            title: "Chapter Four: The Séance",
+            airDate: "2026-09-17",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/641/1604543.jpg",
+            duration: "27m",
+            overview: "The gang plans a séance to summon the ghost of Bloodaxe Bill. But they'll need Nancy's Ouija board — and step-by-step instructions."
+          },
+          {
+            episode: 5,
+            title: "Chapter Five: Split the Party",
+            airDate: "2026-09-17",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/641/1604544.jpg",
+            duration: "28m",
+            overview: "Danger scatters the party into smaller groups running for their lives. Mike comes up with a theory to explain what's powering the flowers' eerie glow."
+          },
+          {
+            episode: 6,
+            title: "Chapter Six: The Lich",
+            airDate: "2026-09-17",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/641/1604545.jpg",
+            duration: "28m",
+            overview: "Our heroes have never seen a creature like this before — and now they're headed straight for its lair. Can El find the Lich before it's too late?"
+          },
+          {
+            episode: 7,
+            title: "Chapter Seven: The Golem",
+            airDate: "2026-09-17",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/641/1604546.jpg",
+            duration: "29m",
+            overview: "A troubling vision reveals the truth about the Lich and where it came from, but it's nearly impossible to believe."
+          },
+          {
+            episode: 8,
+            title: "Chapter Eight: Count to Five",
+            airDate: "2026-09-17",
+            rating: 7,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/641/1604547.jpg",
+            duration: "31m",
+            overview: "As the Golem tightens its fear grip on Hawkins, it's up to El and her friends to defend their town — and save the people they love."
+          }
+        ]
       }
     ]
   },
@@ -3037,6 +3319,22 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/638/1596875.jpg",
             duration: "55 min",
             overview: "Moon-jae sinks deeper into trouble. Sun-yong heads to a nursing home for answers — only to find his witness gone. Later, Noja's past buries him alive."
+          },
+          {
+            episode: 9,
+            title: "Episode 9",
+            airDate: "2026-08-28",
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/638/1596876.jpg",
+            duration: "49m",
+            overview: "Moon-jae evades police to meet The Rat where it all began. Noja leaves him with heartfelt advice as Sun-yong continues to pursue a key witness."
+          },
+          {
+            episode: 10,
+            title: "Episode 10",
+            airDate: "2026-08-28",
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/638/1596877.jpg",
+            duration: "64m",
+            overview: "Moon-jae stands at the center of a trap a lifetime in the making. Every lie and stolen identity surfaces as he questions: Is he the predator or the prey?"
           }
         ]
       }
@@ -25534,6 +25832,42 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1634309.jpg",
             duration: "46 min",
             overview: "Lost in the Junkyard of the Gods, the quest team must fight their biggest foe yet."
+          },
+          {
+            episode: 5,
+            title: "I Have a Dam Problem",
+            airDate: "2026-12-04",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/655/1637553.jpg",
+            duration: "46m",
+            overview: "Thalia and Percy must find common ground as they head up river."
+          },
+          {
+            episode: 6,
+            title: "I Wrestle Santa's Evil Twin",
+            airDate: "2026-12-04",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/655/1637554.jpg",
+            duration: "40m",
+            overview: "The quest divides our heroes as they arrive in San Francisco."
+          },
+          {
+            episode: 7,
+            title: "I Put on A Few Million Extra Pounds",
+            airDate: "2026-12-11",
+            rating: 7.3,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/657/1643277.jpg",
+            duration: "38m",
+            overview: "Our heroes reach Mount Othrys knowing someone will fall under the weight of the Titan's curse."
+          },
+          {
+            episode: 8,
+            title: "The Gods Vote How to Kill Us",
+            airDate: "2026-12-11",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/657/1643278.jpg",
+            duration: "48m",
+            overview: "The demigods take on their greatest opponent yet — their parents, the gods of Olympus."
           }
         ]
       }
@@ -99554,11 +99888,65 @@ window._SERIES_DATA = [
         episodes: [
           {
             episode: 1,
-            title: "TBA",
+            title: "Volition",
             airDate: "2026-10-08",
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/645/1613136.jpg",
             duration: "60 min",
             overview: "When a sexual assault victim struggles to prove her case in court amid questions of consent and intoxication, Benson pursues a controversial strategy to make sure her voice is heard. A chance meeting with a jury consultant leads Benson down a path that threatens her longtime partnership with Carisi."
+          },
+          {
+            episode: 2,
+            title: "Midway",
+            airDate: "2026-10-15",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/646/1615962.jpg",
+            duration: "60m",
+            overview: "Curry answers a family's call for help when their son disappears from a carnival. The search uncovers a chilling connection to an old abduction and a tragic chain of events. Benson must balance justice with compassion when the case takes a turn."
+          },
+          {
+            episode: 3,
+            title: "Anonymity",
+            airDate: "2026-10-22",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/647/1618512.jpg",
+            duration: "60m",
+            overview: "As SVU races to dismantle a dark web network exploiting young children, a conflict with federal investigators threatens the case. Bruno's determination to protect the victims pushes him to a breaking point."
+          },
+          {
+            episode: 4,
+            title: "Arcana",
+            airDate: "2026-10-29",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/648/1621956.jpg",
+            duration: "60m",
+            overview: "When a clairvoyant's account of a nighttime assault raises more questions than answers, Curry must put her skepticism aside to uncover the truth; the squad's investigation reveals a long-buried secret that has haunted one family for generations."
+          },
+          {
+            episode: 5,
+            title: "Forsaken",
+            airDate: "2026-11-05",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/650/1625335.jpg",
+            duration: "60m",
+            overview: "When a wedding guest is assaulted at the reception, Benson and the squad uncover a secret that changes the course of the investigation; Carisi's pursuit of justice becomes increasingly complicated when key witnesses refuse to cooperate."
+          },
+          {
+            episode: 6,
+            title: "Obedience",
+            airDate: "2026-11-12",
+            rating: 8.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/652/1631472.jpg",
+            duration: "60m",
+            overview: "When questions arise about a conviction from one of Benson's earliest cases, she reunites with Stabler to uncover the truth. As the squad follows new leads, the pair must confront the consequences of the choices they made as young detectives."
+          },
+          {
+            episode: 7,
+            title: "Untouchable",
+            airDate: "2026-12-03",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/655/1639514.jpg",
+            duration: "60m",
+            overview: "When a nightclub dancer is assaulted by a VIP, the squad's investigation is thwarted by a powerful network determined to protect one of its own; as the case heads to trial, Benson and Carisi are divided on how to handle a witness's testimony."
           }
         ]
       }
@@ -114450,6 +114838,103 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/643/1608318.jpg",
             duration: "30 min",
             overview: "A British children's book author comes to Springfield to give a talk at Springfield Elementary School. Homer is tasked with picking her up from the airport, but things go bad from there."
+          },
+          {
+            episode: 2,
+            title: "Diary of a Chimpy Kid",
+            airDate: "2026-10-04",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/643/1608319.jpg",
+            duration: "30m",
+            overview: "Bart and Lisa adopt an abandoned baby chimp and clash over their surprisingly different parenting styles. When the chimp is abducted by a private wild animal zoo, the family goes on a mission to rescue him. Homer is conflicted about saving the ape, because he's convinced the chimp will tear off his face and groin."
+          },
+          {
+            episode: 3,
+            title: "Treehouse of Horror Presents: The Revengening",
+            airDate: "2026-10-18",
+            rating: 8.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/646/1616732.jpg",
+            duration: "30m",
+            overview: "All hell breaks loose on Halloween when a killer comes to Springfield and hacks their way through town. No Simpson is safe from... THE REVENGENING!"
+          },
+          {
+            episode: 4,
+            title: "Treehouse of Horror XXXVII",
+            airDate: "2026-10-25",
+            rating: 8.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/647/1619886.jpg",
+            duration: "30m",
+            overview: "Bart and Lisa are trapped in an abandoned immersive theme park experience."
+          },
+          {
+            episode: 5,
+            title: "Testing 1-2-3",
+            airDate: "2026-11-01",
+            rating: 7.1,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/647/1619887.jpg",
+            duration: "30m",
+            overview: "In what she argues is not an attempt to get extra time on tests, Lisa has herself evaluated for three types of neurodiversity.. which remind her of behaviors she's witnessed in Principal Skinner, Comic Boy and Homer. Perhaps these atypical behaviors aren't as atypical as we think."
+          },
+          {
+            episode: 6,
+            title: "The Kosmic Kruiser",
+            airDate: "2026-11-08",
+            rating: 7.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/650/1626406.jpg",
+            duration: "30m",
+            overview: "Bart and Lisa break into Krustyland's most notorious failed attraction, only to discover that it hasn't been completely abandoned."
+          },
+          {
+            episode: 7,
+            title: "Dream Scenari-Moe",
+            airDate: "2026-11-15",
+            rating: 8.2,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1632561.jpg",
+            duration: "30m",
+            overview: "When Moe has trouble sleeping, he enrolls in a brand-new sleep study that gives him the greatest romantic comedy dreams of his life. But unbeknownst to him, his beautiful fantasy comes at a nightmarish price."
+          },
+          {
+            episode: 8,
+            title: "Curb Your Expectations",
+            airDate: "2026-11-22",
+            rating: 7.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1632562.jpg",
+            duration: "30m",
+            overview: "After Krusty's latest marriage ends in spectacular fashion, he swears off love forever, only to discover his perfect match in a familiar face. Can a selfish, emotionally stunted TV clown forge a new family and finally win the love he doesn't deserve?"
+          },
+          {
+            episode: 9,
+            title: "Jersey Score",
+            airDate: "2026-11-29",
+            rating: 7.8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1632563.jpg",
+            duration: "30m",
+            overview: "When Chief Wiggum learns his son Ralph is a martial arts prodigy, he scrambles to find money to pay for lessons. Luckily Bart is there to help with a scheme to sell stolen sports merchandise."
+          },
+          {
+            episode: 10,
+            title: "Don't Marge with Texas",
+            airDate: "2026-12-06",
+            rating: 6.6,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/656/1641100.jpg",
+            duration: "30m",
+            overview: "When Bart and Milhouse crash a bar mitzvah in tuxes and discover that no adult can resist a kid in formalwear, they have a wild party-crashing night. At home, after Marge makes finger puppet shows for Maggie, Homer thinks that Marge can become the next superstar performer for babies. He posts her shows online, which gets the Simpsons an invitation to a baby entertainment festival in Texas. There, in a Texas setting that reminds us of the show \"Landman,\" Marge has a difficult moral decision to make."
+          },
+          {
+            episode: 11,
+            title: "Bog",
+            airDate: "2026-12-13",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/657/1644589.jpg",
+            duration: "30m",
+            overview: "In the far-distant future (or maybe it's the past? -- it doesn't really matter) the Simpsons rule the worst planet in the galaxy. When an unexpected discovery suddenly makes them all incredibly wealthy, Bart and Lisa engage in a life-or-death battle to determine who will be Homer's heir."
+          },
+          {
+            episode: 12,
+            title: "The Offendables",
+            airDate: "2026-12-20",
+            duration: "30m",
+            overview: "Fresh out of jail and down on his luck, Fat Tony goes legit and becomes a \"Cultural Sensitivity Consultant\" for a mafia movie shooting in Springfield. But will he take his new position seriously, or go \"mob\" with power."
           }
         ]
       }
@@ -123581,6 +124066,196 @@ window._SERIES_DATA = [
             overview: "Mr. Krabs and Plankton must learn to get along after ending up shipwrecked on an island/SpongeBob and Squidina try to start their very own Captain Quasar fan club after being kicked out of Bubble Bass's."
           }
         ]
+      },
+      {
+        season: 16,
+        episodes: [
+          {
+            episode: 1,
+            title: "Bizarro Bottom/Squidward's Tough Break",
+            airDate: "2025-09-12",
+            duration: "22m",
+            overview: "SpongeBob falls asleep on the bus and ends up in a town full of Bikini Bottom doppelgangers. / After Squidward loses his memory, he adopts a new tough guy persona."
+          },
+          {
+            episode: 2,
+            title: "Curse of the WereDoodle/Gorilla Suit Day",
+            airDate: "2025-09-19",
+            duration: "22m",
+            overview: "DoodleBob bites SpongeBob, transforming him into a WereDoodle. / SpongeBob dresses up for Gorilla Suit Day and is mistaken for a real gorilla."
+          },
+          {
+            episode: 3,
+            title: "Exchange Student Driver/The Kreepy Krab",
+            airDate: "2025-09-26",
+            duration: "22m",
+            overview: "Mrs. Puff sends SpongeBob far away to a driving school in Klopnod. / Slappy brings his macabre sensibilities to the Krusty Krab when he's hired there as a server."
+          },
+          {
+            episode: 4,
+            title: "The Haunted Bucket/Go Fetch",
+            airDate: "2025-10-03",
+            duration: "22m",
+            overview: "SpongeBob and Patrick have a spirited Halloween night at the Chum Bucket. / Gary's favorite ball falls into monster-filled trench."
+          },
+          {
+            episode: 5,
+            title: "Laundro-Madness/Hog Huntin'",
+            airDate: "2025-10-10",
+            duration: "22m",
+            overview: "Squidward spends a day at the laundromat with his fellow Bikini Bottomites. / SpongeBob and Patrick must track down Old Man Jenkins' prized worm hog."
+          },
+          {
+            episode: 6,
+            title: "SpongeBob TrashPants/Krusty Kafeteria",
+            airDate: "2025-10-24",
+            duration: "22m",
+            overview: "SpongeBob decides to clean up Bikini Bottom. / The Krusty Krew take on cafeteria duty at Pearl's school."
+          },
+          {
+            episode: 7,
+            title: "Heart of Garbage/Near-Mint Plankton",
+            airDate: "2025-11-07",
+            duration: "22m",
+            overview: "SpongeBob and Patrick must search for Squidward after the inside of his home turns into a vast garbage jungle. / In his latest secret formula scheme, Plankton disguises himself as a collectible figurine and winds up trapped in Bubble Bass' basement."
+          },
+          {
+            episode: 8,
+            title: "Pardon My Wand/Stupor-stition",
+            airDate: "2025-11-14",
+            duration: "22m",
+            overview: "SpongeBob obtains a magician's wand and accidentally causes magical mayhem wherever he goes. / On Friday the 13th, Mr. Krabs' extreme superstitions become a disruption for everyone around him."
+          },
+          {
+            episode: 9,
+            title: "Pigskin Pearl",
+            airDate: "2025-11-28",
+            duration: "30m",
+            overview: "Pearl becomes a star player after joining her high school football team."
+          },
+          {
+            episode: 10,
+            title: "The Green Tentacle/Happy Krabby Birthday",
+            airDate: "2026-05-15",
+            duration: "22m",
+            overview: "Sandy seeks Squidward's help to heal her sick tree, but his alternative gardening methods give her a headache. / SpongeBob and Squidward search for the perfect birthday present for Mr. Krabs."
+          },
+          {
+            episode: 11,
+            title: "Karate Pals/Karen's Klatch",
+            airDate: "2026-05-29",
+            duration: "22m",
+            overview: "The Gal Pals become unstoppable after Sandy teaches them karate. Before long, the entire town has gotten in on the action. / Plankton infiltrates a party thrown by Karen for her computer friends, but Karen quickly uncovers his ruse."
+          }
+        ]
+      },
+      {
+        season: 17,
+        episodes: [
+          {
+            episode: 1,
+            title: "Kiss of the Nematode/Brainless Brawn",
+            airDate: "2026-06-12",
+            duration: "22m",
+            overview: "When SpongeBob unknowingly breaks a witch's curse, its victim insists on being cursed again. / Larry begins to emulate Patrick when he finds out about his secret super strength."
+          },
+          {
+            episode: 2,
+            title: "Home Away from Home/SpongeBob SpareParts",
+            airDate: "2026-06-19",
+            duration: "22m",
+            overview: "The houses on Conch Street come alive and go on an adventure to save Patrick's rock. / Sandy upgrades SpongeBob with robotic parts after he injures his patty flipping arm."
+          },
+          {
+            episode: 3,
+            title: "Lady in the Lighthouse/Bitter Groans and Gardens",
+            airDate: "2026-06-26",
+            duration: "22m",
+            overview: "Squidward must figure out \"whodunit\" after a mysterious stranger vandalizes Mrs. Puff's Boating School. / Squidward enters a gardening competition but struggles to keep up with SpongeBob's naturally green thumb."
+          },
+          {
+            episode: 4,
+            title: "Plankton's Squeeze Play/How the West Was Dumb",
+            airDate: "2026-07-10",
+            duration: "22m",
+            overview: "To get closer to the secret formula, Plankton swaps bodies with Squidward and learns to adapt to his new lanky form. / Sandy teaches SpongeBob cowboy skills while they pan for bubbles, unaware that Krabs trails them in the hunt."
+          },
+          {
+            episode: 5,
+            title: "The Nerds/The SquarePants Method",
+            airDate: "2026-07-17",
+            duration: "22m",
+            overview: "When Squidward sets out to prove that anyone can write a comic book, his work garners an obsessed fan base. / An actor shadows SpongeBob in preparation for his next big movie role."
+          },
+          {
+            episode: 6,
+            title: "The Fry Cook and the Elves/It's About Mime",
+            airDate: "2026-07-24",
+            duration: "22m",
+            overview: "SpongeBob can't shake a group of elves who want to repay him for a good deed. / A mime begins following (and imitating) SpongeBob, much to his annoyance."
+          },
+          {
+            episode: 7,
+            title: "My Tighty Whiteys/What Ever Happened to Baby Prunes?",
+            airDate: "2026-07-31",
+            duration: "22m",
+            overview: "SpongeBob goes on a desperate search after his favorite pair of underwear go missing. / Baby Prunes shares the story of her days as a child star to explain why she despises chocolate."
+          },
+          {
+            episode: 8,
+            title: "Night School Knuckleheads/Painfully Employed",
+            airDate: "2026-08-07",
+            duration: "22m",
+            overview: "At night school, SpongeBob and Patrick dive into a series of classes on wildly different subjects. / Plankton hires Bubble Bass at the Chum Bucket and realizes he can utilize him to get his hands on a Krabby Patty."
+          },
+          {
+            episode: 9,
+            title: "Duct Tape Dystopia/Farmers Market Feud",
+            airDate: "2026-08-21",
+            duration: "22m",
+            overview: "Mr. Krabs refuses to hire repairmen for the decaying Krusty Krab, insisting that duct tape and his employees can fix everything. / When Mr. Krabs rents out his parking lot for a farmer's market, the Planktons and Narwhals set up competing booths and reignite their family feud."
+          },
+          {
+            episode: 10,
+            title: "Rock Bottom Games/Clicking with a Clique",
+            airDate: "2026-08-28",
+            duration: "22m",
+            overview: "Bikini Bottom's athletes are tripped up by the upside-down rules of the Rock Bottom Games, leaving an unlikely pair to take home the prize. / SpongeBob and Patrick compete in a nerd-off for the final spot in Bubble Bass' nerd clique."
+          },
+          {
+            episode: 11,
+            title: "Backyard Bickering/A Hair Grows on Patrick",
+            airDate: "2026-11-06",
+            duration: "22m",
+            overview: "Sandy's brother, Randy sets up a wrestling ring outside the Krusty Krab to help settle everyone's arguments. / A hair suddenly sprouts on Patrick's head that he has trouble getting rid of."
+          },
+          {
+            episode: 12,
+            title: "Yoga Yahoos/Sounds Like Trouble",
+            airDate: "2026-11-13",
+            duration: "22m",
+            overview: "Squidward is put in charge of teaching a yoga class and is dismayed when SpongeBob and Patrick show up and continuously disrupt class. / Patrick crashes into mobster Don Scarfish, causing their voice boxes to fly out and swap."
+          },
+          {
+            episode: 13,
+            title: "Upturn's Bunch/Free with Every Meal",
+            airDate: "2026-11-20",
+            duration: "22m",
+            overview: "Lady Upturn is invited to learn the true meaning of friendship by joining the Gal Pals. / In a ruse to distract SpongeBob from guarding the secret formula, the Chum Bucket begins offering collectible jellyfish toys."
+          }
+        ]
+      },
+      {
+        season: 18,
+        episodes: [
+          {
+            episode: 1,
+            title: "Merry Christmas Mr. Plankton",
+            airDate: "2026-11-27",
+            duration: "60m",
+            overview: "SpongeBob, Mr. Krabs, and a group of misfits team up to save Christmas when Plankton takes over the North Pole."
+          }
+        ]
       }
     ]
   },
@@ -129843,6 +130518,24 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/653/1633787.jpg",
             duration: "45 min",
             overview: "Coachella weekend is upon the Kardashian clan. Kourtney makes it a family affair in the desert and really lets loose with Kylie and Kendall. Kris faces her feelings on Kim's book, meanwhile, after a busy week of business, Khloé has some fun."
+          },
+          {
+            episode: 9,
+            title: "The Craziest 48 Hours",
+            airDate: "2026-12-03",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/654/1636374.jpg",
+            duration: "47m",
+            overview: "Kris, Kourtney, Kim, Khloé, Kendall, and Kylie tell their stories of love and life in the spotlight, from the pressures of running billion-dollar businesses to the joys of playtime and school drop-offs."
+          },
+          {
+            episode: 10,
+            title: "Who We Are",
+            airDate: "2026-12-10",
+            rating: 8,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/656/1642409.jpg",
+            duration: "44m",
+            overview: "Kim and Kendall attempt to debunk dating rumors."
           }
         ]
       }
@@ -131005,6 +131698,24 @@ window._SERIES_DATA = [
             thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/649/1623871.jpg",
             duration: "52 min",
             overview: "Yancy's inspection of a suspicious restaurant takes a turn when an employee is murdered."
+          },
+          {
+            episode: 2,
+            title: "Andrew Yancy, Animal Vigilante",
+            airDate: "2026-12-09",
+            rating: 7.4,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/656/1642143.jpg",
+            duration: "48m",
+            overview: "Determined to unmask the killer, Yancy comes face to face with a criminal kingpin."
+          },
+          {
+            episode: 3,
+            title: "Like a Surgeon, but Better",
+            airDate: "2026-12-16",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/658/1645682.jpg",
+            duration: "46m",
+            overview: "Yancy searches for Caitlin before going head-to-head with Bash."
           }
         ]
       }
