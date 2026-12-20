@@ -39,15 +39,15 @@ let FEATURED_TITLES = [
 ];
 let TOP_10_TRENDING_TODAY = [
   "Avengers: Doomsday",
-  "How to Rob a Bank",
   "Dune: Part Three",
-  "Wildwood",
-  "ClayFace",
-  "Signal",
-  "Maxton Hall – The World Between Us",
-  "Trinity",
+  "Ray Gunn",
+  "The Cat in the Hat",
   "Spider-Man: Brand New Day",
-  "Dexter: Resurrection"
+  "The Odyssey",
+  "Dexter: Resurrection",
+  "I Play Rocky",
+  "Clayface",
+  "Tulsa King"
 ];
 let TRENDING_THIS_WEEK_MOVIES = [
   "The Man with the Bag",
@@ -2060,6 +2060,17 @@ function renderBecauseYouWatchedShelf() {
   });
 }
 
+function findWatchlistMediaById(id) {
+  if (!id) return null;
+  if (typeof MOVIE_ID_MAP !== "undefined" && MOVIE_ID_MAP.has(id)) {
+    return MOVIE_ID_MAP.get(id);
+  }
+  const inMain = Array.isArray(MOVIES) ? MOVIES.find((m) => m.id === id) : null;
+  if (inMain) return inMain;
+  const fourk = window._FOURK_DATA || [];
+  return fourk.find((m) => m.id === id) || null;
+}
+
 function renderWatchlistHomeShelf() {
   const shelf = document.getElementById("watchlistHomeShelf");
   const track = document.getElementById("watchlistHomeTrack");
@@ -2072,7 +2083,7 @@ function renderWatchlistHomeShelf() {
   }
 
   const validFavorites = (state.favorites || [])
-    .map((id) => MOVIES.find((m) => m.id === id))
+    .map((id) => findWatchlistMediaById(id))
     .filter(Boolean);
 
   if (validFavorites.length === 0) {
@@ -2086,11 +2097,47 @@ function renderWatchlistHomeShelf() {
 
   track.querySelectorAll(".movie-card").forEach((card) => {
     card.onclick = (e) => {
+      if (e.target.closest(".card-fav-btn")) return;
       e.stopPropagation();
-      openDetailsModal(card.dataset.id, false);
+      const item = findWatchlistMediaById(card.dataset.id);
+      openDetailsModal(card.dataset.id, Boolean(item && item.is4k));
     };
   });
 }
+
+function renderWatchlist() {
+  const grid = document.getElementById("watchlistGrid");
+  const emptyState = document.getElementById("emptyWatchlist");
+  const countText = document.getElementById("watchlistCountText");
+  if (!grid || !emptyState) return;
+
+  const validFavorites = (state.favorites || [])
+    .map((id) => findWatchlistMediaById(id))
+    .filter(Boolean);
+
+  if (countText) {
+    countText.textContent = `${validFavorites.length} saved ${validFavorites.length === 1 ? "title" : "titles"}`;
+  }
+
+  if (validFavorites.length === 0) {
+    grid.innerHTML = "";
+    emptyState.classList.remove("hidden");
+    return;
+  }
+
+  emptyState.classList.add("hidden");
+  grid.innerHTML = validFavorites.map((movie) => createMovieCardHTML(movie)).join("");
+
+  grid.querySelectorAll(".movie-card").forEach((card) => {
+    card.onclick = (e) => {
+      if (e.target.closest(".card-fav-btn")) return;
+      e.stopPropagation();
+      const item = findWatchlistMediaById(card.dataset.id);
+      openDetailsModal(card.dataset.id, Boolean(item && item.is4k));
+    };
+  });
+}
+window.renderWatchlist = renderWatchlist;
 
 function renderContinueWatchingPage() {
   const grid = document.getElementById("continueGrid");
@@ -4011,13 +4058,15 @@ function updateSectionSEO(viewName) {
 }
 
 function updateWatchlistBadge() {
-  // Prune invalid/stale IDs from favorites that no longer exist in the database
-  const validFavorites = state.favorites.filter(id => MOVIES.some(m => m.id === id));
-  if (validFavorites.length !== state.favorites.length) {
-    state.favorites = validFavorites;
-    localStorage.setItem(KEYS.FAVORITES, JSON.stringify(state.favorites));
-    if (window.CW_API && state.user) {
-      window.CW_API.syncData(state.favorites, state.continueWatching);
+  // Only prune stale IDs once the media catalog has actually loaded (and keep 4K favorites!)
+  if (Array.isArray(MOVIES) && MOVIES.length > 0 && Array.isArray(state.favorites)) {
+    const validFavorites = state.favorites.filter((id) => Boolean(findWatchlistMediaById(id)));
+    if (validFavorites.length !== state.favorites.length) {
+      state.favorites = validFavorites;
+      localStorage.setItem(KEYS.FAVORITES, JSON.stringify(state.favorites));
+      if (window.CW_API && state.user) {
+        window.CW_API.syncData(state.favorites, state.continueWatching);
+      }
     }
   }
 
