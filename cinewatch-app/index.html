@@ -19,7 +19,7 @@
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
     <link rel="stylesheet" href="movie.css?v=20261130_130000">
-    <link rel="stylesheet" href="browse-fix.css?v=20261221_025800">
+    <link rel="stylesheet" href="browse-fix.css?v=20261221_030500">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300">
     <style id="cwSecurityGateInlineCss">
@@ -151,7 +151,7 @@
     <script src="series-data.js?v=20261221_015200" defer></script>
     <script src="anime-data.js?v=20261220_180800" defer></script>
     <script src="fourk-data.js?v=20261220_180100" defer></script>
-    <script src="movie.js?v=20261221_025800" defer></script>
+    <script src="movie.js?v=20261221_030500" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261130_13280" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -1222,13 +1222,82 @@
         </section>
 
         <!-- My Watchlist View (Dynamic) -->
-        <section class="shelf-section hidden" id="watchlistSection">
-            <div class="movies-grid" id="watchlistGrid"></div>
-            <div class="empty-state hidden" id="emptyWatchlist">
-                <div class="empty-icon"><ion-icon name="heart-dislike-outline"></ion-icon></div>
-                <h3>Your watchlist is empty</h3>
-                <p>Explore titles and tap the heart icon to save your favorite movies and series here!</p>
-                <button class="btn btn-primary mt-4" id="exploreBtn">Explore Movies</button>
+        <section class="shelf-section hidden wl-redesign-section" id="watchlistSection" aria-labelledby="wlPageHeading">
+            <header class="wl-page-header">
+                <div class="wl-title-row">
+                    <h2 class="wl-page-title" id="wlPageHeading">My Watchlist</h2>
+                    <span class="wl-count-badge notranslate" translate="no" id="watchlistCountText">0</span>
+                </div>
+
+                <div class="wl-controls-cluster">
+                    <select class="wl-sort-select" id="wlSortSelect" aria-label="Sort watchlist">
+                        <option value="recent">Recently added</option>
+                        <option value="rating">Highest rated</option>
+                        <option value="year">Newest release</option>
+                        <option value="title">Title (A–Z)</option>
+                    </select>
+
+                    <div class="wl-view-switcher" id="wlViewToggle" role="group" aria-label="Watchlist layout">
+                        <button type="button" class="wl-view-btn active" data-wl-view="grid" aria-pressed="true" aria-label="Poster grid view" title="Grid view">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+                        </button>
+                        <button type="button" class="wl-view-btn" data-wl-view="list" aria-pressed="false" aria-label="List view" title="List view">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                        </button>
+                    </div>
+
+                    <div class="wl-action-bar" id="wlActionBar">
+                        <button id="wlSelectBtn" type="button" class="wl-btn wl-btn-secondary">
+                            <span>Manage</span>
+                        </button>
+                        <button id="wlSelectAllBtn" type="button" class="wl-btn wl-btn-secondary hidden">
+                            <span>Select all</span>
+                        </button>
+                        <button id="wlRemoveSelectedBtn" type="button" class="wl-btn wl-btn-danger hidden" disabled>
+                            <span id="wlRemoveSelectedText">Remove (0)</span>
+                        </button>
+                        <button id="wlCancelSelectBtn" type="button" class="wl-btn wl-btn-text hidden">
+                            <span>Cancel</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="wl-toolbar-row" id="wlToolbarRow">
+                <div class="wl-filter-tabs" id="wlFilterTabs" role="tablist" aria-label="Filter watchlist">
+                    <button type="button" role="tab" aria-selected="true" class="wl-filter-tab active" data-wl-filter="all">All</button>
+                    <button type="button" role="tab" aria-selected="false" class="wl-filter-tab" data-wl-filter="movies">Movies</button>
+                    <button type="button" role="tab" aria-selected="false" class="wl-filter-tab" data-wl-filter="series">TV Series</button>
+                    <button type="button" role="tab" aria-selected="false" class="wl-filter-tab" data-wl-filter="anime">Anime</button>
+                </div>
+
+                <div class="wl-toolbar-right">
+                    <div class="wl-search-wrap" id="wlSearchWrap">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="search" id="wlSearchInput" class="wl-search-input" placeholder="Filter saved titles…" aria-label="Filter saved titles" autocomplete="off">
+                    </div>
+                    <div class="wl-select-hint hidden" id="wlSelectHint" role="status" aria-live="polite">
+                        <span id="wlSelectHintText">Select items to remove</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="movies-grid wl-page-grid" id="watchlistGrid"></div>
+
+            <div class="empty-state hidden wl-empty-card" id="emptyWatchlist">
+                <h3 id="emptyWatchlistTitle">Your watchlist is empty</h3>
+                <p id="emptyWatchlistText">Save movies, series, and anime to watch later.</p>
+                <button type="button" class="wl-btn wl-btn-primary mt-4" id="exploreBtn">Browse titles</button>
+            </div>
+
+            <div class="wl-undo-bar hidden" id="wlUndoBar" role="status" aria-live="polite">
+                <span class="wl-undo-message" id="wlUndoMessage"></span>
+                <div class="wl-undo-actions">
+                    <button type="button" class="wl-undo-btn" id="wlUndoActionBtn">Undo</button>
+                    <button type="button" class="wl-undo-dismiss" id="wlUndoDismissBtn" aria-label="Dismiss">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
             </div>
         </section>
 

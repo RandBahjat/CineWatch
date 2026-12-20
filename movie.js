@@ -2109,31 +2109,479 @@ function renderWatchlist() {
   const grid = document.getElementById("watchlistGrid");
   const emptyState = document.getElementById("emptyWatchlist");
   const countText = document.getElementById("watchlistCountText");
+  const toolbarRow = document.getElementById("wlToolbarRow");
+  const filterTabs = document.getElementById("wlFilterTabs");
+  const sortSelect = document.getElementById("wlSortSelect");
+  const viewToggle = document.getElementById("wlViewToggle");
+  const searchWrap = document.getElementById("wlSearchWrap");
+  const searchInput = document.getElementById("wlSearchInput");
+  const selectHint = document.getElementById("wlSelectHint");
+  const selectHintText = document.getElementById("wlSelectHintText");
+  const selectBtn = document.getElementById("wlSelectBtn");
+  const selectAllBtn = document.getElementById("wlSelectAllBtn");
+  const removeBtn = document.getElementById("wlRemoveSelectedBtn");
+  const removeBtnText = document.getElementById("wlRemoveSelectedText");
+  const cancelBtn = document.getElementById("wlCancelSelectBtn");
+  const exploreBtn = document.getElementById("exploreBtn");
+  const undoBar = document.getElementById("wlUndoBar");
+  const undoMessage = document.getElementById("wlUndoMessage");
+  const undoActionBtn = document.getElementById("wlUndoActionBtn");
+  const undoDismissBtn = document.getElementById("wlUndoDismissBtn");
+
   if (!grid || !emptyState) return;
 
-  const validFavorites = (state.favorites || [])
-    .map((id) => findWatchlistMediaById(id))
-    .filter(Boolean);
+  if (!state.wlActiveFilter) state.wlActiveFilter = "all";
+  if (!state.wlSortBy) state.wlSortBy = "recent";
+  if (typeof state.wlSearchQuery !== "string") state.wlSearchQuery = "";
+  if (!state.wlViewMode) {
+    try {
+      state.wlViewMode = localStorage.getItem("wl_view_mode") === "list" ? "list" : "grid";
+    } catch {
+      state.wlViewMode = "grid";
+    }
+  }
+  if (!(state.wlSelectedItems instanceof Set)) state.wlSelectedItems = new Set();
 
-  if (countText) {
-    countText.textContent = `${validFavorites.length} saved ${validFavorites.length === 1 ? "title" : "titles"}`;
+  const getCategory = (m) => {
+    if (!m) return "movies";
+    if (m.isAnime) return "anime";
+    const t = String(m.type || "").toLowerCase();
+    if (t === "tv show" || t === "series" || (Array.isArray(m.seasons) && m.seasons.length > 0)) return "series";
+    return "movies";
+  };
+
+  const getCategoryLabel = (m) => {
+    if (m.is4k) return "4K";
+    const cat = getCategory(m);
+    if (cat === "anime") return "Anime";
+    if (cat === "series") return "Series";
+    return "Movie";
+  };
+
+  const hideUndoBar = () => {
+    if (state.wlUndoTimer) {
+      clearTimeout(state.wlUndoTimer);
+      state.wlUndoTimer = null;
+    }
+    if (undoBar) undoBar.classList.add("hidden");
+  };
+
+  const showUndoBar = (message, snapshot) => {
+    state.wlLastRemoved = snapshot;
+    if (!undoBar || !undoMessage) {
+      showToast(message);
+      return;
+    }
+    if (state.wlUndoTimer) clearTimeout(state.wlUndoTimer);
+    undoMessage.textContent = message;
+    undoBar.classList.remove("hidden");
+    state.wlUndoTimer = setTimeout(() => {
+      undoBar.classList.add("hidden");
+      state.wlLastRemoved = null;
+      state.wlUndoTimer = null;
+    }, 6500);
+  };
+
+  if (undoActionBtn) {
+    undoActionBtn.onclick = (e) => {
+      e.stopPropagation();
+      const prevFavs = Array.isArray(state.wlLastRemoved) ? state.wlLastRemoved : null;
+      if (!prevFavs) {
+        hideUndoBar();
+        return;
+      }
+      state.favorites = prevFavs;
+      localStorage.setItem(KEYS.FAVS, JSON.stringify(state.favorites));
+      if (window.CW_API && state.user) {
+        window.CW_API.syncData(state.favorites, state.continueWatching);
+      }
+      state.wlLastRemoved = null;
+      hideUndoBar();
+      updateWatchlistBadge();
+      renderWatchlistHomeShelf();
+      renderWatchlist();
+      showToast("Restored to your watchlist");
+    };
   }
 
+  if (undoDismissBtn) {
+    undoDismissBtn.onclick = (e) => {
+      e.stopPropagation();
+      state.wlLastRemoved = null;
+      hideUndoBar();
+    };
+  }
+
+  const removeFavoritesWithUndo = (idsToRemove, label) => {
+    const prevSnapshot = [...(state.favorites || [])];
+    const removeSet = new Set(idsToRemove.map((x) => String(x)));
+    state.favorites = (state.favorites || []).filter((favId) => !removeSet.has(String(favId)));
+    localStorage.setItem(KEYS.FAVS, JSON.stringify(state.favorites));
+    if (window.CW_API && state.user) {
+      window.CW_API.syncData(state.favorites, state.continueWatching);
+    }
+    updateWatchlistBadge();
+    renderWatchlistHomeShelf();
+    renderWatchlist();
+    showUndoBar(label, prevSnapshot);
+  };
+
+  // Deduplicate & resolve valid saved items while preserving saved order (newest added last -> reverse for 'recent')
+  const seenIds = new Set();
+  const validFavorites = [];
+  (state.favorites || []).forEach((id, idx) => {
+    const key = String(id);
+    if (seenIds.has(key)) return;
+    const movie = findWatchlistMediaById(id);
+    if (!movie) return;
+    seenIds.add(key);
+    validFavorites.push({ movie, category: getCategory(movie), savedIndex: idx });
+  });
+
+  if (countText) {
+    countText.textContent = String(validFavorites.length);
+  }
+
+  // Sort dropdown binding
+  if (sortSelect) {
+    sortSelect.classList.toggle("hidden", validFavorites.length === 0);
+    sortSelect.value = state.wlSortBy;
+    sortSelect.onchange = () => {
+      state.wlSortBy = sortSelect.value || "recent";
+      renderWatchlist();
+    };
+  }
+
+  // View toggle binding
+  if (viewToggle) {
+    viewToggle.classList.toggle("hidden", validFavorites.length === 0);
+    viewToggle.querySelectorAll(".wl-view-btn").forEach((btn) => {
+      const mode = btn.dataset.wlView === "list" ? "list" : "grid";
+      const active = state.wlViewMode === mode;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        if (state.wlViewMode === mode) return;
+        state.wlViewMode = mode;
+        try { localStorage.setItem("wl_view_mode", mode); } catch {}
+        renderWatchlist();
+      };
+    });
+  }
+
+  // Search input binding (preserve focus while typing)
+  if (searchInput) {
+    if (searchInput.value !== state.wlSearchQuery) {
+      searchInput.value = state.wlSearchQuery;
+    }
+    searchInput.oninput = () => {
+      state.wlSearchQuery = searchInput.value;
+      renderWatchlist();
+    };
+  }
+
+  // Filter tabs & live counts
+  if (filterTabs) {
+    const counts = {
+      all: validFavorites.length,
+      movies: validFavorites.filter((e) => e.category === "movies").length,
+      series: validFavorites.filter((e) => e.category === "series").length,
+      anime: validFavorites.filter((e) => e.category === "anime").length
+    };
+    const labels = { all: "All", movies: "Movies", series: "TV Series", anime: "Anime" };
+    filterTabs.querySelectorAll(".wl-filter-tab").forEach((tab) => {
+      const key = tab.dataset.wlFilter || "all";
+      const isActive = state.wlActiveFilter === key;
+      tab.classList.toggle("active", isActive);
+      tab.setAttribute("aria-selected", isActive ? "true" : "false");
+      tab.innerHTML = `<span>${labels[key]}</span><span class="wl-tab-count">${counts[key]}</span>`;
+      tab.onclick = (e) => {
+        e.stopPropagation();
+        state.wlActiveFilter = key;
+        renderWatchlist();
+      };
+    });
+  }
+
+  // Overall empty watchlist
   if (validFavorites.length === 0) {
     grid.innerHTML = "";
+    grid.classList.remove("wl-view-list");
+    if (toolbarRow) toolbarRow.classList.add("hidden");
+    if (selectBtn) selectBtn.classList.add("hidden");
+    if (selectAllBtn) selectAllBtn.classList.add("hidden");
+    if (removeBtn) removeBtn.classList.add("hidden");
+    if (cancelBtn) cancelBtn.classList.add("hidden");
     emptyState.classList.remove("hidden");
+    const emptyTitle = document.getElementById("emptyWatchlistTitle");
+    const emptyText = document.getElementById("emptyWatchlistText");
+    if (emptyTitle) emptyTitle.textContent = "Your watchlist is empty";
+    if (emptyText) emptyText.textContent = "Save movies, series, and anime to watch later.";
+    if (exploreBtn) {
+      exploreBtn.textContent = "Browse titles";
+      exploreBtn.onclick = () => switchView("movies");
+    }
+    return;
+  }
+
+  if (toolbarRow) toolbarRow.classList.remove("hidden");
+
+  // Apply category filter + search query + sort
+  const q = state.wlSearchQuery.trim().toLowerCase();
+  const filtered = validFavorites
+    .filter((entry) => state.wlActiveFilter === "all" || entry.category === state.wlActiveFilter)
+    .filter((entry) => !q || String(entry.movie.title || "").toLowerCase().includes(q));
+
+  const sorted = [...filtered].sort((a, b) => {
+    if (state.wlSortBy === "rating") {
+      return (parseFloat(b.movie.rating) || 0) - (parseFloat(a.movie.rating) || 0);
+    }
+    if (state.wlSortBy === "year") {
+      return (parseInt(b.movie.year, 10) || 0) - (parseInt(a.movie.year, 10) || 0);
+    }
+    if (state.wlSortBy === "title") {
+      return String(a.movie.title || "").localeCompare(String(b.movie.title || ""));
+    }
+    return b.savedIndex - a.savedIndex;
+  });
+
+  // Wire up Manage / Select all / Remove / Cancel
+  if (selectBtn && removeBtn && cancelBtn) {
+    if (state.isWlSelectionMode) {
+      selectBtn.classList.add("hidden");
+      if (selectAllBtn) selectAllBtn.classList.remove("hidden");
+      removeBtn.classList.remove("hidden");
+      cancelBtn.classList.remove("hidden");
+      if (searchWrap) searchWrap.classList.add("hidden");
+      if (selectHint) selectHint.classList.remove("hidden");
+
+      const visibleIds = sorted.map((e) => String(e.movie.id));
+      const allVisibleSelected = visibleIds.length > 0 && visibleIds.every((id) => state.wlSelectedItems.has(id));
+      if (selectAllBtn) {
+        const span = selectAllBtn.querySelector("span");
+        if (span) span.textContent = allVisibleSelected ? "Clear all" : "Select all";
+        selectAllBtn.classList.toggle("wl-btn-active", allVisibleSelected);
+        selectAllBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (allVisibleSelected) {
+            visibleIds.forEach((id) => state.wlSelectedItems.delete(id));
+          } else {
+            visibleIds.forEach((id) => state.wlSelectedItems.add(id));
+          }
+          renderWatchlist();
+        };
+      }
+
+      const count = state.wlSelectedItems.size;
+      if (selectHintText) {
+        selectHintText.textContent = count === 0 ? "Select items to remove" : `${count} selected`;
+      }
+      if (removeBtnText) {
+        removeBtnText.textContent = `Remove (${count})`;
+      }
+      removeBtn.disabled = count === 0;
+      removeBtn.classList.toggle("wl-btn-danger-ready", count > 0);
+    } else {
+      selectBtn.classList.remove("hidden");
+      if (selectAllBtn) selectAllBtn.classList.add("hidden");
+      removeBtn.classList.add("hidden");
+      cancelBtn.classList.add("hidden");
+      if (searchWrap) searchWrap.classList.remove("hidden");
+      if (selectHint) selectHint.classList.add("hidden");
+    }
+
+    selectBtn.onclick = (e) => {
+      e.stopPropagation();
+      state.isWlSelectionMode = true;
+      state.wlSelectedItems.clear();
+      renderWatchlist();
+    };
+
+    cancelBtn.onclick = (e) => {
+      e.stopPropagation();
+      state.isWlSelectionMode = false;
+      state.wlSelectedItems.clear();
+      renderWatchlist();
+    };
+
+    removeBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (state.wlSelectedItems.size === 0) return;
+      const ids = Array.from(state.wlSelectedItems);
+      state.isWlSelectionMode = false;
+      state.wlSelectedItems.clear();
+      const label = ids.length === 1 ? "Removed 1 item" : `Removed ${ids.length} items`;
+      removeFavoritesWithUndo(ids, label);
+    };
+  }
+
+  // Empty after filtering/search
+  if (sorted.length === 0) {
+    grid.innerHTML = "";
+    grid.classList.remove("wl-view-list");
+    emptyState.classList.remove("hidden");
+    const emptyTitle = document.getElementById("emptyWatchlistTitle");
+    const emptyText = document.getElementById("emptyWatchlistText");
+    if (emptyTitle) emptyTitle.textContent = q ? `No matches for “${state.wlSearchQuery.trim()}”` : "No items in this category";
+    if (emptyText) emptyText.textContent = "Clear your filter to see all saved titles.";
+    if (exploreBtn) {
+      exploreBtn.textContent = "Show all";
+      exploreBtn.onclick = (e) => {
+        e.stopPropagation();
+        state.wlActiveFilter = "all";
+        state.wlSearchQuery = "";
+        if (searchInput) searchInput.value = "";
+        renderWatchlist();
+      };
+    }
     return;
   }
 
   emptyState.classList.add("hidden");
-  grid.innerHTML = validFavorites.map((movie) => createMovieCardHTML(movie)).join("");
 
-  grid.querySelectorAll(".movie-card").forEach((card) => {
+  const isListView = state.wlViewMode === "list";
+  grid.classList.toggle("wl-view-list", isListView);
+
+  grid.innerHTML = sorted
+    .map(({ movie }) => {
+      const catLabel = getCategoryLabel(movie);
+      const isSelected = state.isWlSelectionMode && state.wlSelectedItems.has(String(movie.id));
+      const selectedClass = isSelected ? "wl-selected" : "";
+      const selectModeClass = state.isWlSelectionMode ? "wl-in-select-mode" : "";
+      const posterSrc = movie.poster || movie.backdrop || "";
+      const metaParts = [];
+      if (movie.year) metaParts.push(String(movie.year));
+      if (movie.rating) metaParts.push(`★ ${movie.rating}`);
+      if (catLabel !== "Movie") metaParts.unshift(catLabel);
+      const metaText = metaParts.join(" · ");
+
+      const selectionUI = state.isWlSelectionMode
+        ? `<div class="cw-selection-badge ${isSelected ? "selected" : ""}" aria-hidden="true">
+             <svg class="cw-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+               <polyline points="20 6 9 17 4 12"></polyline>
+             </svg>
+           </div>
+           <div class="cw-selection-overlay ${isSelected ? "active" : ""}" aria-hidden="true"></div>`
+        : `<button type="button" class="wl-card-remove" data-remove-id="${movie.id}" title="Remove from watchlist" aria-label="Remove ${movie.title} from watchlist">
+             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+           </button>
+           <button type="button" class="wl-card-watch" data-watch-id="${movie.id}" aria-label="Watch ${movie.title}">
+             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+             <span>Watch</span>
+           </button>`;
+
+      if (isListView) {
+        const overview = (movie.overview || "").trim();
+        const fullMeta = [catLabel, movie.year || "", movie.rating ? `★ ${movie.rating}` : ""].filter(Boolean).join("  ·  ");
+        return `
+        <div class="movie-card wl-list-row ${selectedClass} ${selectModeClass}" data-id="${movie.id}" data-is4k="${movie.is4k ? "1" : "0"}" tabindex="0" role="group" aria-label="${movie.title}">
+          <div class="card-poster-wrap wl-list-thumb">
+            <img src="${posterSrc}" alt="${movie.title}" width="120" height="180" class="card-poster" loading="lazy" decoding="async">
+            ${state.isWlSelectionMode ? selectionUI : ""}
+          </div>
+          <div class="wl-list-info">
+            <h4 class="wl-card-title notranslate" translate="no">${movie.title}</h4>
+            <div class="wl-list-meta notranslate" translate="no">${fullMeta}</div>
+            ${overview ? `<p class="wl-list-overview">${overview}</p>` : ""}
+          </div>
+          ${!state.isWlSelectionMode ? `
+          <div class="wl-list-actions">
+            <button type="button" class="wl-btn wl-btn-primary wl-btn-sm" data-watch-id="${movie.id}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <span>Watch</span>
+            </button>
+            <button type="button" class="wl-btn wl-btn-secondary wl-btn-sm" data-info-id="${movie.id}">
+              <span>Details</span>
+            </button>
+            <button type="button" class="wl-btn wl-btn-text wl-btn-sm" data-remove-id="${movie.id}" aria-label="Remove ${movie.title}">
+              <span>Remove</span>
+            </button>
+          </div>` : ""}
+        </div>`;
+      }
+
+      return `
+      <div class="movie-card wl-poster-card ${selectedClass} ${selectModeClass}" data-id="${movie.id}" data-is4k="${movie.is4k ? "1" : "0"}" tabindex="0" role="group" aria-label="${movie.title}">
+        <div class="card-poster-wrap wl-poster-frame">
+          <img src="${posterSrc}" alt="${movie.title}" width="300" height="450" class="card-poster" loading="lazy" decoding="async">
+          ${selectionUI}
+        </div>
+        <div class="wl-card-footer">
+          <h4 class="wl-card-title notranslate" translate="no">${movie.title}</h4>
+          ${metaText ? `<div class="wl-card-sub notranslate" translate="no">${metaText}</div>` : ""}
+        </div>
+      </div>`;
+    })
+    .join("");
+
+  // Bind all card/row click & keyboard handlers cleanly
+  grid.querySelectorAll(".wl-poster-card, .wl-list-row").forEach((card) => {
+    const id = card.dataset.id;
+    const is4k = card.dataset.is4k === "1";
+
+    const toggleSelect = () => {
+      const key = String(id);
+      if (state.wlSelectedItems.has(key)) {
+        state.wlSelectedItems.delete(key);
+      } else {
+        state.wlSelectedItems.add(key);
+      }
+      renderWatchlist();
+    };
+
+    card.querySelectorAll("[data-watch-id]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        if (state.isWlSelectionMode) {
+          toggleSelect();
+          return;
+        }
+        openVideoPlayer(id, 0, is4k);
+      };
+    });
+
+    card.querySelectorAll("[data-info-id]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        if (state.isWlSelectionMode) {
+          toggleSelect();
+          return;
+        }
+        state.currentDetailsFrom4k = is4k;
+        openDetailsModal(id, is4k);
+      };
+    });
+
+    card.querySelectorAll("[data-remove-id]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const m = findWatchlistMediaById(id);
+        removeFavoritesWithUndo([id], `Removed “${m ? m.title : "Title"}”`);
+      };
+    });
+
     card.onclick = (e) => {
-      if (e.target.closest(".card-fav-btn")) return;
       e.stopPropagation();
-      const item = findWatchlistMediaById(card.dataset.id);
-      openDetailsModal(card.dataset.id, Boolean(item && item.is4k));
+      if (state.isWlSelectionMode) {
+        toggleSelect();
+        return;
+      }
+      state.currentDetailsFrom4k = is4k;
+      openDetailsModal(id, is4k);
+    };
+
+    card.onkeydown = (e) => {
+      if (e.target !== card) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (state.isWlSelectionMode) {
+          toggleSelect();
+        } else {
+          state.currentDetailsFrom4k = is4k;
+          openDetailsModal(id, is4k);
+        }
+      }
     };
   });
 }
