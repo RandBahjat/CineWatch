@@ -1739,7 +1739,7 @@ body.rtl-layout .hero-slide-counter {
   display: block;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 28px clamp(16px, 3vw, 48px) 96px !important;
+  padding: clamp(104px, 8vw, 124px) clamp(16px, 3vw, 48px) 96px !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--cw-s-text);
   overflow: visible;
@@ -2964,7 +2964,7 @@ body.rtl-layout .hero-slide-counter {
 
 @media (max-width: 600px) {
   #continueSection.cw-redesign-section:not(.hidden) {
-    padding: 18px 14px 84px !important;
+    padding: 92px 14px 84px !important;
   }
 
   #continueSection .cw-controls-cluster,
