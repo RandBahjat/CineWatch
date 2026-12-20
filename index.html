@@ -19,7 +19,7 @@
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
     <link rel="stylesheet" href="movie.css?v=20261130_130000">
-    <link rel="stylesheet" href="browse-fix.css?v=20261221_025200">
+    <link rel="stylesheet" href="browse-fix.css?v=20261221_025800">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300">
     <style id="cwSecurityGateInlineCss">
@@ -140,7 +140,7 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Poppins:wght@400;600;700;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800;900&display=swap"
         rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js" defer></script>
@@ -151,7 +151,7 @@
     <script src="series-data.js?v=20261221_015200" defer></script>
     <script src="anime-data.js?v=20261220_180800" defer></script>
     <script src="fourk-data.js?v=20261220_180100" defer></script>
-    <script src="movie.js?v=20261221_025200" defer></script>
+    <script src="movie.js?v=20261221_025800" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261130_13280" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -1147,80 +1147,66 @@
             </div>
         </section>
 
-        <!-- Continue Watching View (Screening Room Queue — Skill-Crafted Redesign) -->
+        <!-- Continue Watching View -->
         <section class="shelf-section hidden cw-redesign-section" id="continueSection" aria-labelledby="cwPageHeading">
             <header class="cw-page-header">
-                <div class="cw-header-left">
-                    <div class="cw-title-row">
-                        <h2 class="cw-page-title" id="cwPageHeading">Continue Watching</h2>
-                        <span class="cw-count-badge notranslate" translate="no" id="cwTotalCountPill">0 titles</span>
-                    </div>
-                    <p class="cw-page-subtitle" id="cwPageSubtitle">Your private screening room — every story held at the exact frame you paused.</p>
+                <div class="cw-title-row">
+                    <h2 class="cw-page-title" id="cwPageHeading">Continue Watching</h2>
+                    <span class="cw-count-badge notranslate" translate="no" id="cwTotalCountPill">0</span>
                 </div>
 
                 <div class="cw-controls-cluster">
-                    <div class="cw-view-switcher" id="cwViewToggle" role="group" aria-label="Queue layout">
-                        <button type="button" class="cw-view-btn active" data-cw-view="grid" aria-pressed="true" aria-label="Cinema grid view" title="Cinema grid">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
-                            <span>Grid</span>
+                    <div class="cw-view-switcher" id="cwViewToggle" role="group" aria-label="View layout">
+                        <button type="button" class="cw-view-btn active" data-cw-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
                         </button>
-                        <button type="button" class="cw-view-btn" data-cw-view="list" aria-pressed="false" aria-label="Theater list view" title="Theater list">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><circle cx="4" cy="6" r="1" fill="currentColor"></circle><circle cx="4" cy="12" r="1" fill="currentColor"></circle><circle cx="4" cy="18" r="1" fill="currentColor"></circle></svg>
-                            <span>List</span>
+                        <button type="button" class="cw-view-btn" data-cw-view="list" aria-pressed="false" aria-label="List view" title="List view">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
                         </button>
                     </div>
 
                     <div class="cw-action-bar" id="cwActionBar">
-                        <button id="cwSelectBtn" type="button" class="cw-btn cw-btn-surface">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
-                            <span>Edit queue</span>
+                        <button id="cwSelectBtn" type="button" class="cw-btn cw-btn-secondary">
+                            <span>Manage</span>
                         </button>
-                        <button id="cwSelectAllBtn" type="button" class="cw-btn cw-btn-surface hidden">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><polyline points="8 12 11 15 16 9"></polyline></svg>
+                        <button id="cwSelectAllBtn" type="button" class="cw-btn cw-btn-secondary hidden">
                             <span>Select all</span>
                         </button>
                         <button id="cwRemoveSelectedBtn" type="button" class="cw-btn cw-btn-danger hidden" disabled>
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
                             <span id="cwRemoveSelectedText">Remove (0)</span>
                         </button>
-                        <button id="cwCancelSelectBtn" type="button" class="cw-btn cw-btn-ghost hidden">
-                            <span>Done</span>
+                        <button id="cwCancelSelectBtn" type="button" class="cw-btn cw-btn-text hidden">
+                            <span>Cancel</span>
                         </button>
                     </div>
                 </div>
             </header>
 
             <div class="cw-toolbar-row" id="cwToolbarRow">
-                <div class="cw-filter-tabs" id="cwFilterTabs" role="tablist" aria-label="Filter continue watching by category">
+                <div class="cw-filter-tabs" id="cwFilterTabs" role="tablist" aria-label="Filter continue watching">
                     <button type="button" role="tab" aria-selected="true" class="cw-filter-tab active" data-cw-filter="all">All</button>
                     <button type="button" role="tab" aria-selected="false" class="cw-filter-tab" data-cw-filter="movies">Movies</button>
                     <button type="button" role="tab" aria-selected="false" class="cw-filter-tab" data-cw-filter="series">TV Series</button>
                     <button type="button" role="tab" aria-selected="false" class="cw-filter-tab" data-cw-filter="anime">Anime</button>
                 </div>
                 <div class="cw-select-hint hidden" id="cwSelectHint" role="status" aria-live="polite">
-                    <span class="cw-pulse-dot" aria-hidden="true"></span>
-                    <span id="cwSelectHintText">Select titles to remove from your queue</span>
+                    <span id="cwSelectHintText">Select items to remove</span>
                 </div>
             </div>
 
-            <article class="cw-stage-hero hidden" id="cwHeroSpotlight" aria-label="Most recently watched"></article>
+            <article class="cw-featured-row hidden" id="cwHeroSpotlight" aria-label="Recently watched"></article>
 
             <div class="cw-queue-bar hidden" id="cwMoreDivider">
-                <h3 class="cw-queue-heading">Up next in your queue</h3>
-                <span class="cw-queue-rule" aria-hidden="true"></span>
+                <h3 class="cw-queue-heading">More to resume</h3>
             </div>
 
             <div class="movies-grid cw-page-grid" id="continueGrid"></div>
 
             <div class="empty-state hidden cw-empty-card" id="emptyContinue">
-                <div class="cw-empty-reel" aria-hidden="true">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                </div>
-                <h3 id="emptyContinueTitle">Your screening queue is empty</h3>
-                <p id="emptyContinueText">Start any movie, series, or anime and it will stay waiting right here where you paused.</p>
+                <h3 id="emptyContinueTitle">Nothing here yet</h3>
+                <p id="emptyContinueText">Movies, series, and anime you start watching will appear here.</p>
                 <button type="button" class="cw-btn cw-btn-primary mt-4" id="exploreContinueBtn">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-                    <span>Browse library</span>
+                    <span>Browse titles</span>
                 </button>
             </div>
 
@@ -1228,8 +1214,8 @@
                 <span class="cw-undo-message" id="cwUndoMessage"></span>
                 <div class="cw-undo-actions">
                     <button type="button" class="cw-undo-btn" id="cwUndoActionBtn">Undo</button>
-                    <button type="button" class="cw-undo-dismiss" id="cwUndoDismissBtn" aria-label="Dismiss notification">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <button type="button" class="cw-undo-dismiss" id="cwUndoDismissBtn" aria-label="Dismiss">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                     </button>
                 </div>
             </div>
