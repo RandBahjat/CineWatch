@@ -12,7 +12,10 @@ function isBadAnimeSource(d) {
   return false;
 }
 
-async function fetchMegavidSource(malId, episode, mode, provider, extraParams = '') {
+const animeSourceCache = new Map();
+const ANIME_CACHE_TTL = 15 * 60 * 1000;
+
+async function fetchMegavidSource(malId, episode, mode, provider, extraParams = '', timeoutMs = 4500) {
   let targetUrl = `https://megavid.buzz/mal/${malId}/${episode}/${mode}/source`;
   const q = [];
   if (provider) q.push(`axsv=${encodeURIComponent(provider)}`);
@@ -23,10 +26,40 @@ async function fetchMegavidSource(malId, episode, mode, provider, extraParams = 
     const r = await fetchWithTimeout(
       targetUrl,
       { headers: { Referer: 'https://megavid.buzz/', 'User-Agent': DEFAULT_UA } },
-      8000
+      timeoutMs
     );
     if (!r.ok) return null;
     return await r.json();
+  } catch {
+    return null;
+  }
+}
+
+async function raceFirstValidSource(attempts) {
+  if (!attempts.length) return null;
+  try {
+    return await Promise.any(
+      attempts.map(async (fn) => {
+        const res = await fn();
+        if (isBadAnimeSource(res)) throw new Error('Bad source');
+        return res;
+      })
+    );
+  } catch {
+    return null;
+  }
+}
+
+async function raceFirstWithTracks(attempts) {
+  if (!attempts.length) return null;
+  try {
+    return await Promise.any(
+      attempts.map(async (fn) => {
+        const res = await fn();
+        if (!res?.tracks?.length) throw new Error('No tracks');
+        return res;
+      })
+    );
   } catch {
     return null;
   }
@@ -40,36 +73,37 @@ export async function handleAnimeSource(request, url) {
   const noax = url.searchParams.get('noax');
   const baseUrl = getBaseUrl(request, url);
 
+  const cacheKey = `${malId}:${ep}:${mode}:${axsv}:${noax ? '1' : '0'}`;
+  const cached = animeSourceCache.get(cacheKey);
+  if (cached && Date.now() - cached.ts < ANIME_CACHE_TTL) {
+    return jsonResponse(cached.payload);
+  }
+
   try {
+    // 1. Try primary + noax=1 in parallel first for fastest response
     let data = noax
       ? await fetchMegavidSource(malId, ep, mode, axsv, 'noax=1')
-      : await fetchMegavidSource(malId, ep, mode, axsv);
+      : await raceFirstValidSource([
+          () => fetchMegavidSource(malId, ep, mode, axsv),
+          () => fetchMegavidSource(malId, ep, mode, '', 'noax=1'),
+        ]);
 
+    // 2. If primary failed, race all backup providers in parallel instead of sequentially
     if (isBadAnimeSource(data)) {
-      const noaxData = await fetchMegavidSource(malId, ep, mode, '', 'noax=1');
-      if (!isBadAnimeSource(noaxData)) {
-        data = noaxData;
-      } else {
-        for (const p of ['loli', 'nero', 'yuki']) {
-          if (p === axsv) continue;
-          const altData = await fetchMegavidSource(malId, ep, mode, p);
-          if (!isBadAnimeSource(altData)) {
-            data = altData;
-            break;
-          }
-        }
-      }
+      const altProviders = ['loli', 'nero', 'yuki'].filter((p) => p !== axsv);
+      data = await raceFirstValidSource(
+        altProviders.map((p) => () => fetchMegavidSource(malId, ep, mode, p))
+      );
     }
 
+    // 3. If still missing, race opposite audio mode (sub <-> dub) in parallel
     if (isBadAnimeSource(data)) {
       const fallbackMode = mode === 'dub' ? 'sub' : 'dub';
-      const fbData =
-        (await fetchMegavidSource(malId, ep, fallbackMode, '', 'noax=1')) ||
-        (await fetchMegavidSource(malId, ep, fallbackMode, 'loli')) ||
-        (await fetchMegavidSource(malId, ep, fallbackMode, ''));
-      if (!isBadAnimeSource(fbData)) {
-        data = fbData;
-      }
+      data = await raceFirstValidSource([
+        () => fetchMegavidSource(malId, ep, fallbackMode, '', 'noax=1'),
+        () => fetchMegavidSource(malId, ep, fallbackMode, 'loli'),
+        () => fetchMegavidSource(malId, ep, fallbackMode, ''),
+      ]);
     }
 
     if (!data) {
@@ -77,15 +111,14 @@ export async function handleAnimeSource(request, url) {
     }
 
     if (mode === 'dub' || !data.tracks || data.tracks.length === 0) {
-      try {
-        const subData =
-          (await fetchMegavidSource(malId, ep, 'sub', '', 'noax=1')) ||
-          (await fetchMegavidSource(malId, ep, 'sub', 'loli')) ||
-          (await fetchMegavidSource(malId, ep, 'sub', ''));
-        if (subData?.tracks?.length > 0) {
-          data.tracks = subData.tracks;
-        }
-      } catch {}
+      const subData = await raceFirstWithTracks([
+        () => fetchMegavidSource(malId, ep, 'sub', '', 'noax=1', 4000),
+        () => fetchMegavidSource(malId, ep, 'sub', 'loli', '', 4000),
+        () => fetchMegavidSource(malId, ep, 'sub', '', '', 4000),
+      ]);
+      if (subData?.tracks?.length > 0) {
+        data.tracks = subData.tracks;
+      }
     }
 
     if (data.source) {
@@ -110,6 +143,13 @@ export async function handleAnimeSource(request, url) {
         });
       }
     }
+
+    // Keep memory cache bounded
+    if (animeSourceCache.size > 500) {
+      const oldestKey = animeSourceCache.keys().next().value;
+      if (oldestKey) animeSourceCache.delete(oldestKey);
+    }
+    animeSourceCache.set(cacheKey, { ts: Date.now(), payload: data });
 
     return jsonResponse(data);
   } catch (err) {

@@ -10942,73 +10942,58 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
     }
   }
 
-  // 2. If Anime: fetch direct stream from anime endpoints
+  // 2. If Anime: fetch direct stream from anime endpoints (cached + parallelized for fast startup)
   if (isAnime && !cleanUrl && malId) {
     const isLocal3000 = (window.location.origin && window.location.origin.includes(':3000'));
-    const endpoints = isLocal3000
-      ? [
-          `${curOrigin}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}`,
-          `${curOrigin}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}&noax=1`,
-          `${CW_API_BASE}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}`,
-          `${CW_API_BASE}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}&noax=1`
-        ]
-      : [
-          `${CW_API_BASE}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}`,
-          `${CW_API_BASE}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}&noax=1`,
-          (curOrigin && !curOrigin.includes('file:') ? `${curOrigin}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}` : null)
-        ].filter(Boolean);
+    const apiBases = isLocal3000 ? [curOrigin, CW_API_BASE] : [CW_API_BASE];
+    const uniqueBases = [...new Set(apiBases.filter(Boolean))];
 
-    const uniqueAnimeEndpoints = [...new Set(endpoints)];
+    const isValidAnimeSrc = (d) => Boolean(d && d.source && !d.source.includes('s-90.megavid.se') && !d.source.includes('.se/'));
+    window._cwAnimeSourceCache = window._cwAnimeSourceCache || new Map();
+    const animeCacheKey = `${malId}:${rawEp}:${curPref}`;
+
+    const fetchValidSource = async (epUrl, timeoutMs = 8000) => {
+      const res = await fetch(epUrl, { signal: AbortSignal.timeout(timeoutMs) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!isValidAnimeSrc(data)) throw new Error('Invalid anime source');
+      return data;
+    };
+
     try {
       let srcData = null;
-      for (const epUrl of uniqueAnimeEndpoints) {
+      const cachedEntry = window._cwAnimeSourceCache.get(animeCacheKey);
+      if (cachedEntry && (Date.now() - cachedEntry.ts) < 10 * 60 * 1000 && isValidAnimeSrc(cachedEntry.data)) {
+        srcData = cachedEntry.data;
+      }
+
+      // Race primary + noax=1 in parallel (eliminates slow sequential 12s+12s+10s stalls)
+      if (!srcData) {
+        const primaryUrls = [];
+        for (const base of uniqueBases) {
+          primaryUrls.push(`${base}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}`);
+          primaryUrls.push(`${base}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${curPref}&noax=1`);
+        }
         try {
-          const res = await fetch(epUrl, { signal: AbortSignal.timeout(12000) });
-          if (!res.ok) continue;
-          const data = await res.json();
-          if (data && data.source && !data.source.includes('s-90.megavid.se') && !data.source.includes('.se/')) {
-            srcData = data;
-            break;
-          }
-        } catch (e) {
-          continue;
-        }
+          srcData = await Promise.any([...new Set(primaryUrls)].map((u) => fetchValidSource(u, 8000)));
+        } catch (e) {}
       }
 
-      // If dead domain or missing, explicitly fetch with noax=1
-      if (!srcData || !srcData.source || srcData.source.includes('s-90.megavid.se') || srcData.source.includes('.se/')) {
-        for (const epUrl of uniqueAnimeEndpoints) {
-          try {
-            const noaxUrl = epUrl + (epUrl.includes('?') ? '&' : '?') + 'noax=1';
-            const res = await fetch(noaxUrl, { signal: AbortSignal.timeout(10000) });
-            if (!res.ok) continue;
-            const data = await res.json();
-            if (data && data.source && !data.source.includes('s-90.megavid.se') && !data.source.includes('.se/')) {
-              srcData = data;
-              break;
-            }
-          } catch(e) {}
-        }
-      }
-
-      // If still missing, try opposite audio mode with noax=1
-      if (!srcData || !srcData.source || srcData.source.includes('s-90.megavid.se') || srcData.source.includes('.se/')) {
+      // If still missing, race opposite audio mode (sub <-> dub) in parallel
+      if (!srcData) {
         const altMode = curPref === 'dub' ? 'sub' : 'dub';
-        for (const epUrl of uniqueAnimeEndpoints) {
-          try {
-            const altModeUrl = epUrl.replace(`mode=${curPref}`, `mode=${altMode}`) + '&noax=1';
-            const res = await fetch(altModeUrl, { signal: AbortSignal.timeout(10000) });
-            if (!res.ok) continue;
-            const data = await res.json();
-            if (data && data.source && !data.source.includes('s-90.megavid.se') && !data.source.includes('.se/')) {
-              srcData = data;
-              break;
-            }
-          } catch(e) {}
+        const altUrls = [];
+        for (const base of uniqueBases) {
+          altUrls.push(`${base}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${altMode}`);
+          altUrls.push(`${base}/api/anime-source?malId=${malId}&ep=${rawEp}&mode=${altMode}&noax=1`);
         }
+        try {
+          srcData = await Promise.any([...new Set(altUrls)].map((u) => fetchValidSource(u, 8000)));
+        } catch (e) {}
       }
 
-      if (srcData && srcData.source && !srcData.source.includes('s-90.megavid.se') && !srcData.source.includes('.se/')) {
+      if (srcData && isValidAnimeSrc(srcData)) {
+        window._cwAnimeSourceCache.set(animeCacheKey, { ts: Date.now(), data: srcData });
         cleanUrl = srcData.source;
         animeChapters = srcData.chapters || [];
         if (srcData.tracks && srcData.tracks.length > 0) {
