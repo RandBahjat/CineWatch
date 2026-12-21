@@ -543,6 +543,91 @@ function getMoviesFromList(list, filterFn) {
   return results;
 }
 
+// ── Performance Helpers: TMDB Responsive Resizing + On-Demand Catalog & Player Loaders ──
+function cwOptimizeTmdbImg(url, size = "w500") {
+  if (!url || typeof url !== "string") return "";
+  if (url.includes("image.tmdb.org/t/p/original/")) {
+    return url.replace("image.tmdb.org/t/p/original/", `image.tmdb.org/t/p/${size}/`);
+  }
+  return url;
+}
+
+const _cwScriptPromises = {};
+function cwLoadScriptOnce(src) {
+  if (_cwScriptPromises[src]) return _cwScriptPromises[src];
+  _cwScriptPromises[src] = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    s.onload = () => resolve(true);
+    s.onerror = () => {
+      delete _cwScriptPromises[src];
+      reject(new Error(`Failed to load ${src}`));
+    };
+    document.head.appendChild(s);
+  });
+  return _cwScriptPromises[src];
+}
+
+async function cwEnsurePlayerLibs() {
+  const tasks = [];
+  if (typeof window.Hls === "undefined") {
+    tasks.push(cwLoadScriptOnce("https://cdn.jsdelivr.net/npm/hls.js@latest").catch(() => false));
+  }
+  if (typeof window.Artplayer === "undefined") {
+    tasks.push(cwLoadScriptOnce("https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js").catch(() => false));
+  }
+  if (tasks.length > 0) await Promise.all(tasks);
+}
+
+async function cwEnsureFullCatalogFor(movie) {
+  if (!movie || !movie._needsFullSeasons) return;
+  const isAnime = Boolean(movie.isAnime || String(movie.type || "").toLowerCase() === "anime");
+  if (isAnime && window._ANIME_INDEX_ONLY) {
+    await cwLoadScriptOnce("anime-data.js?v=20261220_180800");
+    window._ANIME_INDEX_ONLY = false;
+    const fullList = Array.isArray(window._ANIME_DATA) ? window._ANIME_DATA : [];
+    const byKey = new Map();
+    fullList.forEach((item) => {
+      if (!item) return;
+      if (item.id) byKey.set(String(item.id).toLowerCase(), item);
+      if (item.title) byKey.set(`${String(item.title).trim().toLowerCase()}|${item.year || ""}`, item);
+      if (item.title) byKey.set(String(item.title).trim().toLowerCase(), item);
+    });
+    MOVIES.forEach((m) => {
+      if (!m || !m.isAnime || !m._needsFullSeasons) return;
+      const match = byKey.get(String(m.id || "").toLowerCase())
+        || byKey.get(`${String(m.title || "").trim().toLowerCase()}|${m.year || ""}`)
+        || byKey.get(String(m.title || "").trim().toLowerCase());
+      if (match && Array.isArray(match.seasons)) {
+        m.seasons = match.seasons;
+        m._needsFullSeasons = false;
+      }
+    });
+  } else if (!isAnime && window._SERIES_INDEX_ONLY) {
+    await cwLoadScriptOnce("series-data.js?v=20261221_015200");
+    window._SERIES_INDEX_ONLY = false;
+    const fullList = Array.isArray(window._SERIES_DATA) ? window._SERIES_DATA : [];
+    const byKey = new Map();
+    fullList.forEach((item) => {
+      if (!item) return;
+      if (item.id) byKey.set(String(item.id).toLowerCase(), item);
+      if (item.title) byKey.set(`${String(item.title).trim().toLowerCase()}|${item.year || ""}`, item);
+      if (item.title) byKey.set(String(item.title).trim().toLowerCase(), item);
+    });
+    MOVIES.forEach((m) => {
+      if (!m || m.isAnime || !m._needsFullSeasons) return;
+      const match = byKey.get(String(m.id || "").toLowerCase())
+        || byKey.get(`${String(m.title || "").trim().toLowerCase()}|${m.year || ""}`)
+        || byKey.get(String(m.title || "").trim().toLowerCase());
+      if (match && Array.isArray(match.seasons)) {
+        m.seasons = match.seasons;
+        m._needsFullSeasons = false;
+      }
+    });
+  }
+}
+
 async function loadMediaFromAPI() {
   try {
     const rawMovies = window._MOVIES_DATA || [];
@@ -1388,15 +1473,19 @@ function setupHeroBanner() {
   const playText = isSorani ? 'سەیرکردن' : (isArabic ? 'تشغيل' : 'Play');
   const moreText = isSorani ? 'زیاتر ببینە' : (isArabic ? 'عرض المزيد' : 'See More');
 
-  // Generate ALL slides dynamically from featured array
+  // Generate ALL slides dynamically from featured array (LCP-optimized <img> for slide 0, lazy for rest)
+  const heroSize = window.innerWidth <= 768 ? "w780" : "w1280";
   heroTrack.innerHTML = featured.map((movie, idx) => {
-    const backdropUrl = movie.backdrop || movie.poster || "";
-    const bgStyle = backdropUrl ? `style="background-image: url('${backdropUrl}')"` : "";
+    const rawBackdrop = movie.backdrop || movie.poster || "";
+    const backdropUrl = cwOptimizeTmdbImg(rawBackdrop, heroSize);
+    const bgMediaHtml = backdropUrl
+      ? `<img src="${backdropUrl}" alt="" ${idx === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async" style="object-position: center 15%;">`
+      : "";
     const genresList = (movie.genres || []).slice(0, 3).map(translateGenre).join(" &bull; ");
 
     return `
       <div class="hero-slide ${idx === 0 ? 'active' : ''}">
-        <div class="hero-bg-image" ${bgStyle}></div>
+        <div class="hero-bg-image">${bgMediaHtml}</div>
         <div class="hero-bg-overlay"></div>
         <div class="hero-content">
             <h1 class="hero-title notranslate" translate="no">${movie.title}</h1>
@@ -1614,8 +1703,8 @@ function createMovieCardHTML(movie, rank = null, forcePoster = false, cardOption
 
   const posterImg = movie.poster || movie.backdrop || "";
   const backdropImg = movie.backdrop || movie.poster || "";
-  const desktopImg = forcePoster ? posterImg : backdropImg;
-  const mobileImg = posterImg; // Mobile screens are strictly poster view only
+  const desktopImg = cwOptimizeTmdbImg(forcePoster ? posterImg : backdropImg, forcePoster ? "w500" : "w780");
+  const mobileImg = cwOptimizeTmdbImg(posterImg, "w342"); // Mobile screens use lightweight w342 posters
 
   return `
     <div class="movie-card ${forcePoster ? 'card-poster-mode' : ''}${extraCardClass}" data-id="${movie.id}">
@@ -6551,6 +6640,17 @@ function renderMovieCollectionSection(movie, is4kContext = false) {
 }
 
 function openDetailsModal(movieId, from4k = null) {
+  const _preCheckMovie = typeof findMovieByIdOrTitle === "function" ? findMovieByIdOrTitle(movieId) : null;
+  if (_preCheckMovie && _preCheckMovie._needsFullSeasons) {
+    cwEnsureFullCatalogFor(_preCheckMovie)
+      .then(() => openDetailsModal(movieId, from4k))
+      .catch(() => {
+        _preCheckMovie._needsFullSeasons = false;
+        openDetailsModal(movieId, from4k);
+      });
+    return;
+  }
+
   if (state.activeView && state.activeView !== 'details') {
     state.previousView = state.activeView;
   }
@@ -7491,6 +7591,7 @@ function renderPlayerDetailsPanel(movie, epData) {
 
 // Open the video player with a direct URL (used for TV episodes)
 async function openVideoPlayerWithUrl(videoUrl, displayTitle, parentId = null, epData = null) {
+  await cwEnsurePlayerLibs();
   state.currentPlayingMovie = { id: parentId || "_episode_", title: displayTitle, epData };
   if (parentId && parentId !== "_episode_") {
     recordWatchEvent(parentId);
@@ -7699,6 +7800,7 @@ async function openVideoPlayerWithUrl(videoUrl, displayTitle, parentId = null, e
 }
 
 async function openVideoPlayer(movieId, startAtSec = 0, is4k = null) {
+  await cwEnsurePlayerLibs();
   const targetId = (typeof movieId === 'object' && movieId !== null) ? (movieId.id || movieId.title) : movieId;
   const fourkCandidate = typeof find4kByIdOrTitle === 'function' ? find4kByIdOrTitle(targetId) : null;
   const isFrom4k = is4k === true || (
@@ -7714,6 +7816,9 @@ async function openVideoPlayer(movieId, startAtSec = 0, is4k = null) {
     : (findMovieByIdOrTitle(targetId) || fourkCandidate);
 
   if (!movie) return;
+  if (movie._needsFullSeasons) {
+    await cwEnsureFullCatalogFor(movie).catch(() => {});
+  }
 
   if (isFrom4k && movie) {
     movie.from4kSection = true;

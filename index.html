@@ -20,8 +20,12 @@
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
     <link rel="stylesheet" href="movie.css?v=20261221_034000">
     <link rel="stylesheet" href="browse-fix.css?v=20261221_033500">
-    <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280">
-    <link rel="stylesheet" href="browse-filters.css?v=20261207_194300">
+    <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="browse-filters.css?v=20261207_194300" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280">
+      <link rel="stylesheet" href="browse-filters.css?v=20261207_194300">
+    </noscript>
     <style id="cwSecurityGateInlineCss">
       html.cw-security-pending,
       html.cw-security-pending body {
@@ -142,22 +146,19 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800;900&display=swap"
         rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js" defer></script>
     <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="api.js?v=20261221_032500" defer></script>
     <script src="movies-data.js?v=20261221_020800" defer></script>
-    <script src="series-data.js?v=20261221_015200" defer></script>
-    <script src="anime-data.js?v=20261220_180800" defer></script>
+    <script src="series-index.js?v=20261221_034500" defer></script>
+    <script src="anime-index.js?v=20261221_034500" defer></script>
     <script src="fourk-data.js?v=20261220_180100" defer></script>
-    <script src="movie.js?v=20261221_033500" defer></script>
+    <script src="movie.js?v=20261221_034500" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261130_13280" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="https://web3forms.com/client/script.js" async defer></script>
 
     <!-- Popunder Ad Manager (Adsterra) Ã¢â‚¬â€ Free users only -->
     <script>
