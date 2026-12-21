@@ -301,15 +301,21 @@ const server = http.createServer((req, res) => {
   // Seamless Bidirectional Sync: If requesting core shared files, compare root and cinewatch-app
   // and automatically serve & sync whichever is newer so edits in VS Code/IDE are instantly live!
   const sharedFiles = [
+    '/index.html',
     '/movies-data.js',
     '/series-data.js',
+    '/series-index.js',
     '/anime-data.js',
+    '/anime-index.js',
     '/fourk-data.js',
     '/movie.js',
     '/movie.css',
     '/browse-fix.css',
+    '/browse-filters.js',
+    '/browse-filters.css',
     '/api.js',
-    '/ai-assistant.js'
+    '/ai-assistant.js',
+    '/sw.js'
   ];
   if (sharedFiles.includes(pathname)) {
     const parentPath = path.join(WEBSITE_DIR, pathname);

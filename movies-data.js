@@ -1724,7 +1724,7 @@ window._MOVIES_DATA = [
     duration: "2h 30m",
     genres: ["Action", "Animation", "Sci-Fi"],
     poster: "https://www.themoviedb.org/t/p/w1280/tTMmREfhVd51CCg7GN73wL8cIoT.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/vEfc6KRianTgAw66NXxNtHX0zap.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/i7tSk3kl64jORP1HlKjg12OC0EM.jpg",
     videoUrl: "1003596",
     trailerUrl: "https://youtu.be/Wb8Tq_HD4E8",
     overview: "The Earth's mightiest heroes reunite alongside new allies across the multiverse to face their ultimate threat, Victor von Doom. As the brilliant and ruthless tyrant unleashes a dark plot to conquer dimensions and reshape reality, the team must put aside their differences and make the ultimate sacrifice to prevent total annihilation.",

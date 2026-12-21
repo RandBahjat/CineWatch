@@ -25,16 +25,16 @@ function cwIsVerifiedOwner(userObj) {
 // ==========================================
 let FEATURED_TITLES = [
   "Avengers: Doomsday",
+  "Dune: Part Three",
   "The Man with the Bag",
-  "Focker In-Law",
-  "I Play Rocky",
-  "Trinity",
-  "Blade Runner 2099",
   "Spider-Man: Brand New Day",
-  "The Oddyssey",
-  "Model Citizen",
+  "The Cat in the Hat",
+  "Ray Gunn",
+  "I Play Rocky",
+  "Dexter: Resurrection",
   "Blade Runner 2099",
-  "A Dog's Perfect Christmas"
+  "The Oddyssey",
+  "Model Citizen"
   
 ];
 let TOP_10_TRENDING_TODAY = [
@@ -112,7 +112,7 @@ const POPULAR_SERIES = [
   "Game of Thrones",
   "The Sopranos",
 ];
-let UPCOMING_MOVIES = ["Sonic the Hedgehog 4","Godzilla x Kong: Supernova","Spider-Man: Beyond the Spider-Verse","Avengers: Doomsday", "Dune: Part Three", "Harry Potter"];
+let UPCOMING_MOVIES = ["Sonic the Hedgehog 4","Godzilla x Kong: Supernova","Spider-Man: Beyond the Spider-Verse", "Harry Potter"];
 
 // Expose globally so apps & modules can sync seamlessly with movie.js
 window.FEATURED_TITLES = FEATURED_TITLES;
@@ -12758,33 +12758,13 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
 
   const isMiraculousS6 = (String(tmdbId) === "65334" && parseInt(season, 10) >= 6);
 
-  const fallbackEmbedUrl = driveIframeUrl || (
-    isMiraculousS6
-      ? ''
-      : (isAnime && malId
-          ? `https://megavid.buzz/mal/${malId}/${rawEp}/${curPref}`
-          : (tmdbId
-              ? (isTv
-                  ? `https://vidlink.pro/tv/${tmdbId}/${season}/${epNum}?primaryColor=e50914&autoplay=true`
-                  : `https://vidlink.pro/movie/${tmdbId}?primaryColor=e50914&autoplay=true`
-                )
-              : ''
-            )
-        )
-  );
+  // Strictly use CineWatch Custom ArtPlayer (with CineWatch logo) for all movies & TV series — never switch to external player iframes.
+  const fallbackEmbedUrl = driveIframeUrl || '';
 
-  // If no direct stream is available, use fallback embed iframe seamlessly or show status
-  if (!streamUrl && !driveIframeUrl) {
-    if (!isMiraculousS6 && fallbackEmbedUrl && iframe) {
-      if (artContainer) {
-        artContainer.innerHTML = "";
-        artContainer.classList.add("hidden");
-      }
-      cwApplyFallbackIframe(iframe, fallbackEmbedUrl, { tmdbId, isTv, isAnime, season, epNum });
-      return;
-    }
+  const showCustomArtRetryOverlay = (heading = 'Connecting to CineWatch Custom Server...', subtext = 'Stream is loading. If it takes longer than usual, click Retry below.') => {
     if (artContainer) {
-      artContainer.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:#fff;font-family:sans-serif;gap:16px;padding:20px;text-align:center;"><div style="width:44px;height:44px;border:3px solid rgba(255,255,255,0.2);border-top-color:#e50914;border-radius:50%;animation:cwSpin 0.8s linear infinite;"></div><div style="font-size:16px;font-weight:600;color:#f1f5f9;">Connecting to CineWatch Custom Server...</div><div style="font-size:13px;color:#94a3b8;max-width:380px;">Stream is loading. If it takes longer than usual, click Retry below.</div><button id="cwRetryStreamBtn" style="margin-top:8px;padding:9px 24px;background:#e50914;color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer;transition:background 0.2s;">Retry Custom Stream</button></div><style>@keyframes cwSpin{to{transform:rotate(360deg)}}</style>';
+      artContainer.classList.remove("hidden");
+      artContainer.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:#fff;font-family:Inter,sans-serif;gap:14px;padding:24px;text-align:center;background:#0a0b10;"><div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;"><div class="art-brand-icon" style="width:32px;height:32px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#ffffff" d="M490.18 181.4l-44.13-44.13a20 20 0 00-27-1 30.81 30.81 0 01-41.68-1.6 30.81 30.81 0 01-1.6-41.67 20 20 0 00-1-27L330.6 21.82a19.91 19.91 0 00-28.13 0l-70.35 70.34a39.87 39.87 0 00-9.57 15.5 7.71 7.71 0 01-4.83 4.83 39.78 39.78 0 00-15.5 9.58l-180.4 180.4a19.91 19.91 0 000 28.13L66 374.73a20 20 0 0027 1 30.69 30.69 0 0143.28 43.28 20 20 0 001 27l44.13 44.13a19.91 19.91 0 0028.13 0l180.4-180.4a39.82 39.82 0 009.58-15.49 7.69 7.69 0 014.84-4.84 39.84 39.84 0 0015.49-9.57l70.34-70.35a19.91 19.91 0 00-.01-28.09zm-228.37-29.65a16 16 0 01-22.63 0l-11.51-11.51a16 16 0 0122.63-22.62l11.51 11.5a16 16 0 010 22.63zm44 44a16 16 0 01-22.62 0l-11-11a16 16 0 1122.63-22.63l11 11a16 16 0 01.01 22.66zm44 44a16 16 0 01-22.63 0l-11-11a16 16 0 0122.63-22.62l11 11a16 16 0 01.05 22.67zm44.43 44.54a16 16 0 01-22.63 0l-11.44-11.5a16 16 0 1122.68-22.57l11.45 11.49a16 16 0 01-.01 22.63z"/></svg></div><span style="font-size:1.25rem;font-weight:800;letter-spacing:-0.02em;color:#fff;">Cine<span style="color:#e50914;">Watch</span></span></div><div style="font-size:16px;font-weight:600;color:#f1f5f9;">${heading}</div><div style="font-size:13px;color:#94a3b8;max-width:380px;">${subtext}</div><button id="cwRetryStreamBtn" style="margin-top:8px;padding:10px 26px;background:#e50914;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;transition:background 0.2s;">Retry Custom Stream</button></div>`;
       const retryBtn = document.getElementById("cwRetryStreamBtn");
       if (retryBtn) {
         retryBtn.onclick = () => {
@@ -12796,6 +12776,34 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
       iframe.classList.add("hidden");
       iframe.src = "";
     }
+    if (typeof cwRemoveFallbackSwitch === 'function') cwRemoveFallbackSwitch();
+  };
+
+  let cwBackupStreamIdx = 0;
+  const tryNextCustomArtStream = (artInst) => {
+    const list = window._cwQualities || [];
+    while (cwBackupStreamIdx + 1 < list.length) {
+      cwBackupStreamIdx++;
+      const candidate = list[cwBackupStreamIdx];
+      if (candidate && candidate.url && artInst && typeof artInst.switchUrl === 'function') {
+        console.info(`[CineWatch] Switching inside custom ArtPlayer to backup stream #${cwBackupStreamIdx + 1} (${candidate.quality || 'Backup'})`);
+        try {
+          const isM3u8Cand = candidate.url.includes('m3u8') || candidate.url.includes('stream-m3u8');
+          artInst.type = isM3u8Cand ? 'm3u8' : 'mp4';
+          artInst.switchUrl(candidate.url);
+          return true;
+        } catch (e) {}
+      }
+    }
+    return false;
+  };
+
+  // If no direct stream is available, stay inside CineWatch Custom ArtPlayer UI with retry option
+  if (!streamUrl && !driveIframeUrl) {
+    showCustomArtRetryOverlay(
+      'CineWatch Custom Stream Unavailable',
+      'Our custom stream server could not reach this source right now. Click Retry below to try again.'
+    );
     return;
   }
   if (driveIframeUrl) {
@@ -12811,6 +12819,7 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
   }
 
   // We have a direct stream (or anime source), play strictly inside CineWatch Custom ArtPlayer
+  if (typeof cwRemoveFallbackSwitch === 'function') cwRemoveFallbackSwitch();
   if (iframe) {
     iframe.classList.add("hidden");
     iframe.src = "";
@@ -13455,14 +13464,16 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
                   case Hls.ErrorTypes.NETWORK_ERROR:
                     hlsNetErrorCount++;
                     if (hlsNetErrorCount >= 2) {
-                      if (fallbackEmbedUrl && iframe && !is4kStream && !isFrom4kSession) {
-                        console.warn('[CineWatch] Upstream HLS stream failed, falling back to backup embed...');
+                      if (tryNextCustomArtStream(art)) {
+                        hlsNetErrorCount = 0;
+                        return;
+                      }
+                      if (hlsNetErrorCount >= 4) {
                         try { art.destroy(); } catch(e) {}
-                        if (artContainer) {
-                          artContainer.innerHTML = '';
-                          artContainer.classList.add('hidden');
-                        }
-                        cwApplyFallbackIframe(iframe, fallbackEmbedUrl, { tmdbId, isTv, isAnime, season, epNum });
+                        showCustomArtRetryOverlay(
+                          'Stream Connection Interrupted',
+                          'Could not load this stream in CineWatch Custom Player. Click Retry below.'
+                        );
                         return;
                       }
                       hls.startLoad();
@@ -13739,14 +13750,15 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
     window.artPlayerInstance.on('error', (err) => {
       try {
         console.warn("ArtPlayer stream notice/error:", err);
-        if (fallbackEmbedUrl && iframe && !is4kStream && !isFrom4kSession) {
-          console.info("[CineWatch] Falling back to backup server embed due to player error");
+        if (tryNextCustomArtStream(window.artPlayerInstance)) {
+          return;
+        }
+        if (!is4kStream && !isFrom4kSession) {
           try { window.artPlayerInstance.destroy(); } catch(e) {}
-          if (artContainer) {
-            artContainer.innerHTML = '';
-            artContainer.classList.add("hidden");
-          }
-          cwApplyFallbackIframe(iframe, fallbackEmbedUrl, { tmdbId, isTv, isAnime, season, epNum });
+          showCustomArtRetryOverlay(
+            'Stream Failed to Load',
+            'CineWatch Custom Player could not play this source. Click Retry below to reconnect.'
+          );
         }
       } catch (e) {}
     });
