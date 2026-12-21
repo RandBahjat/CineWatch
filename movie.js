@@ -26,13 +26,13 @@ function cwIsVerifiedOwner(userObj) {
 let FEATURED_TITLES = [
   "Avengers: Doomsday",
   "Dune: Part Three",
+  "Batman: Knightfall Part 2: Knightquest",
   "The Man with the Bag",
   "Spider-Man: Brand New Day",
   "The Cat in the Hat",
   "Ray Gunn",
   "I Play Rocky",
   "Dexter: Resurrection",
-  "Blade Runner 2099",
   "The Oddyssey",
   "Model Citizen"
   
