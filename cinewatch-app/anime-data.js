@@ -40042,6 +40042,318 @@ window._ANIME_DATA = [
         ]
       }
     ]
+  },
+
+  // ============================================================
+  // 33. Berserk (1997)
+  // ============================================================
+  {
+    "id": "berserk-1997",
+    "title": "Berserk",
+    "type": "TV Show",
+    "isAnime": true,
+    "year": 1997,
+    "rating": "8.7",
+    "age": "TV-MA",
+    "duration": "25m",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Drama",
+      "Fantasy",
+      "Horror"
+    ],
+    "tags": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Drama",
+      "Fantasy",
+      "Horror",
+      "English Dub"
+    ],
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/396/991619.jpg",
+    "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/226/565822.jpg",
+    "videoUrl": "15910",
+    "trailerUrl": "https://www.youtube.com/watch?v=odIwkGztmcc",
+    "animeSlug": "berserk-1997",
+    "malId": 33,
+    "anilistId": 33,
+    "tmdbId": 15910,
+    "overview": "Born from the corpse of his mother and raised as a mercenary on blood-soaked battlefields, Guts is a lone warrior wielding a massive greatsword who fights only to survive. His fate changes forever when he crosses paths with Griffith, the charismatic and ambitious leader of the Band of the Hawk. Recruited into their ranks during the brutal Hundred-Year War, Guts finds camaraderie and love for the first time—unaware that Griffith's relentless dream of a kingdom will lead them all toward a catastrophic eclipse of betrayal and demonic horror.",
+    "overviewKurdish": "گاتس جەنگاوەرێکی تەنیا و بەهێزە کە لە گۆڕەپانی جەنگدا گەورە بووە و بە شمشێرە زەبەلاحەکەی تەنها بۆ مانەوە دەجەنگێت. چارەنووسی بۆ هەمیشە دەگۆڕێت کاتێک ڕووبەڕووی گریفیس دەبێتەوە، سەرکردەی کاریزماتیک و تەماحکاری گرووپی بەکرێگیراوی «باندی باز». کاتێک گاتس دەبێتە بەشێک لە گرووپەکە لە جەنگی سەد ساڵەدا، بۆ یەکەم جار هاوڕێیەتی و خۆشەویستی دەدۆزێتەوە—بێئاگا لەوەی خەونە بێسنوورەکەی گریفیس هەموویان بەرەو خیانەتێکی ترسناک و تاریک دەبات.",
+    "director": "Naohito Takahashi",
+    "cast": [
+      "Nobutoshi Canna",
+      "Toshiyuki Morikawa",
+      "Yuko Miyamura",
+      "Akira Ishida",
+      "Masuo Amada",
+      "Akiko Yajima",
+      "Tomohiro Nishimura",
+      "Kenji Utsumi"
+    ],
+    "trending": false,
+    "featured": false,
+    "is4k": false,
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "The Black Swordsman",
+            "absoluteEpisode": 1,
+            "airDate": "1997-10-07",
+            "rating": 8.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496361.jpg",
+            "duration": "25m",
+            "overview": "A girl is being assaulted in a bar when Guts walks in. He kills all the assailants but one and orders him to tell his master, the Baron, that the Black Swordsman is coming. Guts later finds and kills the Baron, and removes a demonic relic called a Behelit from around his neck. Soon after, Guts remembers the events in his past of when he fought the knight Bazuso."
+          },
+          {
+            "episode": 2,
+            "title": "Band of the Hawk",
+            "absoluteEpisode": 2,
+            "airDate": "1997-10-14",
+            "rating": 9.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496362.jpg",
+            "duration": "25m",
+            "overview": "In a flashback, Guts remembers when as a mercenary he killed the knight Bazuso. Later he encounters the group who would change his destiny: the Band of the Hawk. Corkus attempts to rob Guts and Griffith sends Casca to help him, but Guts defeats her. Guts then challenges Griffith, who grievously wounds him. Griffith orders Casca to lie with Guts during his convalescence. When Guts recovers days later, Griffith asks the swordsman to join his group but again he challenges Griffith to a sword fight."
+          },
+          {
+            "episode": 3,
+            "title": "Baptism of Fire",
+            "absoluteEpisode": 3,
+            "airDate": "1997-10-21",
+            "rating": 9.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496363.jpg",
+            "duration": "25m",
+            "overview": "Griffith defeats Guts, and makes him a member of the Band of the Hawk – an alliance between the philosopher and the berserker. The Hawks go on a midnight raid and Griffith chooses Guts for the most important position of rear guard; Guts succeeds and the band hails him as a hero."
+          },
+          {
+            "episode": 4,
+            "title": "Hand of God",
+            "absoluteEpisode": 4,
+            "airDate": "1997-10-28",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496364.jpg",
+            "duration": "25m",
+            "overview": "Three years pass as Guts and the Falcons gain in skill. In a flashback, Guts is shown being raised by his adoptive father Gambino. He teaches him to be a warrior, but one night he tries to kill Guts because he blames him for his lover's death. Guts did not mean to intentionally harm his angered father; however, Guts kills him."
+          },
+          {
+            "episode": 5,
+            "title": "Sword and the Wind",
+            "absoluteEpisode": 5,
+            "airDate": "1997-11-04",
+            "rating": 8.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496365.jpg",
+            "duration": "25m",
+            "overview": "Guts is now a commander in Griffith's army. Guts is taking risks in battle, and although he succeeds, Casca takes him to task for it. Eventually, Griffith is knighted as a viscount in the Midland court to the nobles' dismay. Guts saves the Hawks in battle, to Casca's chagrin."
+          },
+          {
+            "episode": 6,
+            "title": "Zodd the Immortal",
+            "absoluteEpisode": 6,
+            "airDate": "1997-11-11",
+            "rating": 8.6,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496366.jpg",
+            "duration": "25m",
+            "overview": "Guts leads his men to raid a castle under Chuder occupation, but his men are wiped out by Nosferatu Zodd the Immortal, a fearsome giant warrior. Guts enters the castle keep and engages Zodd in battle. When Guts manages to stab him, Zodd transforms into his 300-year-old demon form. Zodd nearly kills Guts before Griffith and a group of Hawks comes to his aid, but they are ineffective. When Zodd is about to kill Griffith he sees the Behelit and ceases his attack. He then sprouts wings and flies off, telling Guts that should Griffith's dream die, it will be his doom."
+          },
+          {
+            "episode": 7,
+            "title": "The Sword Master",
+            "absoluteEpisode": 7,
+            "airDate": "1997-11-18",
+            "rating": 8.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496367.jpg",
+            "duration": "25m",
+            "overview": "Though he and Guts are still injured from their encounter with Nosferatu Zodd, Griffith uses it to get closer to the King and his daughter Charlotte. Guts and some of the Hawks feel that Griffith is pulling away from them."
+          },
+          {
+            "episode": 8,
+            "title": "Conspiracy",
+            "absoluteEpisode": 8,
+            "airDate": "1997-11-25",
+            "rating": 8.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496368.jpg",
+            "duration": "25m",
+            "overview": "Griffith and Guts continue to have success in battle and Griffith is made a count. The king's brother, General Julius, is furious about this as he and Minister Foss plot Griffith's murder with a poison arrow during an upcoming hunt."
+          },
+          {
+            "episode": 9,
+            "title": "Assassination",
+            "absoluteEpisode": 9,
+            "airDate": "1997-12-02",
+            "rating": 8.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496369.jpg",
+            "duration": "25m",
+            "overview": "During the hunt, Griffith and Charlotte grow close before the former is shot in the chest with a poisoned arrow. Luckily, Griffith's Behelit takes the arrow and he survives unscathed. Griffith deduces Julius to be the culprit and recruits Guts to secretly kill the noble."
+          },
+          {
+            "episode": 10,
+            "title": "Nobleman",
+            "absoluteEpisode": 10,
+            "airDate": "1997-12-09",
+            "rating": 8.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496370.jpg",
+            "duration": "25m",
+            "overview": "Guts assassinates Julius, but is emotionally scarred when forced to kill Julius' son Adonis to conceal the deed. Later, he hears Griffith tell Charlotte that he would consider a true friend to be his equal, someone with his own dreams and who follows his own path. Guts realises that although he is close to Griffith, he is not his friend."
+          },
+          {
+            "episode": 11,
+            "title": "Battle Engagement",
+            "absoluteEpisode": 11,
+            "airDate": "1997-12-16",
+            "rating": 8.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496371.jpg",
+            "duration": "25m",
+            "overview": "Griffith and the Hawks lead the march into battle against the Blue Whale Knights. Casca has a fever, and after fighting with Adon Coborlwitz she falls unconscious off a cliff, Guts goes after her. They are washed downriver, and Guts finds a cave where he must keep Casca warm with his body."
+          },
+          {
+            "episode": 12,
+            "title": "Two People",
+            "absoluteEpisode": 12,
+            "airDate": "1997-12-23",
+            "rating": 9.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496372.jpg",
+            "duration": "25m",
+            "overview": "Guts tends to Casca but she still resents him. She tells her story of how Griffith helped her save herself from being raped, and give her a choice in life so she followed him. She watched him pragmatically go with a pederast lord to earn money to create his army and fulfill his dream. When Guts came, she knew that she would not be Griffith's chosen friend."
+          },
+          {
+            "episode": 13,
+            "title": "Suicidal Act",
+            "absoluteEpisode": 13,
+            "airDate": "1998-01-06",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496373.jpg",
+            "duration": "25m",
+            "overview": "Adon Coborlwitz and his Blue Whale Knights find Guts and Casca. Though completely outnumbered, Guts tells Casca to run and stays to fight. Some men go after Casca, catching her and holding her down in order to rape her. Guts continues fighting."
+          },
+          {
+            "episode": 14,
+            "title": "Campfire of Dreams",
+            "absoluteEpisode": 14,
+            "airDate": "1998-01-13",
+            "rating": 9.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496374.jpg",
+            "duration": "25m",
+            "overview": "Casca defeats her attackers, and she and Guts end up back at the camp. Guts and Casca share a tender moment, where Guts explains that everyone in the camp has a dream but all he has is his sword, causing Casca to think he's leaving."
+          },
+          {
+            "episode": 15,
+            "title": "The Decisive Battle",
+            "absoluteEpisode": 15,
+            "airDate": "1998-01-20",
+            "rating": 8.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496375.jpg",
+            "duration": "25m",
+            "overview": "Griffith volunteers the Hawks to reclaim the impregnable Fortress of Doldrey from a Chuder governor named Gennon and the Purple Rhino Knights in his service. Guts learns that Griffith's unsavory history was with Gennon when he was a noble. The Hawks begin their assault before pulling back. Their boats are burned and there is nowhere to retreat to as the Chuder army leaves the fortress in pursuit."
+          },
+          {
+            "episode": 16,
+            "title": "The Conqueror",
+            "absoluteEpisode": 16,
+            "airDate": "1998-01-27",
+            "rating": 8.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496376.jpg",
+            "duration": "25m",
+            "overview": "The retreat was a ruse and Casca takes the fortress, defeating Adon and the few remaining guards. Guts fights with the Rhino Knights' command Boscogn before his sword breaks, only to gain a sword that was provided by Zodd from a great distance. Guts uses the sword to kill Boscogn while Griffith kills a wounded Gennon to assure the Hawks' victory."
+          },
+          {
+            "episode": 17,
+            "title": "Moment of Glory",
+            "absoluteEpisode": 17,
+            "airDate": "1998-02-03",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496377.jpg",
+            "duration": "25m",
+            "overview": "The Hawks' reclaiming of Doldrey marks the end of the Hundred-Year War between Midland and Chuder. The King holds a ball for the mercenaries in their honor. The Queen, Charlotte's stepmother and Julius's secret lover, hatches a scheme with Foss to poison Griffith during the banquet. However, before the event, Foss receives a disturbing letter. During the toast, Griffith falls to the floor."
+          },
+          {
+            "episode": 18,
+            "title": "Tombstone of Flames",
+            "absoluteEpisode": 18,
+            "airDate": "1998-02-10",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496379.jpg",
+            "duration": "25m",
+            "overview": "The Queen and the conspirators believe they succeeded in poisoning Griffith and that he is dead. However, while they are celebrating, their room is locked and the tower is engulfed in flames. Griffith is still alive and watches them burn, having forced Foss to aid him by kidnapping his daughter. Griffith has again used Guts to remove his competition. Guts decides to leave and tells a pleading Casca that he does not want to be caught up in Griffith's dream anymore."
+          },
+          {
+            "episode": 19,
+            "title": "Parting",
+            "absoluteEpisode": 19,
+            "airDate": "1998-02-17",
+            "rating": 9.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496380.jpg",
+            "duration": "25m",
+            "overview": "As Guts leaves, he is challenged by Griffith and manages to defeat him and earn his freedom. However, Guts' departure affects Griffith psychologically and he spends a night of passion with Charlotte in a lapse of judgement. When Griffith leaves the next morning, he is apprehended and arrested by the guards."
+          },
+          {
+            "episode": 20,
+            "title": "The Spark",
+            "absoluteEpisode": 20,
+            "airDate": "1998-02-24",
+            "rating": 8.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496381.jpg",
+            "duration": "25m",
+            "overview": "A year has passed and Guts is living with Godo, a swordsmith, and his granddaughter Erica. Guts learns that the Band of the Hawk are now wanted outlaws and Casca is their captain. Guts goes to them and finds them battling foreign mercenaries."
+          },
+          {
+            "episode": 21,
+            "title": "Confession",
+            "absoluteEpisode": 21,
+            "airDate": "1998-03-03",
+            "rating": 9.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496382.jpg",
+            "duration": "25m",
+            "overview": "Guts helps the Hawks drive off the mercenaries. Casca has a plan to rescue Griffith from the Tower of Rebirth where he is being held. Casca blames Guts for Griffith's problems, but realizes it is not his fault. They make love and Guts asks her to go away with him after the rescue."
+          },
+          {
+            "episode": 22,
+            "title": "The Infiltration",
+            "absoluteEpisode": 22,
+            "airDate": "1998-03-10",
+            "rating": 9.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496383.jpg",
+            "duration": "25m",
+            "overview": "Casca and Guts go into the dungeon under the Tower of Rebirth to rescue Griffith, finding him mute, crippled and horribly disfigured from a year of seemingly endless torture. Meanwhile, the members of the Hawk are slaughtered at their camp by monsters led by a green fairy."
+          },
+          {
+            "episode": 23,
+            "title": "Eve of the Feast",
+            "absoluteEpisode": 23,
+            "airDate": "1998-03-17",
+            "rating": 8.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496384.jpg",
+            "duration": "25m",
+            "overview": "Back at the camp, everyone is forlorn because of Griffith's terrible condition. The Raiders ask Guts to take them along with him. Casca feels she must take care of Griffith, and tells Guts to leave. Delirious and horrified at what he has been reduced to, Griffith takes off in a wagon and crashes into the river. He finds his Behelit and unintentionally activates it, taking everyone present to the Astral Realm."
+          },
+          {
+            "episode": 24,
+            "title": "Eclipse",
+            "absoluteEpisode": 24,
+            "airDate": "1998-03-24",
+            "rating": 9.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496385.jpg",
+            "duration": "25m",
+            "overview": "The four archdemons of the God Hand awake and inform Griffith that he has been chosen to be their final member. For his baptism, Griffith must offer his friends as a sacrifice to the God Hand's Apostles. Griffith is shown visions of his past to convince him that the lives of his men are trivial in regard to the fulfillment of his dream. Guts climbs a mountain of flesh to try and stop Griffith from becoming a demon, but Griffith accepts the God Hand's offer. The entire Band of Hawk are branded as sacrificial offerings for the unborn child of darkness, Griffith."
+          },
+          {
+            "episode": 25,
+            "title": "Perpetual Time",
+            "absoluteEpisode": 25,
+            "airDate": "1998-03-31",
+            "rating": 8.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/198/496386.jpg",
+            "duration": "25m",
+            "overview": "The Apostles assume their true forms and commence the Eclipse feasting by devouring those branded as offerings. Griffith is reborn as the fifth God Hand, Femto, and rapes Casca in front of Guts. Guts is forced to cut off his left forearm to stop his former friend while his right eye is gouged out. A post-credits scene shows Guts in the physical world with his wounds healed as he leaves Godo's house to exact his revenge on Griffith and the Apostles ending the series on a cliffhanger."
+          }
+        ]
+      }
+    ]
   }
 
 ];
