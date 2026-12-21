@@ -2225,31 +2225,7 @@ body.rtl-layout .modal-search-clear {
   transition-delay: 0.45s;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-slide,
-  .hero-slide.active {
-    transition: opacity 0.25s ease !important;
-  }
-  .hero-slide .hero-bg-image,
-  .hero-slide.active .hero-bg-image {
-    transform: none !important;
-    transition: opacity 0.3s ease !important;
-  }
-  .hero-slide .hero-title,
-  .hero-slide .hero-meta,
-  .hero-slide .hero-overview,
-  .hero-slide .hero-actions,
-  .hero-slide.active .hero-title,
-  .hero-slide.active .hero-meta,
-  .hero-slide.active .hero-overview,
-  .hero-slide.active .hero-actions {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .hero-slide:not(.active) {
-    display: none !important;
-  }
-}
+/* Hero slide animations remain enabled across all slides */
 
 /* When a local <img> is placed inside hero-bg-image it should fill like a background */
 .hero-bg-image img {
