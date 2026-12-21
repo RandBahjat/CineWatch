@@ -2227,9 +2227,14 @@ body.rtl-layout .modal-search-clear {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-slide,
-  .hero-slide.active,
+  .hero-slide.active {
+    transition: opacity 0.25s ease !important;
+  }
   .hero-slide .hero-bg-image,
-  .hero-slide.active .hero-bg-image,
+  .hero-slide.active .hero-bg-image {
+    transform: none !important;
+    transition: opacity 0.3s ease !important;
+  }
   .hero-slide .hero-title,
   .hero-slide .hero-meta,
   .hero-slide .hero-overview,
@@ -2238,11 +2243,8 @@ body.rtl-layout .modal-search-clear {
   .hero-slide.active .hero-meta,
   .hero-slide.active .hero-overview,
   .hero-slide.active .hero-actions {
-    animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
-    visibility: visible !important;
   }
   .hero-slide:not(.active) {
     display: none !important;

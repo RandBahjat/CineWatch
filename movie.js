@@ -25,16 +25,16 @@ function cwIsVerifiedOwner(userObj) {
 // ==========================================
 let FEATURED_TITLES = [
   "Avengers: Doomsday",
+  "Dune: Part Three",
   "The Man with the Bag",
-  "Focker In-Law",
-  "I Play Rocky",
-  "Trinity",
-  "Blade Runner 2099",
   "Spider-Man: Brand New Day",
-  "The Oddyssey",
-  "Model Citizen",
+  "The Cat in the Hat",
+  "Ray Gunn",
+  "I Play Rocky",
+  "Dexter: Resurrection",
   "Blade Runner 2099",
-  "A Dog's Perfect Christmas"
+  "The Oddyssey",
+  "Model Citizen"
   
 ];
 let TOP_10_TRENDING_TODAY = [
@@ -1532,9 +1532,18 @@ function updateHeroBanner() {
   heroTrack.style.transform = "";
   heroTrack.style.transition = "";
 
-  // Update active slide for fade-in and appear animations
+  // Update active slide for fade-in and cleanly replay text reveal animation
   heroTrack.querySelectorAll(".hero-slide").forEach((slide, i) => {
-    slide.classList.toggle("active", i === state.currentHeroIndex);
+    const isActive = i === state.currentHeroIndex;
+    if (isActive) {
+      slide.classList.remove("active");
+      slide.classList.add("cw-text-replay");
+      void slide.offsetWidth;
+      slide.classList.remove("cw-text-replay");
+      slide.classList.add("active");
+    } else {
+      slide.classList.remove("active", "cw-text-replay");
+    }
   });
 
   // Update dots

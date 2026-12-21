@@ -4402,3 +4402,45 @@ body.rtl-layout .hero-slide-counter {
     margin: 0 auto;
   }
 }
+
+
+/* ==========================================================================
+   HOME HERO SLIDE — STAGGERED TEXT REVEAL ANIMATION
+   Re-triggers cleanly on every slide switch (arrows, dots, swipe, autoplay)
+   ========================================================================== */
+
+@keyframes heroSlideTextReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#heroTrack .hero-slide.active .hero-title {
+  animation: heroSlideTextReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+#heroTrack .hero-slide.active .hero-meta {
+  animation: heroSlideTextReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+#heroTrack .hero-slide.active .hero-overview {
+  animation: heroSlideTextReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+#heroTrack .hero-slide.active .hero-actions {
+  animation: heroSlideTextReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+#heroTrack .hero-slide.cw-text-replay .hero-title,
+#heroTrack .hero-slide.cw-text-replay .hero-meta,
+#heroTrack .hero-slide.cw-text-replay .hero-overview,
+#heroTrack .hero-slide.cw-text-replay .hero-actions {
+  animation: none !important;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}

@@ -1532,9 +1532,18 @@ function updateHeroBanner() {
   heroTrack.style.transform = "";
   heroTrack.style.transition = "";
 
-  // Update active slide for fade-in and appear animations
+  // Update active slide for fade-in and cleanly replay text reveal animation
   heroTrack.querySelectorAll(".hero-slide").forEach((slide, i) => {
-    slide.classList.toggle("active", i === state.currentHeroIndex);
+    const isActive = i === state.currentHeroIndex;
+    if (isActive) {
+      slide.classList.remove("active");
+      slide.classList.add("cw-text-replay");
+      void slide.offsetWidth;
+      slide.classList.remove("cw-text-replay");
+      slide.classList.add("active");
+    } else {
+      slide.classList.remove("active", "cw-text-replay");
+    }
   });
 
   // Update dots
