@@ -862,22 +862,27 @@ function loadState() {
     if (typeof updateAdsVisibility === 'function') updateAdsVisibility();
     if (typeof renderVipBadges === 'function') renderVipBadges();
 
-    const savedFavs = sessionStorage.getItem(KEYS.FAVORITES) || localStorage.getItem(KEYS.FAVORITES);
-    if (savedFavs) state.favorites = JSON.parse(savedFavs);
+    if (state.user) {
+      const savedFavs = sessionStorage.getItem(KEYS.FAVORITES) || localStorage.getItem(KEYS.FAVORITES);
+      if (savedFavs) state.favorites = JSON.parse(savedFavs);
 
-    const savedContinue = sessionStorage.getItem(KEYS.CONTINUE) || localStorage.getItem(KEYS.CONTINUE);
-    if (savedContinue) state.continueWatching = JSON.parse(savedContinue);
+      const savedContinue = sessionStorage.getItem(KEYS.CONTINUE) || localStorage.getItem(KEYS.CONTINUE);
+      if (savedContinue) state.continueWatching = JSON.parse(savedContinue);
 
-    const savedHistory = sessionStorage.getItem(KEYS.WATCH_HISTORY) || localStorage.getItem(KEYS.WATCH_HISTORY);
-    if (savedHistory) {
-      state.watchHistory = JSON.parse(savedHistory);
-    } else if (state.continueWatching && Object.keys(state.continueWatching).length > 0) {
-      // Seed from existing continue watching data if present
-      state.watchHistory = Object.values(state.continueWatching)
-        .filter(it => it && it.movieId)
-        .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
-        .map(it => ({ movieId: it.movieId, timestamp: it.timestamp || Date.now() }));
+      const savedHistory = sessionStorage.getItem(KEYS.WATCH_HISTORY) || localStorage.getItem(KEYS.WATCH_HISTORY);
+      if (savedHistory) {
+        state.watchHistory = JSON.parse(savedHistory);
+      } else if (state.continueWatching && Object.keys(state.continueWatching).length > 0) {
+        state.watchHistory = Object.values(state.continueWatching)
+          .filter(it => it && it.movieId)
+          .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+          .map(it => ({ movieId: it.movieId, timestamp: it.timestamp || Date.now() }));
+      } else {
+        state.watchHistory = [];
+      }
     } else {
+      state.favorites = [];
+      state.continueWatching = {};
       state.watchHistory = [];
     }
   } catch (e) {
@@ -926,8 +931,17 @@ function saveUser(userObj) {
     localStorage.setItem('cinewatch_user', JSON.stringify(userObj));
   } else {
     state.user = null;
+    state.favorites = [];
+    state.continueWatching = {};
+    state.watchHistory = [];
     sessionStorage.removeItem(KEYS.USER);
     localStorage.removeItem(KEYS.USER);
+    sessionStorage.removeItem(KEYS.FAVORITES);
+    localStorage.removeItem(KEYS.FAVORITES);
+    sessionStorage.removeItem(KEYS.CONTINUE);
+    localStorage.removeItem(KEYS.CONTINUE);
+    sessionStorage.removeItem(KEYS.WATCH_HISTORY);
+    localStorage.removeItem(KEYS.WATCH_HISTORY);
     sessionStorage.removeItem('cinewatch_user');
     localStorage.removeItem('cinewatch_user');
     localStorage.removeItem('cw_user');
@@ -939,6 +953,11 @@ function saveUser(userObj) {
     localStorage.setItem('userVipTier', 'free');
     sessionStorage.setItem('userVipTier', 'free');
     window.userVipTier = 'free';
+    if (typeof renderContinueWatchingShelf === 'function') renderContinueWatchingShelf();
+    if (typeof renderWatchlistHomeShelf === 'function') renderWatchlistHomeShelf();
+    if (typeof renderBecauseYouWatchedShelf === 'function') renderBecauseYouWatchedShelf();
+    if (state.activeView === 'watchlist' && typeof renderWatchlist === 'function') renderWatchlist();
+    if (state.activeView === 'continue' && typeof renderContinueWatchingPage === 'function') renderContinueWatchingPage();
   }
   if (typeof updateAdsVisibility === 'function') updateAdsVisibility();
   renderUserBadge();
@@ -1837,9 +1856,10 @@ function renderContinueWatchingShelf() {
   const track = document.getElementById("continueTrack");
   if (!shelf || !track) return;
 
-  // STRICT RULE: Continue Watching shelf only belongs on the Home view
-  if (state.activeView !== "home") {
+  // STRICT RULE: Only show when signed in and on the Home view
+  if (!state.user || state.activeView !== "home") {
     shelf.classList.add("hidden");
+    track.innerHTML = "";
     return;
   }
 
@@ -2057,9 +2077,10 @@ function renderBecauseYouWatchedShelf() {
   const subtitleEl = document.getElementById("becauseYouWatchedSubtitle");
   if (!shelf || !track) return;
 
-  // STRICT RULE: ONLY SHOW ON HOME VIEW
-  if (state.activeView !== "home") {
+  // STRICT RULE: ONLY SHOW WHEN SIGNED IN AND ON HOME VIEW
+  if (!state.user || state.activeView !== "home") {
     shelf.classList.add("hidden");
+    track.innerHTML = "";
     return;
   }
 
@@ -2174,9 +2195,10 @@ function renderWatchlistHomeShelf() {
   const track = document.getElementById("watchlistHomeTrack");
   if (!shelf || !track) return;
 
-  // STRICT RULE: Watchlist home shelf only belongs on the Home view
-  if (state.activeView !== "home") {
+  // STRICT RULE: Only show when signed in and on the Home view
+  if (!state.user || state.activeView !== "home") {
     shelf.classList.add("hidden");
+    track.innerHTML = "";
     return;
   }
 
@@ -2230,6 +2252,32 @@ function renderWatchlist() {
   const undoDismissBtn = document.getElementById("wlUndoDismissBtn");
 
   if (!grid || !emptyState) return;
+
+  // Require login to view Watchlist
+  if (!state.user) {
+    grid.innerHTML = "";
+    grid.classList.remove("wl-view-list");
+    if (countText) countText.textContent = "0";
+    if (toolbarRow) toolbarRow.classList.add("hidden");
+    if (sortDropdown) sortDropdown.classList.add("hidden");
+    if (viewToggle) viewToggle.classList.add("hidden");
+    if (selectBtn) selectBtn.classList.add("hidden");
+    if (selectAllBtn) selectAllBtn.classList.add("hidden");
+    if (removeBtn) removeBtn.classList.add("hidden");
+    if (cancelBtn) cancelBtn.classList.add("hidden");
+    emptyState.classList.remove("hidden");
+    const emptyTitle = document.getElementById("emptyWatchlistTitle");
+    const emptyText = document.getElementById("emptyWatchlistText");
+    if (emptyTitle) emptyTitle.textContent = "Sign in to view your watchlist";
+    if (emptyText) emptyText.textContent = "Sign in or create an account to save movies, series, and anime to your watchlist.";
+    if (exploreBtn) {
+      exploreBtn.textContent = "Sign In";
+      exploreBtn.onclick = () => {
+        if (typeof openAuthModal === "function") openAuthModal();
+      };
+    }
+    return;
+  }
 
   if (!state.wlActiveFilter) state.wlActiveFilter = "all";
   if (!state.wlSortBy) state.wlSortBy = "recent";
@@ -2292,7 +2340,7 @@ function renderWatchlist() {
         return;
       }
       state.favorites = prevFavs;
-      localStorage.setItem(KEYS.FAVS, JSON.stringify(state.favorites));
+      localStorage.setItem(KEYS.FAVORITES, JSON.stringify(state.favorites));
       if (window.CW_API && state.user) {
         window.CW_API.syncData(state.favorites, state.continueWatching);
       }
@@ -2317,7 +2365,7 @@ function renderWatchlist() {
     const prevSnapshot = [...(state.favorites || [])];
     const removeSet = new Set(idsToRemove.map((x) => String(x)));
     state.favorites = (state.favorites || []).filter((favId) => !removeSet.has(String(favId)));
-    localStorage.setItem(KEYS.FAVS, JSON.stringify(state.favorites));
+    localStorage.setItem(KEYS.FAVORITES, JSON.stringify(state.favorites));
     if (window.CW_API && state.user) {
       window.CW_API.syncData(state.favorites, state.continueWatching);
     }
@@ -2762,6 +2810,37 @@ function renderContinueWatchingPage() {
   const undoDismissBtn = document.getElementById("cwUndoDismissBtn");
 
   if (!grid) return;
+
+  // Require login to view Continue Watching
+  if (!state.user) {
+    grid.innerHTML = "";
+    grid.classList.remove("cw-view-list");
+    if (countPill) countPill.textContent = "0";
+    if (spotlight) { spotlight.innerHTML = ""; spotlight.classList.add("hidden"); }
+    if (moreDivider) moreDivider.classList.add("hidden");
+    if (toolbarRow) toolbarRow.classList.add("hidden");
+    if (viewToggle) viewToggle.classList.add("hidden");
+    if (selectBtn) selectBtn.classList.add("hidden");
+    if (selectAllBtn) selectAllBtn.classList.add("hidden");
+    if (removeBtn) removeBtn.classList.add("hidden");
+    if (cancelBtn) cancelBtn.classList.add("hidden");
+    if (emptyState) {
+      emptyState.classList.remove("hidden");
+      const emptyTitle = document.getElementById("emptyContinueTitle");
+      const emptyText = document.getElementById("emptyContinueText");
+      if (emptyTitle) emptyTitle.textContent = "Sign in to continue watching";
+      if (emptyText) emptyText.textContent = "Sign in or create an account to save your watch history and resume where you left off.";
+    }
+    if (exploreBtn) {
+      const span = exploreBtn.querySelector("span");
+      if (span) span.textContent = "Sign In";
+      else exploreBtn.textContent = "Sign In";
+      exploreBtn.onclick = () => {
+        if (typeof openAuthModal === "function") openAuthModal();
+      };
+    }
+    return;
+  }
 
   if (!state.cwActiveFilter) state.cwActiveFilter = "all";
   if (!state.cwViewMode) {
@@ -3453,6 +3532,37 @@ window.updateBrowseViewToggles = updateBrowseViewToggles;
 function renderBrowseGrid(items, gridId, page) {
   const grid = document.getElementById(gridId);
   if (!grid) return;
+
+  // Require login to view Continue Watching
+  if (!state.user) {
+    grid.innerHTML = "";
+    grid.classList.remove("cw-view-list");
+    if (countPill) countPill.textContent = "0";
+    if (spotlight) { spotlight.innerHTML = ""; spotlight.classList.add("hidden"); }
+    if (moreDivider) moreDivider.classList.add("hidden");
+    if (toolbarRow) toolbarRow.classList.add("hidden");
+    if (viewToggle) viewToggle.classList.add("hidden");
+    if (selectBtn) selectBtn.classList.add("hidden");
+    if (selectAllBtn) selectAllBtn.classList.add("hidden");
+    if (removeBtn) removeBtn.classList.add("hidden");
+    if (cancelBtn) cancelBtn.classList.add("hidden");
+    if (emptyState) {
+      emptyState.classList.remove("hidden");
+      const emptyTitle = document.getElementById("emptyContinueTitle");
+      const emptyText = document.getElementById("emptyContinueText");
+      if (emptyTitle) emptyTitle.textContent = "Sign in to continue watching";
+      if (emptyText) emptyText.textContent = "Sign in or create an account to save your watch history and resume where you left off.";
+    }
+    if (exploreBtn) {
+      const span = exploreBtn.querySelector("span");
+      if (span) span.textContent = "Sign In";
+      else exploreBtn.textContent = "Sign In";
+      exploreBtn.onclick = () => {
+        if (typeof openAuthModal === "function") openAuthModal();
+      };
+    }
+    return;
+  }
   const start = (page - 1) * BROWSE_PAGE_SIZE;
   const pageItems = items.slice(start, start + BROWSE_PAGE_SIZE);
   if (pageItems.length === 0) {
