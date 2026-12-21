@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Publish to CineWatch Live",
+      "type": "shell",
+      "command": "if (Test-Path 'C:\\Program Files\\nodejs\\node.exe') { & 'C:\\Program Files\\nodejs\\node.exe' auto_sync.js --once } else { node auto_sync.js --once }",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Live Auto-Push (Watches Every Save)",
+      "type": "shell",
+      "command": "if (Test-Path 'C:\\Program Files\\nodejs\\node.exe') { & 'C:\\Program Files\\nodejs\\node.exe' auto_sync.js } else { node auto_sync.js }",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

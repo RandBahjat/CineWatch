@@ -75,7 +75,8 @@ const EXTRA_COMMIT_FILES = [
   "Start_Auto_Sync.bat",
   "Publish_Changes.bat",
   "serve-app.js",
-  "build-indexes.js"
+  "build-indexes.js",
+  ".vscode/tasks.json"
 ];
 
 function timestampTag() {
