@@ -5211,6 +5211,14 @@ function renderUserBadge() {
               <ion-icon name="chevron-forward-outline" class="panel-btn-arrow"></ion-icon>
             </button>
 
+            <button class="account-panel-action-btn" id="securityPanelBtn">
+              <div class="panel-btn-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+              </div>
+              <span class="panel-btn-text">Passkeys &amp; 2FA</span>
+              <ion-icon name="chevron-forward-outline" class="panel-btn-arrow"></ion-icon>
+            </button>
+
             ${!isVip ? `
               <button class="account-panel-action-btn" id="panelUpgradePlanBtn" style="color: #fbbf24;" onclick="if(typeof closePanel==='function')closePanel(); if(typeof openVipModal==='function')openVipModal();">
                 <div class="panel-btn-icon" style="background: rgba(245, 158, 11, 0.12); color: #fbbf24;">
@@ -5403,6 +5411,14 @@ function renderUserBadge() {
           const alertEl = document.getElementById("cpAlertModal");
           if (alertEl) alertEl.classList.add("hidden");
         }
+      };
+    }
+
+    const securityPanelBtn = document.getElementById("securityPanelBtn");
+    if (securityPanelBtn) {
+      securityPanelBtn.onclick = () => {
+        closePanel();
+        if (typeof openSecurityModal === "function") openSecurityModal();
       };
     }
 
@@ -10972,7 +10988,7 @@ function bindEventListeners() {
 
     // Mark that this is a real login action so cw:authChanged knows to reload
     sessionStorage.setItem("cw_loginPending", "1");
-    const { user, error } = await window.CW_API.signIn(email, pass, turnstileToken);
+    const { user, mfaRequired, factorId, error } = await window.CW_API.signIn(email, pass, turnstileToken);
     if (error) {
       sessionStorage.removeItem("cw_loginPending"); // clear flag on error
       alertEl.textContent = error;
@@ -10981,11 +10997,29 @@ function bindEventListeners() {
       submitBtn.disabled = false;
       return;
     }
+    if (mfaRequired && factorId) {
+      state.pendingMfaFactorId = factorId;
+      const authTabs = document.querySelector(".auth-tabs");
+      if (authTabs) authTabs.classList.add("hidden");
+      document.querySelectorAll(".auth-form").forEach((f) => f.classList.add("hidden"));
+      const mfaForm = document.getElementById("mfaVerifyForm");
+      const mfaCodeInput = document.getElementById("mfaCodeInput");
+      const mfaAlert = document.getElementById("mfaAlert");
+      if (mfaAlert) { mfaAlert.classList.add("hidden"); mfaAlert.textContent = ""; }
+      if (mfaForm) mfaForm.classList.remove("hidden");
+      if (mfaCodeInput) {
+        mfaCodeInput.value = "";
+        setTimeout(() => mfaCodeInput.focus(), 60);
+      }
+      submitBtn.innerHTML = 'Continue';
+      submitBtn.disabled = false;
+      return;
+    }
     // As a fallback, also manually save user and update UI in case the event fires late.
     if (user) {
       saveUser(user);
       renderUserBadge();
-    if (typeof renderVipBadges === 'function') renderVipBadges();
+      if (typeof renderVipBadges === 'function') renderVipBadges();
       updateWatchlistBadge();
     }
     closeAuthModal();
@@ -10993,6 +11027,368 @@ function bindEventListeners() {
     submitBtn.innerHTML = '<ion-icon name="log-in-outline"></ion-icon> Sign In';
     submitBtn.disabled = false;
   };
+
+  // Passkey One-Tap Sign-In Button
+  const passkeyLoginBtn = document.getElementById("passkeyLoginBtn");
+  if (passkeyLoginBtn) {
+    passkeyLoginBtn.onclick = async () => {
+      const alertEl = document.getElementById("loginAlert");
+      if (alertEl) { alertEl.classList.add("hidden"); alertEl.textContent = ""; }
+      if (!window.CW_API || typeof window.CW_API.signInWithPasskey !== "function") {
+        if (alertEl) {
+          alertEl.textContent = "Passkey sign-in is not available in this browser.";
+          alertEl.classList.remove("hidden");
+        }
+        return;
+      }
+      const origHtml = passkeyLoginBtn.innerHTML;
+      passkeyLoginBtn.disabled = true;
+      passkeyLoginBtn.innerHTML = `<span>Waiting for passkey…</span>`;
+      sessionStorage.setItem("cw_loginPending", "1");
+      const { user, error } = await window.CW_API.signInWithPasskey();
+      passkeyLoginBtn.disabled = false;
+      passkeyLoginBtn.innerHTML = origHtml;
+      if (error) {
+        sessionStorage.removeItem("cw_loginPending");
+        if (alertEl) {
+          alertEl.textContent = error;
+          alertEl.classList.remove("hidden");
+        }
+        return;
+      }
+      if (user) {
+        saveUser(user);
+        renderUserBadge();
+        if (typeof renderVipBadges === "function") renderVipBadges();
+        updateWatchlistBadge();
+      }
+      closeAuthModal();
+      showToast("Signed in with Passkey");
+    };
+  }
+
+  // Two-Factor (TOTP) Login Verification Form
+  const mfaVerifyForm = document.getElementById("mfaVerifyForm");
+  const mfaBackBtn = document.getElementById("mfaBackToLoginBtn");
+  if (mfaBackBtn) {
+    mfaBackBtn.onclick = async () => {
+      state.pendingMfaFactorId = null;
+      sessionStorage.removeItem("cw_loginPending");
+      if (window.CW_API) {
+        try { await window.CW_API.signOut(); } catch (e) {}
+      }
+      const authTabs = document.querySelector(".auth-tabs");
+      if (authTabs) authTabs.classList.remove("hidden");
+      document.querySelectorAll(".auth-form").forEach((f) => f.classList.add("hidden"));
+      if (loginForm) loginForm.classList.remove("hidden");
+    };
+  }
+
+  if (mfaVerifyForm) {
+    mfaVerifyForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const codeInput = document.getElementById("mfaCodeInput");
+      const mfaAlert = document.getElementById("mfaAlert");
+      const mfaSubmitBtn = document.getElementById("mfaSubmitBtn");
+      const code = (codeInput ? codeInput.value : "").replace(/\D+/g, "");
+      if (mfaAlert) { mfaAlert.classList.add("hidden"); mfaAlert.textContent = ""; }
+      if (code.length !== 6) {
+        if (mfaAlert) {
+          mfaAlert.textContent = "Enter the 6-digit code from your authenticator app.";
+          mfaAlert.classList.remove("hidden");
+        }
+        return;
+      }
+      if (!state.pendingMfaFactorId || !window.CW_API) {
+        if (mfaAlert) {
+          mfaAlert.textContent = "Session expired. Please sign in again.";
+          mfaAlert.classList.remove("hidden");
+        }
+        return;
+      }
+      if (mfaSubmitBtn) {
+        mfaSubmitBtn.disabled = true;
+        mfaSubmitBtn.textContent = "Verifying…";
+      }
+      const { user, error } = await window.CW_API.verifyTotp(state.pendingMfaFactorId, code);
+      if (mfaSubmitBtn) {
+        mfaSubmitBtn.disabled = false;
+        mfaSubmitBtn.textContent = "Verify & Sign In";
+      }
+      if (error) {
+        if (mfaAlert) {
+          mfaAlert.textContent = error;
+          mfaAlert.classList.remove("hidden");
+        }
+        if (codeInput) { codeInput.value = ""; codeInput.focus(); }
+        return;
+      }
+      state.pendingMfaFactorId = null;
+      if (user) {
+        saveUser(user);
+        renderUserBadge();
+        if (typeof renderVipBadges === "function") renderVipBadges();
+        updateWatchlistBadge();
+      }
+      closeAuthModal();
+      showToast("Verified — welcome back!");
+    };
+  }
+
+  // ── Account Security Modal (Passkeys & 2FA Management) ──
+  const securityModal = document.getElementById("securityModal");
+  const closeSecBtn = document.getElementById("closeSecurityModalBtn");
+
+  function setSecMessage(elId, text, tone = "info") {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (!text) {
+      el.classList.add("hidden");
+      el.textContent = "";
+      return;
+    }
+    el.textContent = text;
+    el.className = `sec-inline-msg sec-msg-${tone}`;
+    el.classList.remove("hidden");
+  }
+
+  async function refreshSecurityModal() {
+    if (!window.CW_API) return;
+    setSecMessage("secPasskeyMsg", "");
+    setSecMessage("secMfaMsg", "");
+
+    // 1. Refresh Passkeys
+    const pkBadge = document.getElementById("secPasskeyBadge");
+    const pkList = document.getElementById("secPasskeyList");
+    const pkRes = await window.CW_API.listPasskeys();
+    if (pkBadge) {
+      if (pkRes.disabled) {
+        pkBadge.textContent = "Dashboard setup needed";
+        pkBadge.className = "sec-status-pill sec-pill-warn";
+      } else if (pkRes.passkeys.length > 0) {
+        pkBadge.textContent = `${pkRes.passkeys.length} active`;
+        pkBadge.className = "sec-status-pill sec-pill-on";
+      } else {
+        pkBadge.textContent = "Not set up";
+        pkBadge.className = "sec-status-pill";
+      }
+    }
+    if (pkList) {
+      if (pkRes.passkeys.length > 0) {
+        pkList.classList.remove("hidden");
+        pkList.innerHTML = pkRes.passkeys.map((pk, idx) => {
+          const id = pk.id || pk.credential_id || "";
+          const name = pk.friendly_name || pk.name || `Passkey ${idx + 1}`;
+          const created = pk.created_at ? new Date(pk.created_at).toLocaleDateString() : "";
+          return `
+            <div class="sec-factor-row">
+              <div>
+                <div class="sec-factor-name">${name}</div>
+                <div class="sec-factor-meta">${created ? `Added ${created}` : "Active passkey"}</div>
+              </div>
+              <button type="button" class="sec-btn sec-btn-text" data-del-passkey="${id}">Remove</button>
+            </div>
+          `;
+        }).join("");
+        pkList.querySelectorAll("[data-del-passkey]").forEach((btn) => {
+          btn.onclick = async () => {
+            const id = btn.dataset.delPasskey;
+            if (!id) return;
+            btn.disabled = true;
+            btn.textContent = "Removing…";
+            const { error } = await window.CW_API.deletePasskey(id);
+            if (error) {
+              setSecMessage("secPasskeyMsg", error, "error");
+              btn.disabled = false;
+              btn.textContent = "Remove";
+              return;
+            }
+            showToast("Passkey removed");
+            refreshSecurityModal();
+          };
+        });
+      } else {
+        pkList.innerHTML = "";
+        pkList.classList.add("hidden");
+      }
+    }
+
+    // 2. Refresh 2FA (TOTP)
+    const mfaBadge = document.getElementById("secMfaBadge");
+    const mfaIdle = document.getElementById("secMfaIdleView");
+    const mfaSetup = document.getElementById("secMfaSetupView");
+    const mfaActive = document.getElementById("secMfaActiveView");
+    const mfaFactorName = document.getElementById("secMfaFactorName");
+    const mfaDisableBtn = document.getElementById("secMfaDisableBtn");
+
+    if (mfaSetup) mfaSetup.classList.add("hidden");
+    state.enrollingMfaFactorId = null;
+
+    const mfaStatus = await window.CW_API.getMfaStatus();
+    if (mfaStatus.verifiedFactors.length > 0) {
+      const activeFactor = mfaStatus.verifiedFactors[0];
+      if (mfaBadge) {
+        mfaBadge.textContent = "Enabled";
+        mfaBadge.className = "sec-status-pill sec-pill-on";
+      }
+      if (mfaIdle) mfaIdle.classList.add("hidden");
+      if (mfaActive) mfaActive.classList.remove("hidden");
+      if (mfaFactorName) mfaFactorName.textContent = activeFactor.friendly_name || "Authenticator App";
+      if (mfaDisableBtn) {
+        mfaDisableBtn.onclick = async () => {
+          if (!confirm("Disable two-factor authentication on your account?")) return;
+          mfaDisableBtn.disabled = true;
+          mfaDisableBtn.textContent = "Disabling…";
+          const { error } = await window.CW_API.unenrollMfaFactor(activeFactor.id);
+          mfaDisableBtn.disabled = false;
+          mfaDisableBtn.textContent = "Disable 2FA";
+          if (error) {
+            setSecMessage("secMfaMsg", error, "error");
+            return;
+          }
+          showToast("Two-factor authentication disabled");
+          refreshSecurityModal();
+        };
+      }
+    } else {
+      if (mfaBadge) {
+        mfaBadge.textContent = "Off";
+        mfaBadge.className = "sec-status-pill";
+      }
+      if (mfaActive) mfaActive.classList.add("hidden");
+      if (mfaIdle) mfaIdle.classList.remove("hidden");
+    }
+  }
+
+  function closeSecurityModal() {
+    if (!securityModal) return;
+    securityModal.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  function openSecurityModal() {
+    if (!securityModal) return;
+    if (!state.user) {
+      openAuthModal();
+      return;
+    }
+    securityModal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    refreshSecurityModal();
+  }
+  window.openSecurityModal = openSecurityModal;
+  window.closeSecurityModal = closeSecurityModal;
+
+  if (closeSecBtn) closeSecBtn.onclick = closeSecurityModal;
+  if (securityModal) {
+    securityModal.onclick = (e) => {
+      if (e.target === securityModal) closeSecurityModal();
+    };
+  }
+
+  const addPasskeyBtn = document.getElementById("secAddPasskeyBtn");
+  if (addPasskeyBtn) {
+    addPasskeyBtn.onclick = async () => {
+      if (!window.CW_API) return;
+      setSecMessage("secPasskeyMsg", "");
+      const orig = addPasskeyBtn.innerHTML;
+      addPasskeyBtn.disabled = true;
+      addPasskeyBtn.innerHTML = "<span>Waiting for device…</span>";
+      const deviceLabel = navigator.platform ? `${navigator.platform} Passkey` : "My Passkey";
+      const { error } = await window.CW_API.registerPasskey(deviceLabel);
+      addPasskeyBtn.disabled = false;
+      addPasskeyBtn.innerHTML = orig;
+      if (error) {
+        setSecMessage("secPasskeyMsg", error, "error");
+        return;
+      }
+      setSecMessage("secPasskeyMsg", "Passkey added! You can now sign in with Face ID, Touch ID, or Windows Hello.", "success");
+      showToast("Passkey added successfully");
+      refreshSecurityModal();
+    };
+  }
+
+  const mfaStartBtn = document.getElementById("secMfaStartBtn");
+  const mfaCancelSetupBtn = document.getElementById("secMfaCancelSetupBtn");
+  const mfaConfirmBtn = document.getElementById("secMfaConfirmBtn");
+  const mfaCopySecretBtn = document.getElementById("secMfaCopySecretBtn");
+
+  if (mfaStartBtn) {
+    mfaStartBtn.onclick = async () => {
+      if (!window.CW_API) return;
+      setSecMessage("secMfaMsg", "");
+      mfaStartBtn.disabled = true;
+      const orig = mfaStartBtn.innerHTML;
+      mfaStartBtn.innerHTML = "<span>Generating QR code…</span>";
+      const { data, error } = await window.CW_API.enrollTotp("CineWatch Authenticator");
+      mfaStartBtn.disabled = false;
+      mfaStartBtn.innerHTML = orig;
+      if (error || !data) {
+        setSecMessage("secMfaMsg", error || "Could not start 2FA setup.", "error");
+        return;
+      }
+      state.enrollingMfaFactorId = data.id;
+      const qrImg = document.getElementById("secMfaQrImg");
+      const secretEl = document.getElementById("secMfaSecretCode");
+      const verifyInput = document.getElementById("secMfaVerifyCode");
+      const mfaIdle = document.getElementById("secMfaIdleView");
+      const mfaSetup = document.getElementById("secMfaSetupView");
+      if (qrImg) qrImg.src = data.qrCode;
+      if (secretEl) secretEl.textContent = data.secret;
+      if (verifyInput) verifyInput.value = "";
+      if (mfaIdle) mfaIdle.classList.add("hidden");
+      if (mfaSetup) mfaSetup.classList.remove("hidden");
+      if (verifyInput) setTimeout(() => verifyInput.focus(), 60);
+    };
+  }
+
+  if (mfaCopySecretBtn) {
+    mfaCopySecretBtn.onclick = async () => {
+      const secretEl = document.getElementById("secMfaSecretCode");
+      const val = secretEl ? secretEl.textContent.trim() : "";
+      if (!val) return;
+      try {
+        await navigator.clipboard.writeText(val);
+        mfaCopySecretBtn.textContent = "Copied";
+        setTimeout(() => { mfaCopySecretBtn.textContent = "Copy"; }, 1800);
+      } catch (e) {}
+    };
+  }
+
+  if (mfaCancelSetupBtn) {
+    mfaCancelSetupBtn.onclick = async () => {
+      if (state.enrollingMfaFactorId && window.CW_API) {
+        try { await window.CW_API.unenrollMfaFactor(state.enrollingMfaFactorId); } catch (e) {}
+      }
+      state.enrollingMfaFactorId = null;
+      refreshSecurityModal();
+    };
+  }
+
+  if (mfaConfirmBtn) {
+    mfaConfirmBtn.onclick = async () => {
+      const verifyInput = document.getElementById("secMfaVerifyCode");
+      const code = (verifyInput ? verifyInput.value : "").replace(/\D+/g, "");
+      if (code.length !== 6) {
+        setSecMessage("secMfaMsg", "Enter the 6-digit code shown in your authenticator app.", "error");
+        return;
+      }
+      if (!state.enrollingMfaFactorId || !window.CW_API) return;
+      mfaConfirmBtn.disabled = true;
+      mfaConfirmBtn.textContent = "Verifying…";
+      const { error } = await window.CW_API.verifyTotp(state.enrollingMfaFactorId, code);
+      mfaConfirmBtn.disabled = false;
+      mfaConfirmBtn.textContent = "Enable 2FA";
+      if (error) {
+        setSecMessage("secMfaMsg", error, "error");
+        return;
+      }
+      state.enrollingMfaFactorId = null;
+      showToast("Two-factor authentication enabled!");
+      await refreshSecurityModal();
+      setSecMessage("secMfaMsg", "Two-factor authentication is now active on your account.", "success");
+    };
+  }
 
   // Signup Submit — Firebase Authentication
   signupForm.onsubmit = async (e) => {

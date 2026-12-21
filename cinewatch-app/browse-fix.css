@@ -3871,3 +3871,534 @@ body.rtl-layout .hero-slide-counter {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ==========================================================================
+   PASSKEY LOGIN, 2FA VERIFICATION & ACCOUNT SECURITY MODAL
+   Clean, cohesive matte-dark streaming UI
+   ========================================================================== */
+
+/* ── Sign in with Passkey Button (inside Login Modal) ── */
+.auth-passkey-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 44px;
+  margin-bottom: 12px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: #171a23;
+  color: #f3f4f6;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-passkey-btn:hover:not(:disabled) {
+  background-color: #232735;
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+.auth-passkey-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.auth-passkey-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* ── 2FA Login Verification Form ── */
+.auth-mfa-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.auth-mfa-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  background-color: rgba(229, 9, 20, 0.12);
+  border: 1px solid rgba(229, 9, 20, 0.3);
+  color: #ff4d5a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-mfa-title {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.auth-mfa-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #9ca3af;
+  line-height: 1.5;
+}
+
+.auth-otp-input {
+  text-align: center !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.38em !important;
+  padding: 12px 16px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.auth-mfa-back-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+
+.auth-mfa-back-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Account Security Modal ── */
+#securityModal {
+  z-index: 10050;
+  padding: 20px;
+}
+
+#securityModal .sec-modal-card {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  background-color: #111319;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #f3f4f6;
+}
+
+#securityModal .sec-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#securityModal .sec-modal-title {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+#securityModal .sec-modal-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9ca3af;
+  line-height: 1.45;
+}
+
+#securityModal .sec-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #1a1d26;
+  color: #cbd5e1;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#securityModal .sec-modal-close:hover {
+  background-color: #262a36;
+  color: #ffffff;
+}
+
+#securityModal .sec-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 24px;
+}
+
+#securityModal .sec-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 12px;
+  background-color: #161922;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#securityModal .sec-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+#securityModal .sec-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #202431;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#securityModal .sec-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+#securityModal .sec-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+#securityModal .sec-card-title-row h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+#securityModal .sec-card-info p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #9ca3af;
+  line-height: 1.45;
+}
+
+#securityModal .sec-status-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #9ca3af;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#securityModal .sec-status-pill.sec-pill-on {
+  color: #34d399;
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+#securityModal .sec-status-pill.sec-pill-warn {
+  color: #fbbf24;
+  background-color: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+#securityModal .sec-passkey-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#securityModal .sec-factor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #11131a;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+#securityModal .sec-factor-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+#securityModal .sec-factor-meta {
+  font-size: 0.76rem;
+  color: #9ca3af;
+}
+
+#securityModal .sec-inline-msg {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+#securityModal .sec-msg-error {
+  background-color: rgba(229, 9, 20, 0.12);
+  border: 1px solid rgba(229, 9, 20, 0.3);
+  color: #fca5a5;
+}
+
+#securityModal .sec-msg-success {
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+}
+
+#securityModal .sec-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#securityModal .sec-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s ease,
+    box-shadow 0.3s ease;
+}
+
+#securityModal .sec-btn:active:not(:disabled) {
+  transform: scale(0.97) !important;
+}
+
+#securityModal .sec-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#securityModal .sec-btn-primary {
+  background-color: #ffffff;
+  color: #0b0c10;
+  font-weight: 700;
+}
+
+#securityModal .sec-btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #e50914;
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: -1;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#securityModal .sec-btn-primary:hover:not(:disabled) {
+  color: #ffffff;
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.34);
+}
+
+#securityModal .sec-btn-primary:hover:not(:disabled)::before {
+  transform: scaleX(1);
+}
+
+#securityModal .sec-btn-secondary {
+  background-color: #202431;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f3f4f6;
+}
+
+#securityModal .sec-btn-secondary:hover:not(:disabled) {
+  background-color: #2a2f40;
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1.5px);
+}
+
+#securityModal .sec-btn-danger {
+  background-color: rgba(229, 9, 20, 0.16);
+  border-color: rgba(229, 9, 20, 0.34);
+  color: #fca5a5;
+}
+
+#securityModal .sec-btn-danger:hover:not(:disabled) {
+  background-color: #e50914;
+  border-color: #e50914;
+  color: #ffffff;
+  transform: translateY(-1.5px);
+}
+
+#securityModal .sec-btn-text {
+  background: transparent;
+  color: #9ca3af;
+  padding: 0 10px;
+}
+
+#securityModal .sec-btn-text:hover:not(:disabled) {
+  background-color: rgba(229, 9, 20, 0.14);
+  color: #ff6b74;
+}
+
+/* ── 2FA QR Enrollment Layout ── */
+#securityModal .sec-mfa-setup {
+  padding-top: 6px;
+}
+
+#securityModal .sec-qr-row {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+#securityModal .sec-qr-box {
+  width: 164px;
+  height: 164px;
+  padding: 8px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#securityModal .sec-qr-box img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#securityModal .sec-qr-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#securityModal .sec-qr-steps p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+#securityModal .sec-secret-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 8px;
+  background-color: #0e1017;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#securityModal .sec-secret-row code {
+  flex: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #f3f4f6;
+  word-break: break-all;
+}
+
+#securityModal .sec-copy-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background-color: #1c202b;
+  color: #f3f4f6;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+#securityModal .sec-copy-btn:hover {
+  background-color: #292e3d;
+}
+
+#securityModal .sec-verify-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#securityModal .sec-otp-input {
+  width: 132px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: #0e1017;
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-align: center;
+}
+
+#securityModal .hidden {
+  display: none !important;
+}
+
+@media (max-width: 580px) {
+  #securityModal .sec-qr-row {
+    grid-template-columns: 1fr;
+  }
+
+  #securityModal .sec-qr-box {
+    margin: 0 auto;
+  }
+}

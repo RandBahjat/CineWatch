@@ -19,7 +19,7 @@
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
     <link rel="stylesheet" href="movie.css?v=20261130_130000">
-    <link rel="stylesheet" href="browse-fix.css?v=20261221_031800">
+    <link rel="stylesheet" href="browse-fix.css?v=20261221_032500">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300">
     <style id="cwSecurityGateInlineCss">
@@ -146,12 +146,12 @@
     <script src="https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js" defer></script>
     <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-    <script src="api.js?v=20261212_012500" defer></script>
+    <script src="api.js?v=20261221_032500" defer></script>
     <script src="movies-data.js?v=20261221_020800" defer></script>
     <script src="series-data.js?v=20261221_015200" defer></script>
     <script src="anime-data.js?v=20261220_180800" defer></script>
     <script src="fourk-data.js?v=20261220_180100" defer></script>
-    <script src="movie.js?v=20261221_031800" defer></script>
+    <script src="movie.js?v=20261221_032500" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261130_13280" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -2104,6 +2104,12 @@
                             <span>or</span>
                         </div>
 
+                        <!-- Passkey Biometric Sign-In -->
+                        <button type="button" class="auth-passkey-btn" id="passkeyLoginBtn">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>
+                            <span>Sign in with Passkey</span>
+                        </button>
+
                         <!-- Social OAuth Buttons -->
                         <div class="auth-social-stack">
                             <div class="auth-social-row">
@@ -2313,6 +2319,30 @@
 
                         <button type="submit" class="btn btn-primary btn-block auth-btn-recraft"><ion-icon name="checkmark-outline"></ion-icon> Confirm Password</button>
                     </form>
+
+                    <!-- Two-Factor Authentication Verification Form -->
+                    <form id="mfaVerifyForm" class="auth-form hidden" novalidate>
+                        <div class="auth-mfa-header">
+                            <div class="auth-mfa-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                            </div>
+                            <h3 class="auth-mfa-title">Two-Factor Verification</h3>
+                            <p class="auth-mfa-sub">Enter the 6-digit code from your authenticator app to finish signing in.</p>
+                        </div>
+
+                        <div class="form-group auth-field-group">
+                            <label for="mfaCodeInput">6-Digit Code</label>
+                            <input type="text" id="mfaCodeInput" class="form-control auth-otp-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
+                        </div>
+
+                        <div class="form-alert hidden" id="mfaAlert"></div>
+
+                        <button type="submit" class="btn btn-primary btn-block auth-btn-recraft" id="mfaSubmitBtn">Verify &amp; Sign In</button>
+
+                        <div style="text-align: center; margin-top: 1rem;">
+                            <button type="button" id="mfaBackToLoginBtn" class="auth-mfa-back-btn">Cancel and return to sign in</button>
+                        </div>
+                    </form>
                 </div>
             </div>
 
@@ -2329,6 +2359,106 @@
 
                     <div class="auth-fullscreen-overlay"></div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Security Modal (Passkeys & 2FA Authenticator App) -->
+    <div class="modal-overlay hidden" id="securityModal" role="dialog" aria-modal="true" aria-labelledby="securityModalTitle">
+        <div class="sec-modal-card" onclick="event.stopPropagation()">
+            <div class="sec-modal-header">
+                <div>
+                    <h2 class="sec-modal-title" id="securityModalTitle">Account Security</h2>
+                    <p class="sec-modal-sub">Protect your CineWatch account and saved data with passkeys and two-factor authentication.</p>
+                </div>
+                <button type="button" class="sec-modal-close" id="closeSecurityModalBtn" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="sec-modal-body">
+                <!-- Passkeys Section -->
+                <section class="sec-card" aria-labelledby="secPasskeyHeading">
+                    <div class="sec-card-top">
+                        <div class="sec-card-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>
+                        </div>
+                        <div class="sec-card-info">
+                            <div class="sec-card-title-row">
+                                <h3 id="secPasskeyHeading">Passkeys</h3>
+                                <span class="sec-status-pill" id="secPasskeyBadge">Checking…</span>
+                            </div>
+                            <p>Sign in faster and safer using Face ID, Touch ID, or Windows Hello instead of typing a password.</p>
+                        </div>
+                    </div>
+
+                    <div class="sec-passkey-list hidden" id="secPasskeyList"></div>
+                    <div class="sec-inline-msg hidden" id="secPasskeyMsg" role="status" aria-live="polite"></div>
+
+                    <div class="sec-card-actions">
+                        <button type="button" class="sec-btn sec-btn-primary" id="secAddPasskeyBtn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            <span>Add passkey</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Two-Factor Authentication (TOTP) Section -->
+                <section class="sec-card" aria-labelledby="secMfaHeading">
+                    <div class="sec-card-top">
+                        <div class="sec-card-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                        </div>
+                        <div class="sec-card-info">
+                            <div class="sec-card-title-row">
+                                <h3 id="secMfaHeading">Authenticator App (2FA)</h3>
+                                <span class="sec-status-pill" id="secMfaBadge">Off</span>
+                            </div>
+                            <p>Require a 6-digit code from Google Authenticator, Authy, or Apple Passwords whenever you sign in.</p>
+                        </div>
+                    </div>
+
+                    <div class="sec-inline-msg hidden" id="secMfaMsg" role="status" aria-live="polite"></div>
+
+                    <!-- Idle (2FA Off) -->
+                    <div class="sec-card-actions" id="secMfaIdleView">
+                        <button type="button" class="sec-btn sec-btn-secondary" id="secMfaStartBtn">
+                            <span>Set up authenticator app</span>
+                        </button>
+                    </div>
+
+                    <!-- Enrollment (Scan QR & Verify) -->
+                    <div class="sec-mfa-setup hidden" id="secMfaSetupView">
+                        <div class="sec-qr-row">
+                            <div class="sec-qr-box">
+                                <img id="secMfaQrImg" alt="Authenticator QR code" width="160" height="160">
+                            </div>
+                            <div class="sec-qr-steps">
+                                <p><strong>1.</strong> Scan this QR code in Google Authenticator, Authy, or Apple Passwords.</p>
+                                <p><strong>2.</strong> Or enter this setup key manually:</p>
+                                <div class="sec-secret-row">
+                                    <code id="secMfaSecretCode" class="notranslate" translate="no"></code>
+                                    <button type="button" class="sec-copy-btn" id="secMfaCopySecretBtn">Copy</button>
+                                </div>
+                                <p><strong>3.</strong> Enter the 6-digit code below to confirm:</p>
+                                <div class="sec-verify-row">
+                                    <input type="text" id="secMfaVerifyCode" class="sec-otp-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="one-time-code" aria-label="6-digit authenticator code">
+                                    <button type="button" class="sec-btn sec-btn-primary" id="secMfaConfirmBtn">Enable 2FA</button>
+                                    <button type="button" class="sec-btn sec-btn-text" id="secMfaCancelSetupBtn">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active (2FA On) -->
+                    <div class="sec-mfa-active hidden" id="secMfaActiveView">
+                        <div class="sec-factor-row">
+                            <div>
+                                <div class="sec-factor-name" id="secMfaFactorName">Authenticator App</div>
+                                <div class="sec-factor-meta">Active protection on sign-in</div>
+                            </div>
+                            <button type="button" class="sec-btn sec-btn-danger" id="secMfaDisableBtn">Disable 2FA</button>
+                        </div>
+                    </div>
+                </section>
             </div>
         </div>
     </div>

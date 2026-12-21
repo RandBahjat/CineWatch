@@ -79,7 +79,10 @@ function getSupabaseClient() {
         auth: {
           detectSessionInUrl: true,
           persistSession: true,
-          autoRefreshToken: true
+          autoRefreshToken: true,
+          experimental: {
+            passkey: true
+          }
         }
       });
     }
@@ -198,14 +201,16 @@ window.CW_API = {
 
   async signIn(username, password, turnstileToken) {
     try {
+      const client = getSupabaseClient();
+      if (!client) throw new Error("Authentication service is unavailable.");
       let email = username;
       if (!username.includes('@')) {
-        const { data, error } = await supabaseClient.from('profiles').select('id').eq('username', username.toLowerCase()).single();
+        const { data, error } = await client.from('profiles').select('id').eq('username', username.toLowerCase()).single();
         if (error || !data) throw new Error("User not found.");
         throw new Error("Please log in using your Email Address instead of your username.");
       }
 
-      const { data: authData, error: authErr } = await supabaseClient.auth.signInWithPassword({
+      const { data: authData, error: authErr } = await client.auth.signInWithPassword({
         email,
         password
       });
@@ -216,13 +221,251 @@ window.CW_API = {
         throw authErr;
       }
 
+      // Check if this account requires 2FA (TOTP) verification before unlocking session
+      const mfaStatus = await this.getMfaStatus();
+      if (mfaStatus.requiresMfa && mfaStatus.primaryFactorId) {
+        return {
+          user: null,
+          mfaRequired: true,
+          factorId: mfaStatus.primaryFactorId,
+          error: null
+        };
+      }
+
       const user = await this.getCurrentUser();
       const cloudData = { favorites: user?.favorites || [], continueWatching: user?.continueWatching || {} };
       window.dispatchEvent(new CustomEvent('cw:authChanged', { detail: { user, cloudData } }));
 
-      return { user, error: null };
+      return { user, mfaRequired: false, error: null };
     } catch (error) {
-      return { user: null, error: error.message };
+      return { user: null, mfaRequired: false, error: error.message };
+    }
+  },
+
+  // ── Passkeys (WebAuthn: Face ID / Touch ID / Windows Hello) ──
+  isPasskeySupported() {
+    const client = getSupabaseClient();
+    return Boolean(
+      typeof window !== 'undefined' &&
+      window.PublicKeyCredential &&
+      navigator.credentials &&
+      client &&
+      client.auth &&
+      typeof client.auth.signInWithPasskey === 'function'
+    );
+  },
+
+  async signInWithPasskey() {
+    try {
+      const client = getSupabaseClient();
+      if (!client || !client.auth || typeof client.auth.signInWithPasskey !== 'function') {
+        return {
+          user: null,
+          error: 'Passkey sign-in requires a modern browser and HTTPS.'
+        };
+      }
+      const { data, error } = await client.auth.signInWithPasskey();
+      if (error) {
+        const msg = error.message || String(error);
+        if (msg.toLowerCase().includes('not enabled') || msg.toLowerCase().includes('404') || msg.toLowerCase().includes('passkey')) {
+          if (msg.toLowerCase().includes('not enabled') || msg.toLowerCase().includes('disabled')) {
+            return {
+              user: null,
+              error: 'Passkeys are not enabled in Supabase yet. Turn on Authentication → Passkeys in your Supabase Dashboard.'
+            };
+          }
+        }
+        if (msg.toLowerCase().includes('abort') || msg.toLowerCase().includes('cancel') || msg.toLowerCase().includes('notallowed')) {
+          return { user: null, error: 'Passkey prompt was cancelled.' };
+        }
+        return { user: null, error: msg };
+      }
+
+      const user = await this.getCurrentUser();
+      const cloudData = { favorites: user?.favorites || [], continueWatching: user?.continueWatching || {} };
+      window.dispatchEvent(new CustomEvent('cw:authChanged', { detail: { user, cloudData, event: 'SIGNED_IN' } }));
+      return { user, error: null };
+    } catch (e) {
+      const msg = e && e.message ? e.message : String(e || 'Passkey sign-in failed.');
+      if (msg.toLowerCase().includes('abort') || msg.toLowerCase().includes('notallowed') || msg.toLowerCase().includes('cancel')) {
+        return { user: null, error: 'Passkey prompt was cancelled.' };
+      }
+      return { user: null, error: msg };
+    }
+  },
+
+  async registerPasskey(friendlyName) {
+    try {
+      const client = getSupabaseClient();
+      if (!client || !client.auth || typeof client.auth.registerPasskey !== 'function') {
+        return { data: null, error: 'Passkeys are not supported in this browser.' };
+      }
+      const opts = friendlyName ? { friendlyName } : undefined;
+      const { data, error } = await client.auth.registerPasskey(opts);
+      if (error) {
+        const msg = error.message || String(error);
+        if (msg.toLowerCase().includes('not enabled') || msg.toLowerCase().includes('disabled')) {
+          return {
+            data: null,
+            error: 'Enable Passkeys in your Supabase Dashboard (Authentication → Passkeys) to register passkeys.'
+          };
+        }
+        if (msg.toLowerCase().includes('abort') || msg.toLowerCase().includes('notallowed') || msg.toLowerCase().includes('cancel')) {
+          return { data: null, error: 'Passkey setup was cancelled.' };
+        }
+        return { data: null, error: msg };
+      }
+      return { data, error: null };
+    } catch (e) {
+      const msg = e && e.message ? e.message : String(e || 'Could not register passkey.');
+      if (msg.toLowerCase().includes('abort') || msg.toLowerCase().includes('notallowed') || msg.toLowerCase().includes('cancel')) {
+        return { data: null, error: 'Passkey setup was cancelled.' };
+      }
+      return { data: null, error: msg };
+    }
+  },
+
+  async listPasskeys() {
+    try {
+      const client = getSupabaseClient();
+      if (!client || !client.auth || !client.auth.passkey || typeof client.auth.passkey.list !== 'function') {
+        return { passkeys: [], supported: false, error: null };
+      }
+      const { data, error } = await client.auth.passkey.list();
+      if (error) {
+        const msg = error.message || String(error);
+        const disabled = msg.toLowerCase().includes('not enabled') || msg.toLowerCase().includes('disabled') || msg.toLowerCase().includes('404');
+        return { passkeys: [], supported: true, disabled, error: msg };
+      }
+      const list = Array.isArray(data) ? data : (data && Array.isArray(data.passkeys) ? data.passkeys : (data && Array.isArray(data.credentials) ? data.credentials : []));
+      return { passkeys: list, supported: true, disabled: false, error: null };
+    } catch (e) {
+      return { passkeys: [], supported: false, disabled: false, error: e.message };
+    }
+  },
+
+  async deletePasskey(id) {
+    try {
+      const client = getSupabaseClient();
+      if (!client || !client.auth || !client.auth.passkey || typeof client.auth.passkey.delete !== 'function') {
+        return { error: 'Passkey management is not available.' };
+      }
+      const res = await client.auth.passkey.delete(typeof id === 'object' ? id : { id });
+      if (res && res.error) return { error: res.error.message || String(res.error) };
+      return { error: null };
+    } catch (e) {
+      return { error: e && e.message ? e.message : String(e) };
+    }
+  },
+
+  // ── Two-Factor Authentication (TOTP Authenticator App) ──
+  async getMfaStatus() {
+    try {
+      const client = getSupabaseClient();
+      if (!client || !client.auth || !client.auth.mfa) {
+        return { currentLevel: 'aal1', nextLevel: 'aal1', requiresMfa: false, verifiedFactors: [], unverifiedFactors: [], primaryFactorId: null };
+      }
+      const [aalRes, factorsRes] = await Promise.all([
+        client.auth.mfa.getAuthenticatorAssuranceLevel(),
+        client.auth.mfa.listFactors()
+      ]);
+      const currentLevel = aalRes?.data?.currentLevel || 'aal1';
+      const nextLevel = aalRes?.data?.nextLevel || 'aal1';
+      const allTotp = factorsRes?.data?.totp || [];
+      const allFactors = factorsRes?.data?.all || allTotp;
+      const verifiedFactors = allTotp.filter((f) => f.status === 'verified');
+      const unverifiedFactors = allFactors.filter((f) => f.factor_type === 'totp' && f.status !== 'verified');
+      const requiresMfa = nextLevel === 'aal2' && currentLevel !== 'aal2' && verifiedFactors.length > 0;
+      return {
+        currentLevel,
+        nextLevel,
+        requiresMfa,
+        verifiedFactors,
+        unverifiedFactors,
+        primaryFactorId: verifiedFactors[0]?.id || null
+      };
+    } catch (e) {
+      return { currentLevel: 'aal1', nextLevel: 'aal1', requiresMfa: false, verifiedFactors: [], unverifiedFactors: [], primaryFactorId: null };
+    }
+  },
+
+  async enrollTotp(friendlyName = 'CineWatch Authenticator') {
+    try {
+      const client = getSupabaseClient();
+      if (!client || !client.auth || !client.auth.mfa) {
+        return { data: null, error: '2FA service is unavailable.' };
+      }
+      // Clean up any abandoned unverified TOTP factors so enrollment never collides
+      const status = await this.getMfaStatus();
+      for (const stale of status.unverifiedFactors) {
+        try { await client.auth.mfa.unenroll({ factorId: stale.id }); } catch (e) {}
+      }
+      const { data, error } = await client.auth.mfa.enroll({
+        factorType: 'totp',
+        friendlyName: friendlyName || 'CineWatch Authenticator',
+        issuer: 'CineWatch'
+      });
+      if (error) return { data: null, error: error.message || String(error) };
+      return {
+        data: {
+          id: data.id,
+          qrCode: data.totp?.qr_code || '',
+          secret: data.totp?.secret || '',
+          uri: data.totp?.uri || ''
+        },
+        error: null
+      };
+    } catch (e) {
+      return { data: null, error: e && e.message ? e.message : String(e) };
+    }
+  },
+
+  async verifyTotp(factorId, code) {
+    try {
+      const client = getSupabaseClient();
+      if (!client || !client.auth || !client.auth.mfa) {
+        return { user: null, error: '2FA service is unavailable.' };
+      }
+      const cleanCode = String(code || '').replace(/\s+/g, '');
+      if (!/^\d{6}$/.test(cleanCode)) {
+        return { user: null, error: 'Enter the 6-digit code from your authenticator app.' };
+      }
+      let verifyErr = null;
+      if (typeof client.auth.mfa.challengeAndVerify === 'function') {
+        const res = await client.auth.mfa.challengeAndVerify({ factorId, code: cleanCode });
+        verifyErr = res.error;
+      } else {
+        const ch = await client.auth.mfa.challenge({ factorId });
+        if (ch.error) {
+          verifyErr = ch.error;
+        } else {
+          const ver = await client.auth.mfa.verify({ factorId, challengeId: ch.data.id, code: cleanCode });
+          verifyErr = ver.error;
+        }
+      }
+      if (verifyErr) {
+        return { user: null, error: verifyErr.message || 'Invalid verification code. Please try again.' };
+      }
+      const user = await this.getCurrentUser();
+      const cloudData = { favorites: user?.favorites || [], continueWatching: user?.continueWatching || {} };
+      window.dispatchEvent(new CustomEvent('cw:authChanged', { detail: { user, cloudData, event: 'SIGNED_IN' } }));
+      return { user, error: null };
+    } catch (e) {
+      return { user: null, error: e && e.message ? e.message : 'Verification failed.' };
+    }
+  },
+
+  async unenrollMfaFactor(factorId) {
+    try {
+      const client = getSupabaseClient();
+      if (!client || !client.auth || !client.auth.mfa) {
+        return { error: '2FA service is unavailable.' };
+      }
+      const { error } = await client.auth.mfa.unenroll({ factorId });
+      if (error) return { error: error.message || String(error) };
+      return { error: null };
+    } catch (e) {
+      return { error: e && e.message ? e.message : String(e) };
     }
   },
 
@@ -320,6 +563,10 @@ window.CW_API = {
       if (!client) return null;
       const { data: { user }, error: authErr } = await client.auth.getUser();
       if (authErr || !user) return null;
+
+      // Do not expose account session until required 2FA check passes
+      const mfaStatus = await this.getMfaStatus();
+      if (mfaStatus.requiresMfa) return null;
 
       const profile = await ensureOAuthProfile(client, user);
       if (!profile) return null;
