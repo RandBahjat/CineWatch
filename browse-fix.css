@@ -3608,3 +3608,266 @@ body.rtl-layout .hero-slide-counter {
     display: none !important;
   }
 }
+
+
+/* ==========================================================================
+   CUSTOM WATCHLIST SORT DROPDOWN + SMOOTH TIMED BUTTON HOVER EFFECTS
+   ========================================================================== */
+
+#watchlistSection .wl-sort-dropdown:not(.hidden) {
+  position: relative;
+  display: inline-block;
+  z-index: 40;
+}
+
+#watchlistSection .wl-sort-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background-color: #161820;
+  color: #f3f4f6;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#watchlistSection .wl-sort-trigger:hover {
+  background-color: #20232e;
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+#watchlistSection .wl-sort-dropdown.open .wl-sort-trigger {
+  background-color: #222633;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+}
+
+#watchlistSection .wl-sort-icon {
+  color: #9ca3af;
+  flex-shrink: 0;
+  transition: color 0.28s ease;
+}
+
+#watchlistSection .wl-sort-trigger:hover .wl-sort-icon,
+#watchlistSection .wl-sort-dropdown.open .wl-sort-icon {
+  color: #ffffff;
+}
+
+#watchlistSection .wl-sort-chevron {
+  color: #9ca3af;
+  margin-left: 2px;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+#watchlistSection .wl-sort-dropdown.open .wl-sort-chevron {
+  transform: rotate(180deg);
+  color: #ffffff;
+}
+
+#watchlistSection .wl-sort-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 196px;
+  padding: 6px;
+  border-radius: 12px;
+  background-color: #161922;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.96);
+  transform-origin: top right;
+  transition:
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.22s ease;
+}
+
+#watchlistSection .wl-sort-dropdown.open .wl-sort-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+#watchlistSection .wl-sort-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 11px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#watchlistSection .wl-sort-option:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  padding-left: 14px;
+}
+
+#watchlistSection .wl-sort-option.active {
+  background-color: rgba(229, 9, 20, 0.14);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+#watchlistSection .wl-sort-option.active:hover {
+  background-color: rgba(229, 9, 20, 0.22);
+}
+
+#watchlistSection .wl-sort-check {
+  color: #e50914;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#watchlistSection .wl-sort-option.active .wl-sort-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── Smooth Timed Hover Fill & Elevation on Both Pages' Buttons ── */
+#continueSection .cw-btn,
+#watchlistSection .wl-btn {
+  isolation: isolate;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+/* Primary Resume / Watch button: smooth 0.36s left-to-right crimson wipe on hover */
+#continueSection .cw-btn-primary::before,
+#watchlistSection .wl-btn-primary::before,
+#watchlistSection .wl-card-watch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #e50914;
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: -1;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#continueSection .cw-btn-primary::after,
+#watchlistSection .wl-btn-primary::after,
+#watchlistSection .wl-card-watch::after {
+  display: none;
+}
+
+#continueSection .cw-btn-primary,
+#watchlistSection .wl-btn-primary,
+#watchlistSection .wl-card-watch {
+  isolation: isolate;
+}
+
+#continueSection .cw-btn-primary:hover,
+#watchlistSection .wl-btn-primary:hover,
+#watchlistSection .wl-card-watch:hover {
+  background-color: #ffffff;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(229, 9, 20, 0.38);
+}
+
+#continueSection .cw-btn-primary:hover::before,
+#watchlistSection .wl-btn-primary:hover::before,
+#watchlistSection .wl-card-watch:hover::before {
+  transform: scaleX(1);
+}
+
+/* Secondary Details / Manage / Select All buttons: smooth 0.32s elevation & highlight */
+#continueSection .cw-btn-secondary:hover,
+#watchlistSection .wl-btn-secondary:hover {
+  background-color: #282c3a;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+/* Text Remove / Cancel buttons: smooth 0.3s soft red hover tint */
+#continueSection .cw-btn-text:hover,
+#watchlistSection .wl-btn-text:hover {
+  background-color: rgba(229, 9, 20, 0.14);
+  color: #ff6b74;
+  transform: translateY(-1px);
+}
+
+/* View Switcher & Filter Tabs smooth 0.3s timing */
+#continueSection .cw-view-btn,
+#watchlistSection .wl-view-btn {
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#continueSection .cw-view-btn:hover:not(.active),
+#watchlistSection .wl-view-btn:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+#continueSection .cw-filter-tab,
+#watchlistSection .wl-filter-tab {
+  transition: color 0.28s ease, transform 0.2s ease;
+}
+
+#continueSection .cw-filter-tab::after,
+#watchlistSection .wl-filter-tab::after {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
+}
+
+@media (max-width: 560px) {
+  #watchlistSection .wl-sort-menu {
+    left: 0;
+    right: auto;
+    transform-origin: top left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #continueSection .cw-btn-primary::before,
+  #watchlistSection .wl-btn-primary::before,
+  #watchlistSection .wl-card-watch::before {
+    transition-duration: 0.01ms !important;
+  }
+}

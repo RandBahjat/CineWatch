@@ -19,7 +19,7 @@
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
     <link rel="stylesheet" href="movie.css?v=20261130_130000">
-    <link rel="stylesheet" href="browse-fix.css?v=20261221_031200">
+    <link rel="stylesheet" href="browse-fix.css?v=20261221_031800">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300">
     <style id="cwSecurityGateInlineCss">
@@ -151,7 +151,7 @@
     <script src="series-data.js?v=20261221_015200" defer></script>
     <script src="anime-data.js?v=20261220_180800" defer></script>
     <script src="fourk-data.js?v=20261220_180100" defer></script>
-    <script src="movie.js?v=20261221_030500" defer></script>
+    <script src="movie.js?v=20261221_031800" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261130_13280" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -1230,12 +1230,31 @@
                 </div>
 
                 <div class="wl-controls-cluster">
-                    <select class="wl-sort-select" id="wlSortSelect" aria-label="Sort watchlist">
-                        <option value="recent">Recently added</option>
-                        <option value="rating">Highest rated</option>
-                        <option value="year">Newest release</option>
-                        <option value="title">Title (A–Z)</option>
-                    </select>
+                    <div class="wl-sort-dropdown" id="wlSortDropdown">
+                        <button type="button" class="wl-sort-trigger" id="wlSortTrigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort watchlist">
+                            <svg class="wl-sort-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="16" y2="6"></line><line x1="4" y1="12" x2="12" y2="12"></line><line x1="4" y1="18" x2="8" y2="18"></line><polyline points="15 15 18 18 21 15"></polyline><line x1="18" y1="9" x2="18" y2="18"></line></svg>
+                            <span id="wlSortLabel">Recently added</span>
+                            <svg class="wl-sort-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="wl-sort-menu" id="wlSortMenu" role="listbox" aria-label="Sort order">
+                            <button type="button" class="wl-sort-option active" role="option" aria-selected="true" data-sort="recent">
+                                <span>Recently added</span>
+                                <svg class="wl-sort-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </button>
+                            <button type="button" class="wl-sort-option" role="option" aria-selected="false" data-sort="rating">
+                                <span>Highest rated</span>
+                                <svg class="wl-sort-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </button>
+                            <button type="button" class="wl-sort-option" role="option" aria-selected="false" data-sort="year">
+                                <span>Newest release</span>
+                                <svg class="wl-sort-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </button>
+                            <button type="button" class="wl-sort-option" role="option" aria-selected="false" data-sort="title">
+                                <span>Title (A–Z)</span>
+                                <svg class="wl-sort-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
 
                     <div class="wl-view-switcher" id="wlViewToggle" role="group" aria-label="Watchlist layout">
                         <button type="button" class="wl-view-btn active" data-wl-view="grid" aria-pressed="true" aria-label="Poster grid view" title="Grid view">

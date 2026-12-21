@@ -2111,7 +2111,10 @@ function renderWatchlist() {
   const countText = document.getElementById("watchlistCountText");
   const toolbarRow = document.getElementById("wlToolbarRow");
   const filterTabs = document.getElementById("wlFilterTabs");
-  const sortSelect = document.getElementById("wlSortSelect");
+  const sortDropdown = document.getElementById("wlSortDropdown");
+  const sortTrigger = document.getElementById("wlSortTrigger");
+  const sortLabel = document.getElementById("wlSortLabel");
+  const sortMenu = document.getElementById("wlSortMenu");
   const viewToggle = document.getElementById("wlViewToggle");
   const searchWrap = document.getElementById("wlSearchWrap");
   const searchInput = document.getElementById("wlSearchInput");
@@ -2242,14 +2245,65 @@ function renderWatchlist() {
     countText.textContent = String(validFavorites.length);
   }
 
-  // Sort dropdown binding
-  if (sortSelect) {
-    sortSelect.classList.toggle("hidden", validFavorites.length === 0);
-    sortSelect.value = state.wlSortBy;
-    sortSelect.onchange = () => {
-      state.wlSortBy = sortSelect.value || "recent";
-      renderWatchlist();
+  // Custom Sort dropdown binding
+  if (sortDropdown && sortTrigger && sortMenu) {
+    sortDropdown.classList.toggle("hidden", validFavorites.length === 0);
+    const sortLabels = {
+      recent: "Recently added",
+      rating: "Highest rated",
+      year: "Newest release",
+      title: "Title (A–Z)"
     };
+    if (sortLabel) sortLabel.textContent = sortLabels[state.wlSortBy] || "Recently added";
+
+    const closeSortMenu = () => {
+      sortDropdown.classList.remove("open");
+      sortTrigger.setAttribute("aria-expanded", "false");
+    };
+
+    sortTrigger.onclick = (e) => {
+      e.stopPropagation();
+      const willOpen = !sortDropdown.classList.contains("open");
+      sortDropdown.classList.toggle("open", willOpen);
+      sortTrigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    };
+
+    sortMenu.querySelectorAll(".wl-sort-option").forEach((opt) => {
+      const val = opt.dataset.sort || "recent";
+      const isSelected = state.wlSortBy === val;
+      opt.classList.toggle("active", isSelected);
+      opt.setAttribute("aria-selected", isSelected ? "true" : "false");
+      opt.onclick = (e) => {
+        e.stopPropagation();
+        state.wlSortBy = val;
+        closeSortMenu();
+        renderWatchlist();
+      };
+    });
+
+    if (!window._wlSortOutsideBound) {
+      window._wlSortOutsideBound = true;
+      document.addEventListener("click", (e) => {
+        const dd = document.getElementById("wlSortDropdown");
+        const trig = document.getElementById("wlSortTrigger");
+        if (dd && dd.classList.contains("open") && !dd.contains(e.target)) {
+          dd.classList.remove("open");
+          if (trig) trig.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const dd = document.getElementById("wlSortDropdown");
+        const trig = document.getElementById("wlSortTrigger");
+        if (dd && dd.classList.contains("open")) {
+          dd.classList.remove("open");
+          if (trig) {
+            trig.setAttribute("aria-expanded", "false");
+            trig.focus();
+          }
+        }
+      });
+    }
   }
 
   // View toggle binding
