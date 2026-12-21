@@ -3533,36 +3533,6 @@ function renderBrowseGrid(items, gridId, page) {
   const grid = document.getElementById(gridId);
   if (!grid) return;
 
-  // Require login to view Continue Watching
-  if (!state.user) {
-    grid.innerHTML = "";
-    grid.classList.remove("cw-view-list");
-    if (countPill) countPill.textContent = "0";
-    if (spotlight) { spotlight.innerHTML = ""; spotlight.classList.add("hidden"); }
-    if (moreDivider) moreDivider.classList.add("hidden");
-    if (toolbarRow) toolbarRow.classList.add("hidden");
-    if (viewToggle) viewToggle.classList.add("hidden");
-    if (selectBtn) selectBtn.classList.add("hidden");
-    if (selectAllBtn) selectAllBtn.classList.add("hidden");
-    if (removeBtn) removeBtn.classList.add("hidden");
-    if (cancelBtn) cancelBtn.classList.add("hidden");
-    if (emptyState) {
-      emptyState.classList.remove("hidden");
-      const emptyTitle = document.getElementById("emptyContinueTitle");
-      const emptyText = document.getElementById("emptyContinueText");
-      if (emptyTitle) emptyTitle.textContent = "Sign in to continue watching";
-      if (emptyText) emptyText.textContent = "Sign in or create an account to save your watch history and resume where you left off.";
-    }
-    if (exploreBtn) {
-      const span = exploreBtn.querySelector("span");
-      if (span) span.textContent = "Sign In";
-      else exploreBtn.textContent = "Sign In";
-      exploreBtn.onclick = () => {
-        if (typeof openAuthModal === "function") openAuthModal();
-      };
-    }
-    return;
-  }
   const start = (page - 1) * BROWSE_PAGE_SIZE;
   const pageItems = items.slice(start, start + BROWSE_PAGE_SIZE);
   if (pageItems.length === 0) {
