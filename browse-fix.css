@@ -3320,3 +3320,291 @@ body.rtl-layout .hero-slide-counter {
     animation-duration: 0.01ms !important;
   }
 }
+
+
+/* ==========================================================================
+   TACTILE BUTTON MICRO-ANIMATIONS & TRANSITIONS
+   Shared across Continue Watching (#continueSection) & Watchlist (#watchlistSection)
+   ========================================================================== */
+
+#continueSection .cw-btn,
+#watchlistSection .wl-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.18s ease,
+    box-shadow 0.22s ease,
+    opacity 0.18s ease;
+}
+
+#continueSection .cw-btn svg,
+#watchlistSection .wl-btn svg,
+#watchlistSection .wl-card-watch svg {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#continueSection .cw-btn:active:not(:disabled),
+#watchlistSection .wl-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.965) !important;
+  transition-duration: 0.08s;
+}
+
+/* Primary white streaming buttons: subtle sheen sweep + lift + play icon nudge */
+#continueSection .cw-btn-primary::after,
+#watchlistSection .wl-btn-primary::after,
+#watchlistSection .wl-card-watch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%);
+  transform: translateX(-130%);
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#continueSection .cw-btn-primary:hover::after,
+#watchlistSection .wl-btn-primary:hover::after,
+#watchlistSection .wl-card-watch:hover::after {
+  transform: translateX(130%);
+}
+
+#continueSection .cw-btn-primary:hover,
+#watchlistSection .wl-btn-primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+#continueSection .cw-btn-primary:hover svg,
+#watchlistSection .wl-btn-primary:hover svg,
+#watchlistSection .wl-card-watch:hover svg {
+  transform: translateX(2px) scale(1.08);
+}
+
+/* Secondary & Sort controls */
+#continueSection .cw-btn-secondary:hover,
+#watchlistSection .wl-btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+#watchlistSection .wl-sort-select:not(.hidden) {
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#watchlistSection .wl-sort-select:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+/* Ready Danger Remove button */
+#continueSection .cw-btn-danger.cw-btn-danger-ready,
+#watchlistSection .wl-btn-danger.wl-btn-danger-ready {
+  animation: cwDangerPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#continueSection .cw-btn-danger.cw-btn-danger-ready:hover,
+#watchlistSection .wl-btn-danger.wl-btn-danger-ready:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.38);
+}
+
+@keyframes cwDangerPop {
+  0% { transform: scale(0.95); }
+  65% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* View Switcher micro-feedback */
+#continueSection .cw-view-btn,
+#watchlistSection .wl-view-btn {
+  transition:
+    background-color 0.2s ease,
+    color 0.18s ease,
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#continueSection .cw-view-btn svg,
+#watchlistSection .wl-view-btn svg {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#continueSection .cw-view-btn:hover svg,
+#watchlistSection .wl-view-btn:hover svg {
+  transform: scale(1.08);
+}
+
+#continueSection .cw-view-btn:active,
+#watchlistSection .wl-view-btn:active {
+  transform: scale(0.92);
+}
+
+/* Filter Tabs animated underline indicator */
+#continueSection .cw-filter-tab::after,
+#watchlistSection .wl-filter-tab::after {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#continueSection .cw-filter-tab:hover::after,
+#watchlistSection .wl-filter-tab:hover::after {
+  transform: scaleX(0.35);
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+#continueSection .cw-filter-tab.active::after,
+#watchlistSection .wl-filter-tab.active::after {
+  transform: scaleX(1);
+  background-color: #e50914;
+}
+
+#continueSection .cw-filter-tab:active,
+#watchlistSection .wl-filter-tab:active {
+  transform: scale(0.97);
+}
+
+/* Thumbnail Play, Remove & Info micro-buttons */
+#continueSection .cw-featured-play-hover,
+#continueSection .cw-still-play-overlay {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transform: translate(-50%, -50%) scale(0.84);
+  transition:
+    opacity 0.2s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+
+#continueSection .cw-featured-media:hover .cw-featured-play-hover,
+#continueSection .cw-still-card:hover .cw-still-play-overlay,
+#continueSection .cw-list-row:hover .cw-still-play-overlay {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#continueSection .cw-featured-media:active .cw-featured-play-hover,
+#continueSection .cw-still-card:active .cw-still-play-overlay {
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+#continueSection .cw-still-remove,
+#watchlistSection .wl-card-remove {
+  transform: scale(0.86);
+  transition:
+    opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+#continueSection .cw-still-remove svg,
+#watchlistSection .wl-card-remove svg {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#continueSection .cw-still-card:hover .cw-still-remove,
+#continueSection .cw-still-card:focus-within .cw-still-remove,
+#watchlistSection .wl-poster-card:hover .wl-card-remove,
+#watchlistSection .wl-poster-card:focus-within .wl-card-remove {
+  transform: scale(1);
+}
+
+#continueSection .cw-still-remove:hover,
+#watchlistSection .wl-card-remove:hover {
+  transform: scale(1.08);
+}
+
+#continueSection .cw-still-remove:hover svg,
+#watchlistSection .wl-card-remove:hover svg {
+  transform: rotate(90deg);
+}
+
+#continueSection .cw-still-remove:active,
+#watchlistSection .wl-card-remove:active {
+  transform: scale(0.92);
+}
+
+#watchlistSection .wl-card-watch {
+  position: absolute;
+  overflow: hidden;
+  transition:
+    opacity 0.2s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    box-shadow 0.2s ease;
+}
+
+#watchlistSection .wl-card-watch:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+#watchlistSection .wl-card-watch:active {
+  transform: translateY(0) scale(0.95);
+}
+
+#continueSection .cw-still-info-btn {
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#continueSection .cw-still-info-btn:hover {
+  transform: scale(1.1);
+}
+
+#continueSection .cw-still-info-btn:active {
+  transform: scale(0.92);
+}
+
+/* Undo Bar smooth rise & button response */
+#continueSection .cw-undo-bar:not(.hidden),
+#watchlistSection .wl-undo-bar:not(.hidden) {
+  animation: cwUndoToastIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cwUndoToastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+#continueSection .cw-undo-btn,
+#watchlistSection .wl-undo-btn {
+  transition:
+    background-color 0.18s ease,
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#continueSection .cw-undo-btn:hover,
+#watchlistSection .wl-undo-btn:hover {
+  transform: translateY(-1px);
+}
+
+#continueSection .cw-undo-btn:active,
+#watchlistSection .wl-undo-btn:active,
+#continueSection .cw-undo-dismiss:active,
+#watchlistSection .wl-undo-dismiss:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #continueSection .cw-btn-primary::after,
+  #watchlistSection .wl-btn-primary::after,
+  #watchlistSection .wl-card-watch::after {
+    display: none !important;
+  }
+}
