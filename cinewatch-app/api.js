@@ -255,30 +255,52 @@ window.CW_API = {
     );
   },
 
+  _formatPasskeyError(err, mode = 'signin') {
+    const raw = (err && (err.message || err.error_description))
+      ? String(err.message || err.error_description)
+      : String(err || '');
+    const low = raw.toLowerCase();
+    const isReg = mode === 'register';
+
+    if (low.includes('rp id') || low.includes('invalid for this domain') || low.includes('securityerror') || low.includes('origin')) {
+      return isReg
+        ? 'Passkeys can only be created on cinewatch.watch. Open the live site to add a passkey.'
+        : 'Passkeys only work on cinewatch.watch (not on localhost or preview links). Sign in with your email and password here.';
+    }
+    if (low.includes('not enabled') || low.includes('disabled')) {
+      return 'Passkey sign-in is currently unavailable. Please sign in with your email and password.';
+    }
+    if (low.includes('invalidstate') || low.includes('already registered') || low.includes('already exists')) {
+      return 'This device already has a passkey saved for your CineWatch account.';
+    }
+    if (low.includes('not found') || low.includes('no credentials') || low.includes('unknown credential') || low.includes('invalid credential')) {
+      return 'No passkey is linked to an account yet. Sign in with your email and password first, then add a passkey in Profile → Account Security.';
+    }
+    if (low.includes('notallowed') || low.includes('not allowed') || low.includes('timed out') || low.includes('abort') || low.includes('cancel')) {
+      return isReg
+        ? 'Passkey setup was cancelled or timed out. Make sure Windows Hello, Face ID, or Touch ID is turned on and try again.'
+        : 'No saved passkey was found on this device (or the prompt was closed). Sign in with your email and password first, then add a passkey in Profile → Account Security.';
+    }
+    if (low.includes('not supported') || low.includes('secure context') || low.includes('https')) {
+      return 'Passkeys require a modern browser on HTTPS (cinewatch.watch). Please sign in with your email and password.';
+    }
+    return isReg
+      ? 'Could not save passkey on this device. Make sure screen lock / Windows Hello is enabled and try again.'
+      : 'Could not sign in with a passkey. Make sure you have created one in Profile → Account Security, or sign in with your email and password.';
+  },
+
   async signInWithPasskey() {
     try {
       const client = getSupabaseClient();
       if (!client || !client.auth || typeof client.auth.signInWithPasskey !== 'function') {
         return {
           user: null,
-          error: 'Passkey sign-in requires a modern browser and HTTPS.'
+          error: this._formatPasskeyError('not supported', 'signin')
         };
       }
       const { data, error } = await client.auth.signInWithPasskey();
       if (error) {
-        const msg = error.message || String(error);
-        if (msg.toLowerCase().includes('not enabled') || msg.toLowerCase().includes('404') || msg.toLowerCase().includes('passkey')) {
-          if (msg.toLowerCase().includes('not enabled') || msg.toLowerCase().includes('disabled')) {
-            return {
-              user: null,
-              error: 'Passkeys are not enabled in Supabase yet. Turn on Authentication → Passkeys in your Supabase Dashboard.'
-            };
-          }
-        }
-        if (msg.toLowerCase().includes('abort') || msg.toLowerCase().includes('cancel') || msg.toLowerCase().includes('notallowed')) {
-          return { user: null, error: 'Passkey prompt was cancelled.' };
-        }
-        return { user: null, error: msg };
+        return { user: null, error: this._formatPasskeyError(error, 'signin') };
       }
 
       const user = await this.getCurrentUser();
@@ -286,11 +308,7 @@ window.CW_API = {
       window.dispatchEvent(new CustomEvent('cw:authChanged', { detail: { user, cloudData, event: 'SIGNED_IN' } }));
       return { user, error: null };
     } catch (e) {
-      const msg = e && e.message ? e.message : String(e || 'Passkey sign-in failed.');
-      if (msg.toLowerCase().includes('abort') || msg.toLowerCase().includes('notallowed') || msg.toLowerCase().includes('cancel')) {
-        return { user: null, error: 'Passkey prompt was cancelled.' };
-      }
-      return { user: null, error: msg };
+      return { user: null, error: this._formatPasskeyError(e, 'signin') };
     }
   },
 
@@ -298,30 +316,16 @@ window.CW_API = {
     try {
       const client = getSupabaseClient();
       if (!client || !client.auth || typeof client.auth.registerPasskey !== 'function') {
-        return { data: null, error: 'Passkeys are not supported in this browser.' };
+        return { data: null, error: this._formatPasskeyError('not supported', 'register') };
       }
       const opts = friendlyName ? { friendlyName } : undefined;
       const { data, error } = await client.auth.registerPasskey(opts);
       if (error) {
-        const msg = error.message || String(error);
-        if (msg.toLowerCase().includes('not enabled') || msg.toLowerCase().includes('disabled')) {
-          return {
-            data: null,
-            error: 'Enable Passkeys in your Supabase Dashboard (Authentication → Passkeys) to register passkeys.'
-          };
-        }
-        if (msg.toLowerCase().includes('abort') || msg.toLowerCase().includes('notallowed') || msg.toLowerCase().includes('cancel')) {
-          return { data: null, error: 'Passkey setup was cancelled.' };
-        }
-        return { data: null, error: msg };
+        return { data: null, error: this._formatPasskeyError(error, 'register') };
       }
       return { data, error: null };
     } catch (e) {
-      const msg = e && e.message ? e.message : String(e || 'Could not register passkey.');
-      if (msg.toLowerCase().includes('abort') || msg.toLowerCase().includes('notallowed') || msg.toLowerCase().includes('cancel')) {
-        return { data: null, error: 'Passkey setup was cancelled.' };
-      }
-      return { data: null, error: msg };
+      return { data: null, error: this._formatPasskeyError(e, 'register') };
     }
   },
 
