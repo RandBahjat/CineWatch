@@ -12834,11 +12834,50 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
         }
       };
 
+      const decryptRotatingWasmStream = async (data) => {
+        const b64ToBytes = (b64) => {
+          const bin = atob(b64);
+          const u = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+          return u;
+        };
+        const wasmBytes = b64ToBytes(data.wasmB64);
+        const { instance } = await WebAssembly.instantiate(wasmBytes, {});
+        const ex = instance.exports;
+        const enc = b64ToBytes(data.encryptedStreamUrls);
+        const ptr = ex.alloc(enc.length);
+        new Uint8Array(ex.memory.buffer, ptr, enc.length).set(enc);
+        const outLen = ex.decrypt(ptr, enc.length);
+        const decrypted = new TextDecoder().decode(new Uint8Array(ex.memory.buffer, ptr + 12, outLen));
+        const rawUrls = decrypted.split('\n').map(s => s.trim()).filter(s => s.startsWith('http') || s.startsWith('/'));
+        if (rawUrls.length === 0) return null;
+        const host = data.host || 'saffronandsky.space';
+        const ref = data.referer || 'https://stellarconductornexus.com/';
+        const pBase = (data.proxyBase || CW_API_BASE).replace(/\/$/, '');
+        const fullUrls = rawUrls.map((u) => {
+          const full = u.startsWith('http') ? u : `https://${host}${u}`;
+          return full + (full.includes('?') ? '&' : '?') + 'token=' + data.token;
+        });
+        const qualities = fullUrls.map((rawUrl, i) => ({
+          quality: i === 0 ? 'Auto (1080p)' : `Backup ${i}`,
+          url: `${pBase}/api/stream-m3u8?url=${encodeURIComponent(rawUrl)}&referer=${encodeURIComponent(ref)}`,
+          rawUrl
+        }));
+        return {
+          ...data,
+          streamUrl: qualities[0].url,
+          qualities
+        };
+      };
+
       for (const epUrl of uniqueEndpoints) {
         try {
           const res = await fetch(epUrl, { signal: AbortSignal.timeout(10000) });
           if (!res.ok) continue;
-          const data = await res.json();
+          let data = await res.json();
+          if (data && data.success && data.encryptedStreamUrls && data.wasmB64) {
+            data = await decryptRotatingWasmStream(data);
+          }
           if (data && data.success && data.streamUrl && isStreamUrlPlayable(data.streamUrl)) {
             sData = data;
             break;
@@ -12905,8 +12944,8 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
           ? `https://megavid.buzz/mal/${malId}/${rawEp}/${curPref}`
           : (tmdbId
               ? (isTv
-                  ? `https://vidrock.to/tv/${tmdbId}/${season}/${epNum}`
-                  : `https://vidrock.to/movie/${tmdbId}`
+                  ? `https://vidlink.pro/tv/${tmdbId}/${season}/${epNum}?primaryColor=e50914&autoplay=true`
+                  : `https://vidlink.pro/movie/${tmdbId}?primaryColor=e50914&autoplay=true`
                 )
               : ''
             )
