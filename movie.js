@@ -11145,6 +11145,131 @@ function bindEventListeners() {
     handleRecoveryFlow();
   }
 
+  // ── Progressive Login Lockout (3 failed tries -> 5m -> 10m -> 20m -> 30m -> 60m) ──
+  const CW_LOCKOUT_KEY = "cw_login_lockout_v1";
+  const CW_MAX_LOGIN_ATTEMPTS = 3;
+  const CW_LOCKOUT_MINUTES = [5, 10, 20, 30, 60];
+  let _cwLockoutInterval = null;
+
+  function cwReadLockoutStore() {
+    try {
+      const raw = localStorage.getItem(CW_LOCKOUT_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function cwWriteLockoutStore(store) {
+    try {
+      localStorage.setItem(CW_LOCKOUT_KEY, JSON.stringify(store));
+    } catch (e) {}
+  }
+
+  function cwGetLockoutRecord(email) {
+    const key = String(email || "").trim().toLowerCase() || "_default";
+    const store = cwReadLockoutStore();
+    return store[key] || { fails: 0, lockLevel: 0, lockedUntil: 0 };
+  }
+
+  function cwSetLockoutRecord(email, rec) {
+    const key = String(email || "").trim().toLowerCase() || "_default";
+    const store = cwReadLockoutStore();
+    store[key] = rec;
+    cwWriteLockoutStore(store);
+  }
+
+  function cwClearLockoutRecord(email) {
+    const key = String(email || "").trim().toLowerCase() || "_default";
+    const store = cwReadLockoutStore();
+    if (store[key]) {
+      delete store[key];
+      cwWriteLockoutStore(store);
+    }
+    if (_cwLockoutInterval) {
+      clearInterval(_cwLockoutInterval);
+      _cwLockoutInterval = null;
+    }
+  }
+
+  function cwFormatLockoutRemaining(ms) {
+    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${mins}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function cwStartLockoutCountdown(email) {
+    if (_cwLockoutInterval) {
+      clearInterval(_cwLockoutInterval);
+      _cwLockoutInterval = null;
+    }
+    const alertEl = document.getElementById("loginAlert");
+    const submitBtn = loginForm.querySelector("button[type='submit']");
+
+    const tick = () => {
+      const rec = cwGetLockoutRecord(email);
+      const rem = (rec.lockedUntil || 0) - Date.now();
+      if (rem <= 0) {
+        if (_cwLockoutInterval) {
+          clearInterval(_cwLockoutInterval);
+          _cwLockoutInterval = null;
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Continue";
+        }
+        if (alertEl && alertEl.dataset.cwLockout === "1") {
+          alertEl.dataset.cwLockout = "";
+          alertEl.textContent = "";
+          alertEl.classList.add("hidden");
+        }
+        return false;
+      }
+      const timeText = cwFormatLockoutRemaining(rem);
+      if (alertEl) {
+        alertEl.dataset.cwLockout = "1";
+        alertEl.textContent = `Too many failed login attempts. Your account sign-in is locked for ${timeText}.`;
+        alertEl.classList.remove("hidden");
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = `Locked (${timeText})`;
+      }
+      return true;
+    };
+
+    if (tick()) {
+      _cwLockoutInterval = setInterval(tick, 1000);
+    }
+  }
+
+  const loginEmailInputEl = document.getElementById("loginEmail");
+  if (loginEmailInputEl) {
+    const syncEmailLockout = () => {
+      const val = loginEmailInputEl.value.trim();
+      if (!val) return;
+      const rec = cwGetLockoutRecord(val);
+      if (rec.lockedUntil && rec.lockedUntil > Date.now()) {
+        cwStartLockoutCountdown(val);
+      } else if (_cwLockoutInterval) {
+        clearInterval(_cwLockoutInterval);
+        _cwLockoutInterval = null;
+        const submitBtn = loginForm.querySelector("button[type='submit']");
+        const alertEl = document.getElementById("loginAlert");
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Continue"; }
+        if (alertEl && alertEl.dataset.cwLockout === "1") {
+          alertEl.dataset.cwLockout = "";
+          alertEl.textContent = "";
+          alertEl.classList.add("hidden");
+        }
+      }
+    };
+    loginEmailInputEl.addEventListener("input", syncEmailLockout);
+    loginEmailInputEl.addEventListener("blur", syncEmailLockout);
+  }
+
   // Login Submit — Custom Backend API
   loginForm.onsubmit = async (e) => {
     e.preventDefault();
@@ -11157,8 +11282,16 @@ function bindEventListeners() {
 
     emailErr.textContent = "";
     passErr.textContent = "";
+    alertEl.dataset.cwLockout = "";
     alertEl.classList.add("hidden");
     alertEl.textContent = "";
+
+    // Check active lockout BEFORE validating/calling backend
+    const activeRec = cwGetLockoutRecord(email);
+    if (activeRec.lockedUntil && activeRec.lockedUntil > Date.now()) {
+      cwStartLockoutCountdown(email);
+      return;
+    }
 
     let valid = true;
 
@@ -11180,14 +11313,14 @@ function bindEventListeners() {
     if (!turnstileToken) {
       alertEl.textContent = "Please complete the CAPTCHA.";
       alertEl.classList.remove("hidden");
-      submitBtn.innerHTML = '<ion-icon name="log-in-outline"></ion-icon> Sign In';
+      submitBtn.textContent = "Continue";
       submitBtn.disabled = false;
       return;
     }
     if (!window.CW_API) {
       alertEl.textContent = "Authentication service not ready. Please refresh the page and try again.";
       alertEl.classList.remove("hidden");
-      submitBtn.innerHTML = '<ion-icon name="log-in-outline"></ion-icon> Sign In';
+      submitBtn.textContent = "Continue";
       submitBtn.disabled = false;
       return;
     }
@@ -11197,12 +11330,29 @@ function bindEventListeners() {
     const { user, mfaRequired, factorId, error } = await window.CW_API.signIn(email, pass, turnstileToken);
     if (error) {
       sessionStorage.removeItem("cw_loginPending"); // clear flag on error
-      alertEl.textContent = error;
+      const rec = cwGetLockoutRecord(email);
+      rec.fails = (rec.fails || 0) + 1;
+
+      if (rec.fails >= CW_MAX_LOGIN_ATTEMPTS) {
+        const mins = CW_LOCKOUT_MINUTES[Math.min(rec.lockLevel || 0, CW_LOCKOUT_MINUTES.length - 1)];
+        rec.lockLevel = (rec.lockLevel || 0) + 1;
+        rec.fails = 0;
+        rec.lockedUntil = Date.now() + mins * 60 * 1000;
+        cwSetLockoutRecord(email, rec);
+        cwStartLockoutCountdown(email);
+        return;
+      }
+
+      cwSetLockoutRecord(email, rec);
+      const remaining = CW_MAX_LOGIN_ATTEMPTS - rec.fails;
+      const nextMins = CW_LOCKOUT_MINUTES[Math.min(rec.lockLevel || 0, CW_LOCKOUT_MINUTES.length - 1)];
+      alertEl.textContent = `${error} (${remaining} ${remaining === 1 ? "attempt" : "attempts"} left before a ${nextMins}-minute lockout.)`;
       alertEl.classList.remove("hidden");
-      submitBtn.innerHTML = '<ion-icon name="log-in-outline"></ion-icon> Sign In';
+      submitBtn.textContent = "Continue";
       submitBtn.disabled = false;
       return;
     }
+    cwClearLockoutRecord(email);
     if (mfaRequired && factorId) {
       state.pendingMfaFactorId = factorId;
       const authTabs = document.querySelector(".auth-tabs");
