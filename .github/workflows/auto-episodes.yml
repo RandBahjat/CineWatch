@@ -1,0 +1,37 @@
+name: Auto-Publish New Episodes
+
+on:
+  schedule:
+    # Runs automatically every 4 hours, even when your PC is off
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-episodes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check & publish newly aired episodes
+        run: node auto-update-episodes.js
+
+      - name: Commit & push if new episodes were added
+        run: |
+          git config user.name "CineWatch Episode Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add series-data.js series-index.js anime-data.js anime-index.js index.html movie.js cinewatch-app/series-data.js cinewatch-app/series-index.js cinewatch-app/anime-data.js cinewatch-app/anime-index.js cinewatch-app/index.html cinewatch-app/movie.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-publish newly aired episodes ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push origin main
+          else
+            echo "No new episodes to commit."
+          fi

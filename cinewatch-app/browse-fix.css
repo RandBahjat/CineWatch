@@ -4444,3 +4444,129 @@ body.rtl-layout .hero-slide-counter {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
 }
+
+/* ── Next Episode Live Countdown Banner (Details Page) ── */
+.next-ep-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 0 18px 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.1) 0%, rgba(20, 21, 27, 0.94) 55%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 3px solid #e50914;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.next-ep-banner.hidden {
+  display: none !important;
+}
+
+.next-ep-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.next-ep-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f87171;
+}
+
+.next-ep-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e50914;
+  box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.65);
+  animation: cwNextEpPulse 2s ease-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes cwNextEpPulse {
+  0% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(229, 9, 20, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0); }
+}
+
+.next-ep-headline {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f4f4f5;
+  line-height: 1.35;
+}
+
+.next-ep-sub {
+  font-size: 0.8rem;
+  color: #a1a1aa;
+}
+
+.next-ep-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.next-ep-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.next-ep-num {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.next-ep-lbl {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  margin-top: 2px;
+}
+
+.next-ep-live-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .next-ep-banner {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .next-ep-unit {
+    min-width: 42px;
+    padding: 5px 6px;
+  }
+  .next-ep-num {
+    font-size: 0.9rem;
+  }
+}

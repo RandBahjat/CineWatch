@@ -72,6 +72,8 @@ const INDEX_VERSIONED_ASSETS = [
 // Extra tool files we also allow committing when changed
 const EXTRA_COMMIT_FILES = [
   "auto_sync.js",
+  "auto-update-episodes.js",
+  ".github/workflows/auto-episodes.yml",
   "Start_Auto_Sync.bat",
   "Publish_Changes.bat",
   "serve-app.js",

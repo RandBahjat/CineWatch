@@ -6720,6 +6720,9 @@ function renderMovieCollectionSection(movie, is4kContext = false) {
 }
 
 function openDetailsModal(movieId, from4k = null) {
+  if (typeof window.cwClearNextEpisodeBanner === "function") {
+    window.cwClearNextEpisodeBanner();
+  }
   const _preCheckMovie = typeof findMovieByIdOrTitle === "function" ? findMovieByIdOrTitle(movieId) : null;
   if (_preCheckMovie && _preCheckMovie._needsFullSeasons) {
     cwEnsureFullCatalogFor(_preCheckMovie)
@@ -7161,6 +7164,11 @@ function openDetailsModal(movieId, from4k = null) {
     // Anime Audio / Server Preference (SUB / DUB) on Detail Page (Episodes Section)
     const isAnime = !!(movie.isAnime || movie.type === 'Anime');
     const seasonAudioToggle = document.getElementById("animeAudioToggle");
+
+    // Live Next Episode Countdown Banner (ongoing TV Series & Anime)
+    if (typeof window.cwLoadNextEpisodeBanner === "function") {
+      window.cwLoadNextEpisodeBanner(movie);
+    }
 
     if (seasonAudioToggle) {
       if (isAnime) {
@@ -15722,3 +15730,218 @@ window.addEventListener('message', (event) => {
         }
     } catch(e) {}
 });
+
+// ============================================================
+// NEXT EPISODE LIVE COUNTDOWN BANNER (Ongoing Series & Anime)
+// ============================================================
+let _cwNextEpTimer = null;
+let _cwNextEpReqId = 0;
+
+function cwClearNextEpisodeBanner() {
+  _cwNextEpReqId++;
+  if (_cwNextEpTimer) {
+    clearInterval(_cwNextEpTimer);
+    _cwNextEpTimer = null;
+  }
+  const banner = document.getElementById("nextEpisodeBanner");
+  if (banner) {
+    banner.innerHTML = "";
+    banner.classList.add("hidden");
+  }
+}
+window.cwClearNextEpisodeBanner = cwClearNextEpisodeBanner;
+
+function cwEscapeNextEpHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function cwGetLatestAirDateForMovie(movie) {
+  let latest = "";
+  const seasons = Array.isArray(movie?.seasons) ? movie.seasons : [];
+  for (let i = 0; i < seasons.length; i++) {
+    const eps = Array.isArray(seasons[i].episodes) ? seasons[i].episodes : [];
+    for (let j = 0; j < eps.length; j++) {
+      const ad = eps[j]?.airDate || "";
+      if (ad && ad > latest) latest = ad;
+    }
+  }
+  return latest;
+}
+
+function cwRenderNextEpisodeBanner(info) {
+  const banner = document.getElementById("nextEpisodeBanner");
+  if (!banner || !info || !info.airingAtMs) return;
+
+  if (_cwNextEpTimer) {
+    clearInterval(_cwNextEpTimer);
+    _cwNextEpTimer = null;
+  }
+
+  const label = info.season
+    ? `Season ${info.season}, Episode ${info.episode}${info.title ? ` · ${info.title}` : ""}`
+    : `Episode ${info.episode}${info.title ? ` · ${info.title}` : ""}`;
+
+  const airDateObj = new Date(info.airingAtMs);
+  const formattedAir = airDateObj.toLocaleString(undefined, {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit"
+  });
+
+  banner.innerHTML = `
+    <div class="next-ep-info">
+      <div class="next-ep-eyebrow">
+        <span class="next-ep-dot"></span>
+        <span>Next Episode</span>
+      </div>
+      <div class="next-ep-headline notranslate" translate="no">${cwEscapeNextEpHtml(label)}</div>
+      <div class="next-ep-sub">Scheduled for ${cwEscapeNextEpHtml(formattedAir)} · Auto-publishes on release</div>
+    </div>
+    <div class="next-ep-timer" id="cwNextEpTimerBox"></div>
+  `;
+  banner.classList.remove("hidden");
+
+  const updateTick = () => {
+    const box = document.getElementById("cwNextEpTimerBox");
+    if (!box) {
+      if (_cwNextEpTimer) { clearInterval(_cwNextEpTimer); _cwNextEpTimer = null; }
+      return;
+    }
+    const diffMs = info.airingAtMs - Date.now();
+    if (diffMs <= 0) {
+      box.innerHTML = `<span class="next-ep-live-pill">Airing Now · Publishing Soon</span>`;
+      if (_cwNextEpTimer) { clearInterval(_cwNextEpTimer); _cwNextEpTimer = null; }
+      return;
+    }
+    const totalSec = Math.floor(diffMs / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hrs = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+
+    box.innerHTML = `
+      ${days > 0 ? `<div class="next-ep-unit"><span class="next-ep-num">${days}</span><span class="next-ep-lbl">Days</span></div>` : ""}
+      <div class="next-ep-unit"><span class="next-ep-num">${pad(hrs)}</span><span class="next-ep-lbl">Hrs</span></div>
+      <div class="next-ep-unit"><span class="next-ep-num">${pad(mins)}</span><span class="next-ep-lbl">Min</span></div>
+      <div class="next-ep-unit"><span class="next-ep-num">${pad(secs)}</span><span class="next-ep-lbl">Sec</span></div>
+    `;
+  };
+
+  updateTick();
+  _cwNextEpTimer = setInterval(updateTick, 1000);
+}
+
+async function cwFetchNextEpisodeInfo(movie) {
+  const isAnime = Boolean(movie.isAnime || String(movie.type || "").toLowerCase() === "anime");
+
+  if (isAnime) {
+    const seasons = Array.isArray(movie.seasons) ? movie.seasons : [];
+    const lastSeason = seasons.length ? seasons[seasons.length - 1] : null;
+    const malId = (lastSeason && lastSeason.malId) || movie.malId;
+    if (!malId) return null;
+
+    const query = `query ($idMal: Int) { Media(idMal: $idMal, type: ANIME) { status nextAiringEpisode { episode airingAt } } }`;
+    const res = await fetch("https://graphql.anilist.co", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query, variables: { idMal: Number(malId) } })
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    const nextEp = json?.data?.Media?.nextAiringEpisode;
+    if (!nextEp || !nextEp.airingAt) return null;
+
+    const airingAtMs = nextEp.airingAt * 1000;
+    if (airingAtMs < Date.now() - 3600 * 1000) return null;
+    return {
+      season: (lastSeason && lastSeason.malId && lastSeason.malId !== movie.malId) ? lastSeason.season : null,
+      episode: nextEp.episode,
+      title: "",
+      airingAtMs
+    };
+  }
+
+  // TV Series via TVMaze
+  const cleanTitle = String(movie.title || "").replace(/—/g, "-").trim();
+  if (!cleanTitle) return null;
+  const searchQuery = cleanTitle.toLowerCase().startsWith("maxton hall") ? "Maxton Hall" : cleanTitle;
+  const sRes = await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(searchQuery)}`);
+  if (!sRes.ok) return null;
+  const shows = await sRes.json();
+  if (!Array.isArray(shows) || shows.length === 0) return null;
+
+  const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const targetNorm = norm(cleanTitle);
+  const match = shows.find((x) => {
+    const sn = norm(x.show?.name);
+    const sy = x.show?.premiered ? parseInt(x.show.premiered.slice(0, 4), 10) : 0;
+    return (sn === targetNorm || sn.includes(targetNorm) || targetNorm.includes(sn)) &&
+      (!sy || !movie.year || Math.abs(sy - Number(movie.year)) <= 1);
+  });
+  if (!match || !match.show || !match.show.id) return null;
+  if (match.show.status === "Ended") return null;
+
+  const detailRes = await fetch(`https://api.tvmaze.com/shows/${match.show.id}?embed=nextepisode`);
+  if (!detailRes.ok) return null;
+  const detail = await detailRes.json();
+  const nextEp = detail?._embedded?.nextepisode;
+  if (!nextEp || (!nextEp.airstamp && !nextEp.airdate)) return null;
+
+  const airingAtMs = nextEp.airstamp
+    ? Date.parse(nextEp.airstamp)
+    : Date.parse(`${nextEp.airdate}T00:00:00Z`);
+  if (!airingAtMs || isNaN(airingAtMs) || airingAtMs < Date.now() - 3600 * 1000) return null;
+
+  return {
+    season: nextEp.season || null,
+    episode: nextEp.number || 1,
+    title: nextEp.name || "",
+    airingAtMs
+  };
+}
+
+async function cwLoadNextEpisodeBanner(movie) {
+  cwClearNextEpisodeBanner();
+  if (!movie) return;
+
+  const reqId = _cwNextEpReqId;
+  const isAnime = Boolean(movie.isAnime || String(movie.type || "").toLowerCase() === "anime");
+
+  // Skip clearly ended older catalog shows to avoid unnecessary API calls
+  const latestAir = cwGetLatestAirDateForMovie(movie);
+  const twoYearsAgo = new Date(Date.now() - 730 * 86400 * 1000).toISOString().slice(0, 10);
+  const isLikelyFinished = !isAnime && movie.year && Number(movie.year) < 2024 && latestAir && latestAir < twoYearsAgo;
+  if (isLikelyFinished) return;
+
+  const cacheKey = `cw_next_ep_v1_${encodeURIComponent(movie.id || movie.title || "")}`;
+  try {
+    const raw = sessionStorage.getItem(cacheKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Date.now() - parsed.ts < 15 * 60 * 1000) {
+        if (parsed.info && reqId === _cwNextEpReqId) {
+          cwRenderNextEpisodeBanner(parsed.info);
+        }
+        return;
+      }
+    }
+  } catch (e) {}
+
+  try {
+    const info = await cwFetchNextEpisodeInfo(movie);
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), info: info || null }));
+    } catch (e) {}
+    if (info && reqId === _cwNextEpReqId) {
+      cwRenderNextEpisodeBanner(info);
+    }
+  } catch (e) {}
+}
+window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
