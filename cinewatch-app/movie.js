@@ -15833,7 +15833,7 @@ function cwRenderNextEpisodeBanner(info) {
     const pad = (n) => String(n).padStart(2, "0");
 
     if (days > 0) {
-      box.textContent = `in ${days}d ${hrs}h ${pad(mins)}m`;
+      box.textContent = `in ${days}d ${pad(hrs)}h ${pad(mins)}m ${pad(secs)}s`;
     } else if (hrs > 0) {
       box.textContent = `in ${hrs}h ${pad(mins)}m ${pad(secs)}s`;
     } else {
