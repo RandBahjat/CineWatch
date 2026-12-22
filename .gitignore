@@ -11,6 +11,8 @@ replace.py
 
 run_auto_sync.vbs
 admin.html
+admin-dashboard/
+Open_Admin_Dashboard.bat
 CineWatch-Setup.exe
 *.exe
 *.zip
