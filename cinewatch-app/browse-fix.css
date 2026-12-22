@@ -4546,3 +4546,81 @@ body.rtl-layout .hero-slide-counter {
     font-size: 0.78rem;
   }
 }
+
+/* ── Anime Audio Switcher (Sub / Dub — Clean Matte Segmented Control) ── */
+.anime-audio-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin-right: 0.5rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.anime-audio-toggle.hidden {
+  display: none !important;
+}
+
+.anime-server-label {
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  color: #8e8e98 !important;
+  padding: 0 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  user-select: none;
+}
+
+.anime-audio-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.anime-audio-pill {
+  padding: 5px 12px !important;
+  border-radius: 6px !important;
+  border: none !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  cursor: pointer;
+  background: transparent !important;
+  color: #a1a1aa !important;
+  box-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease, transform 0.2s ease !important;
+}
+
+.anime-audio-pill:hover {
+  color: #f4f4f5 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.anime-audio-pill.active,
+.anime-audio-pill[data-audio="dub"].active {
+  background: #e50914 !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+}
+
+.anime-audio-pill .server-pill-icon {
+  opacity: 0.78;
+  transition: opacity 0.2s ease;
+}
+
+.anime-audio-pill.active .server-pill-icon {
+  opacity: 1;
+}

@@ -19,7 +19,7 @@
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
     <link rel="stylesheet" href="movie.css?v=20261221_132500">
-    <link rel="stylesheet" href="browse-fix.css?v=20261222_110657">
+    <link rel="stylesheet" href="browse-fix.css?v=20261222_111440">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300" media="print" onload="this.media='all'">
     <noscript>
@@ -995,17 +995,19 @@
                 <div class="season-episode-header">
                     <h3 class="shelf-title shelf-title-accent">Episodes</h3>
                     <div class="season-controls">
-                        <!-- Dedicated Anime SUB / DUB Buttons -->
-                        <div class="anime-audio-toggle hidden" id="animeAudioToggle">
-                            <span class="anime-server-label">Server:</span>
-                            <button type="button" class="anime-audio-pill active" id="btnAudioSub" data-audio="sub" title="Mega Server (English Sub / Japanese)">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="server-pill-icon"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 15h4M15 15h2M7 11h10"/></svg>
-                                <span>SUB</span>
-                            </button>
-                            <button type="button" class="anime-audio-pill" id="btnAudioDub" data-audio="dub" title="Mega Server (English Dub)">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="server-pill-icon"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-                                <span>DUB</span>
-                            </button>
+                        <!-- Dedicated Anime SUB / DUB Audio Switcher -->
+                        <div class="anime-audio-toggle hidden" id="animeAudioToggle" role="group" aria-label="Audio language">
+                            <span class="anime-server-label">Audio</span>
+                            <div class="anime-audio-track">
+                                <button type="button" class="anime-audio-pill active" id="btnAudioSub" data-audio="sub" title="Japanese Audio with Subtitles">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="server-pill-icon"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 15h4M15 15h2M7 11h10"/></svg>
+                                    <span>Sub</span>
+                                </button>
+                                <button type="button" class="anime-audio-pill" id="btnAudioDub" data-audio="dub" title="English Dubbed Audio">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="server-pill-icon"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                                    <span>Dub</span>
+                                </button>
+                            </div>
                         </div>
                         <div class="custom-select-wrapper" id="customSeasonSelect">
                             <div class="custom-select-trigger season-select-pill" id="seasonSelectTrigger">
