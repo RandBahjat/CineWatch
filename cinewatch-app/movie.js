@@ -7604,6 +7604,8 @@ function cwApplyFallbackIframe(iframe, primaryUrl, ctx) {
   }
 
   cwRemoveFallbackSwitch();
+  iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+  iframe.setAttribute('allowfullscreen', '');
   iframe.src = servers[0].url;
   iframe.classList.remove('hidden');
 }
@@ -12944,8 +12946,8 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
           ? `https://megavid.buzz/mal/${malId}/${rawEp}/${curPref}`
           : (tmdbId
               ? (isTv
-                  ? `https://vidrock.to/tv/${tmdbId}/${season}/${epNum}`
-                  : `https://vidrock.to/movie/${tmdbId}`
+                  ? `https://vaplayer.ru/embed/tv/${tmdbId}/${season}/${epNum}?skin=netflix`
+                  : `https://vaplayer.ru/embed/movie/${tmdbId}?skin=netflix`
                 )
               : ''
             )
