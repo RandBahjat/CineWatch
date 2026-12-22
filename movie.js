@@ -584,7 +584,7 @@ async function cwEnsureFullCatalogFor(movie) {
   if (!movie || !movie._needsFullSeasons) return;
   const isAnime = Boolean(movie.isAnime || String(movie.type || "").toLowerCase() === "anime");
   if (isAnime && window._ANIME_INDEX_ONLY) {
-    await cwLoadScriptOnce("anime-data.js?v=20261222_102650");
+    await cwLoadScriptOnce("anime-data.js?v=20261222_111049");
     window._ANIME_INDEX_ONLY = false;
     const fullList = Array.isArray(window._ANIME_DATA) ? window._ANIME_DATA : [];
     const byKey = new Map();

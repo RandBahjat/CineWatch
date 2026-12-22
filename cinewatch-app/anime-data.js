@@ -126,8 +126,9 @@ window._ANIME_DATA = [
             title: "Climax 'F'",
             absoluteEpisode: 11,
             airDate: "2026-12-20",
+            thumbnail: "https://media.kitsu.app/episode/409177/thumbnail/894987d304c08df486e7ee7d92285461.jpg",
             duration: "24m",
-            overview: "The ultimate clash between Super Saiyan Blue and Golden Frieza reaches its climax as the fate of Earth hangs in the balance."
+            overview: "As the battle with Frieza continues, Vegeta takes over when Goku is caught off guard! Already drained, Frieza is driven back by Vegeta's attacks. Cornered and desperate, Frieza unleashes an atrocity that hurls the warriors of Earth into despair...!"
           }
         ]
       }
