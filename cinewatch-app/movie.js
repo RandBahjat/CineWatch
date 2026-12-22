@@ -7603,34 +7603,9 @@ function cwApplyFallbackIframe(iframe, primaryUrl, ctx) {
     servers.push({ name: 'Server 3', url: vsUrl });
   }
 
-  let idx = 0;
-  const apply = () => {
-    iframe.src = servers[idx].url;
-    iframe.classList.remove('hidden');
-    const btn = document.getElementById('cwFallbackSwitch');
-    if (btn) btn.textContent = `\u21BB Switch server (${idx + 1}/${servers.length})`;
-  };
-
   cwRemoveFallbackSwitch();
-  apply();
-
-  if (servers.length > 1) {
-    const modal = document.getElementById('videoModal');
-    if (!modal) return;
-    const btn = document.createElement('button');
-    btn.id = 'cwFallbackSwitch';
-    btn.type = 'button';
-    btn.className = 'notranslate';
-    btn.setAttribute('translate', 'no');
-    btn.style.cssText = 'position:absolute;bottom:18px;right:18px;z-index:60;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:rgba(10,11,16,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:600 0.8rem Inter,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.5);';
-    btn.onclick = (e) => {
-      e.stopPropagation();
-      idx = (idx + 1) % servers.length;
-      apply();
-    };
-    modal.appendChild(btn);
-    btn.textContent = `\u21BB Switch server (1/${servers.length})`;
-  }
+  iframe.src = servers[0].url;
+  iframe.classList.remove('hidden');
 }
 
 function syncServerPillsUI(server) {
