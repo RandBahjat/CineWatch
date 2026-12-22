@@ -138,7 +138,8 @@ function bumpVersionInFile(filePath, assetNames, versionTag) {
   const original = content;
 
   for (const asset of assetNames) {
-    const re = new RegExp(`(${escapeRegExp(asset)})(?:\\?v=[0-9A-Za-z_\\-]+)?`, "g");
+    // Only version local relative asset references (never external URLs like .../turnstile/v0/api.js)
+    const re = new RegExp(`(?<![/\\w.-])(${escapeRegExp(asset)})(?:\\?v=[0-9A-Za-z_\\-]+)?`, "g");
     content = content.replace(re, `$1?v=${versionTag}`);
   }
 
