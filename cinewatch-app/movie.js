@@ -16134,3 +16134,164 @@ async function cwLoadNextEpisodeBanner(movie) {
   } catch (e) {}
 }
 window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
+
+// ============================================================
+// LIGHTWEIGHT ANALYTICS TELEMETRY (Feeds Owner Admin Dashboard)
+// ============================================================
+(function initCineWatchTelemetry() {
+  if (typeof window === "undefined") return;
+  const host = window.location.hostname || "";
+  // Skip file:// protocol; track live site & localhost
+  if (window.location.protocol === "file:") return;
+
+  const SESSION_KEY = "cw_tel_sid_v1";
+  const GEO_KEY = "cw_tel_geo_v1";
+  let sessionId = "";
+  try {
+    sessionId = sessionStorage.getItem(SESSION_KEY) || "";
+    if (!sessionId) {
+      sessionId = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+      sessionStorage.setItem(SESSION_KEY, sessionId);
+    }
+  } catch (e) {
+    sessionId = "s_" + Date.now().toString(36);
+  }
+
+  function detectClientInfo() {
+    const ua = navigator.userAgent || "";
+    let device_type = "Desktop";
+    if (/iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i.test(ua)) device_type = "Tablet";
+    else if (/Mobi|Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)) device_type = "Mobile";
+
+    let os = "Other";
+    if (/Windows NT/i.test(ua)) os = "Windows";
+    else if (/Android/i.test(ua)) os = "Android";
+    else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+    else if (/Mac OS X|Macintosh/i.test(ua)) os = "macOS";
+    else if (/Linux/i.test(ua)) os = "Linux";
+
+    let browser = "Other";
+    if (/Edg\//i.test(ua)) browser = "Edge";
+    else if (/OPR\/|Opera/i.test(ua)) browser = "Opera";
+    else if (/Chrome|CriOS/i.test(ua)) browser = "Chrome";
+    else if (/Firefox|FxiOS/i.test(ua)) browser = "Firefox";
+    else if (/Safari/i.test(ua)) browser = "Safari";
+
+    const screen_res = (window.screen && window.screen.width && window.screen.height)
+      ? `${window.screen.width}x${window.screen.height}`
+      : "";
+
+    return { device_type, os, browser, screen_res };
+  }
+
+  function maskIp(ip) {
+    if (!ip || typeof ip !== "string") return "";
+    if (ip.includes(".")) {
+      const p = ip.split(".");
+      return p.length === 4 ? `${p[0]}.${p[1]}.${p[2]}.xxx` : ip;
+    }
+    if (ip.includes(":")) {
+      return ip.split(":").slice(0, 3).join(":") + "::xxxx";
+    }
+    return "";
+  }
+
+  async function getGeoInfo() {
+    try {
+      const cached = sessionStorage.getItem(GEO_KEY);
+      if (cached) return JSON.parse(cached);
+    } catch (e) {}
+    try {
+      const res = await fetch("https://ipwho.is/", { signal: AbortSignal.timeout(4500) });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && d.success !== false) {
+          const geo = {
+            country: d.country || "Unknown",
+            city: d.city || "Unknown",
+            region: d.region || "",
+            ip_masked: maskIp(d.ip || "")
+          };
+          try { sessionStorage.setItem(GEO_KEY, JSON.stringify(geo)); } catch (e) {}
+          return geo;
+        }
+      }
+    } catch (e) {}
+    return { country: "Unknown", city: "Unknown", region: "", ip_masked: "" };
+  }
+
+  const clientInfo = detectClientInfo();
+  const startedAt = Date.now();
+  let geoPromise = null;
+
+  async function sendEvent(eventType, extra = {}) {
+    try {
+      const sb = window.CW_API && window.CW_API.supabase;
+      if (!sb) return;
+      if (!geoPromise) geoPromise = getGeoInfo();
+      const geo = await geoPromise;
+      const uid = (typeof state !== "undefined" && state.user && state.user.id) ? state.user.id : null;
+      await sb.from("site_analytics").insert([{
+        session_id: sessionId,
+        event_type: eventType,
+        path: (window.location.pathname || "/") + (window.location.search || ""),
+        media_id: extra.media_id || null,
+        media_title: extra.media_title || null,
+        media_type: extra.media_type || null,
+        duration_seconds: extra.duration_seconds || 0,
+        device_type: clientInfo.device_type,
+        os: clientInfo.os,
+        browser: clientInfo.browser,
+        screen_res: clientInfo.screen_res,
+        country: geo.country,
+        city: geo.city,
+        region: geo.region,
+        ip_masked: geo.ip_masked,
+        user_id: uid
+      }]);
+    } catch (e) {}
+  }
+
+  window.cwTrackWatch = function (movie) {
+    if (!movie) return;
+    const mType = movie.isAnime ? "Anime" : (movie.is4k ? "4K" : (movie.type || "Movie"));
+    sendEvent("watch", {
+      media_id: String(movie.id || movie.title || ""),
+      media_title: String(movie.title || "Unknown"),
+      media_type: String(mType)
+    });
+  };
+
+  // Log initial visit after app settles so it never slows page load
+  setTimeout(() => {
+    if (host && host !== "localhost" && host !== "127.0.0.1") {
+      sendEvent("visit", { duration_seconds: 0 });
+    }
+  }, 3500);
+
+  // Heartbeat every 60s on live site to measure session duration accurately
+  setInterval(() => {
+    if (document.visibilityState === "visible" && host && host !== "localhost" && host !== "127.0.0.1") {
+      const elapsed = Math.round((Date.now() - startedAt) / 1000);
+      sendEvent("heartbeat", { duration_seconds: elapsed });
+    }
+  }, 60000);
+
+  // Wrap openVideoPlayer once ready to log watched titles
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      if (typeof window.openVideoPlayer === "function" && !window.openVideoPlayer._cwTracked) {
+        const orig = window.openVideoPlayer;
+        const wrapped = function (movieId, ...rest) {
+          try {
+            const m = typeof findMovieByIdOrTitle === "function" ? findMovieByIdOrTitle(movieId) : null;
+            if (m && typeof window.cwTrackWatch === "function") window.cwTrackWatch(m);
+          } catch (e) {}
+          return orig.call(this, movieId, ...rest);
+        };
+        wrapped._cwTracked = true;
+        window.openVideoPlayer = wrapped;
+      }
+    }, 1500);
+  });
+})();
