@@ -40354,6 +40354,583 @@ window._ANIME_DATA = [
         ]
       }
     ]
+  },
+
+  // ============================================================
+  // 34. Bleach: Thousand-Year Blood War (2022)
+  // ============================================================
+  {
+    "id": "bleach-thousand-year-blood-war-2022",
+    "title": "Bleach: Thousand-Year Blood War",
+    "type": "TV Show",
+    "isAnime": true,
+    "year": 2022,
+    "rating": "9.0",
+    "age": "TV-MA",
+    "duration": "24m",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Fantasy",
+      "Supernatural"
+    ],
+    "tags": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Fantasy",
+      "Supernatural",
+      "English Dub"
+    ],
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/630/1575962.jpg",
+    "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/540/1352368.jpg",
+    "videoUrl": "41467",
+    "trailerUrl": "https://www.youtube.com/watch?v=e8YbesRKq_U",
+    "animeSlug": "bleach-thousand-year-blood-war",
+    "malId": 41467,
+    "anilistId": 116674,
+    "tmdbId": 30984,
+    "overview": "The peace is suddenly broken when warning sirens blare through the Soul Society. Residents are disappearing without a trace and nobody knows who's behind it. Meanwhile, a darkness is approaching Ichigo and his friends in Karakura Town as the Wandenreich—a hidden Quincy empire led by Yhwach—declares war on the Soul Reapers in the final, blood-soaked Thousand-Year Blood War.",
+    "overviewKurdish": "ئاشتیی کۆمەڵگەی ڕۆحەکان لەناکاو تێکدەچێت کاتێک زەنگی ئاگادارکردنەوە لێدەدرێت و دانیشتووان بێ سەروشوێن ون دەبن. لە هەمان کاتدا تاریکییەکی گەورە بەرەو ئیچیگۆ و هاوڕێکانی لە شاری کاراکورا دێت، کاتێک ئیمپراتۆریەتی شاراوەی کوینسییەکان بە سەرکردایەتی یواخ جەنگی هەزار ساڵەی خوێناوی دژی شینیگامییەکان ڕادەگەیەنێت.",
+    "director": "Tomohisa Taguchi",
+    "cast": [
+      "Masakazu Morita",
+      "Johnny Yong Bosch",
+      "Fumiko Orikasa",
+      "Takayuki Sugo",
+      "Noriaki Sugiyama",
+      "Yuki Matsuoka"
+    ],
+    "trending": true,
+    "featured": false,
+    "is4k": false,
+    "seasons": [
+      {
+        "season": 1,
+        "malId": 41467,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "The Blood Warfare",
+            "absoluteEpisode": 1,
+            "airDate": "2022-10-10",
+            "rating": 8.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584656.jpg",
+            "duration": "30m",
+            "overview": "The Soul Society's Department of Research & Development is observing a sudden surge in the number of Hollows being destroyed in the World of the Living, raising concerns among staff. Meanwhile, Soul Reapers Ryunosuke Yuki and Shino Madarame arrive in Karakura Town as its newest assigned protectors. But the two quickly find themselves outmatched by the Hollows they encounter. Just when all seems lost, they are saved by Substitute Soul Reaper Ichigo Kurosaki and his friends. Two days later, a recovered Ryunosuke gets to know more about Ichigo and his friends as they share a meal together, when a masked man suddenly appears before the group. Meanwhile, strange incidents also begin to take place across the Soul Society."
+          },
+          {
+            "episode": 2,
+            "title": "Foundation Stones",
+            "absoluteEpisode": 2,
+            "airDate": "2022-10-17",
+            "rating": 8.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584661.jpg",
+            "duration": "30m",
+            "overview": "Ichigo and his friends hear the news from Ryunosuke's Soul Phone that the Soul Society has suffered heavy casualties following an assault by unknown intruders. The next day, a still restless Ichigo is patrolling the town when he is suddenly visited by Nel Tu and Pesche Guatiche—Arrancars who accompanied Ichigo during his brief time in Hueco Mundo. The two Arrancars have come to seek Ichigo's help explaining that their home world, Hueco Mundo, is also under attack by an unknown enemy. Unable to ignore the situation, Ichigo and his friends decide to set out for Hueco Mundo with help from Kisuke Urahara."
+          },
+          {
+            "episode": 3,
+            "title": "March of the Starcross",
+            "absoluteEpisode": 3,
+            "airDate": "2022-10-24",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584662.jpg",
+            "duration": "30m",
+            "overview": "With help from Kisuke Urahara, Ichigo and his friends arrive in Hueco Mundo to confront Quilge Opie and learn that their latest enemy are Quincies. Meanwhile, captains of the Thirteen Court Guard Squads are also coming to the same conclusion regarding the identity of the intruders who infiltrated the Soul Society to declare war against Head Captain Shigekuni Genryusai Yamamoto. After hearing the full report, Yamamoto orders all captains to prepare for the coming war, five days from now. Elsewhere, Yhwach, leader of the Wandenreich, plots his next move."
+          },
+          {
+            "episode": 4,
+            "title": "Kill the Shadow",
+            "absoluteEpisode": 4,
+            "airDate": "2022-10-31",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584663.jpg",
+            "duration": "30m",
+            "overview": "The Wandenreich mobilizes its elite force, the Stern Ritter, to annihilate the Soul Society. Creating massive flaming pillars of Reishi as a distraction, the Stern Ritter easily enter the Soul Society to bring carnage to the Soul Reapers. Within minutes, the Thirteen Court Guard Squads suffer heavy casualties. The Squad captains rush to join the front lines, but even their attacks are ineffective against the enemies. Left with no other option, Byakuya Kuchiki and several other captains decide to perform Bankai in the hopes of turning the tide of war. But their hope quickly turns into further despair..."
+          },
+          {
+            "episode": 5,
+            "title": "Wrath as a Lightning",
+            "absoluteEpisode": 5,
+            "airDate": "2022-11-07",
+            "rating": 8.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584664.jpg",
+            "duration": "30m",
+            "overview": "The Soul Reapers find temporary solace in learning that Ichigo is on his way to the Soul Society. But Quilge Opie uses his power to imprison Ichigo inside the Garganta. As he tries to break free, Ichigo begins to hear, through his Soul Phone, the screams of the Soul Reapers falling to the enemy's onslaught. Amid screams of terror and despair, a familiar voice reaches Ichigo, telling everyone not to give up. Meanwhile, having lost his Bankai to Äs Nödt, Byakuya Kuchiki orders Renji Abarai to figure out the enemy's ability while he acts as a decoy."
+          },
+          {
+            "episode": 6,
+            "title": "The Fire",
+            "absoluteEpisode": 6,
+            "airDate": "2022-11-14",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584665.jpg",
+            "duration": "30m",
+            "overview": "Shigekuni Genryusai Yamamoto confronts Yhwach for the first time in a thousand years. Stern Ritter members NaNaNa Najahkoop, Äs Nödt, and Bazz-B join the fray but are quickly defeated by Genryusai. Despite losing his subordinates before his eyes, Yhwach condemns them for their foolish actions, further convincing Genryusai that his old nemesis has not changed at all. As Yhwach finally draws his sword against Genryusai, the Soul Reapers notice an abnormal change taking place across the Seireitei."
+          },
+          {
+            "episode": 7,
+            "title": "Born in the Dark",
+            "absoluteEpisode": 7,
+            "airDate": "2022-11-21",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584666.jpg",
+            "duration": "30m",
+            "overview": "Shigekuni Genryusai Yamamoto learns that the Yhwach he defeated was an impostor. The real Yhwach then reveals himself and easily kills Genryusai, sending a wave of shock and devastation across the Soul Reapers, especially Shunsui Kyoraku and Jushiro Ukitake. Mocking how weak Genryusai and the Thirteen Court Guard Squads have become over the last thousand years, Yhwach orders the Stern Ritter to see through their mission to annihilate the Soul Society, sending the Soul Reapers into further despair. Just when all hope seems lost, a being with tremendous Spiritual Pressure signals his arrival by bursting through the skies above the Seireitei."
+          },
+          {
+            "episode": 8,
+            "title": "The Shooting Star Project (Zero Mix)",
+            "absoluteEpisode": 8,
+            "airDate": "2022-11-28",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584667.jpg",
+            "duration": "30m",
+            "overview": "Rescue efforts are being made across the Seireitei to find and help those who've survived the Stern Ritter attack. Meanwhile, Ichigo visits the Squad 4 barracks to check up on Renji and Rukia, who are receiving medical treatment for their injuries. He then meets with Mayuri Kurotsuchi about fixing his broken Tensa Zangetsu. However, Mayuri explains that once a Bankai is destroyed, it can never be restored to its original state. Afterward, Mayuri takes a still-shaken Ichigo outside to join the rest of the Thirteen Court Guard Squad captains, where they await the arrival of Squad Zero from the Royal Palace."
+          },
+          {
+            "episode": 9,
+            "title": "The Drop",
+            "absoluteEpisode": 9,
+            "airDate": "2022-12-05",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584668.jpg",
+            "duration": "30m",
+            "overview": "Squad Zero brings Ichigo back to the Royal Palace to prepare for the coming battle. Ichigo's first stop is Kirinden, where he and his friends receive Tenjiro Kirinji's unconventional yet very effective style of medical treatment. Fully recovered, Ichigo leaves with Renji to head to Gatonden and see Kirio Hikifune, who gives them a surprisingly warm welcome. Meanwhile, in the Seireitei, Kyoraku is appointed as the new Head Captain and Squad 1 captain to lead the Thirteen Court Guard Squads. As his first act as Head Captain, Kyoryaku decides to share with Central 46 his plan to help strengthen their forces."
+          },
+          {
+            "episode": 10,
+            "title": "The Battle",
+            "absoluteEpisode": 10,
+            "airDate": "2022-12-12",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584669.jpg",
+            "duration": "30m",
+            "overview": "Inside the Soul Society's Central Underground Great Prison's lowest level, known as \"Muken,\" Kenpachi Zaraki removes his eye patch to fight Retsu Unohana, a.k.a. Yachiru Unohana, \"The First Kenpachi.\" As the battle escalates, the two begin to reminisce about the day they first met and fought in the Rukon District, which ended with Kenpachi learning to enjoy the thrill of battle. However, Unohana alone realizes how the same incident has also affected Kenpachi's powers in a negative way. Meanwhile, in the Royal Palace, Ichigo and Renji head to Hoohden to meet Oh-Etsu Nimaiya, the man who is said to have created the Zanpakuto."
+          },
+          {
+            "episode": 11,
+            "title": "Everything But the Rain",
+            "absoluteEpisode": 11,
+            "airDate": "2022-12-19",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584670.jpg",
+            "duration": "30m",
+            "overview": "Ichigo is kicked out of the Royal Palace by Oh-etsu Nimaiya for failing his test. When Ichigo next opens his eyes, he finds himself standing in front of his house in the World of the Living. Too ashamed to face his family and friends, Ichigo runs off to seek shelter at his workplace, Unagiya. But he is soon found by his father, Isshin, who appears before Ichigo dressed as a Soul Reaper to take him back. Returning home, Isshin explains to Ichigo that he cannot expect to fix his broken Bankai because his son doesn't know anything about himself. Deciding that the time has finally come, Isshin reveals his past to Ichigo, including the story of how he first met his mother, Masaki, and the truth surrounding her. It all began on a rainy day..."
+          },
+          {
+            "episode": 12,
+            "title": "Everything But the Rain June Truth",
+            "absoluteEpisode": 12,
+            "airDate": "2022-12-26",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584671.jpg",
+            "duration": "30m",
+            "overview": "Squad 10 Captain Isshin Shiba of the Thirteen Court Guard Squads decides to not report his encounter with the Quincy named Masaki Kurosaki in the World of the Living to the Head Captain. Unable to stop thinking about the girl who saved his life, Isshin decides to pay Masaki another visit. Meanwhile, Ryuken Ishida's mother, Izumi, condemns Masaki for disregarding her position as a Quincy to help a Soul Reaper. Ryuken is intervening to defend Masaki from his mother when Masaki suddenly collapses. Ignoring Izumi's orders, Ryuken storms out of the mansion with Masaki in his arms to find a way to save her life. Just then, Isshin appears."
+          },
+          {
+            "episode": 13,
+            "title": "The Blade Is Me",
+            "absoluteEpisode": 13,
+            "airDate": "2022-12-26",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584672.jpg",
+            "duration": "30m",
+            "overview": "Ichigo learns that he is the child born of a Soul Reaper and a Quincy. Finally understanding the truth behind his heritage, Ichigo decides to return to Hoohden with a renewed resolve to finish what he has started. Meanwhile, the Soul Reapers are seen training or seeking new powers to prepare for the next battle. Back at Hoohden, Ichigo passes the Asauchi test and is brought to the next stop by Oh-Etsu, who tells Ichigo that he must now bid farewell to his Zangetsu."
+          }
+        ]
+      },
+      {
+        "season": 2,
+        "malId": 53998,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "The Last 9 Days",
+            "absoluteEpisode": 14,
+            "airDate": "2023-07-08",
+            "rating": 9.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584679.jpg",
+            "duration": "30m",
+            "overview": "Ichigo prepares to leave the Royal Palace to return to the Seireitei but is stopped by Hyosube, who claims that Ichigo cannot defeat Yhwach as he is now. Meanwhile, in the Wandenreich, Yhwach gathers the Stern Ritter to announce that he is naming Uryu, the last surviving Quincy in this world, as his successor. This sudden development causes tension among the Stern Ritter, including Bazz-B, who lashes out in frustration at Haschwalth. Even Uryu himself questions Yhwach's decision and asks for an explanation."
+          },
+          {
+            "episode": 2,
+            "title": "Peace from Shadows",
+            "absoluteEpisode": 15,
+            "airDate": "2023-07-15",
+            "rating": 9.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584680.jpg",
+            "duration": "30m",
+            "overview": "Yhwach sets his plan to end the world in nine days in motion by pulling the Seireitei into the Schatten Bereich for the Stern Ritter to invade. Haschwalth appears before Kyoraku and tells him that they have been ordered to exterminate the Soul Reapers forthwith. Haschwalth's words quickly become a reality as the Soul Reapers find themselves getting crushed by the opposition. Meanwhile, Bazz-B leads the Soldat into battle, but Hitsugaya and Rangiku stand in their way. Hitsugaya still doesn't have his Bankai, so how will he fight against Bazz-B's flames?"
+          },
+          {
+            "episode": 3,
+            "title": "The Fundamental Virulence",
+            "absoluteEpisode": 16,
+            "airDate": "2023-07-22",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584681.jpg",
+            "duration": "30m",
+            "overview": "Cang Du arrives to tell Bazz-B that he will take over the job of finishing Hitsugaya using the stolen Bankai, Daiguren Hyorinmaru. Across the battlefield, the Soul Reapers continue to fight an uphill battle against the enemy invasion. Meanwhile, at the Department of Research and Development, Mayuri receives a call from Urahara, who had stayed behind in Hueco Mundo to search for a way to reclaim everyone's stolen Bankai. Urahara claims that he was able to come up with a solution based on the data gained from his earlier battle with Quilge. The Department of Research and Development uses Tenteikura to relay Urahara's message to all captains and lieutenants, including Soi Fon and Omaeda, who are facing BG9."
+          },
+          {
+            "episode": 4,
+            "title": "Heart of Wolf",
+            "absoluteEpisode": 17,
+            "airDate": "2023-07-29",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584682.jpg",
+            "duration": "30m",
+            "overview": "The tides of battle seemed to have turned after the captains reclaimed their stolen Bankai. However, the Stern Ritters release their Quincy Voll Stern Dich to drive the Soul Reapers deeper into a corner. Even Shinji Hirako, who had the upper hand using the power of his Sakanade, is struck down by Bambietta's bomb attacks. Fortunately, he is saved by Sajin Komamura, who has returned to the battlefield suited in armor. Meanwhile, Haschwalth makes his move against Kyoraku to further tip the scale of battle in favor of the Quincies, but his attack is prevented by Nanao's barrier. Praising Nanao's skills, Haschwalt proceeds to conquer her barrier first before getting to Kyoraku."
+          },
+          {
+            "episode": 5,
+            "title": "Rages at Ringside",
+            "absoluteEpisode": 18,
+            "airDate": "2023-08-05",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584683.jpg",
+            "duration": "30m",
+            "overview": "More and more reports of deaths and injuries come in as the Soul Reapers continue to get obliterated by their enemies. With the Thirteen Court Guard Squads' total military strength now down to less than 30 percent, Head Captain Kyoraku orders every remaining squad member on the battlefield to regroup at the nearest squad barracks. Meanwhile, Kensei Muguruma joins the battle against Masculine, who has already defeated Shuhei Hisagi, Ikkaku Madarame, and Yumichika Ayasegawa. However, Kensei is taken aback by how weak his opponent is. Rojuro Ohtoribashi, who had also come to help, observes the fight and determines he can sit this one out. Just then, a battered Hisagi wakes up and tries desperately to warn the two captains about Masculine's true powers."
+          },
+          {
+            "episode": 6,
+            "title": "The White Haze",
+            "absoluteEpisode": 19,
+            "airDate": "2023-08-12",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584684.jpg",
+            "duration": "30m",
+            "overview": "Ichigo completes his training at the Royal Palace and sets out immediately upon learning that the invasion by the Quincies has already begun. En route to the Seireitei, Ichigo contacts Urahara and asks everyone to hold out until he arrives, promising that he will take care of the rest. Meanwhile, Haschwalth takes Uryu to the execution grounds in Silbern, where he mercilessly executes Cang Du and BG9 for losing to the Soul Reapers. Haschwalth then reveals to Uryu the secret behind Yhwach's existence. Elsewhere, a fearless Rukia swings her Sodenoshirayuki in battle as she takes on Äs Nödt."
+          },
+          {
+            "episode": 7,
+            "title": "I Am the Edge",
+            "absoluteEpisode": 20,
+            "airDate": "2023-08-19",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584685.jpg",
+            "duration": "30m",
+            "overview": "Isane and Yachiru are treating the wounded Kensei and Rojuro when they are attacked by Gwenael, a Quincy who not only possesses the ability to disappear physically but can also erase his existence from his opponents' memories. Fortunately, Yachiru is able to rely on her natural instinct and reflexes in each of her \"first battles\" with the enemy. Getting the upper hand, Yachiru goes on the offensive by releasing her Zanpakuto, much to the surprise of Isane, who has never seen Yachiru's Shikai and its abilities. But just as Yachiru is backing Gwenael into a corner, a new enemy enters the scene."
+          },
+          {
+            "episode": 8,
+            "title": "The Headless Star",
+            "absoluteEpisode": 21,
+            "airDate": "2023-08-26",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584686.jpg",
+            "duration": "30m",
+            "overview": "Kenpachi defeats Gremmy, but his moment of victory is cut short when he is suddenly struck by Candice's thunderbolt attack. Meninas, Giselle, and Liltotto also join Candice to take down Kenpachi, who is considered to be a Special Threat. The Soul Reapers of Squad 11 try to fight back to protect their captain but are quickly wiped out by the four girls' awesome powers. Rukia and Byakuya sense the drop in Kenpachi's Spiritual Pressure and are racing to his aid when they detect another familiar Spiritual Pressure approaching from the skies above. Meanwhile, as if he was awaiting the owner of that Spiritual Pressure to descend upon the Soul Society, Yhwach also begins to set his next plan in motion."
+          },
+          {
+            "episode": 9,
+            "title": "Marching Out the Zombies",
+            "absoluteEpisode": 22,
+            "airDate": "2023-09-09",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584687.jpg",
+            "duration": "30m",
+            "overview": "Ichigo and the Soul Reapers try to stop Yhwach upon learning that his real target lies within the Royal Palace. However, their efforts are thwarted by Uryu, who stands in Ichigo's way in order to allow Yhwach safe passage to the Royal Palace. Although he knew their positions as Soul Reaper and Quincy would someday put them at odds with each other, Ichigo is still shocked by Uryu's unexpected betrayal. Still processing the situation with Orihime and Chad, who have just arrived from Hueco Mundo, Ichigo begins to remember the days he and Uryu fought side by side. Realizing what matters most, Ichigo makes the decision to take action. Meanwhile, Rukia and Renji face Bazz-B while Ikkaku and Yumichika take on Giselle. Cornered by the Soul Reapers, Giselle calls out for help."
+          },
+          {
+            "episode": 10,
+            "title": "Marching Out the Zombies 2",
+            "absoluteEpisode": 23,
+            "airDate": "2023-09-16",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584688.jpg",
+            "duration": "30m",
+            "overview": "Ikkaku, Yumichika, and the Arrancars work together to fight off Giselle's zombies. But the group is shocked when Giselle reveals her next pawn, who is none other than Captain Hitsugaya of Squad 10. The zombified Hitsugaya mercilessly cuts down Ikkaku, Yumichika, and Charlotte, then goes after Mayuri. However, Mayuri appears unfazed by Hitsugaya's attacks and even goes so far as to say that he'd like to test a new drug on the zombified captain. Meanwhile, Byakuya is taking on Robert and the other Stern Ritters when Hisagi arrives to assist in the battle. However, Hisagi goes after an unexpected target..."
+          },
+          {
+            "episode": 11,
+            "title": "Too Early to Win Too Late to Know",
+            "absoluteEpisode": 24,
+            "airDate": "2023-09-23",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584689.jpg",
+            "duration": "30m",
+            "overview": "Yhwach finally steps through the main entrance of the Royal Palace. Accompanied by Haschwalth and Uryu, the Quincy King is preparing to advance toward the Greater Palace when they are stopped by Senjumaru Shutara of Squad Zero. Shutara orders the Soul King's Blades to take out the uninvited guests, but they cannot reach Yhwach because of Nianzol, who has appeared from the shadows to protect his king. However, Shutara does not seem fazed by this turn of events. Meanwhile, Ichigo and his friends are preparing to leave for the Royal Palace using the cannon built under the former Squad 12 barracks when Ganju suddenly appears."
+          },
+          {
+            "episode": 12,
+            "title": "The Master",
+            "absoluteEpisode": 25,
+            "airDate": "2023-09-30",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584690.jpg",
+            "duration": "30m",
+            "overview": "Yhwach escapes from the cage surrounding Squad Zero's fake Royal Palace to confront Hyosube, who is protecting the real Royal Palace. Yhwach demands Hyosube let him enter. Instead, Hyosube draws his giant brushlike Zanpakuto and warns the Quincy King to watch his tone before kicking him out of the main entrance to the palace. Meanwhile, back at the fake Royal Palace, the remaining Squad Zero members continue to engage Yhwach's Royal Guards. Kirinji aggressively attacks Haschwlath while Oh-Etsu struggles before Nakk Le Vaar's deadly powers. Finally, Shutara is left to take on Uryu."
+          },
+          {
+            "episode": 13,
+            "title": "Black",
+            "absoluteEpisode": 26,
+            "airDate": "2023-09-30",
+            "rating": 9.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584691.jpg",
+            "duration": "30m",
+            "overview": "Yhwach performs Auswählen to bestow power to his fallen Royal Guards and activate their Voll Stern Dich forms. What follows is a fierce battle between the Royal Guards and Squad Zero: Shutara vs. Gerard, Hikifune vs. Pernida, Kirinji vs. Nakk Le Vaar, and Oh-Etsu vs. Lille. As the battle escalates, Squad Zero decides to use their ace in the hole, which is so powerful that its massive Spiritual Pressure can even be felt below at the Soul Society and the World of the Living. Meanwhile, the deadly battle between Yhwach and Hyosbue reaches its climax."
+          }
+        ]
+      },
+      {
+        "season": 3,
+        "malId": 56784,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "A",
+            "absoluteEpisode": 27,
+            "airDate": "2024-10-06",
+            "rating": 9.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584692.jpg",
+            "duration": "30m",
+            "overview": "The battle between Squad Zero and Yhwach's Royal Guards for the Soul King rages on; Ichibe turns Yhwach into a fragile black ant."
+          },
+          {
+            "episode": 2,
+            "title": "Kill the King",
+            "absoluteEpisode": 28,
+            "airDate": "2024-10-12",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584693.jpg",
+            "duration": "30m",
+            "overview": "Ichigo Kurosaki and his friends go to the Reio Greater Palace to stop Yhwach where he sees that Yhwach has regained his powers; Ichigo is determined to stop the Quincy King, so he pulls out his Zangetsu and confronts Yhwach."
+          },
+          {
+            "episode": 3,
+            "title": "The Dark Arm",
+            "absoluteEpisode": 29,
+            "airDate": "2024-10-19",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584697.jpg",
+            "duration": "30m",
+            "overview": "Ichigo Kurosaki accidentally slays the Soul King and the three worlds start to collapse; Jushiro Ukitake steps in to help devise a countermeasure, claimimg to take the Soul King's place; Shunsui Kyoraku heads to the Central Underground Great Prison."
+          },
+          {
+            "episode": 4,
+            "title": "The Betrayer",
+            "absoluteEpisode": 30,
+            "airDate": "2024-10-26",
+            "rating": 9.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584698.jpg",
+            "duration": "30m",
+            "overview": "Ukitake takes the place of the slain Soul King by releasing the power of Mimihagi; Ichigo continues his fight against Yhwach."
+          },
+          {
+            "episode": 5,
+            "title": "Against the judgement",
+            "absoluteEpisode": 31,
+            "airDate": "2024-11-02",
+            "rating": 9.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584699.jpg",
+            "duration": "30m",
+            "overview": "Yhwach is overflowing with power from having absorbed the Soul King."
+          },
+          {
+            "episode": 6,
+            "title": "The Holy Newborn",
+            "absoluteEpisode": 32,
+            "airDate": "2024-11-09",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584700.jpg",
+            "duration": "30m",
+            "overview": "The Soul Reapers regroup to prepare their counterattack against the Quincies."
+          },
+          {
+            "episode": 7,
+            "title": "Gate of the Sun",
+            "absoluteEpisode": 33,
+            "airDate": "2024-11-16",
+            "rating": 9.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584701.jpg",
+            "duration": "30m",
+            "overview": "Yhwach builds his new castle, Wahr Welt."
+          },
+          {
+            "episode": 8,
+            "title": "Baby, Hold Your Hand",
+            "absoluteEpisode": 34,
+            "airDate": "2024-11-23",
+            "rating": 9.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584702.jpg",
+            "duration": "30m",
+            "overview": "Kenpachi and Mayuri's group advance through Vier Ast."
+          },
+          {
+            "episode": 9,
+            "title": "Don't Chase a Shadow",
+            "absoluteEpisode": 35,
+            "airDate": "2024-11-30",
+            "rating": 9.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584703.jpg",
+            "duration": "30m",
+            "overview": "The change in Mayuri's Spiritual Pressure is also felt elsewhere by Urahara and Kyoraku."
+          },
+          {
+            "episode": 10,
+            "title": "Baby, Hold Your Hand 2 [Never Ending My Dream]",
+            "absoluteEpisode": 36,
+            "airDate": "2024-12-07",
+            "rating": 9.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584704.jpg",
+            "duration": "30m",
+            "overview": "Nemu ignores Mayuri's orders by intervening in his battle against Pernida."
+          },
+          {
+            "episode": 11,
+            "title": "Shadows Gone",
+            "absoluteEpisode": 37,
+            "airDate": "2024-12-14",
+            "rating": 9.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584705.jpg",
+            "duration": "30m",
+            "overview": "Lille undergoes further transformation to hunt down and pass judgment on Kyoraku."
+          },
+          {
+            "episode": 12,
+            "title": "Friend",
+            "absoluteEpisode": 38,
+            "airDate": "2024-12-21",
+            "rating": 9.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584706.jpg",
+            "duration": "30m",
+            "overview": "Haschwalth finds himself confronted by Bazz-B."
+          },
+          {
+            "episode": 13,
+            "title": "The Visible Answer",
+            "absoluteEpisode": 39,
+            "airDate": "2024-12-28",
+            "rating": 9.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584707.jpg",
+            "duration": "30m",
+            "overview": "Kyoraku has paved the way for the Soul Reapers to reach the enemy's stronghold."
+          },
+          {
+            "episode": 14,
+            "title": "My Last Words",
+            "absoluteEpisode": 40,
+            "airDate": "2024-12-28",
+            "rating": 8.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584694.jpg",
+            "duration": "30m",
+            "overview": "Haschwalth suddenly attacks Uryu to pass judgment."
+          }
+        ]
+      },
+      {
+        "season": 4,
+        "malId": 60636,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "God of Thunder",
+            "absoluteEpisode": 41,
+            "airDate": "2026-07-25",
+            "rating": 9.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/633/1584708.jpg",
+            "duration": "30m",
+            "overview": "Ichigo, Orihime, and Chad head out to defeat Yhwach while Yoruichi clashes with Nakk Le Vaar."
+          },
+          {
+            "episode": 2,
+            "title": "Son of Darkness",
+            "absoluteEpisode": 42,
+            "airDate": "2026-08-01",
+            "rating": 9.6,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/636/1590203.jpg",
+            "duration": "30m",
+            "overview": "The battle between Nakk Le Vaar, Yoruichi, and Urahara rages on. Ichigo and Orihime confront Yhwach."
+          },
+          {
+            "episode": 3,
+            "title": "Blood for My Bone",
+            "absoluteEpisode": 43,
+            "airDate": "2026-08-08",
+            "rating": 8.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/636/1590204.jpg",
+            "duration": "30m",
+            "overview": "Ichigo and Orihime confront Yhwach in a battle that will shape the fate of the Three Worlds."
+          },
+          {
+            "episode": 4,
+            "title": "The Perfect Crimson",
+            "absoluteEpisode": 44,
+            "airDate": "2026-08-15",
+            "rating": 9.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/540/1352368.jpg",
+            "duration": "30m",
+            "overview": "Even with Kenpachi, Hitsugaya, and Byakuyafighting together, Gerard's \"miracle\" remains unbroken. Kenpachi attacks with pure instinct, but each time Gerard's \"Sword of Hope\" chips, it creates another \"miracle,\" cornering Kenpachi.Meanwhile, in the throne room, Ichigo endures Yhwach's fierce attacks while waiting for a chance to turn the tables."
+          },
+          {
+            "episode": 5,
+            "title": "Defend You",
+            "absoluteEpisode": 45,
+            "airDate": "2026-08-22",
+            "rating": 9.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/540/1352368.jpg",
+            "duration": "30m",
+            "overview": "The threat of the Three Realms' destruction becomes a reality, and the shadow of destruction spreads across the land.Ichigo confronts Yhwach in the True World Castle, awakening the power of his inner Hollow and becoming half-Hollowfied.He unleashes \"King Hollow Flash,\" which fuses the power of Getsuga Tensho.However, Yhwach does not flinch even from the fierce attack and crushes Ichigo, highlighting the weakness of Ichigo's \"power to protect.\""
+          },
+          {
+            "episode": 6,
+            "title": "The End",
+            "absoluteEpisode": 46,
+            "airDate": "2026-08-29",
+            "rating": 9.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/540/1352368.jpg",
+            "duration": "30m",
+            "overview": "As dawn broke over the True World Castle, a \"new world\" unfolded before Ichigo's eyes.Though heartbroken by the harsh reality, Ichigo had a mission to fulfill in order to save the Three Realms.Meanwhile, the battle between Uryu and Haschwalth intensified, heading towards its conclusion.The \"end\" that would determine the fate of all was finally about to begin."
+          },
+          {
+            "episode": 7,
+            "title": "The End 2",
+            "absoluteEpisode": 47,
+            "airDate": "2026-09-05",
+            "rating": 9.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/540/1352368.jpg",
+            "duration": "30m",
+            "overview": "Even Ichigo's Bankai is no match for Yhwach.For the first time, despair appears in the eyes that never gave up against any formidable enemy.But his comrades had not yet given up hope.Kyoraku, awakened from his brief slumber, rises to the occasion, and Uryu, having defeated Haschwalth, moves to eliminate the gigantic \"distortion\" that has appeared outside the True World castle. To prevent the end—the destruction of the Three Realms."
+          },
+          {
+            "episode": 8,
+            "title": "The End Two World",
+            "absoluteEpisode": 48,
+            "airDate": "2026-09-12",
+            "rating": 9.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/540/1352368.jpg",
+            "duration": "30m",
+            "overview": "Uryu successfully annihilated the \"distortion\" by slamming the central island of the True World Castle, which possessed high energy, into it.However, for Yhwach, who had recovered all the sacred letters and sublimated his power to become \"omniscient and omnipotent,\" the \"distortion\" was no longer necessary.Leaving behind a promise to destroy the Seireitei as his final entertainment, Yhwach vanished.With his Bankai broken and his Zanpakuto shattered, Ichigo sank to the depths of despair and couldn't even stand up.The flame of his courage was fading.Appearing before him were those men he had once crossed swords with──."
+          },
+          {
+            "episode": 9,
+            "title": "The Blade",
+            "absoluteEpisode": 49,
+            "airDate": "2026-10-19",
+            "rating": 9.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/540/1352368.jpg",
+            "duration": "30m",
+            "overview": "Transcending dimensions, Yhwach simultaneously appears in the Soul Society, the Human World, and Hueco Mundo, declaring his intention to reduce the world to nothingness and create a new world without the \"fear of life\" or the \"fear of death.\"However, Ichigo, who rose from the depths of despair, and his allies, including the Soul Reapers and Arrancar, have not yet given up on this world.In each of the three realms, the final bloody battle against Yhwach begins."
+          },
+          {
+            "episode": 10,
+            "title": "Death and Strawberry",
+            "absoluteEpisode": 50,
+            "airDate": "2026-10-26",
+            "rating": 8.6,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/540/1352368.jpg",
+            "duration": "30m",
+            "overview": "Ten years have passed since the battle known as the Great War to Protect the Soul King.The Seireitei, reduced to ashes in the fierce battle against Yhwach, had gradually recovered and regained peace as reconstruction progressed.On the day that construction on the final reconstruction area was completed, new captains were about to be appointed to the Thirteen Court Guard Squads. On this auspicious day with a clear blue sky, the Research and Development Bureau sensed an ominous spiritual pressure at the same time as the inauguration ceremony…"
+          }
+        ]
+      }
+    ]
   }
 
 ];
