@@ -15781,9 +15781,10 @@ function cwRenderNextEpisodeBanner(info) {
     _cwNextEpTimer = null;
   }
 
-  const label = info.season
-    ? `Season ${info.season}, Episode ${info.episode}${info.title ? ` · ${info.title}` : ""}`
-    : `Episode ${info.episode}${info.title ? ` · ${info.title}` : ""}`;
+  const epCode = info.season
+    ? `S${info.season} E${info.episode}`
+    : `Episode ${info.episode}`;
+  const label = info.title ? `${epCode} — ${info.title}` : epCode;
 
   const airDateObj = new Date(info.airingAtMs);
   const formattedAir = airDateObj.toLocaleString(undefined, {
@@ -15795,15 +15796,19 @@ function cwRenderNextEpisodeBanner(info) {
   });
 
   banner.innerHTML = `
-    <div class="next-ep-info">
-      <div class="next-ep-eyebrow">
-        <span class="next-ep-dot"></span>
-        <span>Next Episode</span>
+    <div class="next-ep-left">
+      <span class="next-ep-icon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </span>
+      <div class="next-ep-meta">
+        <span class="next-ep-tag">Next episode</span>
+        <span class="next-ep-sep">&middot;</span>
+        <span class="next-ep-title notranslate" translate="no">${cwEscapeNextEpHtml(label)}</span>
+        <span class="next-ep-sep">&middot;</span>
+        <span class="next-ep-date">${cwEscapeNextEpHtml(formattedAir)}</span>
       </div>
-      <div class="next-ep-headline notranslate" translate="no">${cwEscapeNextEpHtml(label)}</div>
-      <div class="next-ep-sub">Scheduled for ${cwEscapeNextEpHtml(formattedAir)} · Auto-publishes on release</div>
     </div>
-    <div class="next-ep-timer" id="cwNextEpTimerBox"></div>
+    <div class="next-ep-countdown" id="cwNextEpTimerBox"></div>
   `;
   banner.classList.remove("hidden");
 
@@ -15815,7 +15820,8 @@ function cwRenderNextEpisodeBanner(info) {
     }
     const diffMs = info.airingAtMs - Date.now();
     if (diffMs <= 0) {
-      box.innerHTML = `<span class="next-ep-live-pill">Airing Now · Publishing Soon</span>`;
+      box.classList.add("is-live");
+      box.textContent = "Airing now";
       if (_cwNextEpTimer) { clearInterval(_cwNextEpTimer); _cwNextEpTimer = null; }
       return;
     }
@@ -15826,12 +15832,13 @@ function cwRenderNextEpisodeBanner(info) {
     const secs = totalSec % 60;
     const pad = (n) => String(n).padStart(2, "0");
 
-    box.innerHTML = `
-      ${days > 0 ? `<div class="next-ep-unit"><span class="next-ep-num">${days}</span><span class="next-ep-lbl">Days</span></div>` : ""}
-      <div class="next-ep-unit"><span class="next-ep-num">${pad(hrs)}</span><span class="next-ep-lbl">Hrs</span></div>
-      <div class="next-ep-unit"><span class="next-ep-num">${pad(mins)}</span><span class="next-ep-lbl">Min</span></div>
-      <div class="next-ep-unit"><span class="next-ep-num">${pad(secs)}</span><span class="next-ep-lbl">Sec</span></div>
-    `;
+    if (days > 0) {
+      box.textContent = `in ${days}d ${hrs}h ${pad(mins)}m`;
+    } else if (hrs > 0) {
+      box.textContent = `in ${hrs}h ${pad(mins)}m ${pad(secs)}s`;
+    } else {
+      box.textContent = `in ${mins}m ${pad(secs)}s`;
+    }
   };
 
   updateTick();
