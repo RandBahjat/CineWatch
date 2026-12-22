@@ -5,6 +5,52 @@
 window._SERIES_DATA = [
 
   // ============================================================
+  // Eşref Tek (2026)
+  // ============================================================
+  {
+    id: "esref-tek-2026",
+    title: "Eşref Tek",
+    type: "TV Show",
+    year: 2026,
+    rating: 7.9,
+    age: "TV-MA",
+    duration: "1 Season",
+    genres: ["Action", "Crime", "Drama"],
+    poster: "https://static.tvmaze.com/uploads/images/original_untouched/654/1635289.jpg",
+    backdrop: "https://static.tvmaze.com/uploads/images/original_untouched/654/1635289.jpg",
+    videoUrl: "337372",
+    trailerUrl: "",
+    overview: "Set before the events of Eşref Rüya, Eşref Tek follows Eşref's early years navigating the dangerous criminal underworld. After a bloody incident in Cyprus, he builds an alliance with Kadir and sets up Istanbul's highest-stakes underground casino—crossing paths with The Orphans and launching into a brutal war against the city's dark hierarchy.",
+    overviewKurdish: "پێش ڕووداوەکانی «ئەشرەف ڕویا»، زنجیرەی «ئەشرەف تەک» باس لە ساڵانی سەرەتایی ئەشرەف دەکات لە ناو جیهانی مەترسیداری تاواندا. دوای ڕووداوێکی خوێناوی لە قوبرس، هاوپەیمانییەک لەگەڵ قادر دەبەستێت و لە ئیستەنبوڵ گەورەترین کازینۆی نهێنی دەکاتەوە، کە ڕووبەڕووی جەنگێکی سەخت دەبێتەوە دژی دەسەڵاتە تاریکەکانی شارەکە.",
+    director: "",
+    cast: ["Çağatay Ulusoy", "Aybüke Pusat", "Görkem Sevindik", "Macit Koper", "Hüseyin Avni Danyal", "Kübra Balcan", "Kaan Turgut", "Mazlum Çimen"],
+    trending: true,
+    featured: false,
+    is4k: false,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "1. Bölüm",
+            airDate: "2026-12-15",
+            duration: "55m",
+            overview: "After a deadly incident in Cyprus, Eşref builds an alliance with Kadir and begins carving his place in Istanbul's underground world."
+          },
+          {
+            episode: 2,
+            title: "2. Bölüm",
+            airDate: "2026-12-22",
+            duration: "55m",
+            overview: "Eşref raises the stakes in Istanbul's underground scene as new rivals and dangerous alliances close in."
+          }
+        ]
+      }
+    ]
+  },
+
+  // ============================================================
   // Maxton Hall — The World Between Us (2024)
   // ============================================================
   {
