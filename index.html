@@ -7,6 +7,19 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <script>
+      // Anti-clickjacking frame guard: prevent malicious third-party sites from framing CineWatch
+      (function () {
+        try {
+          if (window.top !== window.self) {
+            window.top.location.replace(window.self.location.href);
+          }
+        } catch (e) {
+          document.documentElement.style.display = 'none';
+        }
+      })();
+    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-LSJ9WDT6RX"></script>
     <script>
@@ -146,17 +159,17 @@
         rel="stylesheet">
     <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-    <script src="api.js?v=20261222_112350" defer></script>
+    <script src="api.js?v=20261222_113739" defer></script>
     <script src="movies-data.js?v=20261222_005518" defer></script>
     <script src="series-index.js?v=20261222_111049" defer></script>
     <script src="anime-index.js?v=20261222_111049" defer></script>
     <script src="fourk-data.js?v=20261220_180100" defer></script>
-    <script src="movie.js?v=20261222_112650" defer></script>
+    <script src="movie.js?v=20261222_113739" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261130_13280" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?v=20261222_112350" async defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?v=20261222_113739" async defer></script>
 
     <!-- Popunder Ad Manager (Adsterra) Ã¢â‚¬â€ Free users only -->
     <script>
@@ -2444,6 +2457,29 @@
                             </div>
                             <button type="button" class="sec-btn sec-btn-danger" id="secMfaDisableBtn">Disable 2FA</button>
                         </div>
+                    </div>
+                </section>
+
+                <!-- Active Sessions Section -->
+                <section class="sec-card" aria-labelledby="secSessionsHeading">
+                    <div class="sec-card-top">
+                        <div class="sec-card-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        </div>
+                        <div class="sec-card-info">
+                            <div class="sec-card-title-row">
+                                <h3 id="secSessionsHeading">Active Sessions</h3>
+                            </div>
+                            <p>Signed in on another phone or browser you don't recognize? Revoke access on every device immediately.</p>
+                        </div>
+                    </div>
+
+                    <div class="sec-inline-msg hidden" id="secSessionsMsg" role="status" aria-live="polite"></div>
+
+                    <div class="sec-card-actions">
+                        <button type="button" class="sec-btn sec-btn-danger" id="secSignOutAllBtn">
+                            <span>Sign out all devices</span>
+                        </button>
                     </div>
                 </section>
             </div>

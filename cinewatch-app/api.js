@@ -242,6 +242,34 @@ window.CW_API = {
     }
   },
 
+  async signOutAllDevices() {
+    try {
+      const client = getSupabaseClient();
+      if (!client || !client.auth) {
+        return { error: 'Authentication service is not ready.' };
+      }
+      const { error } = await client.auth.signOut({ scope: 'global' });
+      if (error) return { error: error.message || 'Could not sign out all devices.' };
+
+      try {
+        localStorage.removeItem('cinewatch_user');
+        localStorage.removeItem('cinewatch_favorites');
+        localStorage.removeItem('cinewatch_continue');
+        localStorage.removeItem('cinewatch_history');
+        localStorage.removeItem('cw_is_vip');
+        sessionStorage.removeItem('cinewatch_user');
+        sessionStorage.removeItem('cw_is_vip');
+      } catch (e) {}
+
+      window.dispatchEvent(new CustomEvent('cw:authChanged', {
+        detail: { user: null, cloudData: null, event: 'SIGNED_OUT' }
+      }));
+      return { error: null };
+    } catch (e) {
+      return { error: (e && e.message) ? e.message : 'Could not sign out all devices.' };
+    }
+  },
+
   // ── Passkeys (WebAuthn: Face ID / Touch ID / Windows Hello) ──
   isPasskeySupported() {
     const client = getSupabaseClient();

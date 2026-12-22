@@ -11633,6 +11633,25 @@ function bindEventListeners() {
     refreshSecurityModal();
   }
   window.openSecurityModal = openSecurityModal;
+
+  const signOutAllBtn = document.getElementById("secSignOutAllBtn");
+  if (signOutAllBtn) {
+    signOutAllBtn.onclick = async () => {
+      if (!confirm("Sign out of CineWatch on this device and all other phones/browsers?")) return;
+      signOutAllBtn.disabled = true;
+      signOutAllBtn.innerHTML = "<span>Signing out…</span>";
+      setSecMessage("secSessionsMsg", "", "");
+      const { error } = await window.CW_API.signOutAllDevices();
+      signOutAllBtn.disabled = false;
+      signOutAllBtn.innerHTML = "<span>Sign out all devices</span>";
+      if (error) {
+        setSecMessage("secSessionsMsg", error, "error");
+        return;
+      }
+      closeSecurityModal();
+      showToast("Signed out from all devices.");
+    };
+  }
   window.closeSecurityModal = closeSecurityModal;
 
   if (closeSecBtn) closeSecBtn.onclick = closeSecurityModal;
@@ -11778,12 +11797,25 @@ function bindEventListeners() {
 
     const isLength = pass.length >= 8;
     const isCapital = /[A-Z]/.test(pass);
+    const isLower = /[a-z]/.test(pass);
     const isNumber = /[0-9]/.test(pass);
     const isSymbol = /[^A-Za-z0-9]/.test(pass);
 
-    if (!isLength || !isCapital || !isNumber || !isSymbol) {
-      passErr.textContent = "Please meet all password requirements below.";
+    if (!isLength || !isCapital || !isLower || !isNumber || !isSymbol) {
+      passErr.textContent = "Password must be 8+ characters with uppercase, lowercase, number, and symbol.";
       valid = false;
+    } else {
+      const lowPass = pass.toLowerCase();
+      const emailPrefix = (email.split("@")[0] || "").toLowerCase();
+      const lowName = name.toLowerCase();
+      const commonWeak = ["password", "12345678", "qwerty", "admin123", "cinewatch", "letmein", "welcome1", "iloveyou", "abc12345"];
+      if (commonWeak.some((w) => lowPass.includes(w))) {
+        passErr.textContent = "This password is too common. Please choose a more unique password.";
+        valid = false;
+      } else if ((emailPrefix.length >= 4 && lowPass.includes(emailPrefix)) || (lowName.length >= 4 && lowPass.includes(lowName))) {
+        passErr.textContent = "Password should not contain your name or email address.";
+        valid = false;
+      }
     }
     if (!valid) return;
 
