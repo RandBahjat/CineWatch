@@ -12905,8 +12905,8 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
           ? `https://megavid.buzz/mal/${malId}/${rawEp}/${curPref}`
           : (tmdbId
               ? (isTv
-                  ? `https://vidlink.pro/tv/${tmdbId}/${season}/${epNum}?primaryColor=e50914&autoplay=true`
-                  : `https://vidlink.pro/movie/${tmdbId}?primaryColor=e50914&autoplay=true`
+                  ? `https://vidrock.to/tv/${tmdbId}/${season}/${epNum}`
+                  : `https://vidrock.to/movie/${tmdbId}`
                 )
               : ''
             )
