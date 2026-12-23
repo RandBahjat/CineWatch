@@ -605,7 +605,7 @@ async function cwEnsureFullCatalogFor(movie) {
       }
     });
   } else if (!isAnime && window._SERIES_INDEX_ONLY) {
-    await cwLoadScriptOnce("series-data.js?v=20261222_103323");
+    await cwLoadScriptOnce("series-data.js?v=20261223_110424");
     window._SERIES_INDEX_ONLY = false;
     const fullList = Array.isArray(window._SERIES_DATA) ? window._SERIES_DATA : [];
     const byKey = new Map();
@@ -12939,8 +12939,6 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
   const isMiraculousS6 = (String(tmdbId) === "65334" && parseInt(season, 10) >= 6);
 
   // Automatic external server fallback when CineWatch Custom ArtPlayer stream is unavailable or fails
-  // Some Turkish series (e.g. Eşref Rüya / Eşref Tek) return 404 on vaplayer.ru — route them to 2embed.cc
-  const _twoEmbedOnlyIds = new Set(['283123', '337372']);
   const fallbackEmbedUrl = driveIframeUrl || (
     isMiraculousS6
       ? ''
@@ -12948,9 +12946,7 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
           ? `https://megavid.buzz/mal/${malId}/${rawEp}/${curPref}`
           : (tmdbId
               ? (isTv
-                  ? (_twoEmbedOnlyIds.has(String(tmdbId))
-                      ? `https://www.2embed.cc/embedtv/${tmdbId}&s=${season}&e=${epNum}`
-                      : `https://vaplayer.ru/embed/tv/${tmdbId}/${season}/${epNum}?skin=netflix`)
+                  ? `https://vaplayer.ru/embed/tv/${tmdbId}/${season}/${epNum}?skin=netflix`
                   : `https://vaplayer.ru/embed/movie/${tmdbId}?skin=netflix`
                 )
               : ''
