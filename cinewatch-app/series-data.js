@@ -7995,8 +7995,8 @@ window._SERIES_DATA = [
       "Crime",
       "Drama"
     ],
-    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/654/1635289.jpg",
-    "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/654/1635289.jpg",
+    "poster": "https://image.tmdb.org/t/p/original/blYffjISxhg3O5Da5VcrA8eWBSH.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/original/3P08tbT8Qhclaj5a2nxOyyNGrkU.jpg",
     "videoUrl": "337372",
     "trailerUrl": "",
     "overview": "Set before the events of Eşref Rüya, Eşref Tek follows Eşref's early years navigating the dangerous criminal underworld. After a bloody incident in Cyprus, he builds an alliance with Kadir and sets up Istanbul's highest-stakes underground casino—crossing paths with The Orphans and launching into a brutal war against the city's dark hierarchy.",
