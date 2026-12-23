@@ -4789,14 +4789,14 @@ body.rtl-layout .details-hero-main .details-hero-info {
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(100% + 2874px);
+  width: calc(100% + 1273px);
   height: 100%;
-  background-image: url("auth-posters-wall.jpg?v=2");
+  background-image: url("auth-posters-wall.jpg?v=3");
   background-repeat: repeat;
-  background-size: 2874px 900px;
+  background-size: 1273px 900px;
   opacity: 0.48;
   will-change: transform;
-  animation: cwPosterWallLoop 72s linear infinite;
+  animation: cwPosterWallLoop 38s linear infinite;
 }
 
 #authModal.hidden .cw-au-poster-track {
@@ -4819,16 +4819,16 @@ body.rtl-layout .details-hero-main .details-hero-info {
     transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(-2874px, 0, 0);
+    transform: translate3d(-1273px, 0, 0);
   }
 }
 
 @media (max-width: 767px) {
   .cw-au-poster-track {
-    width: calc(100% + 1724px);
-    background-size: 1724px 540px;
+    width: calc(100% + 764px);
+    background-size: 764px 540px;
     opacity: 0.42;
-    animation: cwPosterWallLoopMobile 52s linear infinite;
+    animation: cwPosterWallLoopMobile 28s linear infinite;
   }
 
   @keyframes cwPosterWallLoopMobile {
@@ -4836,7 +4836,7 @@ body.rtl-layout .details-hero-main .details-hero-info {
       transform: translate3d(0, 0, 0);
     }
     100% {
-      transform: translate3d(-1724px, 0, 0);
+      transform: translate3d(-764px, 0, 0);
     }
   }
 }
