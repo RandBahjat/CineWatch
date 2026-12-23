@@ -37905,7 +37905,7 @@ window._SERIES_DATA = [
     "poster": "https://www.themoviedb.org/t/p/w1280/q8dWfc4JwQuv3HayIZeO84jAXED.jpg",
     "backdrop": "https://image.tmdb.org/t/p/original/kzTpRHLuJm7afxbgu04C6gJQSvp.jpg",
     "videoUrl": "1405",
-    "trailerUrl": "",
+    "trailerUrl": "https://www.themoviedb.org/video/play?key=YQeUmSD1c3g",
     "overview": "He's smart, he's good looking, and he's got a great sense of humor. He's Dexter Morgan, everyone's favorite serial killer. As a Miami forensics expert, he spends his days solving crimes, and nights committing them. But Dexter lives by a strict code of honor that is both his saving grace and lifelong burden. Torn between his deadly compulsion and his desire for true happiness, Dexter is a man in profound conflict with the world and himself.",
     "overviewKurdish": "",
     "director": "James Manos Jr.",
