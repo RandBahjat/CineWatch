@@ -1,4 +1,4 @@
-// CineWatch - Series Data
+// CineWatch - Series Data (Auto-updated 2026-12-23)
 window._SERIES_DATA = [
   {
     "id": "maxton-hall-the-world-between-us-2024",
@@ -185,6 +185,20 @@ window._SERIES_DATA = [
             "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/658/1645785.jpg",
             "duration": "42m",
             "overview": "A surprise trip to Oxford doesn't quite go according to James's plan. After a romantic evening at the lakeside cottage, it becomes clear that James and Ruby's dreams are heading in different directions."
+          },
+          {
+            "episode": 5,
+            "title": "Ein Dorf für Lydia",
+            "airDate": "2026-12-23",
+            "duration": "45m",
+            "overview": ""
+          },
+          {
+            "episode": 6,
+            "title": "Schachmatt",
+            "airDate": "2026-12-23",
+            "duration": "45m",
+            "overview": ""
           }
         ]
       }
@@ -132524,6 +132538,14 @@ window._SERIES_DATA = [
             "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/658/1645682.jpg",
             "duration": "46m",
             "overview": "Yancy searches for Caitlin before going head-to-head with Bash."
+          },
+          {
+            "episode": 4,
+            "title": "Wolves Are Pack Animals",
+            "airDate": "2026-12-23",
+            "duration": "47m",
+            "overview": "As Yancy continues his quest to find the killer, Caitlin is on the run—and Spencer puts a target on Yancy.",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1647902.jpg"
           }
         ]
       }
