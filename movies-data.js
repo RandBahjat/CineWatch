@@ -15,7 +15,7 @@ window._MOVIES_DATA = [
     genres: ["Animation","Action","Adventure","Crime"],
     poster: "https://www.themoviedb.org/t/p/w1280/rS1v2H1q78oW5Q4oyudbvFmTWxx.jpg",
     backdrop: "https://image.tmdb.org/t/p/original/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
-    videoUrl: "https://pub-8831c11f477044598f386d280daece6c.r2.dev/Batman_Knightfall_Part_2_2026_1080p.mp4",
+    videoUrl: "1389765",
     trailerUrl: "https://www.themoviedb.org/video/play?key=zG8TU7GTaoo",
     overview: "Following the devastating aftermath of Bane breaking Bruce Wayne's back, Jean-Paul Valley—the former vigilante Azrael—steps in to wear the cape and cowl as Gotham's new Batman. While Bruce embarks on a grueling journey to recover his strength and rescue his kidnapped allies, Jean-Paul begins losing his grip on sanity, upgrading the Batsuit into a lethal, heavily armored weapon and unleashing a brutal brand of justice that pushes Robin, Commissioner Gordon, and Gotham itself to the brink.",
     overviewKurdish: "دوای ئەوەی «بەین» پشتی بروس وەین دەشکێنێت، «ژان-پۆڵ ڤالی»—کە پێشتر بە «عەزرائیل» ناسرابوو—ئەرکی باتمان دەگرێتە ئەستۆ بۆ پاراستنی گۆسام. لە کاتێکدا بروس گەشتێکی سەخت دەست پێدەکات بۆ چاکبوونەوە و گەڕاندنەوەی هێزەکەی لەگەڵ ڕزگارکردنی هاوپەیمانە ڕفێندراوەکانی، ژان-پۆڵ بەرەبەرە هاوسەنگیی دەروونی لەدەست دەدات؛ جلە کلاسیکییەکەی باتمان دەگۆڕێت بۆ زرێپۆشێکی توندوتیژ و کوشندە و شێوازێکی دڕندانەی دادپەروەری پەیڕەو دەکات کە ڕۆبن، کۆمیسار گۆردن و تەواوی شاری گۆسام دەخاتە مەترسییەوە.",
