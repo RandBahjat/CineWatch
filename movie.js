@@ -28,13 +28,13 @@ let FEATURED_TITLES = [
   "Dune: Part Three",
   "Batman: Knightfall Part 2: Knightquest",
   "The Man with the Bag",
+  "Ebenezer",
   "Spider-Man: Brand New Day",
   "The Cat in the Hat",
   "Ray Gunn",
   "I Play Rocky",
   "Dexter: Resurrection",
-  "The Oddyssey",
-  "Model Citizen"
+  "The Oddyssey"
   
 ];
 let TOP_10_TRENDING_TODAY = [
