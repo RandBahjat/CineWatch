@@ -312,17 +312,106 @@ function runSyncPipeline(changedSet = null, preferredSourceMap = null) {
     }
   }
 
-  // 6. Sync all updated files root -> cinewatch-app/
-  if (fs.existsSync(APP_DIR)) {
-    for (const rel of SYNCED_FILES) {
-      const rootPath = path.join(ROOT_DIR, rel);
-      const appPath = path.join(APP_DIR, rel);
-      if (fs.existsSync(rootPath) && filesDiffer(rootPath, appPath)) {
-        fs.copyFileSync(rootPath, appPath);
-        log(`Synced ${rel} -> cinewatch-app/${rel}`);
-      }
+function syncRootToApp() {
+  if (!fs.existsSync(APP_DIR)) return;
+  for (const rel of SYNCED_FILES) {
+    const rootPath = path.join(ROOT_DIR, rel);
+    const appPath = path.join(APP_DIR, rel);
+    if (fs.existsSync(rootPath) && filesDiffer(rootPath, appPath)) {
+      fs.copyFileSync(rootPath, appPath);
+      log(`Synced ${rel} -> cinewatch-app/${rel}`);
     }
   }
+}
+
+function isCacheBusterOnlyConflict(relPath) {
+  if (relPath.startsWith("cinewatch-app/")) return true;
+  if (relPath !== "index.html" && relPath !== "movie.js") return false;
+  const full = path.join(ROOT_DIR, relPath);
+  if (!fs.existsSync(full)) return false;
+  const text = fs.readFileSync(full, "utf8");
+  const blocks = text.match(/<<<<<<<[\s\S]*?=======[\s\S]*?>>>>>>>[^\r\n]*/g);
+  if (!blocks || blocks.length === 0) return false;
+  for (const block of blocks) {
+    const match = block.match(/<<<<<<<[^\r\n]*\r?\n([\s\S]*?)=======\r?\n([\s\S]*?)>>>>>>>[^\r\n]*/);
+    if (!match) return false;
+    const stripV = (s) => s.replace(/\?v=[0-9A-Za-z_.-]+/g, "?v=X").trim();
+    if (stripV(match[1]) !== stripV(match[2])) return false;
+  }
+  return true;
+}
+
+function pullMergeAndPush(filesToStage) {
+  try {
+    log("Pushing to GitHub (origin main)...");
+    runGit(["push", "origin", "main"]);
+    return true;
+  } catch (pushErr) {
+    const pushStderr = pushErr.stderr ? pushErr.stderr.toString("utf8").trim() : pushErr.message;
+    if (!/rejected|fetch first|non-fast-forward/i.test(pushStderr)) {
+      throw pushErr;
+    }
+
+    log("GitHub has newer updates (e.g. Auto-Episode Bot) — fetching and merging cleanly...");
+    runGit(["fetch", "origin", "main"]);
+
+    let hadMergeConflict = false;
+    try {
+      runGit(["merge", "origin/main", "--no-edit"]);
+    } catch (_mergeErr) {
+      hadMergeConflict = true;
+    }
+
+    if (hadMergeConflict) {
+      const conflicted = runGit(["diff", "--name-only", "--diff-filter=U"])
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const allAutoResolvable =
+        conflicted.length > 0 && conflicted.every((f) => isCacheBusterOnlyConflict(f));
+
+      if (!allAutoResolvable) {
+        try { runGit(["merge", "--abort"]); } catch (_) {}
+        throw new Error(
+          `Merge conflict in: ${conflicted.join(", ")}. Run git pull manually to resolve.`
+        );
+      }
+
+      log(`Auto-resolving cache-buster merge conflict in: ${conflicted.join(", ")}`);
+      runGit(["checkout", "--ours", "--", ...conflicted]);
+
+      // Rebuild indexes & refresh ?v= tags so both remote episodes and local edits load fresh
+      if (fs.existsSync(path.join(ROOT_DIR, "build-indexes.js"))) {
+        execFileSync(NODE_EXE, [path.join(ROOT_DIR, "build-indexes.js")], {
+          cwd: ROOT_DIR,
+          stdio: "inherit"
+        });
+      }
+      const vTag = timestampTag();
+      bumpVersionInFile(
+        path.join(ROOT_DIR, "index.html"),
+        ["series-index.js", "anime-index.js", "movie.js"],
+        vTag
+      );
+      bumpVersionInFile(
+        path.join(ROOT_DIR, "movie.js"),
+        ["series-data.js", "anime-data.js"],
+        vTag
+      );
+      syncRootToApp();
+      runGit(["add", "--", ...filesToStage]);
+      runGit(["commit", "--no-edit"]);
+    }
+
+    log("Retrying push to GitHub (origin main)...");
+    runGit(["push", "origin", "main"]);
+    return true;
+  }
+}
+
+  // 6. Sync all updated files root -> cinewatch-app/
+  syncRootToApp();
 
   if (NO_PUSH) {
     log("Local sync & cache-bust complete (--no-push).");
@@ -342,22 +431,30 @@ function runSyncPipeline(changedSet = null, preferredSourceMap = null) {
   try {
     runGit(["add", "--", ...filesToStage]);
     const stagedDiff = runGit(["diff", "--cached", "--name-only"]);
-    if (!stagedDiff) {
-      log("Everything is already synced and up to date on GitHub.");
-      return true;
+
+    if (stagedDiff) {
+      const stagedList = stagedDiff.split(/\r?\n/).filter(Boolean);
+      const summaryNames = stagedList
+        .filter((f) => !f.startsWith("cinewatch-app/"))
+        .slice(0, 4)
+        .join(", ");
+      const commitMsg = `Update CineWatch (${summaryNames || stagedList.length + " files"})`;
+
+      log(`Committing ${stagedList.length} file(s): ${commitMsg}`);
+      runGit(["commit", "-m", commitMsg]);
+    } else {
+      let aheadCount = 0;
+      try {
+        aheadCount = parseInt(runGit(["rev-list", "--count", "origin/main..HEAD"]), 10) || 0;
+      } catch (_) {}
+      if (aheadCount === 0) {
+        log("Everything is already synced and up to date on GitHub.");
+        return true;
+      }
+      log(`Found ${aheadCount} unpushed local commit(s) — syncing with GitHub...`);
     }
 
-    const stagedList = stagedDiff.split(/\r?\n/).filter(Boolean);
-    const summaryNames = stagedList
-      .filter((f) => !f.startsWith("cinewatch-app/"))
-      .slice(0, 4)
-      .join(", ");
-    const commitMsg = `Update CineWatch (${summaryNames || stagedList.length + " files"})`;
-
-    log(`Committing ${stagedList.length} file(s): ${commitMsg}`);
-    runGit(["commit", "-m", commitMsg]);
-    log("Pushing to GitHub (origin main)...");
-    runGit(["push", "origin", "main"]);
+    pullMergeAndPush(filesToStage);
     log("DONE! Live on GitHub -> cinewatch.watch will update in ~30-60 seconds.");
     return true;
   } catch (err) {
