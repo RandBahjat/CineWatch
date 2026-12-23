@@ -12939,6 +12939,8 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
   const isMiraculousS6 = (String(tmdbId) === "65334" && parseInt(season, 10) >= 6);
 
   // Automatic external server fallback when CineWatch Custom ArtPlayer stream is unavailable or fails
+  // Some Turkish series (e.g. Eşref Rüya / Eşref Tek) return 404 on vaplayer.ru — route them to 2embed.cc
+  const _twoEmbedOnlyIds = new Set(['283123', '337372']);
   const fallbackEmbedUrl = driveIframeUrl || (
     isMiraculousS6
       ? ''
@@ -12946,7 +12948,9 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
           ? `https://megavid.buzz/mal/${malId}/${rawEp}/${curPref}`
           : (tmdbId
               ? (isTv
-                  ? `https://vaplayer.ru/embed/tv/${tmdbId}/${season}/${epNum}?skin=netflix`
+                  ? (_twoEmbedOnlyIds.has(String(tmdbId))
+                      ? `https://www.2embed.cc/embedtv/${tmdbId}&s=${season}&e=${epNum}`
+                      : `https://vaplayer.ru/embed/tv/${tmdbId}/${season}/${epNum}?skin=netflix`)
                   : `https://vaplayer.ru/embed/movie/${tmdbId}?skin=netflix`
                 )
               : ''
