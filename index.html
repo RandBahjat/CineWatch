@@ -32,7 +32,7 @@
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
     <link rel="stylesheet" href="movie.css?v=20261221_132500">
-    <link rel="stylesheet" href="browse-fix.css?v=20261223_121326">
+    <link rel="stylesheet" href="browse-fix.css?v=20261224_013630">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300" media="print" onload="this.media='all'">
     <noscript>
@@ -164,7 +164,7 @@
     <script src="series-index.js?v=20261223_194711" defer></script>
     <script src="anime-index.js?v=20261223_194711" defer></script>
     <script src="fourk-data.js?v=20261220_180100" defer></script>
-    <script src="movie.js?v=20261223_194457" defer></script>
+    <script src="movie.js?v=20261224_013630" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261130_13280" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -2029,339 +2029,350 @@
         </div>
     </div>
 
-    <!-- Authentication (Login / Signup) Modal - Split-Screen Desktop / Form-Only Mobile -->
-    <div class="modal-overlay hidden" id="authModal">
-        <div class="modal-card auth-modal-card auth-split-container" onclick="event.stopPropagation()">
-            <!-- LEFT SIDE: Login & Account Forms -->
-            <div class="auth-split-form">
-                <div class="auth-split-topbar">
-                    <button type="button" class="auth-back-home-btn" onclick="closeAuthModal()" aria-label="Back to Home">
-                        <ion-icon name="arrow-back-outline"></ion-icon>
-                        <span>Back to Home</span>
-                    </button>
-                </div>
-
-                <div class="auth-form-inner">
-                    <!-- Brand Icon & Welcome Header -->
-                    <div class="auth-brand-head">
-                        <div class="auth-brand-icon">
-                            <ion-icon name="ticket"></ion-icon>
-                        </div>
-                        <h2 class="auth-title">Welcome to CineWatch</h2>
-                        <p class="auth-subtitle">Sign in or create your account</p>
-                    </div>
-
-                    <!-- Auth Tabs / Mode Switcher -->
-                    <div class="auth-tabs auth-segmented-tabs">
-                        <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="this.classList.add('active'); document.getElementById('tabSignupBtn').classList.remove('active'); document.getElementById('loginForm').classList.remove('hidden'); document.getElementById('signupForm').classList.add('hidden');">
-                            <ion-icon name="log-in-outline"></ion-icon> Sign In
-                        </button>
-                        <button type="button" class="auth-tab" id="tabSignupBtn" onclick="this.classList.add('active'); document.getElementById('tabLoginBtn').classList.remove('active'); document.getElementById('signupForm').classList.remove('hidden'); document.getElementById('loginForm').classList.add('hidden');">
-                            <ion-icon name="person-add-outline"></ion-icon> <span id="textTabSignup" class="notranslate" translate="no">Create Account</span>
-                        </button>
-                    </div>
-
-                    <!-- Login Form -->
-                    <form id="loginForm" class="auth-form" novalidate>
-                        <div class="form-group auth-field-group">
-                            <label for="loginEmail">Email</label>
-                            <div class="input-with-icon">
-                                <ion-icon name="mail-outline"></ion-icon>
-                                <input type="email" id="loginEmail" name="email" class="form-control" placeholder="Email" autocomplete="email" required>
-                            </div>
-                            <div class="form-error" id="loginEmailError"></div>
-                        </div>
-
-                        <div class="form-group auth-field-group">
-                            <label for="loginPassword" id="loginPwLabel" class="notranslate" translate="no">Password</label>
-                            <div class="input-with-icon">
-                                <ion-icon name="lock-closed-outline"></ion-icon>
-                                <input type="password" id="loginPassword" class="form-control notranslate" translate="no" placeholder="Password" autocomplete="current-password" required>
-                                <button type="button" class="password-toggle-btn" aria-label="Show/hide password" id="toggleLoginPassword">
-                                    <ion-icon name="eye-outline"></ion-icon>
-                                </button>
-                            </div>
-                            <div class="form-error" id="loginPasswordError"></div>
-                        </div>
-
-                        <!-- Remember Me & Forgot Password Row -->
-                        <div class="auth-options-row">
-                            <label class="auth-remember-check">
-                                <input type="checkbox" id="loginRememberMe" checked>
-                                <span class="custom-checkbox"></span>
-                                <span class="check-label">Remember me</span>
-                            </label>
-                            <a href="#" id="showResetFormBtn" class="auth-forgot-link">Forgot password?</a>
-                        </div>
-
-                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAEYq2FBWTuFz8998" data-theme="dark" data-size="flexible"></div>
-
-                        <div class="form-alert hidden" id="loginAlert"></div>
-                        
-                        <!-- Primary Button -->
-                        <button type="submit" class="btn btn-primary btn-block auth-btn-recraft">
-                            Continue
-                        </button>
-
-                        <!-- OR Divider -->
-                        <div class="auth-divider">
-                            <span>or</span>
-                        </div>
-
-                        <!-- Passkey Biometric Sign-In -->
-                        <button type="button" class="auth-passkey-btn" id="passkeyLoginBtn">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>
-                            <span>Sign in with Passkey</span>
-                        </button>
-
-                        <!-- Social OAuth Buttons -->
-                        <div class="auth-social-stack">
-                            <div class="auth-social-row">
-                                <button type="button" class="auth-social-btn" onclick="handleSocialAuth('facebook', this)">
-                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#1877F2">
-                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                                    </svg>
-                                    <span>Facebook</span>
-                                </button>
-                                <button type="button" class="auth-social-btn" onclick="handleSocialAuth('discord', this)">
-                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#5865F2">
-                                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-                                    </svg>
-                                    <span>Discord</span>
-                                </button>
-                            </div>
-                            <div class="auth-social-row">
-                                <button type="button" class="auth-social-btn" onclick="handleSocialAuth('github', this)">
-                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#ffffff">
-                                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                                    </svg>
-                                    <span>GitHub</span>
-                                </button>
-                                <button type="button" class="auth-social-btn" onclick="handleSocialAuth('guest')">
-                                    <ion-icon name="key-outline" class="social-icon-ion"></ion-icon>
-                                    <span>Guest</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Legal Footer -->
-                        <p class="auth-legal-notice">
-                            By continuing, you agree to our <a href="terms.html" target="_blank">Terms of service</a>, and <a href="privacy.html" target="_blank">Privacy policy</a>.
-                        </p>
-                    </form>
-
-                    <!-- Signup Form -->
-                    <form id="signupForm" class="auth-form hidden" novalidate>
-                        <div class="form-group auth-field-group">
-                            <label for="signupName">Username</label>
-                            <div class="input-with-icon">
-                                <ion-icon name="person-outline"></ion-icon>
-                                <input type="text" id="signupName" name="username" class="form-control" placeholder="Username" required>
-                            </div>
-                            <div class="form-error" id="signupNameError"></div>
-                        </div>
-
-                        <div class="form-group auth-field-group">
-                            <label for="signupEmail" class="notranslate" translate="no">Email Address</label>
-                            <div class="input-with-icon">
-                                <ion-icon name="mail-outline"></ion-icon>
-                                <input type="email" id="signupEmail" class="form-control" placeholder="Email" autocomplete="email" required>
-                            </div>
-                            <div class="form-error" id="signupEmailError"></div>
-                        </div>
-
-                        <div class="form-group auth-field-group">
-                            <label for="signupPassword" id="signupPwLabel" class="notranslate" translate="no">Password</label>
-                            <div class="input-with-icon">
-                                <ion-icon name="lock-closed-outline"></ion-icon>
-                                <input type="password" id="signupPassword" class="form-control notranslate" translate="no" placeholder="Password" autocomplete="new-password" required>
-                                <button type="button" class="password-toggle-btn" aria-label="Show/hide password" id="toggleSignupPassword">
-                                    <ion-icon name="eye-outline"></ion-icon>
-                                </button>
-                            </div>
-                            <div class="password-strength-bar" id="passwordStrengthBar">
-                                <div class="strength-segment" id="strengthWeak"></div>
-                                <div class="strength-segment" id="strengthMedium"></div>
-                                <div class="strength-segment" id="strengthStrong"></div>
-                            </div>
-                            <div class="strength-text" id="passwordStrengthText"></div>
-                            <ul class="password-requirements" id="passwordReqs">
-                                <li id="reqLength"><ion-icon name="close-circle-outline"></ion-icon> At least 8 characters</li>
-                                <li id="reqCapital"><ion-icon name="close-circle-outline"></ion-icon> Uppercase letter</li>
-                                <li id="reqNumber"><ion-icon name="close-circle-outline"></ion-icon> Number</li>
-                                <li id="reqSymbol"><ion-icon name="close-circle-outline"></ion-icon> Symbol</li>
-                            </ul>
-                            <div class="form-error" id="signupPasswordError"></div>
-                        </div>
-                        
-                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAEYq2FBWTuFz8998" data-theme="dark" data-size="flexible"></div>
-
-                        <div class="form-alert hidden" id="signupAlert"></div>
-
-                        <button type="submit" class="btn btn-primary btn-block auth-btn-recraft">
-                            <span id="textBtnSignup" class="notranslate" translate="no">Create Account</span>
-                        </button>
-
-                        <div class="auth-divider">
-                            <span>or</span>
-                        </div>
-
-                        <div class="auth-social-stack">
-                            <div class="auth-social-row">
-                                <button type="button" class="auth-social-btn" onclick="handleSocialAuth('facebook', this)">
-                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#1877F2">
-                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                                    </svg>
-                                    <span>Facebook</span>
-                                </button>
-                                <button type="button" class="auth-social-btn" onclick="handleSocialAuth('discord', this)">
-                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#5865F2">
-                                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-                                    </svg>
-                                    <span>Discord</span>
-                                </button>
-                            </div>
-                            <div class="auth-social-row">
-                                <button type="button" class="auth-social-btn" onclick="handleSocialAuth('github', this)">
-                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#ffffff">
-                                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                                    </svg>
-                                    <span>GitHub</span>
-                                </button>
-                                <button type="button" class="auth-social-btn" onclick="handleSocialAuth('guest')">
-                                    <ion-icon name="key-outline" class="social-icon-ion"></ion-icon>
-                                    <span>Guest</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <p class="auth-legal-notice">
-                            By continuing, you agree to our <a href="terms.html" target="_blank">Terms of service</a>, and <a href="privacy.html" target="_blank">Privacy policy</a>.
-                        </p>
-                    </form>
-
-                    <!-- Reset Password Form -->
-                    <form id="resetPasswordForm" class="auth-form hidden" novalidate>
-                        <div style="margin-bottom: 1.5rem; text-align: center;">
-                            <h3 style="color: var(--text-light); margin-bottom: 0.5rem;">Reset Password</h3>
-                            <p style="color: var(--text-muted); font-size: 0.9rem;">Enter your email address to receive a password reset link.</p>
-                        </div>
-
-                        <div class="form-group auth-field-group">
-                            <label for="resetInput">Email Address</label>
-                            <div class="input-with-icon">
-                                <ion-icon name="mail-outline"></ion-icon>
-                                <input type="email" id="resetInput" class="form-control" placeholder="Email Address" required>
-                            </div>
-                            <div class="form-error" id="resetError"></div>
-                        </div>
-
-                        <div class="form-alert hidden" id="resetAlert"></div>
-
-                        <button type="submit" class="btn btn-primary btn-block auth-btn-recraft"><ion-icon name="paper-plane-outline"></ion-icon> Send Reset Link</button>
-                        
-                        <div style="text-align: center; margin-top: 1rem;">
-                            <a href="#" id="backToLoginBtn" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">Back to Login</a>
-                        </div>
-                    </form>
-
-                    <!-- Change Password Form -->
-                    <form id="changePasswordForm" class="auth-form hidden" novalidate>
-                        <div style="margin-bottom: 1.5rem; text-align: center;">
-                            <h3 style="color: var(--text-light); margin-bottom: 0.5rem;">Change Password</h3>
-                            <p style="color: var(--text-muted); font-size: 0.9rem;">Securely update your password.</p>
-                        </div>
-                        <div class="form-group auth-field-group">
-                            <label for="cpNewModal">New Password</label>
-                            <div class="input-with-icon">
-                                <ion-icon name="lock-closed-outline"></ion-icon>
-                                <input type="password" id="cpNewModal" class="form-control notranslate" translate="no" required minlength="6">
-                            </div>
-                        </div>
-
-                        <div class="form-group auth-field-group">
-                            <label for="cpConfirmModal">Confirm New Password</label>
-                            <div class="input-with-icon">
-                                <ion-icon name="lock-closed-outline"></ion-icon>
-                                <input type="password" id="cpConfirmModal" class="form-control notranslate" translate="no" required>
-                            </div>
-                        </div>
-
-                        <div class="form-alert hidden" id="cpAlert"></div>
-
-                        <button type="submit" class="btn btn-primary btn-block auth-btn-recraft" id="cpSubmitBtn">Update Password</button>
-                        
-                        <div style="text-align: center; margin-top: 1rem;">
-                            <a href="#" id="cancelCpBtn" style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">Cancel</a>
-                        </div>
-                    </form>
-
-                    <!-- Recovery Password Form (from Email Link) -->
-                    <form id="recoveryPasswordForm" class="auth-form hidden" novalidate>
-                        <div style="margin-bottom: 1.5rem; text-align: center;">
-                            <h3 style="color: var(--text-light); margin-bottom: 0.5rem;">Set New Password</h3>
-                            <p style="color: var(--text-muted); font-size: 0.9rem;">Please enter your new password below.</p>
-                        </div>
-
-                        <div class="form-group auth-field-group">
-                            <label for="recoveryNewModal">New Password</label>
-                            <div class="input-with-icon">
-                                <ion-icon name="lock-closed-outline"></ion-icon>
-                                <input type="password" id="recoveryNewModal" class="form-control notranslate" translate="no" required minlength="6">
-                            </div>
-                        </div>
-
-                        <div class="form-group auth-field-group">
-                            <label for="recoveryConfirmModal">Confirm New Password</label>
-                            <div class="input-with-icon">
-                                <ion-icon name="lock-closed-outline"></ion-icon>
-                                <input type="password" id="recoveryConfirmModal" class="form-control notranslate" translate="no" required>
-                            </div>
-                        </div>
-
-                        <div class="form-alert hidden" id="recoveryAlertModal"></div>
-
-                        <button type="submit" class="btn btn-primary btn-block auth-btn-recraft"><ion-icon name="checkmark-outline"></ion-icon> Confirm Password</button>
-                    </form>
-
-                    <!-- Two-Factor Authentication Verification Form -->
-                    <form id="mfaVerifyForm" class="auth-form hidden" novalidate>
-                        <div class="auth-mfa-header">
-                            <div class="auth-mfa-icon" aria-hidden="true">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-                            </div>
-                            <h3 class="auth-mfa-title">Two-Factor Verification</h3>
-                            <p class="auth-mfa-sub">Enter the 6-digit code from your authenticator app to finish signing in.</p>
-                        </div>
-
-                        <div class="form-group auth-field-group">
-                            <label for="mfaCodeInput">6-Digit Code</label>
-                            <input type="text" id="mfaCodeInput" class="form-control auth-otp-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
-                        </div>
-
-                        <div class="form-alert hidden" id="mfaAlert"></div>
-
-                        <button type="submit" class="btn btn-primary btn-block auth-btn-recraft" id="mfaSubmitBtn">Verify &amp; Sign In</button>
-
-                        <div style="text-align: center; margin-top: 1rem;">
-                            <button type="button" id="mfaBackToLoginBtn" class="auth-mfa-back-btn">Cancel and return to sign in</button>
-                        </div>
-                    </form>
-                </div>
+    <!-- Authentication (Login / Signup) Modal - Double-Slider Design -->
+    <div class="modal-overlay hidden" id="authModal" onclick="if (event.target === this) closeAuthModal()">
+        <div class="cw-au-stage" onclick="if (event.target === this) closeAuthModal()">
+            <div class="cw-au-topbar">
+                <button type="button" class="auth-back-home-btn" onclick="closeAuthModal()" aria-label="Back to Home">
+                    <ion-icon name="arrow-back-outline"></ion-icon>
+                    <span>Back to Home</span>
+                </button>
             </div>
 
-            <!-- RIGHT SIDE: Seamless Cinema Picture Showcase (Desktop / Tablet only; hidden on mobile) -->
-            <div class="auth-split-visual" aria-hidden="true">
-                <div class="auth-visual-frame">
-                    <div class="auth-fullscreen-bg-container" id="authFullscreenBgContainer">
+            <div class="modal-card auth-modal-card cw-au-card" id="cwAuthSlider" data-mode="login" onclick="event.stopPropagation()">
+                <!-- SLIDING OVERLAY PANEL (Desktop / Tablet >= 768px) -->
+                <div class="cw-au-overlay" aria-hidden="false">
+                    <div class="auth-fullscreen-bg-container cw-au-bg-slides" id="authFullscreenBgContainer" aria-hidden="true">
                         <div class="auth-fullscreen-bg is-active" style="background-image: url('odysseus-matt-damon-3840x2160-26432.jpg'); background-position: 42% 22%;"></div>
                         <div class="auth-fullscreen-bg" style="background-image: url('auth-movie-showcase.jpg?v=yysovt88f'), url('https://image.tmdb.org/t/p/original/yysovt88fJLlaYtA3YFjibZzcb8.jpg'); background-position: 55% center;"></div>
                         <div class="auth-fullscreen-bg" style="background-image: url('https://image.tmdb.org/t/p/original/87IVlclAfWL6mdicU1DDuxdwXwe.jpg'); background-position: 48% 35%;"></div>
                         <div class="auth-fullscreen-bg" style="background-image: url('https://image.tmdb.org/t/p/original/o6D4dIH8i9qrftUNKfyJehWTOpW.jpg'); background-position: 55% center;"></div>
                         <div class="auth-fullscreen-bg" style="background-image: url('https://image.tmdb.org/t/p/original/ycnO0cjsAROSGJKuMODgRtWsHQw.jpg'); background-position: 42% 25%;"></div>
                     </div>
+                    <div class="cw-au-aurora-scrim" aria-hidden="true"></div>
 
-                    <div class="auth-fullscreen-overlay"></div>
+                    <div class="cw-au-copy cw-au-copy-login">
+                        <div class="cw-au-brand-pill">
+                            <ion-icon name="ticket"></ion-icon>
+                            <span>CineWatch</span>
+                        </div>
+                        <h2 class="cw-au-overlay-title">Hello, friend!</h2>
+                        <p class="cw-au-overlay-text">Enter your details and start your streaming journey with us.</p>
+                        <button type="button" class="cw-au-outline-btn" id="tabSignupBtn" data-au="register">
+                            <span id="textTabSignup" class="notranslate" translate="no">Sign up</span>
+                        </button>
+                    </div>
+
+                    <div class="cw-au-copy cw-au-copy-register">
+                        <div class="cw-au-brand-pill">
+                            <ion-icon name="ticket"></ion-icon>
+                            <span>CineWatch</span>
+                        </div>
+                        <h2 class="cw-au-overlay-title">Welcome back!</h2>
+                        <p class="cw-au-overlay-text">Already have an account? Sign in to keep connected and resume watching.</p>
+                        <button type="button" class="cw-au-outline-btn" id="tabLoginBtn" data-au="login">Sign in</button>
+                    </div>
+                </div>
+
+                <!-- LEFT PANEL: Sign In (+ Reset / Change / Recovery / 2FA sub-forms) -->
+                <div class="cw-au-panel cw-au-login" id="au-login">
+                    <div class="cw-au-panel-inner">
+                        <div class="cw-au-panel-head cw-au-login-head">
+                            <h1 class="cw-au-heading">Sign in</h1>
+                            <p class="cw-au-muted">Welcome back. Use a provider or your email.</p>
+                        </div>
+
+                        <!-- Login Form -->
+                        <form id="loginForm" class="auth-form cw-au-form" novalidate>
+                            <div class="cw-au-social-grid">
+                                <button type="button" class="cw-au-social-btn" onclick="handleSocialAuth('github', this)">
+                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                                    </svg>
+                                    <span>GitHub</span>
+                                </button>
+                                <button type="button" class="cw-au-social-btn" onclick="handleSocialAuth('discord', this)">
+                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#5865F2" aria-hidden="true">
+                                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                                    </svg>
+                                    <span>Discord</span>
+                                </button>
+                                <button type="button" class="cw-au-social-btn" onclick="handleSocialAuth('facebook', this)">
+                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
+                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                    </svg>
+                                    <span>Facebook</span>
+                                </button>
+                                <button type="button" class="cw-au-social-btn" onclick="handleSocialAuth('guest')">
+                                    <ion-icon name="key-outline" class="social-icon-ion"></ion-icon>
+                                    <span>Guest</span>
+                                </button>
+                            </div>
+
+                            <div class="cw-au-or"><span>or with email</span></div>
+
+                            <div class="form-group auth-field-group cw-au-field">
+                                <label for="loginEmail">Email</label>
+                                <div class="input-with-icon">
+                                    <ion-icon name="mail-outline"></ion-icon>
+                                    <input type="email" id="loginEmail" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
+                                </div>
+                                <div class="form-error" id="loginEmailError"></div>
+                            </div>
+
+                            <div class="form-group auth-field-group cw-au-field">
+                                <label for="loginPassword" id="loginPwLabel" class="notranslate" translate="no">Password</label>
+                                <div class="input-with-icon">
+                                    <ion-icon name="lock-closed-outline"></ion-icon>
+                                    <input type="password" id="loginPassword" class="form-control notranslate" translate="no" placeholder="Enter your password" autocomplete="current-password" required>
+                                    <button type="button" class="password-toggle-btn" aria-label="Show/hide password" id="toggleLoginPassword">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </button>
+                                </div>
+                                <div class="form-error" id="loginPasswordError"></div>
+                            </div>
+
+                            <div class="auth-options-row cw-au-options">
+                                <label class="auth-remember-check">
+                                    <input type="checkbox" id="loginRememberMe" checked>
+                                    <span class="custom-checkbox"></span>
+                                    <span class="check-label">Remember me</span>
+                                </label>
+                                <a href="#" id="showResetFormBtn" class="auth-forgot-link">Forgot password?</a>
+                            </div>
+
+                            <div class="cf-turnstile" data-sitekey="0x4AAAAAAEYq2FBWTuFz8998" data-theme="dark" data-size="flexible"></div>
+
+                            <div class="form-alert hidden" id="loginAlert"></div>
+
+                            <button type="submit" class="cw-au-primary-btn auth-btn-recraft">
+                                Sign in
+                            </button>
+
+                            <button type="button" class="cw-au-passkey-btn auth-passkey-btn" id="passkeyLoginBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>
+                                <span>Sign in with Passkey</span>
+                            </button>
+
+                            <p class="auth-legal-notice cw-au-legal">
+                                By continuing, you agree to our <a href="terms.html" target="_blank">Terms of service</a> and <a href="privacy.html" target="_blank">Privacy policy</a>.
+                            </p>
+                        </form>
+
+                        <!-- Reset Password Form -->
+                        <form id="resetPasswordForm" class="auth-form cw-au-form hidden" novalidate>
+                            <div class="cw-au-subform-head">
+                                <h3 class="cw-au-heading">Reset password</h3>
+                                <p class="cw-au-muted">Enter your email address to receive a password reset link.</p>
+                            </div>
+
+                            <div class="form-group auth-field-group cw-au-field">
+                                <label for="resetInput">Email Address</label>
+                                <div class="input-with-icon">
+                                    <ion-icon name="mail-outline"></ion-icon>
+                                    <input type="email" id="resetInput" class="form-control" placeholder="you@example.com" required>
+                                </div>
+                                <div class="form-error" id="resetError"></div>
+                            </div>
+
+                            <div class="form-alert hidden" id="resetAlert"></div>
+
+                            <button type="submit" class="cw-au-primary-btn auth-btn-recraft">
+                                <ion-icon name="paper-plane-outline"></ion-icon> Send Reset Link
+                            </button>
+
+                            <div class="cw-au-subform-footer">
+                                <a href="#" id="backToLoginBtn" class="cw-au-link-btn">Back to Sign in</a>
+                            </div>
+                        </form>
+
+                        <!-- Change Password Form -->
+                        <form id="changePasswordForm" class="auth-form cw-au-form hidden" novalidate>
+                            <div class="cw-au-subform-head">
+                                <h3 class="cw-au-heading">Change password</h3>
+                                <p class="cw-au-muted">Securely update your CineWatch password.</p>
+                            </div>
+                            <div class="form-group auth-field-group cw-au-field">
+                                <label for="cpNewModal">New Password</label>
+                                <div class="input-with-icon">
+                                    <ion-icon name="lock-closed-outline"></ion-icon>
+                                    <input type="password" id="cpNewModal" class="form-control notranslate" translate="no" placeholder="New password" required minlength="6">
+                                </div>
+                            </div>
+
+                            <div class="form-group auth-field-group cw-au-field">
+                                <label for="cpConfirmModal">Confirm New Password</label>
+                                <div class="input-with-icon">
+                                    <ion-icon name="lock-closed-outline"></ion-icon>
+                                    <input type="password" id="cpConfirmModal" class="form-control notranslate" translate="no" placeholder="Confirm new password" required>
+                                </div>
+                            </div>
+
+                            <div class="form-alert hidden" id="cpAlert"></div>
+
+                            <button type="submit" class="cw-au-primary-btn auth-btn-recraft" id="cpSubmitBtn">Update Password</button>
+
+                            <div class="cw-au-subform-footer">
+                                <a href="#" id="cancelCpBtn" class="cw-au-link-btn">Cancel</a>
+                            </div>
+                        </form>
+
+                        <!-- Recovery Password Form (from Email Link) -->
+                        <form id="recoveryPasswordForm" class="auth-form cw-au-form hidden" novalidate>
+                            <div class="cw-au-subform-head">
+                                <h3 class="cw-au-heading">Set new password</h3>
+                                <p class="cw-au-muted">Please enter your new password below.</p>
+                            </div>
+
+                            <div class="form-group auth-field-group cw-au-field">
+                                <label for="recoveryNewModal">New Password</label>
+                                <div class="input-with-icon">
+                                    <ion-icon name="lock-closed-outline"></ion-icon>
+                                    <input type="password" id="recoveryNewModal" class="form-control notranslate" translate="no" placeholder="New password" required minlength="6">
+                                </div>
+                            </div>
+
+                            <div class="form-group auth-field-group cw-au-field">
+                                <label for="recoveryConfirmModal">Confirm New Password</label>
+                                <div class="input-with-icon">
+                                    <ion-icon name="lock-closed-outline"></ion-icon>
+                                    <input type="password" id="recoveryConfirmModal" class="form-control notranslate" translate="no" placeholder="Confirm new password" required>
+                                </div>
+                            </div>
+
+                            <div class="form-alert hidden" id="recoveryAlertModal"></div>
+
+                            <button type="submit" class="cw-au-primary-btn auth-btn-recraft">
+                                <ion-icon name="checkmark-outline"></ion-icon> Confirm Password
+                            </button>
+                        </form>
+
+                        <!-- Two-Factor Authentication Verification Form -->
+                        <form id="mfaVerifyForm" class="auth-form cw-au-form hidden" novalidate>
+                            <div class="auth-mfa-header">
+                                <div class="auth-mfa-icon" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                                </div>
+                                <h3 class="auth-mfa-title">Two-Factor Verification</h3>
+                                <p class="auth-mfa-sub">Enter the 6-digit code from your authenticator app to finish signing in.</p>
+                            </div>
+
+                            <div class="form-group auth-field-group cw-au-field">
+                                <label for="mfaCodeInput">6-Digit Code</label>
+                                <input type="text" id="mfaCodeInput" class="form-control auth-otp-input" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
+                            </div>
+
+                            <div class="form-alert hidden" id="mfaAlert"></div>
+
+                            <button type="submit" class="cw-au-primary-btn auth-btn-recraft" id="mfaSubmitBtn">Verify &amp; Sign In</button>
+
+                            <div class="cw-au-subform-footer">
+                                <button type="button" id="mfaBackToLoginBtn" class="auth-mfa-back-btn">Cancel and return to sign in</button>
+                            </div>
+                        </form>
+
+                        <p class="cw-au-mobile-switch">
+                            No account? <button type="button" class="cw-au-inline-link" data-au="register">Sign up</button>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL: Create Account -->
+                <div class="cw-au-panel cw-au-register" id="au-register">
+                    <div class="cw-au-panel-inner">
+                        <div class="cw-au-panel-head">
+                            <h1 class="cw-au-heading">Create account</h1>
+                            <p class="cw-au-muted">It takes less than a minute.</p>
+                        </div>
+
+                        <!-- Signup Form -->
+                        <form id="signupForm" class="auth-form cw-au-form" novalidate>
+                            <div class="cw-au-social-grid">
+                                <button type="button" class="cw-au-social-btn" onclick="handleSocialAuth('github', this)">
+                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                                    </svg>
+                                    <span>GitHub</span>
+                                </button>
+                                <button type="button" class="cw-au-social-btn" onclick="handleSocialAuth('discord', this)">
+                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#5865F2" aria-hidden="true">
+                                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                                    </svg>
+                                    <span>Discord</span>
+                                </button>
+                                <button type="button" class="cw-au-social-btn" onclick="handleSocialAuth('facebook', this)">
+                                    <svg class="social-icon-svg" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
+                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                    </svg>
+                                    <span>Facebook</span>
+                                </button>
+                                <button type="button" class="cw-au-social-btn" onclick="handleSocialAuth('guest')">
+                                    <ion-icon name="key-outline" class="social-icon-ion"></ion-icon>
+                                    <span>Guest</span>
+                                </button>
+                            </div>
+
+                            <div class="cw-au-or"><span>or with email</span></div>
+
+                            <div class="form-group auth-field-group cw-au-field">
+                                <label for="signupName">Username</label>
+                                <div class="input-with-icon">
+                                    <ion-icon name="person-outline"></ion-icon>
+                                    <input type="text" id="signupName" name="username" class="form-control" placeholder="Choose a username" autocomplete="username" required>
+                                </div>
+                                <div class="form-error" id="signupNameError"></div>
+                            </div>
+
+                            <div class="form-group auth-field-group cw-au-field">
+                                <label for="signupEmail" class="notranslate" translate="no">Email</label>
+                                <div class="input-with-icon">
+                                    <ion-icon name="mail-outline"></ion-icon>
+                                    <input type="email" id="signupEmail" class="form-control" placeholder="you@example.com" autocomplete="email" required>
+                                </div>
+                                <div class="form-error" id="signupEmailError"></div>
+                            </div>
+
+                            <div class="form-group auth-field-group cw-au-field">
+                                <label for="signupPassword" id="signupPwLabel" class="notranslate" translate="no">Password</label>
+                                <div class="input-with-icon">
+                                    <ion-icon name="lock-closed-outline"></ion-icon>
+                                    <input type="password" id="signupPassword" class="form-control notranslate" translate="no" placeholder="Create a strong password" autocomplete="new-password" required>
+                                    <button type="button" class="password-toggle-btn" aria-label="Show/hide password" id="toggleSignupPassword">
+                                        <ion-icon name="eye-outline"></ion-icon>
+                                    </button>
+                                </div>
+                                <div class="password-strength-bar" id="passwordStrengthBar">
+                                    <div class="strength-segment" id="strengthWeak"></div>
+                                    <div class="strength-segment" id="strengthMedium"></div>
+                                    <div class="strength-segment" id="strengthStrong"></div>
+                                </div>
+                                <div class="strength-text" id="passwordStrengthText"></div>
+                                <ul class="password-requirements cw-au-pw-reqs" id="passwordReqs">
+                                    <li id="reqLength"><ion-icon name="close-circle-outline"></ion-icon> 8+ chars</li>
+                                    <li id="reqCapital"><ion-icon name="close-circle-outline"></ion-icon> Uppercase</li>
+                                    <li id="reqNumber"><ion-icon name="close-circle-outline"></ion-icon> Number</li>
+                                    <li id="reqSymbol"><ion-icon name="close-circle-outline"></ion-icon> Symbol</li>
+                                </ul>
+                                <div class="form-error" id="signupPasswordError"></div>
+                            </div>
+
+                            <div class="cf-turnstile" data-sitekey="0x4AAAAAAEYq2FBWTuFz8998" data-theme="dark" data-size="flexible"></div>
+
+                            <div class="form-alert hidden" id="signupAlert"></div>
+
+                            <button type="submit" class="cw-au-primary-btn auth-btn-recraft">
+                                <span id="textBtnSignup" class="notranslate" translate="no">Create account</span>
+                            </button>
+
+                            <p class="auth-legal-notice cw-au-legal">
+                                By continuing, you agree to our <a href="terms.html" target="_blank">Terms of service</a> and <a href="privacy.html" target="_blank">Privacy policy</a>.
+                            </p>
+                        </form>
+
+                        <p class="cw-au-mobile-switch">
+                            Have an account? <button type="button" class="cw-au-inline-link" data-au="login">Sign in</button>
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>

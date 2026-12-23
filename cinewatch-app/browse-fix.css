@@ -4754,3 +4754,603 @@ body.rtl-layout .details-hero-main .details-hero-info {
   }
 }
 
+/* ============================================================================
+   DOUBLE-SLIDER AUTH MODAL (CineWatch Dark Cinema + Aurora Slider)
+   ============================================================================ */
+#authModal.modal-overlay:not(.hidden) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background:
+    radial-gradient(60% 50% at 85% 10%, rgba(99, 102, 241, 0.16) 0%, transparent 65%),
+    radial-gradient(55% 45% at 15% 90%, rgba(229, 9, 20, 0.14) 0%, transparent 65%),
+    rgba(7, 9, 14, 0.94) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  z-index: 100000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.cw-au-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 20px 32px;
+  box-sizing: border-box;
+}
+
+.cw-au-topbar {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  z-index: 20;
+}
+
+#authModal .modal-card.cw-au-card {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 960px !important;
+  min-height: 620px !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border-radius: 22px !important;
+  background: #10131b !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+  overflow: hidden !important;
+  display: block !important;
+  animation: cwAuCardIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@keyframes cwAuCardIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Panels */
+.cw-au-panel {
+  background: #10131b;
+  box-sizing: border-box;
+}
+
+.cw-au-panel-inner {
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+  padding: 36px 32px;
+  box-sizing: border-box;
+}
+
+.cw-au-register {
+  display: none;
+}
+
+.cw-au-card[data-mode="register"] .cw-au-login {
+  display: none;
+}
+
+.cw-au-card[data-mode="register"] .cw-au-register {
+  display: block;
+}
+
+/* Hide login heading & bottom switch whenever reset/change/recovery/MFA sub-form is active */
+.cw-au-login:has(#resetPasswordForm:not(.hidden), #changePasswordForm:not(.hidden), #recoveryPasswordForm:not(.hidden), #mfaVerifyForm:not(.hidden)) .cw-au-login-head,
+.cw-au-login:has(#resetPasswordForm:not(.hidden), #changePasswordForm:not(.hidden), #recoveryPasswordForm:not(.hidden), #mfaVerifyForm:not(.hidden)) .cw-au-mobile-switch {
+  display: none !important;
+}
+
+/* Sliding Aurora + Cinema Overlay (Hidden on mobile, slides on >= 768px) */
+.cw-au-overlay {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  #authModal .modal-card.cw-au-card {
+    height: min(690px, calc(100dvh - 104px)) !important;
+    min-height: 610px !important;
+  }
+
+  .cw-au-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    scrollbar-width: none;
+  }
+
+  .cw-au-panel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cw-au-login {
+    left: 0;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .cw-au-register {
+    right: 0;
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .cw-au-card[data-mode="register"] .cw-au-login {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .cw-au-card[data-mode="register"] .cw-au-register {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .cw-au-overlay {
+    display: flex;
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 50%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: #14122b;
+    transition: transform 0.62s cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: transform;
+  }
+
+  .cw-au-card[data-mode="register"] .cw-au-overlay {
+    transform: translateX(-100%);
+  }
+
+  .cw-au-bg-slides {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1;
+    opacity: 0.42;
+  }
+
+  .cw-au-aurora-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+      radial-gradient(62% 56% at 100% 0%, rgba(129, 140, 248, 0.62) 0%, transparent 70%),
+      radial-gradient(66% 60% at 0% 100%, rgba(229, 9, 20, 0.56) 0%, transparent 66%),
+      linear-gradient(155deg, rgba(24, 20, 58, 0.78) 0%, rgba(12, 14, 24, 0.84) 100%);
+    pointer-events: none;
+  }
+
+  .cw-au-copy {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 40px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.32s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cw-au-copy-register {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-14px);
+  }
+
+  .cw-au-card[data-mode="register"] .cw-au-copy-login {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(14px);
+  }
+
+  .cw-au-card[data-mode="register"] .cw-au-copy-register {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  .cw-au-mobile-switch {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-au-overlay,
+  .cw-au-panel,
+  .cw-au-copy {
+    transition: none !important;
+  }
+}
+
+/* Keep slider track horizontal in RTL while right-aligning form text */
+body.rtl-layout #authModal .cw-au-card {
+  direction: ltr;
+}
+
+body.rtl-layout #authModal .cw-au-panel-inner,
+body.rtl-layout #authModal .cw-au-copy {
+  direction: rtl;
+}
+
+body.rtl-layout .cw-au-topbar {
+  left: auto;
+  right: 24px;
+}
+
+/* Overlay Copy Typography & Pill CTA */
+.cw-au-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cw-au-brand-pill ion-icon {
+  color: #ff4d57;
+  font-size: 0.95rem;
+}
+
+.cw-au-overlay-title {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.cw-au-overlay-text {
+  margin: 0 0 26px;
+  max-width: 280px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cw-au-outline-btn {
+  min-width: 144px;
+  min-height: 44px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.cw-au-outline-btn:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #10131b;
+  transform: translateY(-1px);
+}
+
+.cw-au-outline-btn:active {
+  transform: scale(0.97);
+}
+
+/* Form Typography */
+.cw-au-panel-head,
+.cw-au-subform-head {
+  margin-bottom: 18px;
+}
+
+.cw-au-heading {
+  margin: 0 0 4px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.cw-au-muted {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #9ca3af;
+  line-height: 1.45;
+}
+
+/* Social Pills Grid */
+.cw-au-social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cw-au-social-btn {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.035);
+  color: #e5e7eb;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.cw-au-social-btn:hover {
+  background: rgba(255, 255, 255, 0.085);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.cw-au-social-btn .social-icon-svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.cw-au-social-btn .social-icon-ion {
+  font-size: 15px;
+  color: #a5b4fc;
+}
+
+/* Horizontal "or with email" Divider */
+.cw-au-or {
+  position: relative;
+  text-align: center;
+  margin: 12px 0 14px;
+  font-size: 0.76rem;
+  color: #71717a;
+}
+
+.cw-au-or::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.cw-au-or span {
+  position: relative;
+  background: #10131b;
+  padding: 0 12px;
+}
+
+/* Inputs & Fields */
+.cw-au-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.cw-au-field {
+  margin-bottom: 0 !important;
+}
+
+.cw-au-field label {
+  display: block;
+  margin-bottom: 5px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: #d4d4d8 !important;
+}
+
+#authModal .cw-au-field .form-control {
+  min-height: 44px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  font-size: 0.88rem !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+#authModal .cw-au-field .form-control:focus {
+  border-color: rgba(129, 140, 248, 0.7) !important;
+  background: rgba(255, 255, 255, 0.065) !important;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.18) !important;
+  outline: none !important;
+}
+
+.cw-au-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2px 0 !important;
+  font-size: 0.8rem;
+}
+
+/* Compact Password Requirements */
+.cw-au-pw-reqs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px 12px !important;
+  margin: 6px 0 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.cw-au-pw-reqs li {
+  font-size: 0.72rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+/* Primary Pill Submit Button */
+#authModal .cw-au-primary-btn {
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 0 20px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: #e50914 !important;
+  color: #ffffff !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 18px rgba(229, 9, 20, 0.28) !important;
+  transition: background 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease !important;
+}
+
+#authModal .cw-au-primary-btn:hover {
+  background: #f40612 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 22px rgba(229, 9, 20, 0.36) !important;
+}
+
+#authModal .cw-au-primary-btn:active {
+  transform: scale(0.985) !important;
+}
+
+#authModal .cw-au-primary-btn::after {
+  display: none !important;
+}
+
+/* Secondary Passkey Pill Button */
+#authModal .cw-au-passkey-btn {
+  width: 100% !important;
+  min-height: 40px !important;
+  margin-top: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #e4e4e7 !important;
+  font-size: 0.83rem !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  transition: background 0.18s ease, border-color 0.18s ease !important;
+}
+
+#authModal .cw-au-passkey-btn:hover {
+  background: rgba(255, 255, 255, 0.085) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+}
+
+.cw-au-legal {
+  margin: 4px 0 0 !important;
+  font-size: 0.73rem !important;
+  color: #71717a !important;
+  text-align: center !important;
+  line-height: 1.45 !important;
+}
+
+.cw-au-legal a {
+  color: #a1a1aa !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+.cw-au-subform-footer {
+  text-align: center;
+  margin-top: 6px;
+}
+
+.cw-au-link-btn,
+.cw-au-inline-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #a5b4fc;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cw-au-link-btn:hover,
+.cw-au-inline-link:hover {
+  color: #c7d2fe;
+  text-decoration: underline;
+}
+
+.cw-au-mobile-switch {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 0.84rem;
+  color: #9ca3af;
+}
+
+@media (max-width: 767px) {
+  .cw-au-stage {
+    padding: 68px 14px 28px;
+    justify-content: flex-start;
+  }
+
+  .cw-au-topbar {
+    position: absolute;
+    top: 16px;
+    left: 14px;
+  }
+
+  #authModal .modal-card.cw-au-card {
+    max-width: 440px !important;
+    min-height: auto !important;
+    border-radius: 18px !important;
+  }
+
+  .cw-au-panel-inner {
+    padding: 26px 20px 24px;
+  }
+
+  .cw-au-heading {
+    font-size: 1.4rem;
+  }
+}
+
+

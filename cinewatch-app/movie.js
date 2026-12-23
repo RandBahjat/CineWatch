@@ -5533,6 +5533,8 @@ function renderUserBadge() {
 
         const authModal = document.getElementById("authModal");
         if (authModal) authModal.classList.remove("hidden");
+        const slider = document.getElementById("cwAuthSlider");
+        if (slider) slider.dataset.mode = "login";
 
         const authTabs = document.querySelector(".auth-tabs");
         if (authTabs) authTabs.classList.add("hidden");
@@ -8339,11 +8341,23 @@ function openAuthModal() {
   modal.style.visibility = "visible";
   modal.style.pointerEvents = "auto";
 
-  // Reset forms and hide Turnstile widgets
+  // Reset forms and double-slider state
+  const slider = document.getElementById("cwAuthSlider");
+  if (slider) slider.dataset.mode = "login";
   const loginForm = document.getElementById("loginForm") || document.getElementById("formSignIn");
   const signupForm = document.getElementById("signupForm") || document.getElementById("formSignUp");
-  if (loginForm && typeof loginForm.reset === 'function') loginForm.reset();
-  if (signupForm && typeof signupForm.reset === 'function') signupForm.reset();
+  if (loginForm) {
+    if (typeof loginForm.reset === 'function') loginForm.reset();
+    loginForm.classList.remove("hidden");
+  }
+  if (signupForm) {
+    if (typeof signupForm.reset === 'function') signupForm.reset();
+    signupForm.classList.remove("hidden");
+  }
+  ["resetPasswordForm", "changePasswordForm", "recoveryPasswordForm", "mfaVerifyForm"].forEach((id) => {
+    const f = document.getElementById(id);
+    if (f) f.classList.add("hidden");
+  });
 
   const cfLogin = document.getElementById("cf-turnstile");
   if (cfLogin) cfLogin.classList.add("hidden");
@@ -8356,9 +8370,8 @@ function openAuthModal() {
   const signupAlert = document.getElementById("signupAlert");
   if (signupAlert) { signupAlert.classList.add("hidden"); signupAlert.textContent = ""; }
 
-  // Ensure top brand header is in view
-  const splitForm = document.querySelector(".auth-split-form");
-  if (splitForm) splitForm.scrollTop = 0;
+  // Reset scroll position on auth panels
+  document.querySelectorAll(".cw-au-panel").forEach((p) => { p.scrollTop = 0; });
 
   // Start continuous 5-movie backdrop slideshow
   startAuthSlideshow();
@@ -8404,9 +8417,12 @@ window.handleSocialAuth = async function(provider, btnEl = null) {
   }
 
   const activeAlert = (() => {
+    const slider = document.getElementById("cwAuthSlider");
+    if (slider && slider.dataset.mode === "register") {
+      return document.getElementById("signupAlert");
+    }
     const signupForm = document.getElementById("signupForm");
-    const loginForm = document.getElementById("loginForm");
-    if (signupForm && !signupForm.classList.contains("hidden")) {
+    if (signupForm && !signupForm.classList.contains("hidden") && !slider) {
       return document.getElementById("signupAlert");
     }
     return document.getElementById("loginAlert");
@@ -10906,29 +10922,43 @@ function bindEventListeners() {
     });
   }
 
-  // Auth Tabs & Validation
-  const tabLoginBtn = document.getElementById("tabLoginBtn");
-  const tabSignupBtn = document.getElementById("tabSignupBtn");
+  // Double-Slider Auth Mode Switcher
+  const cwAuthSlider = document.getElementById("cwAuthSlider");
   const loginForm = document.getElementById("loginForm");
   const signupForm = document.getElementById("signupForm");
 
-  tabLoginBtn.onclick = () => {
-    if (tabLoginBtn.classList.contains("active")) return;
-    tabLoginBtn.classList.add("active");
-    tabSignupBtn.classList.remove("active");
+  function setAuthSliderMode(mode, shouldFocus = true) {
+    if (!cwAuthSlider) return;
+    const nextMode = mode === "register" ? "register" : "login";
+    cwAuthSlider.dataset.mode = nextMode;
 
-    loginForm.classList.remove("hidden");
-    signupForm.classList.add("hidden");
-  };
+    // Ensure main login/signup forms are visible and secondary forms hidden when sliding
+    if (loginForm) loginForm.classList.remove("hidden");
+    if (signupForm) signupForm.classList.remove("hidden");
+    ["resetPasswordForm", "changePasswordForm", "recoveryPasswordForm", "mfaVerifyForm"].forEach((id) => {
+      const f = document.getElementById(id);
+      if (f) f.classList.add("hidden");
+    });
 
-  tabSignupBtn.onclick = () => {
-    if (tabSignupBtn.classList.contains("active")) return;
-    tabSignupBtn.classList.add("active");
-    tabLoginBtn.classList.remove("active");
+    if (shouldFocus) {
+      const firstInput = cwAuthSlider.querySelector(`#au-${nextMode} input:not([type="checkbox"])`);
+      if (firstInput) {
+        setTimeout(() => {
+          try { firstInput.focus({ preventScroll: true }); } catch (_) {}
+        }, 360);
+      }
+    }
+  }
+  window.setAuthSliderMode = setAuthSliderMode;
 
-    signupForm.classList.remove("hidden");
-    loginForm.classList.add("hidden");
-  };
+  if (cwAuthSlider) {
+    cwAuthSlider.querySelectorAll("[data-au]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        setAuthSliderMode(btn.dataset.au, true);
+      });
+    });
+  }
 
   // Forgot Password UI flow
   const showResetFormBtn = document.getElementById("showResetFormBtn");
