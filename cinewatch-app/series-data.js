@@ -8038,6 +8038,425 @@ window._SERIES_DATA = [
     ]
   },
   {
+    "id": "esref-ruya-2025",
+    "title": "Eşref Rüya",
+    "type": "TV Show",
+    "year": 2025,
+    "rating": 7.8,
+    "age": "TV-MA",
+    "duration": "2 Seasons",
+    "genres": [
+      "Drama",
+      "Crime",
+      "Romance"
+    ],
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/559/1398881.jpg",
+    "backdrop": "https://static.tvmaze.com/uploads/images/original_untouched/587/1469400.jpg",
+    "videoUrl": "283123",
+    "trailerUrl": "",
+    "overview": "As a child, Eşref fell in love from afar with a girl he called \"Rüya\" and spent years searching for her, only to become a powerful mafia figure along the way. Meanwhile, Nisan, an idealistic musician, finds herself in grave danger after performing at a wedding held at Eşref's hotel. Eşref falls for Nisan, unaware that she is both the long-lost Rüya he has been chasing for years and a police informant. Trapped in a whirlwind of love, betrayal, and power struggles, Eşref is forced into a brutal reckoning — both with his criminal empire and his own emotions.",
+    "overviewKurdish": "ئەشرەف کە لە تەمەنی منداڵییەوە بێکەس بووە و لە جیهانی تاریکی تاواندا گەورە بووە، دەبێتە یەکێک لە سەرکردە بەهێزەکانی ئیستەنبوڵ. بەڵام سەرەڕای هەموو سامان و دەسەڵاتەکەی، دڵی هێشتا لەلای «ڕویا»ی خۆشەویستە ونبووەکەیەتی و ئەمەش دەیخاتە ناو ململانێیەکی مەترسیدار لە نێوان وەفا، تۆڵەسەندنەوە و ئەشق.",
+    "director": "Uluç Bayraktar",
+    "cast": [
+      "Çağatay Ulusoy",
+      "Demet Özdemir",
+      "Büşra Develi",
+      "Necip Memili",
+      "Tolga Tekin",
+      "Ahmet Rıfat Şungar"
+    ],
+    "trending": false,
+    "featured": false,
+    "is4k": false,
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "1. Bölüm",
+            "airDate": "2025-03-19",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/560/1400289.jpg"
+          },
+          {
+            "episode": 2,
+            "title": "2. Bölüm",
+            "airDate": "2025-03-26",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/560/1402423.jpg"
+          },
+          {
+            "episode": 3,
+            "title": "3. Bölüm",
+            "airDate": "2025-04-09",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/562/1407491.jpg"
+          },
+          {
+            "episode": 4,
+            "title": "4. Bölüm",
+            "airDate": "2025-04-16",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/564/1410736.jpg"
+          },
+          {
+            "episode": 5,
+            "title": "5. Bölüm",
+            "airDate": "2025-04-23",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/567/1419022.jpg"
+          },
+          {
+            "episode": 6,
+            "title": "6. Bölüm",
+            "airDate": "2025-04-30",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/566/1415545.jpg"
+          },
+          {
+            "episode": 7,
+            "title": "7. Bölüm",
+            "airDate": "2025-05-07",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/567/1419021.jpg"
+          },
+          {
+            "episode": 8,
+            "title": "8. Bölüm",
+            "airDate": "2025-05-14",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/570/1426783.jpg"
+          },
+          {
+            "episode": 9,
+            "title": "9. Bölüm",
+            "airDate": "2025-05-21",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/570/1426790.jpg"
+          },
+          {
+            "episode": 10,
+            "title": "10. Bölüm",
+            "airDate": "2025-05-28",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/575/1439138.jpg"
+          },
+          {
+            "episode": 11,
+            "title": "11. Bölüm",
+            "airDate": "2025-06-04",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/572/1432487.jpg"
+          },
+          {
+            "episode": 12,
+            "title": "12. Bölüm",
+            "airDate": "2025-06-11",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/575/1439139.jpg"
+          },
+          {
+            "episode": 13,
+            "title": "13. Bölüm",
+            "airDate": "2025-06-18",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/575/1439140.jpg"
+          }
+        ]
+      },
+      {
+        "season": 2,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "14. Bölüm",
+            "airDate": "2025-09-17",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/588/1470089.jpg"
+          },
+          {
+            "episode": 2,
+            "title": "15. Bölüm",
+            "airDate": "2025-09-24",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/588/1472232.jpg"
+          },
+          {
+            "episode": 3,
+            "title": "16. Bölüm",
+            "airDate": "2025-10-01",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/590/1475426.jpg"
+          },
+          {
+            "episode": 4,
+            "title": "17. Bölüm",
+            "airDate": "2025-10-08",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/591/1478159.jpg"
+          },
+          {
+            "episode": 5,
+            "title": "18. Bölüm",
+            "airDate": "2025-10-15",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/592/1481435.jpg"
+          },
+          {
+            "episode": 6,
+            "title": "19. Bölüm",
+            "airDate": "2025-10-22",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/594/1485057.jpg"
+          },
+          {
+            "episode": 7,
+            "title": "20. Bölüm",
+            "airDate": "2025-10-29",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/595/1487972.jpg"
+          },
+          {
+            "episode": 8,
+            "title": "21. Bölüm",
+            "airDate": "2025-11-05",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/596/1490661.jpg"
+          },
+          {
+            "episode": 9,
+            "title": "22. Bölüm",
+            "airDate": "2025-11-19",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/597/1494765.jpg"
+          },
+          {
+            "episode": 10,
+            "title": "23. Bölüm",
+            "airDate": "2025-11-26",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/600/1501018.jpg"
+          },
+          {
+            "episode": 11,
+            "title": "24. Bölüm",
+            "airDate": "2025-12-03",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/601/1503862.jpg"
+          },
+          {
+            "episode": 12,
+            "title": "25. Bölüm",
+            "airDate": "2025-12-10",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/602/1507137.jpg"
+          },
+          {
+            "episode": 13,
+            "title": "26. Bölüm",
+            "airDate": "2025-12-17",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/603/1509862.jpg"
+          },
+          {
+            "episode": 14,
+            "title": "27. Bölüm",
+            "airDate": "2025-12-24",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/605/1512746.jpg"
+          },
+          {
+            "episode": 15,
+            "title": "28. Bölüm",
+            "airDate": "2026-01-14",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/608/1521248.jpg"
+          },
+          {
+            "episode": 16,
+            "title": "29. Bölüm",
+            "airDate": "2026-01-21",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/609/1524348.jpg"
+          },
+          {
+            "episode": 17,
+            "title": "30. Bölüm",
+            "airDate": "2026-01-28",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/610/1526787.jpg"
+          },
+          {
+            "episode": 18,
+            "title": "31. Bölüm",
+            "airDate": "2026-02-04",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/612/1531057.jpg"
+          },
+          {
+            "episode": 19,
+            "title": "32. Bölüm",
+            "airDate": "2026-02-11",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/613/1532941.jpg"
+          },
+          {
+            "episode": 20,
+            "title": "33. Bölüm",
+            "airDate": "2026-02-18",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/614/1535513.jpg"
+          },
+          {
+            "episode": 21,
+            "title": "34. Bölüm",
+            "airDate": "2026-02-25",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/615/1538608.jpg"
+          },
+          {
+            "episode": 22,
+            "title": "35. Bölüm",
+            "airDate": "2026-03-04",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/616/1540883.jpg"
+          },
+          {
+            "episode": 23,
+            "title": "36. Bölüm",
+            "airDate": "2026-03-11",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/617/1543396.jpg"
+          },
+          {
+            "episode": 24,
+            "title": "37. Bölüm",
+            "airDate": "2026-03-18",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/619/1549863.jpg"
+          },
+          {
+            "episode": 25,
+            "title": "38. Bölüm",
+            "airDate": "2026-03-25",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/619/1548179.jpg"
+          },
+          {
+            "episode": 26,
+            "title": "39. Bölüm",
+            "airDate": "2026-04-01",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/619/1549941.jpg"
+          },
+          {
+            "episode": 27,
+            "title": "40. Bölüm",
+            "airDate": "2026-04-08",
+            "duration": "130m",
+            "overview": ""
+          },
+          {
+            "episode": 28,
+            "title": "41. Bölüm",
+            "airDate": "2026-04-22",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/621/1553928.jpg"
+          },
+          {
+            "episode": 29,
+            "title": "42. Bölüm",
+            "airDate": "2026-04-29",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/623/1558099.jpg"
+          },
+          {
+            "episode": 30,
+            "title": "43. Bölüm",
+            "airDate": "2026-05-06",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/624/1560251.jpg"
+          },
+          {
+            "episode": 31,
+            "title": "44. Bölüm",
+            "airDate": "2026-05-13",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/625/1562827.jpg"
+          },
+          {
+            "episode": 32,
+            "title": "45. Bölüm",
+            "airDate": "2026-05-20",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/625/1564628.jpg"
+          },
+          {
+            "episode": 33,
+            "title": "46. Bölüm",
+            "airDate": "2026-06-03",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/627/1568664.jpg"
+          },
+          {
+            "episode": 34,
+            "title": "47. Bölüm (Final)",
+            "airDate": "2026-06-10",
+            "duration": "130m",
+            "overview": "",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/628/1570720.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "title": "Lioness",
     "type": "TV Show",
     "year": 2023,
