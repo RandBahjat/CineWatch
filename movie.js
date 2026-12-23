@@ -6816,7 +6816,30 @@ function openDetailsModal(movieId, from4k = null) {
 
   setTimeout(() => {
     window.scrollTo(0, 0);
-    if (detailsSection) detailsSection.scrollTo(0, 0);
+    if (detailsSection) {
+      detailsSection.scrollTo(0, 0);
+      detailsSection.style.setProperty("--cw-scroll-p", "0");
+      if (!detailsSection._cwMobileScrollBound) {
+        detailsSection._cwMobileScrollBound = true;
+        let _cwBlurRaf = 0;
+        const _updateMobileDetailsBlur = () => {
+          _cwBlurRaf = 0;
+          if (window.innerWidth > 768 || detailsSection.classList.contains("hidden")) {
+            detailsSection.style.setProperty("--cw-scroll-p", "0");
+            return;
+          }
+          const scrollY = Math.max(detailsSection.scrollTop || 0, window.scrollY || 0);
+          const progress = Math.min(1, Math.max(0, scrollY / 220));
+          detailsSection.style.setProperty("--cw-scroll-p", progress.toFixed(4));
+        };
+        const _scheduleMobileDetailsBlur = () => {
+          if (!_cwBlurRaf) _cwBlurRaf = requestAnimationFrame(_updateMobileDetailsBlur);
+        };
+        detailsSection.addEventListener("scroll", _scheduleMobileDetailsBlur, { passive: true });
+        window.addEventListener("scroll", _scheduleMobileDetailsBlur, { passive: true });
+        window.addEventListener("resize", _scheduleMobileDetailsBlur, { passive: true });
+      }
+    }
     const detailsBg = document.getElementById("detailsBg");
     if (detailsBg) {
       const detailsHeroImg = (movie.backdrop || movie.poster || '').trim();
