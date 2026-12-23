@@ -4624,3 +4624,112 @@ body.rtl-layout .hero-slide-counter {
 .anime-audio-pill.active .server-pill-icon {
   opacity: 1;
 }
+
+/* ── Details Page Poster Card (Desktop + Mobile + RTL) ── */
+.details-hero-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.25rem;
+  width: 100%;
+}
+
+.details-poster-card {
+  position: relative;
+  flex: 0 0 220px;
+  width: 220px;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #14171f;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72), 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.details-poster-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.details-poster-card.hidden {
+  display: none !important;
+}
+
+.details-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.details-hero-main .details-hero-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 680px;
+}
+
+body.rtl-layout .details-hero-main {
+  direction: rtl;
+}
+
+body.rtl-layout .details-hero-main .details-hero-info {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (min-width: 1400px) {
+  .details-poster-card {
+    flex: 0 0 240px;
+    width: 240px;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .details-hero-main {
+    gap: 1.5rem;
+  }
+
+  .details-poster-card {
+    flex: 0 0 175px;
+    width: 175px;
+  }
+}
+
+@media (max-width: 768px) {
+  .details-hero-container {
+    overflow: visible !important;
+  }
+
+  .details-hero-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .details-poster-card {
+    flex: 0 0 auto;
+    width: 112px;
+    margin-top: -54px;
+    border-radius: 10px;
+    z-index: 15;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.78), 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  .details-poster-card:hover {
+    transform: none;
+  }
+
+  .details-hero-main .details-hero-info {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .details-poster-card {
+    width: 100px;
+    margin-top: -46px;
+    border-radius: 9px;
+  }
+}
+

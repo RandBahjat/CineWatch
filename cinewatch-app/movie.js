@@ -6821,6 +6821,25 @@ function openDetailsModal(movieId, from4k = null) {
     if (detailsBg) {
       const detailsHeroImg = (movie.backdrop || movie.poster || '').trim();
       detailsBg.style.backgroundImage = `url('${detailsHeroImg}')`;
+
+      // Populate vertical poster on Details page
+      const detailsPosterWrap = document.getElementById("detailsPosterWrap");
+      const detailsPoster = document.getElementById("detailsPoster");
+      if (detailsPosterWrap && detailsPoster) {
+        const rawPoster = (movie.poster || movie.backdrop || "").trim();
+        const posterUrl = cwOptimizeTmdbImg(rawPoster, "w500");
+        if (posterUrl) {
+          detailsPoster.onerror = () => {
+            detailsPosterWrap.classList.add("hidden");
+          };
+          detailsPoster.src = posterUrl;
+          detailsPoster.alt = `${movie.title || "Title"} poster`;
+          detailsPosterWrap.classList.remove("hidden");
+        } else {
+          detailsPoster.removeAttribute("src");
+          detailsPosterWrap.classList.add("hidden");
+        }
+      }
       
       // Cancel previous trailer timer and remove iframe
       clearTimeout(window._detailsTrailerTimer);

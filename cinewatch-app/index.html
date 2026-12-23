@@ -32,7 +32,7 @@
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
     <link rel="stylesheet" href="movie.css?v=20261221_132500">
-    <link rel="stylesheet" href="browse-fix.css?v=20261222_111440">
+    <link rel="stylesheet" href="browse-fix.css?v=20261223_121002">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300" media="print" onload="this.media='all'">
     <noscript>
@@ -164,7 +164,7 @@
     <script src="series-index.js?v=20261223_110424" defer></script>
     <script src="anime-index.js?v=20261223_110424" defer></script>
     <script src="fourk-data.js?v=20261220_180100" defer></script>
-    <script src="movie.js?v=20261223_111504" defer></script>
+    <script src="movie.js?v=20261223_121002" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261130_13280" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -922,8 +922,11 @@
         <!-- 1. Hero Content (exactly 100vh) -->
         <div class="details-hero-container">
             <div class="details-content-wrapper">
-                
-                <div class="details-hero-info">
+                <div class="details-hero-main">
+                    <div class="details-poster-card hidden" id="detailsPosterWrap">
+                        <img id="detailsPoster" class="details-poster-img" src="" alt="" loading="eager" decoding="async" />
+                    </div>
+                    <div class="details-hero-info">
                 <!-- Title / Logo area -->
                 <img id="detailsLogo" class="details-logo hidden" src="" alt="Movie Logo" />
                 <h1 class="details-title-large notranslate" translate="no" id="detailsTitle">Movie Title</h1>
@@ -989,7 +992,8 @@
                     <span class="cast-label notranslate" translate="no" id="labelDirector">Director:</span>
                     <span id="detailsDirectorText" class="cast-text"></span>
                 </div>
-            </div>
+                    </div>
+                </div>
 
                 <!-- Cast List -->
                 <div class="details-cast-list hidden" id="detailsCastContainer">
