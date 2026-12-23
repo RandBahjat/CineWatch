@@ -4765,12 +4765,9 @@ body.rtl-layout .details-hero-main .details-hero-info {
   height: 100dvh !important;
   padding: 0 !important;
   margin: 0 !important;
-  background:
-    radial-gradient(60% 50% at 85% 10%, rgba(99, 102, 241, 0.16) 0%, transparent 65%),
-    radial-gradient(55% 45% at 15% 90%, rgba(229, 9, 20, 0.14) 0%, transparent 65%),
-    rgba(7, 9, 14, 0.94) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
+  background: #07090e !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   z-index: 100000 !important;
   display: flex !important;
   align-items: center !important;
@@ -4779,8 +4776,80 @@ body.rtl-layout .details-hero-main .details-hero-info {
   overflow-x: hidden !important;
 }
 
+/* Infinite Seamless Looping Movie Poster Wall Background */
+.cw-au-poster-wall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cw-au-poster-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% + 1600px);
+  height: 100%;
+  background-image: url("auth-posters-wall.jpg");
+  background-repeat: repeat;
+  background-size: 1600px 900px;
+  opacity: 0.48;
+  will-change: transform;
+  animation: cwPosterWallLoop 46s linear infinite;
+}
+
+#authModal.hidden .cw-au-poster-track {
+  animation-play-state: paused;
+}
+
+.cw-au-poster-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 52% at 82% 14%, rgba(99, 102, 241, 0.22) 0%, transparent 65%),
+    radial-gradient(58% 48% at 18% 86%, rgba(229, 9, 20, 0.2) 0%, transparent 65%),
+    radial-gradient(ellipse 78% 78% at 50% 50%, rgba(7, 9, 14, 0.45) 0%, rgba(7, 9, 14, 0.84) 100%);
+}
+
+@keyframes cwPosterWallLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-1600px, 0, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .cw-au-poster-track {
+    width: calc(100% + 960px);
+    background-size: 960px 540px;
+    opacity: 0.42;
+    animation: cwPosterWallLoopMobile 36s linear infinite;
+  }
+
+  @keyframes cwPosterWallLoopMobile {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-960px, 0, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-au-poster-track {
+    animation: none !important;
+  }
+}
+
 .cw-au-stage {
   position: relative;
+  z-index: 2;
   width: 100%;
   min-height: 100%;
   display: flex;

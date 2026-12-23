@@ -32,7 +32,7 @@
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
     <link rel="stylesheet" href="movie.css?v=20261221_132500">
-    <link rel="stylesheet" href="browse-fix.css?v=20261224_013630">
+    <link rel="stylesheet" href="browse-fix.css?v=20261224_015135">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300" media="print" onload="this.media='all'">
     <noscript>
@@ -2031,6 +2031,11 @@
 
     <!-- Authentication (Login / Signup) Modal - Double-Slider Design -->
     <div class="modal-overlay hidden" id="authModal" onclick="if (event.target === this) closeAuthModal()">
+        <div class="cw-au-poster-wall" aria-hidden="true">
+            <div class="cw-au-poster-track"></div>
+        </div>
+        <div class="cw-au-poster-vignette" aria-hidden="true"></div>
+
         <div class="cw-au-stage" onclick="if (event.target === this) closeAuthModal()">
             <div class="cw-au-topbar">
                 <button type="button" class="auth-back-home-btn" onclick="closeAuthModal()" aria-label="Back to Home">

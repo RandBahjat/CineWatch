@@ -42,7 +42,8 @@ const SYNCED_FILES = [
   "security-gate.css",
   "api.js",
   "ai-assistant.js",
-  "sw.js"
+  "sw.js",
+  "auth-posters-wall.jpg"
 ];
 
 // Files watched for live changes (excludes auto-generated index files to prevent loops)
