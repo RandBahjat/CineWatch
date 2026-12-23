@@ -26,6 +26,26 @@ window._MOVIES_DATA = [
     
   },
   {
+    title: "Ebenezer",
+    type: "Movie",
+    year: 2026,
+    rating: "7.2",
+    age: "PG-13",
+    duration: "1h 55m",
+    genres: ["Comedy","Drama","Fantasy"],
+    poster: "https://www.themoviedb.org/t/p/w1280/dW6CyAIlQTsvdJ3bLrCxY2SSchn.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/oveb9ughaDh4GkjmVHvSgFnEzlM.jpg",
+    videoUrl: "1567605",
+    trailerUrl: "https://www.themoviedb.org/video/play?key=l_Ozo1xUgbU",
+    overview: "On Christmas Eve in Victorian London, cold-hearted moneylender Ebenezer Scrooge is haunted by three spirits who force him to confront his past, present, and grim future for one last shot at redemption.",
+    overviewKurdish: "لە شەوی کریسمسدا لە لەندەنی سەردەمی ڤیکتۆریا، سەرمایەدارە دڵڕەقەکە «ئێبێنێزەر سکرووج» لەلایەن سێ ڕۆحەوە سەردان دەکرێت کە ناچاری دەکەن ڕووبەڕووی ڕابردوو، ئێستا و داهاتووە تاریکەکەی ببێتەوە بۆ دوا دەرفەتی چاکبوونەوە.",
+    director: "Ti West",
+    cast: ["Johnny Depp, Rupert Grint, Andrea Riseborough, Sam Claflin, Daisy Ridley, Tramell Tillman, Ian McKellen, Arthur Conti, Ellie Bamber, Charlie Murphy"],
+    trending: true,
+    featured: false,
+    
+  },
+  {
     title: "The Cat in the Hat",
     type: "Movie",
     year: 2026,
