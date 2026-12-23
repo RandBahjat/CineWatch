@@ -34,7 +34,7 @@ window._MOVIES_DATA = [
     duration: "1h 55m",
     genres: ["Comedy","Drama","Fantasy"],
     poster: "https://www.themoviedb.org/t/p/w1280/dW6CyAIlQTsvdJ3bLrCxY2SSchn.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/oveb9ughaDh4GkjmVHvSgFnEzlM.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/274ahmbkJSzdmcWrWSTu9DFv5rp.jpg",
     videoUrl: "1567605",
     trailerUrl: "https://www.themoviedb.org/video/play?key=l_Ozo1xUgbU",
     overview: "On Christmas Eve in Victorian London, cold-hearted moneylender Ebenezer Scrooge is haunted by three spirits who force him to confront his past, present, and grim future for one last shot at redemption.",
