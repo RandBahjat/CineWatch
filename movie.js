@@ -39,8 +39,8 @@ let FEATURED_TITLES = [
 ];
 let TOP_10_TRENDING_TODAY = [
   "Avengers: Doomsday",
+  "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
   "Dune: Part Three",
-  "Ray Gunn",
   "The Cat in the Hat",
   "Spider-Man: Brand New Day",
   "The Odyssey",
@@ -605,7 +605,7 @@ async function cwEnsureFullCatalogFor(movie) {
       }
     });
   } else if (!isAnime && window._SERIES_INDEX_ONLY) {
-    await cwLoadScriptOnce("series-data.js?v=20261224_153420");
+    await cwLoadScriptOnce("series-data.js?v=20261224_155220");
     window._SERIES_INDEX_ONLY = false;
     const fullList = Array.isArray(window._SERIES_DATA) ? window._SERIES_DATA : [];
     const byKey = new Map();

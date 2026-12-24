@@ -1,6 +1,612 @@
 // CineWatch - Series Data (Auto-updated 2026-12-23)
 window._SERIES_DATA = [
   {
+    "id": "emily-in-paris-2020",
+    "title": "Emily in Paris",
+    "type": "TV Show",
+    "year": 2020,
+    "rating": 7,
+    "age": "TV-MA",
+    "duration": "6 Seasons",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/652/1630937.jpg",
+    "backdrop": "https://images.metahub.space/background/large/tt8962124/img",
+    "videoUrl": "82596",
+    "trailerUrl": "",
+    "overview": "After landing her dream job in Paris, Chicago marketing exec Emily Cooper embraces her adventurous new life while juggling work, friends and romance.",
+    "overviewKurdish": "دوای ئەوەی ئێمیلی کوپەر، شارەزای بازاڕگەری لە شیکاگۆ، کارە خەونییەکەی لە پاریس بەدەست دەهێنێت، دەست بە ژیانێکی نوێی پڕ لە سەرکێشی دەکات لە کاتێکدا هاوسەنگی لە نێوان کار، هاوڕێیەتی و خۆشەویستیدا ڕادەگرێت.",
+    "director": "Darren Star",
+    "cast": [
+      "Lily Collins",
+      "Ashley Park",
+      "Philippine Leroy-Baulieu",
+      "Samuel Arnold",
+      "Bruno Gouery",
+      "Lucas Bravo",
+      "Camille Razat",
+      "Lucien Laviscount"
+    ],
+    "trending": true,
+    "featured": false,
+    "is4k": false,
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Emily in Paris",
+            "airDate": "2020-10-02",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/276/690387.jpg",
+            "duration": "30m",
+            "overview": "Emily brings her can-do American attitude and fresh ideas to her new office in Paris, but her inability to speak French turns out to be a major faux pas."
+          },
+          {
+            "episode": 2,
+            "title": "Masculin Féminin",
+            "airDate": "2020-10-02",
+            "rating": 7.6,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/276/690388.jpg",
+            "duration": "27m",
+            "overview": "Emily navigates the intricacies of French amour when her enthusiasm at a work soirée impresses a flirtatious — and married — client."
+          },
+          {
+            "episode": 3,
+            "title": "Sexy or Sexist",
+            "airDate": "2020-10-02",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/276/690389.jpg",
+            "duration": "26m",
+            "overview": "Emily voices her concerns over a risqué new ad campaign while juggling plumbing problems, language lessons and disagreeable co-workers."
+          },
+          {
+            "episode": 4,
+            "title": "A Kiss Is Just a Kiss",
+            "airDate": "2020-10-02",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/276/690390.jpg",
+            "duration": "27m",
+            "overview": "A sweet new acquaintance helps Emily sniff out a potentially huge new client, but a messy workplace liaison endangers the deal."
+          },
+          {
+            "episode": 5,
+            "title": "Faux Amis",
+            "airDate": "2020-10-02",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/276/690391.jpg",
+            "duration": "27m",
+            "overview": "Emily discovers that her growing social media following opens doors in Paris, and a friendly night out on the town leads to a tête-à-tête with Gabriel."
+          },
+          {
+            "episode": 6,
+            "title": "Ringarde",
+            "airDate": "2020-10-02",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/276/690392.jpg",
+            "duration": "29m",
+            "overview": "When a meeting with an iconic couture house unravels over a basic mistake, Emily finds comfort in the company of a seemingly charming professor."
+          },
+          {
+            "episode": 7,
+            "title": "French Ending",
+            "airDate": "2020-10-02",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/276/690393.jpg",
+            "duration": "28m",
+            "overview": "After agreeing to watch over an American actress at a chic red-carpet event, Emily finds her night — and her famous charge — spinning out of control."
+          },
+          {
+            "episode": 8,
+            "title": "Family Affair",
+            "airDate": "2020-10-02",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/276/690394.jpg",
+            "duration": "29m",
+            "overview": "Emily's weekend trip to a friend's château fizzles like day-old champagne. Back in Paris, Mindy's reluctant meet-up with old friends ends on a high note."
+          },
+          {
+            "episode": 9,
+            "title": "An American Auction in Paris",
+            "airDate": "2020-10-02",
+            "rating": 7.6,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/276/690395.jpg",
+            "duration": "24m",
+            "overview": "A charity auction, a donated gown and an avant-garde design duo add up to trouble for Emily as she catches the eye of Pierre Cadault's heir apparent."
+          },
+          {
+            "episode": 10,
+            "title": "Cancel Couture",
+            "airDate": "2020-10-02",
+            "rating": 7.6,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/276/690396.jpg",
+            "duration": "34m",
+            "overview": "With her job on the line over a Fashion Week debacle, Emily scrambles to devise a new plan while preparing to say adieu to a good friend."
+          }
+        ]
+      },
+      {
+        "season": 2,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Voulez-Vous Coucher Avec Moi?",
+            "airDate": "2021-12-22",
+            "rating": 7.1,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/385/964054.jpg",
+            "duration": "27m",
+            "overview": "Feeling très guilty over her encounter with Gabriel, Emily decides to move on with a romantic weekend away. Mindy's new job turns out to be a total drag."
+          },
+          {
+            "episode": 2,
+            "title": "Do You Know the Way to St. Tropez?",
+            "airDate": "2021-12-22",
+            "rating": 7.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/385/964055.jpg",
+            "duration": "28m",
+            "overview": "Working on a weekend? Quelle horreur. Even in Saint-Tropez, Emily can't leave her job behind, but after a social media gaffe, she may not have a choice."
+          },
+          {
+            "episode": 3,
+            "title": "Bon Anniversaire!",
+            "airDate": "2021-12-22",
+            "rating": 7.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/385/964056.jpg",
+            "duration": "27m",
+            "overview": "While planning a dinner party for her birthday, Emily gets steamy with Camille's friends and accepts Gabriel's helping hand with the menu."
+          },
+          {
+            "episode": 4,
+            "title": "Jules and Em",
+            "airDate": "2021-12-22",
+            "rating": 7.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/385/964057.jpg",
+            "duration": "35m",
+            "overview": "When Emily's personal drama impacts her work at Savoir, it pushes her to focus harder on her French lessons. Mindy faces off with a mime at her new gig."
+          },
+          {
+            "episode": 5,
+            "title": "An Englishman in Paris",
+            "airDate": "2021-12-22",
+            "rating": 7.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/385/964058.jpg",
+            "duration": "28m",
+            "overview": "Emily tries to practice speaking en Français with a bored classmate while juggling Gabriel's restaurant debut, a Chopard soirée and a seething Camille."
+          },
+          {
+            "episode": 6,
+            "title": "Boiling Point",
+            "airDate": "2021-12-22",
+            "rating": 7.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/385/964059.jpg",
+            "duration": "30m",
+            "overview": "Tempers flare on the opening night of Chez Lavaux. Emily feels Alfie has misjudged her style and joie de vivre. Sylvie catches the eye of a photographer."
+          },
+          {
+            "episode": 7,
+            "title": "The Cook, the Thief, Her Ghost and His Lover",
+            "airDate": "2021-12-22",
+            "rating": 7.1,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/385/964060.jpg",
+            "duration": "30m",
+            "overview": "Emily finally establishes a rapport with Alfie, but a borrowed jacket makes things beaucoup awkward. Sylvie bristles over Savoir's new American client."
+          },
+          {
+            "episode": 8,
+            "title": "Champagne Problems",
+            "airDate": "2021-12-22",
+            "rating": 7.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/385/964061.jpg",
+            "duration": "27m",
+            "overview": "After a suspiciously decadent dinner with Alfie, Emily heads to Camille's family chateau, where more than just the tops of Champére bottles pop off."
+          },
+          {
+            "episode": 9,
+            "title": "Scents & Sensibility",
+            "airDate": "2021-12-22",
+            "rating": 7.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/385/964062.jpg",
+            "duration": "29m",
+            "overview": "Emily's boss from Chicago digs deeper into Savoir's accounts, putting Sylvie on edge. Mindy's budding romance suffers a blow when her secret comes out."
+          },
+          {
+            "episode": 10,
+            "title": "French Revolution",
+            "airDate": "2021-12-22",
+            "rating": 7.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/385/964063.jpg",
+            "duration": "39m",
+            "overview": "Emily finds her loyalties torn when a fashion show at Versailles sets the stage for a showdown that could determine Savoir's future — and her own."
+          }
+        ]
+      },
+      {
+        "season": 3,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "I Have Two Lovers",
+            "airDate": "2022-12-21",
+            "rating": 6.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/436/1090464.jpg",
+            "duration": "36m",
+            "overview": "An impromptu coiffure change is Emily's only quick decision as she drags her heels over choosing a path forward for her career and her love life."
+          },
+          {
+            "episode": 2,
+            "title": "What's It All About...",
+            "airDate": "2022-12-21",
+            "rating": 6.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/436/1090465.jpg",
+            "duration": "33m",
+            "overview": "With Savoir spiraling into chaos, Emily reaches out to a former colleague for help. But an attempted détente during a glitzy gala quickly goes south."
+          },
+          {
+            "episode": 3,
+            "title": "Coo D'état",
+            "airDate": "2022-12-21",
+            "rating": 6.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/436/1090466.jpg",
+            "duration": "32m",
+            "overview": "Sylvie turns on the charm when working conditions deteriorate, Mindy gets up to risqué business backstage, and Emily makes up her mind about what's next."
+          },
+          {
+            "episode": 4,
+            "title": "Live From Paris, It's Emily Cooper",
+            "airDate": "2022-12-21",
+            "rating": 6.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/436/1090467.jpg",
+            "duration": "31m",
+            "overview": "While playing tourist in Paris, Emily scores a side hustle that puts her language lessons to the test. Camille hits it off with an intriguing artist."
+          },
+          {
+            "episode": 5,
+            "title": "Ooo La La Liste",
+            "airDate": "2022-12-21",
+            "rating": 6.9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/436/1090468.jpg",
+            "duration": "33m",
+            "overview": "Emily tries to use her influence to land Sylvie a spot on a who's-who list, Mindy bumps into a well-connected old friend, and Alfie throws a party."
+          },
+          {
+            "episode": 6,
+            "title": "Ex-en-Provence",
+            "airDate": "2022-12-21",
+            "rating": 6.9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/436/1090469.jpg",
+            "duration": "34m",
+            "overview": "A luxury car event takes Emily and her crew to a chateau in Provence, where lavender fields, a lavish meal and a surprise guest set off romantic sparks."
+          },
+          {
+            "episode": 7,
+            "title": "How to Lose a Designer in 10 Days",
+            "airDate": "2022-12-21",
+            "rating": 6.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/436/1090470.jpg",
+            "duration": "27m",
+            "overview": "As a double dose of fashion designer drama strikes Agence Grateau, Mindy asks Emily and Gabriel for backup after she receives an enigmatic invitation."
+          },
+          {
+            "episode": 8,
+            "title": "Fashion Victim",
+            "airDate": "2022-12-21",
+            "rating": 6.9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/436/1090471.jpg",
+            "duration": "27m",
+            "overview": "Things look touch-and-go for Pierre as rumors swirl around his store opening. Sylvie reaches out to an old acquaintance. Emily supports a glum Gabriel."
+          },
+          {
+            "episode": 9,
+            "title": "Love Is in the Air",
+            "airDate": "2022-12-21",
+            "rating": 6.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/436/1090472.jpg",
+            "duration": "37m",
+            "overview": "Already feeling unsure about where she stands with Alfie, Emily finds herself on shaky ground with Mindy's boyfriend. Gabriel focuses on his future."
+          },
+          {
+            "episode": 10,
+            "title": "Charade",
+            "airDate": "2022-12-21",
+            "rating": 6.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/436/1090473.jpg",
+            "duration": "37m",
+            "overview": "In between undermining a colleague and helping Gabriel achieve his culinary dream, Emily attends a celebration in Champagne that takes a shocking turn."
+          }
+        ]
+      },
+      {
+        "season": 4,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Break Point",
+            "airDate": "2024-08-15",
+            "rating": 7.1,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/531/1328750.jpg",
+            "duration": "33m",
+            "overview": "One wedding disaster and a viral video later, Emily scrambles to get both her personal and professional affairs in order before the French Open."
+          },
+          {
+            "episode": 2,
+            "title": "Love on the Run",
+            "airDate": "2024-08-15",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/531/1328751.jpg",
+            "duration": "35m",
+            "overview": "Worry turns to anger after Emily spills a big secret to Gabriel. Mindy finds a skeleton in JVMA's couture closet. Camille throws Monet at her problems."
+          },
+          {
+            "episode": 3,
+            "title": "Masquerade",
+            "airDate": "2024-08-15",
+            "rating": 7.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/531/1328752.jpg",
+            "duration": "33m",
+            "overview": "As Gabriel's living situation turns très compliqué, Emily plans a lavish masquerade ball for Maison Lavaux, where feelings are shared — and choices made."
+          },
+          {
+            "episode": 4,
+            "title": "The Grey Area",
+            "airDate": "2024-08-15",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/531/1328753.jpg",
+            "duration": "34m",
+            "overview": "Emily seeks a private spot for a romantic rendezvous, Sylvie calls in a favor for Laurent's club opening, and Mindy's relationship hits an impasse."
+          },
+          {
+            "episode": 5,
+            "title": "Trompe l'oeil",
+            "airDate": "2024-08-15",
+            "rating": 6.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/531/1328754.jpg",
+            "duration": "35m",
+            "overview": "Looks prove deceiving as Agence Grateau hypes a skincare line and Gabriel's restaurant chases a Michelin star. Trouble brews on Camille's shopping trip."
+          },
+          {
+            "episode": 6,
+            "title": "Last Christmas",
+            "airDate": "2024-09-12",
+            "rating": 7.1,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/535/1337988.jpg",
+            "duration": "39m",
+            "overview": "After a last-minute change in Christmas plans, Emily detours to a ski chalet in the French Alps, where a day on the slopes takes a bad turn."
+          },
+          {
+            "episode": 7,
+            "title": "Lost in Translation",
+            "airDate": "2024-09-12",
+            "rating": 7.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/535/1337989.jpg",
+            "duration": "38m",
+            "overview": "Emily acquires a protege courtesy of Sylvie and experiences a communication breakdown with Gabriel. Mindy takes a top-down approach to her new gig."
+          },
+          {
+            "episode": 8,
+            "title": "Back on the Crazy Horse",
+            "airDate": "2024-09-12",
+            "rating": 7.1,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/535/1337990.jpg",
+            "duration": "31m",
+            "overview": "Emily's dashing rescuer reappears and extends an enticing invitation. Mindy teases her performance at Crazy Horse. Genevieve overstays her welcome."
+          },
+          {
+            "episode": 9,
+            "title": "Roman Holiday",
+            "airDate": "2024-09-12",
+            "rating": 7.6,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/535/1337991.jpg",
+            "duration": "32m",
+            "overview": "As a new neighbor moves in, Emily does the unthinkable and takes a vacation day, saying au revoir to work — and ciao to a charming tour guide in Rome."
+          },
+          {
+            "episode": 10,
+            "title": "All Roads Lead to Rome",
+            "airDate": "2024-09-12",
+            "rating": 7.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/535/1337992.jpg",
+            "duration": "46m",
+            "overview": "Mixing business with pleasure? Not how Emily wants to spend her time in Italy. The stars align for Gabriel, and Mindy finds inspiration among the ruins."
+          }
+        ]
+      },
+      {
+        "season": 5,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "La Dolce Emily",
+            "airDate": "2025-12-18",
+            "rating": 7.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510326.jpg",
+            "duration": "34m",
+            "overview": "Emily muddies her haute heels to sniff out a fresh opportunity, while Sylvie charms Rome's elite with help from a cash-strapped princess."
+          },
+          {
+            "episode": 2,
+            "title": "Got to be Real",
+            "airDate": "2025-12-18",
+            "rating": 7.1,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510327.jpg",
+            "duration": "34m",
+            "overview": "A fashion faux pas makes Emily question what's authentic and what's not. Mindy gets shaken up when she's enlisted to garnish a colossal cocktail."
+          },
+          {
+            "episode": 3,
+            "title": "Intimissimi Issues",
+            "airDate": "2025-12-18",
+            "rating": 7.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510328.jpg",
+            "duration": "35m",
+            "overview": "Sylvie and Giancarlo's on-set squabbles drive their production off-script. A revealing lingerie campaign inspires Emily to bare something deeper."
+          },
+          {
+            "episode": 4,
+            "title": "Rome Has Fallen",
+            "airDate": "2025-12-18",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510329.jpg",
+            "duration": "38m",
+            "overview": "Sylvie braces for premiere-day criticism in Solitano. Mindy dodges a tough conversation. Emily discovers that viral success isn't all roses."
+          },
+          {
+            "episode": 5,
+            "title": "Bonjour Paris!",
+            "airDate": "2025-12-18",
+            "rating": 7.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510330.jpg",
+            "duration": "34m",
+            "overview": "Newly returned to Paris, Emily must intervene when a culinary cancellation imperils a hotel opening. Sylvie unexpectedly becomes a plus-one at home."
+          },
+          {
+            "episode": 6,
+            "title": "The One Where Emily Goes to the Embassy",
+            "airDate": "2025-12-18",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510331.jpg",
+            "duration": "37m",
+            "overview": "Nostalgic for a taste of home, Emily indulges her sweet tooth on American soil. A crash course in social media sends Sylvie spying on a frenemy's feed."
+          },
+          {
+            "episode": 7,
+            "title": "Second Chances",
+            "airDate": "2025-12-18",
+            "rating": 7.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510332.jpg",
+            "duration": "31m",
+            "overview": "A mic-drop moment turns heads at a fashion industry conference. After a flood of bad PR, a luxury water brand turns to Agence Grateau to stay afloat."
+          },
+          {
+            "episode": 8,
+            "title": "Fashion Statement",
+            "airDate": "2025-12-18",
+            "rating": 7.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510333.jpg",
+            "duration": "31m",
+            "overview": "Emily charms a designer's dog to score a meeting. Across town, Sylvie stumbles into scandal at a fête full of family drama."
+          },
+          {
+            "episode": 9,
+            "title": "La Belle Époque",
+            "airDate": "2025-12-18",
+            "rating": 7.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510334.jpg",
+            "duration": "34m",
+            "overview": "Marcello's dreams hang by a thread when he lands a coveted showcase with a two-week turnaround. A surprise visitor reminds Emily of a bygone era."
+          },
+          {
+            "episode": 10,
+            "title": "Veni, Vidi, Venezia",
+            "airDate": "2025-12-18",
+            "rating": 7.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/604/1510335.jpg",
+            "duration": "36m",
+            "overview": "In the sink-or-swim chaos of Venice Fashion Week, Emily scrambles to hit a high-water mark. Back in Paris, the agency faces a tidal wave of its own."
+          }
+        ]
+      },
+      {
+        "season": 6,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "From Greece With Love",
+            "airDate": "2026-12-24",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648182.jpg",
+            "duration": "29m",
+            "overview": "While dealing with a royal pain at the office, Emily mixes business with pleasure to pull off a boozy bachelorette party in Greece."
+          },
+          {
+            "episode": 2,
+            "title": "Mamma Mia - Here We Go Again",
+            "airDate": "2026-12-24",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648183.jpg",
+            "duration": "36m",
+            "overview": "Old flames flicker back to life on Mykonos as Emily goes on a whirlwind tour of the island while Mindy tackles unresolved tensions with an ex."
+          },
+          {
+            "episode": 3,
+            "title": "Le Bal",
+            "airDate": "2026-12-24",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648184.jpg",
+            "duration": "33m",
+            "overview": "Emily's attempt to buy an accessory from a luxury fashion house leads to frustration — and an invitation. Julien's date shares a nasty piece of gossip."
+          },
+          {
+            "episode": 4,
+            "title": "Plus One",
+            "airDate": "2026-12-24",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648185.jpg",
+            "duration": "33m",
+            "overview": "Emily embraces a platonic relationship that comes with A-list benefits. Mindy feels hemmed in by pressure to choose an on-brand wedding dress."
+          },
+          {
+            "episode": 5,
+            "title": "Two for the Road",
+            "airDate": "2026-12-24",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648186.jpg",
+            "duration": "34m",
+            "overview": "Princess Jane complicates Emily's efforts to butter up a reclusive jeweler. Emily and Remi enter new territory when a chateau getaway veers off course."
+          },
+          {
+            "episode": 6,
+            "title": "The Final Runway",
+            "airDate": "2026-12-24",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648187.jpg",
+            "duration": "37m",
+            "overview": "Emily and Sylvie seek to satisfy a provocative avante-garde designer, Princess Jane promotes a fishy new product, and Mindy charms a bookish bohemian."
+          },
+          {
+            "episode": 7,
+            "title": "La Première",
+            "airDate": "2026-12-24",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648188.jpg",
+            "duration": "33m",
+            "overview": "Sylvie plays hardball when Emily makes a daring move. Remi's home life complicates a romantic night, and Mindy hopes to mark a career high with family."
+          },
+          {
+            "episode": 8,
+            "title": "Enemy in Paris",
+            "airDate": "2026-12-24",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648189.jpg",
+            "duration": "38m",
+            "overview": "Emily's personal and professional lives grow ever more entangled as she collaborates with Sylvie on a splashy Fouchet anniversary event."
+          },
+          {
+            "episode": 9,
+            "title": "Grand Prix",
+            "airDate": "2026-12-24",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648190.jpg",
+            "duration": "39m",
+            "overview": "At the Monaco Grand Prix, a group of influential VIPs drive Emily to distraction as Agence Grateau races to recruit an F1 driver for an exclusive fête."
+          },
+          {
+            "episode": 10,
+            "title": "FIN",
+            "airDate": "2026-12-24",
+            "rating": 7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648191.jpg",
+            "duration": "47m",
+            "overview": "A fateful night threatens to unravel the life Emily's built in Paris, forcing her to confront where — and with whom — she truly belongs."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "maxton-hall-the-world-between-us-2024",
     "title": "Maxton Hall — The World Between Us",
     "type": "TV Show",
