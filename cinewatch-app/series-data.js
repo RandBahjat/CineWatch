@@ -37921,7 +37921,7 @@ window._SERIES_DATA = [
     "videoUrl": "1405",
     "trailerUrl": "https://www.themoviedb.org/video/play?key=YQeUmSD1c3g",
     "overview": "He's smart, he's good looking, and he's got a great sense of humor. He's Dexter Morgan, everyone's favorite serial killer. As a Miami forensics expert, he spends his days solving crimes, and nights committing them. But Dexter lives by a strict code of honor that is both his saving grace and lifelong burden. Torn between his deadly compulsion and his desire for true happiness, Dexter is a man in profound conflict with the world and himself.",
-    "overviewKurdish": "",
+    "overviewKurdish": "ئەو زیرەکە، قۆزە و هەستێکی نایابی قسەخۆشیی هەیە. ئەو «دێکستەر مۆرگان»ە، بکوژە زنجیرەییە دڵخوازەکەی هەمووان. وەک شارەزایەکی پزیشکیی دادوەری لە میامی، ڕۆژەکانی بە چارەسەرکردنی تاوانەکان و شەوەکانی بە ئەنجامدانیان بەسەر دەبات. بەڵام دێکستەر بەپێی یاسایەکی توندی شەرەف دەژی کە لە هەمان کاتدا هەم هۆکاری ڕزگاربوونیەتی و هەم بارێکی قورسی تەمەنیەتی. لە نێوان حەزە کوشندەکەی و ئارەزووی بۆ خۆشبەختیی ڕاستەقینەدا، دێکستەر پیاوێکە کە لە ململانێیەکی قووڵدایە لەگەڵ جیهان و خودی خۆیدا.",
     "director": "James Manos Jr.",
     "cast": [
       "Michael C. Hall",
