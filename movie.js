@@ -3819,7 +3819,14 @@ const LATEST_ACTOR_PORTRAITS = {
   "jason momoa": "https://m.media-amazon.com/images/M/MV5BOTBhMTQxZWMtYTE5ZC00NTk4LWEyYjItZTc0Nzg5YjZkMDI1XkEyXkFqcGc@._V1_UX400_.jpg",
   "brittany snow": "https://m.media-amazon.com/images/M/MV5BNjE1MDkzNjUtMDQ5Mi00MzE1LWJkYWUtNzY5ZTQwZDZlODJlXkEyXkFqcGc@._V1_CR169,1,1015,1523_.jpg",
   "tom cruise": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/330px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "chris evans": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Chris_Evans_at_the_2025_Toronto_International_Film_Festival_%28cropped%29.jpg/330px-Chris_Evans_at_the_2025_Toronto_International_Film_Festival_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "chris evans": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Chris_Evans_at_the_2025_Toronto_International_Film_Festival_%28cropped%29.jpg/330px-Chris_Evans_at_the_2025_Toronto_International_Film_Festival_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "dominic mclaughlin": "https://static.tvmaze.com/uploads/images/medium_portrait/570/1427441.jpg",
+  "arabella stanton": "https://static.tvmaze.com/uploads/images/medium_portrait/570/1427442.jpg",
+  "alastair stout": "https://static.tvmaze.com/uploads/images/medium_portrait/570/1427444.jpg",
+  "john lithgow": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/John_Lithgow_at_Met_Opera_Opening_in_2008.jpg/330px-John_Lithgow_at_Met_Opera_Opening_in_2008.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "janet mcteer": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Janet_McTeer_Berlin_2015.jpg/330px-Janet_McTeer_Berlin_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "paapa essiedu": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Paapa_Essiedu_%28The_Outrun%2C_Berlinale_2024%29_%28cropped%29.jpg/330px-Paapa_Essiedu_%28The_Outrun%2C_Berlinale_2024%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "nick frost": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Nick_Frost_by_Gage_Skidmore_3.jpg/330px-Nick_Frost_by_Gage_Skidmore_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
 };
 const ACTOR_AVATAR_GRADIENTS = [
   "linear-gradient(135deg, #b91c1c, #7f1d1d)",
