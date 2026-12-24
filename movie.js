@@ -605,7 +605,7 @@ async function cwEnsureFullCatalogFor(movie) {
       }
     });
   } else if (!isAnime && window._SERIES_INDEX_ONLY) {
-    await cwLoadScriptOnce("series-data.js?v=20261224_155220");
+    await cwLoadScriptOnce("series-data.js?v=20261224_163336");
     window._SERIES_INDEX_ONLY = false;
     const fullList = Array.isArray(window._SERIES_DATA) ? window._SERIES_DATA : [];
     const byKey = new Map();
