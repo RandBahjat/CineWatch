@@ -5422,4 +5422,34 @@ body.rtl-layout .cw-au-topbar {
   }
 }
 
+/* Align Details Page Watchlist (+) Circle Perfectly with Sibling Buttons */
+.details-action-buttons .watchlist-wrapper {
+  width: 54px !important;
+  height: 54px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.details-action-buttons .watchlist-wrapper label.outline-circle {
+  width: 54px !important;
+  height: 54px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+@media (max-width: 768px) {
+  .details-action-buttons .watchlist-wrapper {
+    width: 46px !important;
+    height: 46px !important;
+  }
+
+  .details-action-buttons .watchlist-wrapper label.outline-circle {
+    width: 46px !important;
+    height: 46px !important;
+  }
+}
+
 
