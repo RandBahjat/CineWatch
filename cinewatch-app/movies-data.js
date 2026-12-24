@@ -6,6 +6,26 @@ window._MOVIES_DATA = [
 
  
   {
+    title: "The Further Mis-Adventures of Cliff Booth",
+    type: "Movie",
+    year: 2026,
+    rating: "7.6",
+    age: "R",
+    duration: "2h 23m",
+    genres: ["Comedy","Crime","Drama"],
+    poster: "https://image.tmdb.org/t/p/original/a69ReiJKbuWOqvwPdYOb6MsXVJJ.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
+    videoUrl: "1457866",
+    trailerUrl: "https://www.themoviedb.org/video/play?key=fJH-wfSXnWg",
+    overview: "Set in 1977, years after Once Upon a Time in Hollywood, former stuntman Cliff Booth now works as a gritty Hollywood studio fixer, cleaning up scandals and navigating the shady underbelly of the film industry.",
+    overviewKurdish: "لە ساڵی ١٩٧٧ و چەند ساڵێک دوای ڕووداوەکانی فیلمی پێشوو، «کلیف بوس» ئێستا وەک چارەسەرکەری کێشە نهێنییەکانی ستۆدیۆکانی هۆڵیوود کار دەکات و خۆی لەناو دنیای تاریک و پڕ لە ئاڵۆزیی پیشەسازیی سینەمادا دەبینێتەوە.",
+    director: "David Fincher",
+    cast: ["Brad Pitt, Scott Caan, Elizabeth Debicki, Yahya Abdul-Mateen II, Carla Gugino, Holt McCallany, Timothy Olyphant"],
+    trending: true,
+    featured: false,
+    
+  },
+  {
     title: "Batman: Knightfall Part 2: Knightquest",
     type: "Movie",
     year: 2026,
