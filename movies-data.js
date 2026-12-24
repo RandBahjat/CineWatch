@@ -46,6 +46,26 @@ window._MOVIES_DATA = [
     
   },
   {
+    title: "King",
+    type: "Movie",
+    year: 2026,
+    rating: "TBR",
+    age: "TBR",
+    duration: "3h 17m",
+    genres: ["Action","Crime","Thriller"],
+    poster: "https://www.themoviedb.org/t/p/w1280/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/sUBupT0CM6jB2G3uN1vpgykmzZh.jpg",
+    videoUrl: "1145110",
+    trailerUrl: "https://www.themoviedb.org/video/play?key=6AEju7_sZxg",
+    overview: "A ruthless underworld assassin takes a young protégé under his wing, pulling them both into a high-stakes battle for survival and vengeance against a powerful criminal syndicate.",
+    overviewKurdish: "بکوژێکی دڵڕەقی جیهانی تاوان، شاگردێکی گەنج دەگرێتە خۆی و هەردووکیان دەکەونە ناو ململانێیەکی مەترسیدارەوە بۆ مانەوە و تۆڵەسەندنەوە لە ڕێکخراوێکی گەورەی تاوانکاری.",
+    director: "Siddharth Anand",
+    cast: ["Shah Rukh Khan, Suhana Khan, Abhishek Bachchan, Abhay Verma"],
+    trending: true,
+    featured: false,
+    
+  },
+  {
     title: "Ebenezer",
     type: "Movie",
     year: 2026,
