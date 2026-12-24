@@ -1492,13 +1492,17 @@ function setupHeroBanner() {
   const playText = isSorani ? 'سەیرکردن' : (isArabic ? 'تشغيل' : 'Play');
   const moreText = isSorani ? 'زیاتر ببینە' : (isArabic ? 'عرض المزيد' : 'See More');
 
-  // Generate ALL slides dynamically from featured array (LCP-optimized <img> for slide 0, lazy for rest)
-  const heroSize = window.innerWidth <= 768 ? "w780" : "w1280";
+  // Generate ALL slides dynamically from featured array (crisp original 4K on desktop, vertical poster on mobile)
+  const isMobileHero = window.innerWidth <= 768;
   heroTrack.innerHTML = featured.map((movie, idx) => {
-    const rawBackdrop = movie.backdrop || movie.poster || "";
-    const backdropUrl = cwOptimizeTmdbImg(rawBackdrop, heroSize);
+    const rawBackdrop = isMobileHero
+      ? (movie.poster || movie.backdrop || "")
+      : (movie.backdrop || movie.poster || "");
+    const backdropUrl = isMobileHero
+      ? cwOptimizeTmdbImg(rawBackdrop, "w780")
+      : rawBackdrop;
     const bgMediaHtml = backdropUrl
-      ? `<img src="${backdropUrl}" alt="" ${idx === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async" style="object-position: center 15%;">`
+      ? `<img src="${backdropUrl}" alt="" ${idx === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async" style="object-position: center ${isMobileHero ? 'top' : '15%'};">`
       : "";
     const genresList = (movie.genres || []).slice(0, 3).map(translateGenre).join(" &bull; ");
 
@@ -1723,7 +1727,7 @@ function createMovieCardHTML(movie, rank = null, forcePoster = false, cardOption
   const posterImg = movie.poster || movie.backdrop || "";
   const backdropImg = movie.backdrop || movie.poster || "";
   const desktopImg = cwOptimizeTmdbImg(forcePoster ? posterImg : backdropImg, forcePoster ? "w500" : "w780");
-  const mobileImg = cwOptimizeTmdbImg(posterImg, "w342"); // Mobile screens use lightweight w342 posters
+  const mobileImg = cwOptimizeTmdbImg(posterImg, "w500"); // Crisp w500 posters for Retina mobile screens
 
   return `
     <div class="movie-card ${forcePoster ? 'card-poster-mode' : ''}${extraCardClass}" data-id="${movie.id}">
@@ -6852,7 +6856,7 @@ function openDetailsModal(movieId, from4k = null) {
       const detailsPoster = document.getElementById("detailsPoster");
       if (detailsPosterWrap && detailsPoster) {
         const rawPoster = (movie.poster || movie.backdrop || "").trim();
-        const posterUrl = cwOptimizeTmdbImg(rawPoster, "w500");
+        const posterUrl = cwOptimizeTmdbImg(rawPoster, "w780");
         if (posterUrl) {
           detailsPoster.onerror = () => {
             detailsPosterWrap.classList.add("hidden");
