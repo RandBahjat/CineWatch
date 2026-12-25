@@ -66,11 +66,11 @@ let TRENDING_THIS_WEEK_MOVIES = [
   "Wildwood"
 ];
 let TRENDING_THIS_WEEK_SERIES = [
-  "Blade Runner 2099",
+  "Harry Potter",
+  "Dexter: Resurrection",
   "The Lord of the Rings: The Rings of Power ",
   "The Hunting Wives",
   "The Body",
-  "Dexter: Resurrection",
   "Reacher",
   "VisionQuest",
   "MobLand",
@@ -605,7 +605,7 @@ async function cwEnsureFullCatalogFor(movie) {
       }
     });
   } else if (!isAnime && window._SERIES_INDEX_ONLY) {
-    await cwLoadScriptOnce("series-data.js?v=20261225_230456");
+    await cwLoadScriptOnce("series-data.js?v=20261226_004026");
     window._SERIES_INDEX_ONLY = false;
     const fullList = Array.isArray(window._SERIES_DATA) ? window._SERIES_DATA : [];
     const byKey = new Map();

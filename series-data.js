@@ -121485,6 +121485,72 @@ window._SERIES_DATA = [
     ]
   },
   {
+    "id": "frisco-king-2026",
+    "title": "Frisco King",
+    "type": "TV Show",
+    "year": 2026,
+    "rating": 7.9,
+    "age": "TV-MA",
+    "duration": "1 Season",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Comedy"
+    ],
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/657/1644215.jpg",
+    "backdrop": "https://images.metahub.space/background/large/tt37196475/img",
+    "videoUrl": "296244",
+    "trailerUrl": "",
+    "overview": "Frisco King follows seasoned New Orleans gangster Lee Washington as he lands in Frisco, Texas, and discovers a hustler's playground hidden beneath the polished surface of American suburbia. Recruiting an ambitious protégé, a loyal driver, and a growing network of eccentric partners, Lee transforms small hustles into big business. But, every new score raises the stakes, and as his influence grows, so do the risks, forcing Lee to stay one grift ahead. Frisco may not know it yet, but its new king has arrived.",
+    "overviewKurdish": "چیرۆکی گانگستەرە بەئەزموونەکەی نیو ئۆرلیانز «لی واشنتۆن» دەگێڕێتەوە کاتێک دەگاتە شاری فریسکۆ لە تەکساس و جیهانێکی شاراوەی فێڵ و بازرگانی لەژێر ڕووکارە ڕازاوەکەی شارۆچکەکەدا دەدۆزێتەوە. بە یارمەتیی قوتابییەکی بەتەماح و شۆفێرێکی دڵسۆز، لی فێڵە بچووکەکان دەکاتە بازرگانییەکی گەورە و مەترسیدار.",
+    "director": "Taylor Sheridan",
+    "cast": [
+      "Samuel L. Jackson",
+      "Asa Germann",
+      "Kai Caster",
+      "Lilah Pate",
+      "Savanna Gann",
+      "Sylvester Stallone"
+    ],
+    "trending": false,
+    "featured": false,
+    "is4k": false,
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Life's a Bitch. And That Bitch Has Teeth",
+            "airDate": "2026-12-18",
+            "rating": 7.9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/658/1646351.jpg",
+            "duration": "43m",
+            "overview": "Lee Washington returns to a New Orleans that's moved on without him. Broke and on the run, he calls on old partner Dwight, whose plan is simple: Frisco, Texas. Wealthy suburbs, no competition, easy money. The perfect fresh start."
+          },
+          {
+            "episode": 2,
+            "title": "You've Gotta Give a Little to Get a Little",
+            "airDate": "2026-12-18",
+            "rating": 8.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/658/1646352.jpg",
+            "duration": "37m",
+            "overview": "Lee settles into Frisco with a smile and an angle, spotting opportunity everywhere. Finding an unlikely partner in Teddy, a college dropout hungry for his first real score, Lee turns a simple laundry-delivery startup into the beginnings of an empire."
+          },
+          {
+            "episode": 3,
+            "title": "Slow Ride",
+            "airDate": "2026-12-25",
+            "rating": 8,
+            "thumbnail": "",
+            "duration": "42m",
+            "overview": "While Teddy expands their delivery business, Lee finds Frisco full of untapped opportunities ripe for the taking. But as Dwight demands results, Lee discovers that in a town where everyone has a hustle, staying ahead is never as easy as it looks."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "batman-beyond-1999",
     "title": "Batman Beyond",
     "type": "TV Show",
