@@ -112,6 +112,23 @@ const POPULAR_SERIES = [
   "Game of Thrones",
   "The Sopranos",
 ];
+const POPULAR_ANIME = [
+  "Attack on Titan",
+  "One Piece",
+  "Dragon Ball Super: Beerus",
+  "Solo Leveling",
+  "Demon Slayer: Kimetsu no Yaiba",
+  "JUJUTSU KAISEN",
+  "Death Note",
+  "Bleach: Thousand-Year Blood War",
+  "Naruto Shippuden",
+  "Hunter x Hunter",
+  "Dragon Ball Z",
+  "Vinland Saga",
+  "Chainsaw Man",
+  "Berserk",
+  "One Punch Man"
+];
 let UPCOMING_MOVIES = ["Sonic the Hedgehog 4","Godzilla x Kong: Supernova","Spider-Man: Beyond the Spider-Verse"];
 
 // Expose globally so apps & modules can sync seamlessly with movie.js
@@ -121,6 +138,7 @@ window.TRENDING_THIS_WEEK_MOVIES = TRENDING_THIS_WEEK_MOVIES;
 window.TRENDING_THIS_WEEK_SERIES = TRENDING_THIS_WEEK_SERIES;
 window.POPULAR_MOVIES = POPULAR_MOVIES;
 window.POPULAR_SERIES = POPULAR_SERIES;
+window.POPULAR_ANIME = POPULAR_ANIME;
 window.UPCOMING_MOVIES = UPCOMING_MOVIES;
 
 // ==========================================
@@ -1829,12 +1847,20 @@ function renderRemainingCarousels() {
     }
   });
 
-  // 3. Popular Anime
-  const recentAnime = MOVIES.filter(m => m.isAnime || String(m.type || '').toLowerCase() === "anime" || (m.genres && m.genres.some(g => String(g).toLowerCase() === "anime"))).slice(0, 15);
-  const explicitTrendingAnime = MOVIES.filter(m => (m.isAnime || String(m.type || '').toLowerCase() === "anime" || (m.genres && m.genres.some(g => String(g).toLowerCase() === "anime"))) && m.trending);
+  // 3. Popular Anime: Curated POPULAR_ANIME list first in exact order, with fallback
+  const isAnimeEntry = (m) =>
+    Boolean(
+      m &&
+      (m.isAnime ||
+        String(m.type || "").toLowerCase() === "anime" ||
+        (m.genres && m.genres.some((g) => String(g).toLowerCase() === "anime")))
+    );
+  const listPopularAnime = getMoviesFromList(POPULAR_ANIME, isAnimeEntry);
+  const recentAnime = MOVIES.filter(isAnimeEntry).slice(0, 15);
+  const explicitTrendingAnime = MOVIES.filter((m) => isAnimeEntry(m) && m.trending);
   const mergedTrendingAnime = [];
   const seenAnimeIds = new Set();
-  [...recentAnime, ...explicitTrendingAnime].forEach(a => {
+  [...listPopularAnime, ...recentAnime, ...explicitTrendingAnime].forEach((a) => {
     if (a && a.id && !seenAnimeIds.has(a.id)) {
       seenAnimeIds.add(a.id);
       mergedTrendingAnime.push(a);
@@ -1843,7 +1869,7 @@ function renderRemainingCarousels() {
 
   const remainingShelfMap = {
     trendingSeriesTrack: listTrendingSeries.length > 0 ? listTrendingSeries : mergedTrendingSeries,
-    trendingAnimeTrack: mergedTrendingAnime,
+    trendingAnimeTrack: listPopularAnime.length > 0 ? listPopularAnime : mergedTrendingAnime,
     popularMoviesTrack: getMoviesFromList(POPULAR_MOVIES, (m) => m.type !== "TV Show"),
     popularSeriesTrack: getMoviesFromList(POPULAR_SERIES, (m) => m.type === "TV Show" || m.type === "Series"),
     upcomingMoviesTrack: getMoviesFromList(UPCOMING_MOVIES),
