@@ -68,15 +68,15 @@ let TRENDING_THIS_WEEK_MOVIES = [
 let TRENDING_THIS_WEEK_SERIES = [
   "Harry Potter",
   "Dexter: Resurrection",
-  "The Lord of the Rings: The Rings of Power ",
-  "The Hunting Wives",
-  "The Body",
-  "Reacher",
-  "VisionQuest",
-  "MobLand",
-  "Tulsa King",
-  "One Piece(1999)",
+  "Frisco King",
+  "Emily in Paris",
   "12 12 12",
+  "Tulsa King",
+  "From",
+  "Signal",
+  "One Piece(1999)",
+  "Visionquest",
+  "The Body",
 ];
 const POPULAR_MOVIES = [
   "Spider-Man: Brand New Day",
