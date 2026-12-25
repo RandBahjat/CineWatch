@@ -212,39 +212,83 @@ ${catalogData}
     const onlineText = document.getElementById("aiOnlineText");
     const userName = getUserAccountName();
 
+    const promptCopy = {
+      ckb: {
+        action: ["فیلمە ئاکشن و وروژێنەرەکان", "پڕ لە ڕووداو و سەرکێشی", "٣ فیلمی ئاکشن و وروژێنەری بەرزپێوانەم بۆ پێشنیار بکە"],
+        scifi: ["خەیاڵی زانستیی سەرسوڕهێنەر", "نهێنی، بۆشایی و گۆڕانکاریی چیرۆک", "فیلم یان زنجیرەی خەیاڵی زانستیم بۆ بدۆزەرەوە بە کۆتایی سەرسوڕهێنەرەوە"],
+        comedy: ["کۆمیدیای خێزانی و خۆش", "سووک و پڕ لە پێکەنین", "فیلمێکی کۆمیدی خۆش و خێزانیم بۆ پێشنیار بکە بۆ شەوی فیلم"],
+        anime: ["باشترین ئەنیمێکان", "ئاکشن، فانتازیا و چیرۆکی بەهێز", "باشترین زنجیرە ئەنیمێکانی سەر CineWatch چین؟"]
+      },
+      ar: {
+        action: ["أفلام أكشن وتشويق", "إثارة ومغامرات قوية", "اقترح لي 3 أفلام أكشن وتشويق بتقييمات عالية"],
+        scifi: ["خيال علمي مذهل", "غموض ونهايات غير متوقعة", "ابحث لي عن أفلام أو مسلسلات خيال علمي بنهايات غير متوقعة"],
+        comedy: ["كوميديا عائلية ممتعة", "خفيفة ومناسبة للجميع", "اقترح لي فيلم كوميدي ممتع ومناسب للعائلة"],
+        anime: ["أفضل الأنمي", "أكشن وفانتازيا وقصص رائعة", "ما هي أفضل مسلسلات الأنمي المتوفرة على CineWatch؟"]
+      },
+      en: {
+        action: ["Action Thrillers", "High stakes & suspense", "Suggest 3 high-octane action thrillers with great ratings"],
+        scifi: ["Mind-Bending Sci-Fi", "Twists, space & mystery", "Find mind-bending Sci-Fi movies or series with unexpected plot twists"],
+        comedy: ["Feel-Good Comedy", "Lighthearted & fun", "Recommend a fun, wholesome comedy for family movie night"],
+        anime: ["Top Anime Picks", "Action, fantasy & story", "What are the best trending anime series available on CineWatch?"]
+      }
+    };
+
+    const activePrompts = promptCopy[lang] || promptCopy.en;
+    document.querySelectorAll("#aiQuickChips .ai-prompt-card").forEach((card) => {
+      const key = card.dataset.promptKey;
+      if (!key || !activePrompts[key]) return;
+      const [t, d, p] = activePrompts[key];
+      const titleEl = card.querySelector(".prompt-card-title");
+      const descEl = card.querySelector(".prompt-card-desc");
+      if (titleEl) titleEl.textContent = t;
+      if (descEl) descEl.textContent = d;
+      card.dataset.prompt = p;
+    });
+
     if (lang === "ckb") {
       if (input) input.placeholder = "پرسیار بکە... بۆ نموونە فیلمێکی وروژێنەرم بۆ پێشنیار بکە";
       if (welcomeTitle) {
+        welcomeTitle.classList.add("notranslate");
+        welcomeTitle.setAttribute("translate", "no");
         welcomeTitle.textContent = userName
-          ? `چۆن دەتوانین یارمەتیت بدەین، ${userName}؟`
-          : "چۆن دەتوانین یارمەتیت بدەین لە سەیرکردنی فیلم و زنجیرەکان؟";
+          ? `چۆن دەتوانم یارمەتیت بدەم، ${userName}؟`
+          : "حەز دەکەیت ئەمڕۆ سەیری چی بکەیت؟";
       }
-      if (welcomeDesc)
+      if (welcomeDesc) {
+        welcomeDesc.classList.add("notranslate");
+        welcomeDesc.setAttribute("translate", "no");
         welcomeDesc.textContent =
-          "داوای پێشنیار بکە بەپێی کەش، ئەکتەر، چیرۆک یان دۆزینەوەی فیلمە نایابەکان لە کەتەلۆگەکەمان.";
-      if (onlineText) onlineText.textContent = "یاریدەدەری زیرەکی سینەما";
+          "بەپێی کەش، ئەکتەر، دەرهێنەر یان چیرۆک داوای پێشنیار بکە — ڕاستەوخۆ لە کەتەلۆگی CineWatch بۆت دەدۆزمەوە.";
+      }
+      if (onlineText) onlineText.textContent = "یاریدەدەر";
     } else if (lang === "ar") {
-      if (input) input.placeholder = "اسأل أي شيء... مثلاً اقترح لي فيلم إثارة وتشويق";
+      if (input) input.placeholder = "اسأل عن فيلم، ممثل، أو مزاج معين...";
       if (welcomeTitle) {
+        welcomeTitle.classList.add("notranslate");
+        welcomeTitle.setAttribute("translate", "no");
         welcomeTitle.textContent = userName
-          ? `كيف يمكننا مساعدتك يا ${userName}؟`
-          : "كيف يمكننا مساعدتك اليوم؟";
+          ? `كيف يمكنني مساعدتك يا ${userName}؟`
+          : "ماذا تود أن تشاهد اليوم؟";
       }
-      if (welcomeDesc)
+      if (welcomeDesc) {
+        welcomeDesc.classList.add("notranslate");
+        welcomeDesc.setAttribute("translate", "no");
         welcomeDesc.textContent =
-          "اطلب ترشيحات حسب مزاجك، الممثلين المفضلين، أو استكشف أفضل الأفلام والمسلسلات في مكتبتنا.";
-      if (onlineText) onlineText.textContent = "مساعد السينما الذكي";
+          "اطلب ترشيحات حسب مزاجك، الممثلين المفضلين، أو استكشف أفضل الأعمال من مكتبة CineWatch.";
+      }
+      if (onlineText) onlineText.textContent = "المساعد";
     } else {
-      if (input) input.placeholder = "Ask anything... e.g. Recommend a psychological thriller";
+      if (input) input.placeholder = "Ask for a movie, actor, or mood...";
       if (welcomeTitle) {
         welcomeTitle.textContent = userName
-          ? `How can we help you, ${userName}?`
-          : "How can we help you today?";
+          ? `What are you in the mood for, ${userName}?`
+          : "What are you in the mood for?";
       }
-      if (welcomeDesc)
+      if (welcomeDesc) {
         welcomeDesc.textContent =
-          "Ask for recommendations by mood, favorite actors, plot twists, or find hidden gems from our streaming catalog.";
-      if (onlineText) onlineText.textContent = "Smart Movie Assistant";
+          "Ask by mood, actor, director, or plot twist — I’ll pull matching titles straight from CineWatch.";
+      }
+      if (onlineText) onlineText.textContent = "Ask";
     }
   }
 
@@ -262,6 +306,8 @@ ${catalogData}
       const type = movie.type || (movie.seasons ? "TV Show" : "Movie");
       const poster = movie.poster || movie.backdrop || "";
 
+      const lang = getActiveLang();
+      const watchText = lang === "ckb" ? "سەیرکردن" : (lang === "ar" ? "مشاهدة" : "Watch");
       return `
         <div class="ai-movie-card" onclick="window.openDetailsFromAi('${movie.id}')">
           <img src="${poster}" alt="${movie.title}" class="ai-movie-poster" loading="lazy">
@@ -272,7 +318,7 @@ ${catalogData}
               <span>${type}</span>
               <span>${rating}</span>
             </div>
-            <button class="ai-movie-watch-btn"><ion-icon name="play-circle"></ion-icon> View & Watch</button>
+            <button type="button" class="ai-movie-watch-btn notranslate" translate="no"><ion-icon name="play"></ion-icon> ${watchText}</button>
           </div>
         </div>
       `;
