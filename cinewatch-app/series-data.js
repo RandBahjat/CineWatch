@@ -1,4 +1,4 @@
-// CineWatch - Series Data (Auto-updated 2026-12-23)
+// CineWatch - Series Data (Auto-updated 2026-12-25)
 window._SERIES_DATA = [
   {
     "id": "maxton-hall-the-world-between-us-2024",
@@ -1264,6 +1264,15 @@ window._SERIES_DATA = [
             "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/658/1646342.jpg",
             "duration": "53m",
             "overview": "Dexter and the Five Borough Killer push each other into dangerous territory as their rivalry intensifies. Meanwhile, Harrison and Fiona face mounting pressure when difficult truths come to light."
+          },
+          {
+            "episode": 9,
+            "title": "Credit Where Credit Is Due",
+            "airDate": "2026-12-25",
+            "duration": "50m",
+            "overview": "Dexter races to stay ahead of both the NYPD and the Five Borough Killer as multiple investigations collide. Harrison wrestles with tough choices while long-buried secrets begin to surface.",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1647778.jpg"
           }
         ]
       }
@@ -1302,7 +1311,31 @@ window._SERIES_DATA = [
     "trending": true,
     "featured": true,
     "is4k": false,
-    "seasons": []
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "The Boy Who Lived",
+            "airDate": "2026-12-25",
+            "duration": "62m",
+            "overview": "Ten years after being placed with his relatives as a baby, Harry gets a mysterious letter containing an astonishing revelation.",
+            "rating": 6.9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648353.jpg"
+          },
+          {
+            "episode": 2,
+            "title": "The Sorting Hat",
+            "airDate": "2026-12-25",
+            "duration": "63m",
+            "overview": "After a visit with Hagrid to Diagon Alley, Harry makes fast friends with Ron aboard the Hogwarts Express, while Hermione helps Neville.",
+            "rating": 6.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648354.jpg"
+          }
+        ]
+      }
+    ]
   },
   {
     "title": "Cyberpunk: Edgerunners",
