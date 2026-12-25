@@ -115,19 +115,15 @@ const POPULAR_SERIES = [
 const POPULAR_ANIME = [
   "Attack on Titan",
   "Death Note",
-  "Dragon Ball Super: Beerus",
-  "Solo Leveling",
-  "Demon Slayer: Kimetsu no Yaiba",
-  "JUJUTSU KAISEN",
-  "Death Note",
-  "Bleach: Thousand-Year Blood War",
-  "Naruto Shippuden",
-  "Hunter x Hunter",
-  "Dragon Ball Z",
-  "Vinland Saga",
-  "Chainsaw Man",
-  "Berserk",
-  "One Punch Man"
+  "Fullmetal Alchemist: Brotherhood (2009)",
+  "One Punch Man",
+  "Kimetsu no Yaiba",
+  "Boku no Hero Academia",
+  "Sword Art Online",
+  "Hunter x Hunter ",
+  "Naruto",
+  "Jujutsu Kaisen",
+ 
 ];
 let UPCOMING_MOVIES = ["Sonic the Hedgehog 4","Godzilla x Kong: Supernova","Spider-Man: Beyond the Spider-Verse"];
 
@@ -602,7 +598,7 @@ async function cwEnsureFullCatalogFor(movie) {
   if (!movie || !movie._needsFullSeasons) return;
   const isAnime = Boolean(movie.isAnime || String(movie.type || "").toLowerCase() === "anime");
   if (isAnime && window._ANIME_INDEX_ONLY) {
-    await cwLoadScriptOnce("anime-data.js?v=20261226_010458");
+    await cwLoadScriptOnce("anime-data.js?v=20261226_010901");
     window._ANIME_INDEX_ONLY = false;
     const fullList = Array.isArray(window._ANIME_DATA) ? window._ANIME_DATA : [];
     const byKey = new Map();
