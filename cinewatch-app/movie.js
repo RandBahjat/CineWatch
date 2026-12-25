@@ -2303,12 +2303,16 @@ function renderWatchlist() {
     return "movies";
   };
 
+  const _wlCookies = document.cookie || "";
+  const _wlIsCkb = _wlCookies.includes("googtrans=/en/ckb");
+  const _wlIsAr = _wlCookies.includes("googtrans=/en/ar");
+
   const getCategoryLabel = (m) => {
     if (m.is4k) return "4K";
     const cat = getCategory(m);
-    if (cat === "anime") return "Anime";
-    if (cat === "series") return "Series";
-    return "Movie";
+    if (cat === "anime") return _wlIsCkb ? "ئەنیمێ" : (_wlIsAr ? "أنمي" : "Anime");
+    if (cat === "series") return _wlIsCkb ? "زنجیرە" : (_wlIsAr ? "مسلسل" : "Series");
+    return _wlIsCkb ? "فیلم" : (_wlIsAr ? "فيلم" : "Movie");
   };
 
   const hideUndoBar = () => {
@@ -2493,13 +2497,17 @@ function renderWatchlist() {
       series: validFavorites.filter((e) => e.category === "series").length,
       anime: validFavorites.filter((e) => e.category === "anime").length
     };
-    const labels = { all: "All", movies: "Movies", series: "TV Series", anime: "Anime" };
+    const labels = _wlIsCkb
+      ? { all: "هەموو", movies: "فیلمەکان", series: "زنجیرەکان", anime: "ئەنیمێ" }
+      : (_wlIsAr
+        ? { all: "الكل", movies: "أفلام", series: "مسلسلات", anime: "أنمي" }
+        : { all: "All", movies: "Movies", series: "TV Series", anime: "Anime" });
     filterTabs.querySelectorAll(".wl-filter-tab").forEach((tab) => {
       const key = tab.dataset.wlFilter || "all";
       const isActive = state.wlActiveFilter === key;
       tab.classList.toggle("active", isActive);
       tab.setAttribute("aria-selected", isActive ? "true" : "false");
-      tab.innerHTML = `<span>${labels[key]}</span><span class="wl-tab-count">${counts[key]}</span>`;
+      tab.innerHTML = `<span class="notranslate" translate="no">${labels[key]}</span><span class="wl-tab-count notranslate" translate="no">${counts[key]}</span>`;
       tab.onclick = (e) => {
         e.stopPropagation();
         state.wlActiveFilter = key;
@@ -2872,9 +2880,12 @@ function renderContinueWatchingPage() {
   const getCategoryLabel = (m) => {
     if (m.is4k) return "4K UHD";
     const cat = getMediaCategory(m);
-    if (cat === "anime") return "Anime";
-    if (cat === "series") return "Series";
-    return "Movie";
+    const _cwC = document.cookie || "";
+    const _cwCkb = _cwC.includes("googtrans=/en/ckb");
+    const _cwAr = _cwC.includes("googtrans=/en/ar");
+    if (cat === "anime") return _cwCkb ? "ئەنیمێ" : (_cwAr ? "أنمي" : "Anime");
+    if (cat === "series") return _cwCkb ? "زنجیرە" : (_cwAr ? "مسلسل" : "Series");
+    return _cwCkb ? "فیلم" : (_cwAr ? "فيلم" : "Movie");
   };
 
   const hideUndoBar = () => {
@@ -2995,13 +3006,20 @@ function renderContinueWatchingPage() {
       series: allEntries.filter((e) => e.category === "series").length,
       anime: allEntries.filter((e) => e.category === "anime").length
     };
-    const labels = { all: "All", movies: "Movies", series: "TV Series", anime: "Anime" };
+    const _tabCookies = document.cookie || "";
+    const _tabIsCkb = _tabCookies.includes("googtrans=/en/ckb");
+    const _tabIsAr = _tabCookies.includes("googtrans=/en/ar");
+    const labels = _tabIsCkb
+      ? { all: "هەموو", movies: "فیلمەکان", series: "زنجیرەکان", anime: "ئەنیمێ" }
+      : (_tabIsAr
+        ? { all: "الكل", movies: "أفلام", series: "مسلسلات", anime: "أنمي" }
+        : { all: "All", movies: "Movies", series: "TV Series", anime: "Anime" });
     filterTabs.querySelectorAll(".cw-filter-tab").forEach((tab) => {
       const key = tab.dataset.cwFilter || "all";
       const isActive = state.cwActiveFilter === key;
       tab.classList.toggle("active", isActive);
       tab.setAttribute("aria-selected", isActive ? "true" : "false");
-      tab.innerHTML = `<span>${labels[key]}</span><span class="cw-tab-count">${counts[key]}</span>`;
+      tab.innerHTML = `<span class="notranslate" translate="no">${labels[key]}</span><span class="cw-tab-count notranslate" translate="no">${counts[key]}</span>`;
       tab.onclick = (e) => {
         e.stopPropagation();
         state.cwActiveFilter = key;
@@ -3162,7 +3180,12 @@ function renderContinueWatchingPage() {
     const prog = getProgressInfo(item);
     const heroImg = movie.backdrop || movie.poster || "";
     const catLabel = getCategoryLabel(movie);
-    const overviewSnippet = (movie.overview || "").trim();
+    const overviewInfo = getLocalizedOverview(movie);
+    const overviewSnippet = (overviewInfo.text || "").trim();
+    const recentlyWatchedText = isCkb ? "تازە سەیرکراو" : (isAr ? "شوهد مؤخراً" : "Recently watched");
+    const resumeBtnText = isCkb ? "بەردەوام بە" : (isAr ? "استئناف" : "Resume");
+    const detailsBtnText = isCkb ? "وردەکارییەکان" : (isAr ? "التفاصيل" : "Details");
+    const removeBtnLabel = isCkb ? "سڕینەوە" : (isAr ? "إزالة" : "Remove");
     const metaParts = [catLabel];
     if (movie.year) metaParts.push(String(movie.year));
     if (movie.rating) metaParts.push(`★ ${movie.rating}`);
@@ -3180,20 +3203,20 @@ function renderContinueWatchingPage() {
         </span>
       </button>
       <div class="cw-featured-body">
-        <span class="cw-featured-label">Recently watched</span>
+        <span class="cw-featured-label notranslate" translate="no">${recentlyWatchedText}</span>
         <h3 class="cw-featured-title notranslate" translate="no">${movie.title}</h3>
         <div class="cw-featured-meta notranslate" translate="no">${metaParts.join("  ·  ")}</div>
-        ${overviewSnippet ? `<p class="cw-featured-overview">${overviewSnippet}</p>` : ""}
+        ${overviewSnippet ? `<p class="cw-featured-overview ${overviewInfo.isKurdish ? 'notranslate' : ''}" ${overviewInfo.isKurdish ? 'translate="no"' : ''}>${overviewSnippet}</p>` : ""}
         <div class="cw-featured-actions">
           <button type="button" class="cw-btn cw-btn-primary" id="cwSpotResumeBtn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-            <span>Resume</span>
+            <span class="notranslate" translate="no">${resumeBtnText}</span>
           </button>
           <button type="button" class="cw-btn cw-btn-secondary" id="cwSpotDetailsBtn">
-            <span>Details</span>
+            <span class="notranslate" translate="no">${detailsBtnText}</span>
           </button>
           <button type="button" class="cw-btn cw-btn-text" id="cwSpotRemoveBtn">
-            <span>Remove</span>
+            <span class="notranslate" translate="no">${removeBtnLabel}</span>
           </button>
         </div>
       </div>
