@@ -1282,9 +1282,9 @@ window._SERIES_DATA = [
     "title": "Harry Potter",
     "type": "TV Show",
     "year": 2026,
-    "rating": "TBR",
+    "rating": 7.1,
     "age": "TV-PG",
-    "duration": "60m",
+    "duration": "62m",
     "genres": [
       "Adventure",
       "Fantasy",
