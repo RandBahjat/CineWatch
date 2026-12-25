@@ -27,12 +27,12 @@ let FEATURED_TITLES = [
   "Harry Potter",
   "Avengers: Doomsday",
   "Dune: Part Three",
+  "Jumanji: Open World ",
   "Batman: Knightfall Part 2: Knightquest",
   "The Man with the Bag",
   "Ebenezer",
   "Spider-Man: Brand New Day",
   "The Cat in the Hat",
-  "I Play Rocky",
   "Dexter: Resurrection",
   "The Oddyssey"
   
@@ -42,7 +42,7 @@ let TOP_10_TRENDING_TODAY = [
   "Avengers: Doomsday",
   "Dune: Part Three",
   "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
-  "The Cat in the Hat",
+  "Mission: Cross 2",
   "Spider-Man: Brand New Day",
   "The Odyssey",
   "Dexter: Resurrection",

@@ -26,6 +26,26 @@ window._MOVIES_DATA = [
     
   },
   {
+    title: "Jumanji: Open World ",
+    type: "Movie",
+    year: 2026,
+    rating: "6.3",
+    age: "PG-13",
+    duration: "2h 6m",
+    genres: ["Action","Adventure","Comedy","Fantasy"],
+    poster: "https://www.themoviedb.org/t/p/w1280/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/vaYfhMuwFwsMqyMnu9amtS9hUHE.jpg",
+    videoUrl: "1260649",
+    trailerUrl: "https://www.themoviedb.org/video/play?key=SLiWA0DIMQw",
+    overview: "When a repairman accidentally triggers the damaged Jumanji console, the game breaks free into the real world—unleashing its jungle chaos, villains, and avatars. The returning heroes must reunite to find a missing princess, defeat a new threat, and force everything back inside the game.",
+    overviewKurdish: "کاتێک چاککەرەوەیەک بە هەڵە ئامێرە شکاوەکەی جومانجی دەخاتەوە کار، یارییەکە دەڕژێتە ناو جیهانی ڕاستەقینەوە و ئاژاوە و دڕندە و کەسایەتییەکانی ئازاد دەکات. پاڵەوانەکان جارێکی دیکە یەکدەگرنەوە بۆ دۆزینەوەی شازادە ونبووەکە، بەزاندنی دوژمنێکی نوێ و گەڕاندنەوەی هەموو شتێک بۆ ناو یارییەکە.",
+    director: "Jake Kasdan",
+    cast: ["Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Alex Wolff, Morgan Turner, Ser'Darius Blain, Madison Iseman, Nick Jonas, Danny DeVito, Awkwafina, Brittany O'Grady, Burn Gorman"],
+    trending: true,
+    featured: false,
+    
+  },
+  {
     title: "The Further Mis-Adventures of Cliff Booth",
     type: "Movie",
     year: 2026,
