@@ -24,6 +24,7 @@ function cwIsVerifiedOwner(userObj) {
 // 1. HIGHLIGHTS & TRENDING
 // ==========================================
 let FEATURED_TITLES = [
+  "Harry Potter",
   "Avengers: Doomsday",
   "Dune: Part Three",
   "Batman: Knightfall Part 2: Knightquest",
@@ -31,22 +32,21 @@ let FEATURED_TITLES = [
   "Ebenezer",
   "Spider-Man: Brand New Day",
   "The Cat in the Hat",
-  "Ray Gunn",
   "I Play Rocky",
   "Dexter: Resurrection",
   "The Oddyssey"
   
 ];
 let TOP_10_TRENDING_TODAY = [
+  "Harry Potter",
   "Avengers: Doomsday",
-  "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
   "Dune: Part Three",
+  "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
   "The Cat in the Hat",
   "Spider-Man: Brand New Day",
   "The Odyssey",
   "Dexter: Resurrection",
   "I Play Rocky",
-  "Clayface",
   "Tulsa King"
 ];
 let TRENDING_THIS_WEEK_MOVIES = [

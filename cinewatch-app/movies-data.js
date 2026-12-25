@@ -6,6 +6,26 @@ window._MOVIES_DATA = [
 
  
   {
+    title: "Mission: Cross 2",
+    type: "Movie",
+    year: 2026,
+    rating: "TBR",
+    age: "TV-MA",
+    duration: "1h 53m",
+    genres: ["Action","Comedy","Crime"],
+    poster: "https://www.themoviedb.org/t/p/w1280/kq6Hm9Rv4CnXJx8gx8db0DXXnPv.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/dRm1IdcTFwxcLjGk00TGDiACNFY.jpg",
+    videoUrl: "1579433",
+    trailerUrl: "https://www.themoviedb.org/video/play?key=aDrr_NnPoAY",
+    overview: "Former secret agent turned househusband Kang-moo and his fierce detective wife Mi-sun join forces once again—this time racing to stop a shadowy organization from smuggling South Korea's priceless cultural treasures out of the country.",
+    overviewKurdish: "سیخوڕی پێشوو «کانگ-موو» و هاوسەرە لێکۆڵەرە بوێرەکەی «می-سون» جارێکی دیکە هێزەکانیان یەکدەخەنەوە—ئەم جارە بۆ ڕاگرتنی ڕێکخراوێکی نهێنی کە هەوڵی بەقاچاخبردنی گەنجینە کولتوورییە بەنرخەکانی کۆریای باشوور دەدات.",
+    director: "Lee Myung-hoon",
+    cast: ["Hwang Jung-min, Yum Jung-ah, Jeong Man-sik, Cha Rae-hyung, Lee Ho-chul"],
+    trending: true,
+    featured: false,
+    
+  },
+  {
     title: "The Further Mis-Adventures of Cliff Booth",
     type: "Movie",
     year: 2026,
