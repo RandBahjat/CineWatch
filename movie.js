@@ -114,7 +114,7 @@ const POPULAR_SERIES = [
 ];
 const POPULAR_ANIME = [
   "Attack on Titan",
-  "One Piece",
+  "Death Note",
   "Dragon Ball Super: Beerus",
   "Solo Leveling",
   "Demon Slayer: Kimetsu no Yaiba",
@@ -602,7 +602,7 @@ async function cwEnsureFullCatalogFor(movie) {
   if (!movie || !movie._needsFullSeasons) return;
   const isAnime = Boolean(movie.isAnime || String(movie.type || "").toLowerCase() === "anime");
   if (isAnime && window._ANIME_INDEX_ONLY) {
-    await cwLoadScriptOnce("anime-data.js?v=20261222_111049");
+    await cwLoadScriptOnce("anime-data.js?v=20261226_010458");
     window._ANIME_INDEX_ONLY = false;
     const fullList = Array.isArray(window._ANIME_DATA) ? window._ANIME_DATA : [];
     const byKey = new Map();

@@ -40932,6 +40932,706 @@ window._ANIME_DATA = [
         ]
       }
     ]
+  },
+
+  // ============================================================
+  // 36. Fullmetal Alchemist: Brotherhood (2009)
+  // ============================================================
+  {
+    "id": "fullmetal-alchemist-brotherhood-2009",
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "type": "TV Show",
+    "isAnime": true,
+    "year": 2009,
+    "rating": "9.1",
+    "age": "TV-14",
+    "duration": "24m",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Drama",
+      "Fantasy"
+    ],
+    "tags": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Drama",
+      "Fantasy",
+      "English Dub"
+    ],
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/485/1214095.jpg",
+    "backdrop": "https://images.metahub.space/background/large/tt1355642/img",
+    "videoUrl": "5114",
+    "trailerUrl": "https://www.youtube.com/watch?v=--IcmZkvL0Q",
+    "animeSlug": "fullmetal-alchemist-brotherhood",
+    "malId": 5114,
+    "anilistId": 5114,
+    "tmdbId": 31911,
+    "overview": "After a horrific alchemy experiment goes wrong in the Elric household, brothers Edward and Alphonse are left in a catastrophic new reality. Ignoring the alchemical principle banning human transmutation, the boys attempted to bring their recently deceased mother back to life. Instead, they suffered brutal personal loss: Alphonse's body disintegrated while Edward lost a leg and then sacrificed an arm to keep Alphonse's soul in the physical realm by binding it to a hulking suit of armor. Equipped with mechanical 'automail' limbs, Edward becomes a state alchemist and sets off with Alphonse in search of the legendary Philosopher's Stone—uncovering a deep nationwide conspiracy that threatens the fate of the entire world.",
+    "overviewKurdish": "دوای ئەوەی تاقیکردنەوەیەکی قەدەغەکراوی کیمیاگەری بۆ زیندووکردنەوەی دایکیان شکست دەهێنێت، دوو براکە «ئێدوارد» و «ئەلفۆنس ئێلریک» باجێکی قورس دەدەن؛ جەستەی ئەلفۆنس لەناو دەچێت و ڕۆحەکەی بە زرێپۆشێکی ئاسنینەوە دەبەسترێتەوە، ئێدواردیش قاچ و قۆڵێکی لەدەست دەدات. هەردوو براکە گەشتێکی مەترسیدار دەست پێ دەکەن بۆ دۆزینەوەی «بەردی فەیلەسووف» تا جەستەکانیان بگەڕێننەوە، بەڵام پیلانگێڕییەکی تاریک و گەورە ئاشکرا دەکەن کە هەڕەشە لە تەواوی جیهان دەکات.",
+    "director": "Yasuhiro Irie",
+    "cast": [
+      "Romi Park",
+      "Rie Kugimiya",
+      "Vic Mignogna",
+      "Maxey Whitehead",
+      "Shin-ichiro Miki",
+      "Travis Willingham",
+      "Fumiko Orikasa"
+    ],
+    "trending": true,
+    "featured": false,
+    "is4k": false,
+    "seasons": [
+      {
+        "season": 1,
+        "malId": 5114,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Fullmetal Alchemist",
+            "absoluteEpisode": 1,
+            "airDate": "2009-04-05",
+            "rating": 8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1000304.jpg",
+            "duration": "25m",
+            "overview": "The Elric brothers adjust to military life and take part in a manhunt for Isaac the Freezer, a former State Alchemist bent on ending the reign of Fuhrer Bradley."
+          },
+          {
+            "episode": 2,
+            "title": "The First Day",
+            "absoluteEpisode": 2,
+            "airDate": "2009-04-12",
+            "rating": 7.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1000305.jpg",
+            "duration": "25m",
+            "overview": "A glimpse into the past reveals the pain and desperation that drove the Elric boys to break alchemy's greatest taboo - human transmutation - and their reasons for becoming dogs of the military."
+          },
+          {
+            "episode": 3,
+            "title": "City of Heresy",
+            "absoluteEpisode": 3,
+            "airDate": "2009-04-19",
+            "rating": 7.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1000601.jpg",
+            "duration": "25m",
+            "overview": "Science and faith collide when the Elrics confront Father Cornello. He claims to work miracles, but the brothers suspect him of abusing a Philosopher's Stone to manipulate his flock."
+          },
+          {
+            "episode": 4,
+            "title": "An Alchemist's Anguish",
+            "absoluteEpisode": 4,
+            "airDate": "2009-04-26",
+            "rating": 8.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1000602.jpg",
+            "duration": "25m",
+            "overview": "The Elrics meet Shou Tucker, a leading researcher in the field of chimeras. He has much to teach Ed and Al about alchemy - and the horrible cruelty that sometimes accompanies it."
+          },
+          {
+            "episode": 5,
+            "title": "Rain of Sorrows",
+            "absoluteEpisode": 5,
+            "airDate": "2009-05-03",
+            "rating": 8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1000603.jpg",
+            "duration": "25m",
+            "overview": "Edward and Alphonse are attacked by Scar, a mysterious killer wanted for a string of gruesome murders. His powers are incredible - and his obsession with slaying State Alchemists might be justified."
+          },
+          {
+            "episode": 6,
+            "title": "Road of Hope",
+            "absoluteEpisode": 6,
+            "airDate": "2009-05-10",
+            "rating": 7.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1000604.jpg",
+            "duration": "25m",
+            "overview": "Before arriving at the Rockbell home for repairs, the Elrics meet Dr. Marcoh, a State Alchemist running from past sins. The information he gives Ed and Al could put the Philosopher's Stone within reach."
+          },
+          {
+            "episode": 7,
+            "title": "Hidden Truths",
+            "absoluteEpisode": 7,
+            "airDate": "2009-05-17",
+            "rating": 8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1000605.jpg",
+            "duration": "25m",
+            "overview": "The Elrics discover the horrific ingredient needed to create a Philosopher's Stone. When night falls, they prowl the grounds of a secret laboratory in search of more facts - but the brothers find only danger."
+          },
+          {
+            "episode": 8,
+            "title": "The Fifth Laboratory",
+            "absoluteEpisode": 8,
+            "airDate": "2009-05-24",
+            "rating": 7.8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1000744.jpg",
+            "duration": "25m",
+            "overview": "Ed and Al furiously battle the Fifth Laboratory's psychotic guards. In the chaos, the truth behind the Philosopher's Stone is buried beneath rubble - and disturbing new questions are unearthed."
+          },
+          {
+            "episode": 9,
+            "title": "Created Feelings",
+            "absoluteEpisode": 9,
+            "airDate": "2009-05-31",
+            "rating": 7.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1000747.jpg",
+            "duration": "25m",
+            "overview": "Al is haunted by the notion his entire existence was simply created by his brother. When the youngest Elric angrily reveals these suspicions, only Winry can convince him just how wrong he is about Ed."
+          },
+          {
+            "episode": 10,
+            "title": "Separate Destinations",
+            "absoluteEpisode": 10,
+            "airDate": "2009-06-07",
+            "rating": 8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001300.jpg",
+            "duration": "25m",
+            "overview": "When the conspiracy surrounding the Philosopher's Stone closes in on the highest ranks of the military, one of Mustang's most trusted and cherished allies is murdered."
+          },
+          {
+            "episode": 11,
+            "title": "Miracle at Rush Valley",
+            "absoluteEpisode": 11,
+            "airDate": "2009-06-14",
+            "rating": 6.6,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001302.jpg",
+            "duration": "25m",
+            "overview": "The Elrics, realizing alchemy has yet to unlock the mysteries of creating life, feel powerless when a new friend goes into labor. Winry, however, jumps into action with a young thief named Paninya."
+          },
+          {
+            "episode": 12,
+            "title": "One is All, All is One",
+            "absoluteEpisode": 12,
+            "airDate": "2009-06-21",
+            "rating": 7.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001303.jpg",
+            "duration": "25m",
+            "overview": "While visiting Izumi, their childhood teacher, the Elrics recall the early difficulties of grasping equivalent exchange. They also discover she shares their intimate knowledge of alchemy's greatest taboo."
+          },
+          {
+            "episode": 13,
+            "title": "Beasts of Dublith",
+            "absoluteEpisode": 13,
+            "airDate": "2009-06-28",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001304.jpg",
+            "duration": "25m",
+            "overview": "Al is abducted by chimeras led by the seemingly indestructible Homunculus known as Greed. When Ed's rescue attempt falls short, Izumi proves once more that she's got the brothers' best interests in mind."
+          },
+          {
+            "episode": 14,
+            "title": "Those Who Lurk Underground",
+            "absoluteEpisode": 14,
+            "airDate": "2009-07-05",
+            "rating": 8.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001308.jpg",
+            "duration": "25m",
+            "overview": "In a violent clash with Greed, King Bradley proves to be a brutal opponent. But the man who finally destroys the Ultimate Shield is more powerful than even the Fuhrer himself."
+          },
+          {
+            "episode": 15,
+            "title": "Envoy from the East",
+            "absoluteEpisode": 15,
+            "airDate": "2009-07-12",
+            "rating": 7.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001309.jpg",
+            "duration": "25m",
+            "overview": "The Elrics scuffle with Ling Yao and his attendants, Lan Fan and Fu, visitors from Xing seeking the Philosopher's Stone. Ed may not like him, but Ling Yao's not leaving until he gets what he wants."
+          },
+          {
+            "episode": 16,
+            "title": "Footsteps of a Comrade-in-Arms",
+            "absoluteEpisode": 16,
+            "airDate": "2009-07-19",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001310.jpg",
+            "duration": "25m",
+            "overview": "After learning of Hughes's fate, Ed and Al are ravaged by sadness and guilt. Envy still hides in plain sight among the State Alchemists, and another Homunculus is on the verge of infiltrating their ranks as well."
+          },
+          {
+            "episode": 17,
+            "title": "Cold Flame",
+            "absoluteEpisode": 17,
+            "airDate": "2009-07-26",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001311.jpg",
+            "duration": "25m",
+            "overview": "Freed by an unlikely liberator, Ross's escape is interrupted by Mustang. Even those most loyal to the Flame Alchemist are shaken by the controversial action he takes against the accused killer of Maes Hughes."
+          },
+          {
+            "episode": 18,
+            "title": "The Arrogant Palm of a Small Human",
+            "absoluteEpisode": 18,
+            "airDate": "2009-08-02",
+            "rating": 7.6,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001312.jpg",
+            "duration": "25m",
+            "overview": "Ed's journey to a distant land of legend offers surprising new details behind Mustang's alleyway encounter with Ross. After a fateful encounter of his own, Elric learns a stunning secret about Winry's parents."
+          },
+          {
+            "episode": 19,
+            "title": "Death of the Undying",
+            "absoluteEpisode": 19,
+            "airDate": "2009-08-09",
+            "rating": 9.1,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001313.jpg",
+            "duration": "25m",
+            "overview": "Mustang, Alphonse, Havoc, and Hawkeye split up to search a military laboratory. If Lust has her way, none of them will ever see each other again."
+          },
+          {
+            "episode": 20,
+            "title": "Father Before the Grave",
+            "absoluteEpisode": 20,
+            "airDate": "2009-08-16",
+            "rating": 7.4,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001316.jpg",
+            "duration": "25m",
+            "overview": "Hohenheim's visit ends with a grave warning to Pinako, but Ed finds hope among the charred ruins of his childhood. Now more than ever, he has confidence that Al can be returned to his body."
+          },
+          {
+            "episode": 21,
+            "title": "Advance of the Fool",
+            "absoluteEpisode": 21,
+            "airDate": "2009-08-30",
+            "rating": 8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001317.jpg",
+            "duration": "25m",
+            "overview": "Hoping to learn more about the Homunculi, Ed and Al devise a risky strategy to lure the creatures out of hiding. Step one of the brothers' plan: risk death at the hands of their most dangerous enemy - Scar."
+          },
+          {
+            "episode": 22,
+            "title": "Backs in the Distance",
+            "absoluteEpisode": 22,
+            "airDate": "2009-09-06",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001318.jpg",
+            "duration": "25m",
+            "overview": "Scar's mission to destroy those who slaughtered his people is fueled by justifiable rage. Upon learning the role Scar played in her parents' deaths, Winry claims those murderous feelings as her own."
+          },
+          {
+            "episode": 23,
+            "title": "Girl on the Battlefield",
+            "absoluteEpisode": 23,
+            "airDate": "2009-09-13",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001319.jpg",
+            "duration": "25m",
+            "overview": "Cooperation between Mustang's cabal and Ling Yao's band leads to the capture of a Homunculus. Unfortunately, their actions also capture the eye of the Homunculus hiding atop the military's ranks."
+          },
+          {
+            "episode": 24,
+            "title": "Inside the Belly",
+            "absoluteEpisode": 24,
+            "airDate": "2009-09-20",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001320.jpg",
+            "duration": "25m",
+            "overview": "Gluttony's twisted powers overwhelm the Elrics - and the creature's appetite is satisfied by battle's end. Meanwhile, Mustang acts on his suspicions of Bradley and finds himself in the belly of the beast."
+          },
+          {
+            "episode": 25,
+            "title": "Doorway of Darkness",
+            "absoluteEpisode": 25,
+            "airDate": "2009-09-27",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001321.jpg",
+            "duration": "25m",
+            "overview": "The Homunculi are winning. Ed and Ling face a horrific enemy within the hellish expanse of Gluttony's gut. In Central, Mustang can only watch as his loyal band of soldiers is divided by Bradley."
+          },
+          {
+            "episode": 26,
+            "title": "Reunion",
+            "absoluteEpisode": 26,
+            "airDate": "2009-10-04",
+            "rating": 8.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001322.jpg",
+            "duration": "25m",
+            "overview": "Truths are exposed when Al finds the one called Father, and Mustang hears the tale of Bradley's creation - but the most amazing revelation is reserved for Ed after he once again breaks alchemy's greatest taboo."
+          },
+          {
+            "episode": 27,
+            "title": "Interlude Party",
+            "absoluteEpisode": 27,
+            "airDate": "2009-10-11",
+            "rating": 6.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001324.jpg",
+            "duration": "25m",
+            "overview": "Visions of the past play out as Hohenheim reflects on the follies of man; the pain that comes with family, the truths of Alchemy and the roots of war."
+          },
+          {
+            "episode": 28,
+            "title": "Father",
+            "absoluteEpisode": 28,
+            "airDate": "2009-10-18",
+            "rating": 8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001325.jpg",
+            "duration": "25m",
+            "overview": "The Elrics come face to face with Father - and his face is familiar indeed. Powerless and amazed, Ed and Al can only watch as Father creates a new Homunculus with alchemy that should be impossible."
+          },
+          {
+            "episode": 29,
+            "title": "Struggle of the Fool",
+            "absoluteEpisode": 29,
+            "airDate": "2009-10-25",
+            "rating": 7.6,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001326.jpg",
+            "duration": "25m",
+            "overview": "The Elrics are at Bradley's mercy; if the brothers make one wrong move, those dearest to them will pay. As Mustang quietly gathers allies at his side, Ed discovers there may be no need to find a Philosopher's Stone."
+          },
+          {
+            "episode": 30,
+            "title": "The Ishvalan War of Extermination",
+            "absoluteEpisode": 30,
+            "airDate": "2009-11-01",
+            "rating": 7.1,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001327.jpg",
+            "duration": "25m",
+            "overview": "As Edward hears Hawkeye's tale of a time when idealistic young soldiers were tasked with genocide, the horrors of the Ishvalan battlefield are revealed."
+          },
+          {
+            "episode": 31,
+            "title": "The 520 Cens Promise",
+            "absoluteEpisode": 31,
+            "airDate": "2009-11-08",
+            "rating": 7.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001328.jpg",
+            "duration": "25m",
+            "overview": "Even as his subordinates are scattered, Mustang finds he still has allies - unfortunately, so do his enemies. The Homunculi unleash one of the Ishvalan War's most notorious killers to deal with Scar and Marcoh."
+          },
+          {
+            "episode": 32,
+            "title": "The Führer's Son",
+            "absoluteEpisode": 32,
+            "airDate": "2009-11-15",
+            "rating": 7.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001329.jpg",
+            "duration": "25m",
+            "overview": "A secret encounter allows Mustang to spark new ambitions in an old friend - an ally with loyal troops at his command. Meanwhile, Edward and Alphonse share a chance meeting with their biggest fan - young Selim Bradley."
+          },
+          {
+            "episode": 33,
+            "title": "The Northern Wall of Briggs",
+            "absoluteEpisode": 33,
+            "airDate": "2009-11-22",
+            "rating": 7.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001330.jpg",
+            "duration": "25m",
+            "overview": "The frigid northern borderlands become a battlefield when Kimblee finally closes in on Scar. Deeper into the frozen wasteland, Ed and Al's fight is against the bitter elements as they struggle to reach Fort Briggs."
+          },
+          {
+            "episode": 34,
+            "title": "Ice Queen",
+            "absoluteEpisode": 34,
+            "airDate": "2009-11-29",
+            "rating": 7.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001331.jpg",
+            "duration": "25m",
+            "overview": "The soldiers at Fort Briggs remain ever vigilant against the threat of spies from Drachma. The massive compound may seem impenetrable - but a violent intruder offers destructive proof to the contrary."
+          },
+          {
+            "episode": 35,
+            "title": "The Shape of This Country",
+            "absoluteEpisode": 35,
+            "airDate": "2009-12-06",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001332.jpg",
+            "duration": "25m",
+            "overview": "Edward uncovers a conspiracy of staggering scope: a plot that has already claimed countless victims. Clues suggest that Fort Briggs will soon know bloodshed - and an entire nation will suffer."
+          },
+          {
+            "episode": 36,
+            "title": "Family Portrait",
+            "absoluteEpisode": 36,
+            "airDate": "2009-12-13",
+            "rating": 7.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001333.jpg",
+            "duration": "25m",
+            "overview": "As Raven tries to corrupt Armstrong, Ed and Al can only wait in their cell. Long ago, their father faced his own captivity, confined to an eternity of regret in an undying body. To escape the pain, he said goodbye."
+          },
+          {
+            "episode": 37,
+            "title": "The First Homunculus",
+            "absoluteEpisode": 37,
+            "airDate": "2009-12-20",
+            "rating": 7.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001334.jpg",
+            "duration": "25m",
+            "overview": "The first Homunculus reveals itself; Edward is surprised by an offer from Kimblee: Fullmetal can have all he has searched for - in exchange for becoming a mass murderer."
+          },
+          {
+            "episode": 38,
+            "title": "Conflict at Baschool",
+            "absoluteEpisode": 38,
+            "airDate": "2009-12-27",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001335.jpg",
+            "duration": "25m",
+            "overview": "When Scar is cornered by a pair of gruesome chimera, the Elrics must enter the fray as his unlikely allies. Later, Winry's attempt to confront Scar over his role in her parents' death ends in disaster."
+          },
+          {
+            "episode": 39,
+            "title": "Daydream",
+            "absoluteEpisode": 39,
+            "airDate": "2010-01-10",
+            "rating": 8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001336.jpg",
+            "duration": "25m",
+            "overview": "The ruse of Winry's abduction by Scar is revealed, but a plan of rescue must still be hatched. A brutal storm is coming - one which only Alphonse Elric can brave."
+          },
+          {
+            "episode": 40,
+            "title": "Homunculus",
+            "absoluteEpisode": 40,
+            "airDate": "2010-01-17",
+            "rating": 8.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001337.jpg",
+            "duration": "25m",
+            "overview": "Long ago, the blood of a simple slave was used in an experiment which created a strange, shapeless being. In exchange for the gift of existence, the being gave the slave a name - and cursed him with immortality."
+          },
+          {
+            "episode": 41,
+            "title": "The Abyss",
+            "absoluteEpisode": 41,
+            "airDate": "2010-01-24",
+            "rating": 7.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001351.jpg",
+            "duration": "25m",
+            "overview": "Bound by more than blood, the Elrics have long shared joy and pain. Now, with Al wandering the frigid void - and Ed losing blood by Kimblee's hand - the mystical connection of their souls could prove fatal."
+          },
+          {
+            "episode": 42,
+            "title": "Signs of a Counteroffensive",
+            "absoluteEpisode": 42,
+            "airDate": "2010-01-31",
+            "rating": 8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001352.jpg",
+            "duration": "25m",
+            "overview": "May and Marcoh's efforts to decode the research of Scar's brother yield progress, but it might be too late to prevent catastrophe. Violence is spreading across the land, and it will soon reach the northern border."
+          },
+          {
+            "episode": 43,
+            "title": "Bite of the Ant",
+            "absoluteEpisode": 43,
+            "airDate": "2010-02-07",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001353.jpg",
+            "duration": "25m",
+            "overview": "In the snowy north, the soldiers of Fort Briggs engage an invading army and Marcoh leads an attack against monstrous Envy. In Central, an ominous and shocking secret is revealed to Olivier Armstrong."
+          },
+          {
+            "episode": 44,
+            "title": "Revving at Full Throttle",
+            "absoluteEpisode": 44,
+            "airDate": "2010-02-14",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001354.jpg",
+            "duration": "25m",
+            "overview": "Hohenheim and Alphonse enjoy a chance to get reacquainted. Their bond is restored with ease, inspiring the father to share his secrets with his sons - but one of them is far away and on the run."
+          },
+          {
+            "episode": 45,
+            "title": "The Promised Day",
+            "absoluteEpisode": 45,
+            "airDate": "2010-02-21",
+            "rating": 7.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001355.jpg",
+            "duration": "25m",
+            "overview": "The Promised Day is approaching. While most will face the coming chaos with their own kind, Edward forms a new group comprised of human, chimera and Homunculus"
+          },
+          {
+            "episode": 46,
+            "title": "Looming Shadows",
+            "absoluteEpisode": 46,
+            "airDate": "2010-02-28",
+            "rating": 8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001356.jpg",
+            "duration": "25m",
+            "overview": "Those who have prepared to reclaim a nation find their plans exposed. The chaos multiplies after an assassin strikes down a mighty leader in broad daylight, and Alphonse falls prey to monsters in the dark."
+          },
+          {
+            "episode": 47,
+            "title": "Emissary of Darkness",
+            "absoluteEpisode": 47,
+            "airDate": "2010-03-07",
+            "rating": 8.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001357.jpg",
+            "duration": "25m",
+            "overview": "A sinister voice rings out from the shell of Al's armor, and Ed and Greed find themselves under attack. As the Homunculi use the darkness to their advantage, a face from the past arrives to join the battle."
+          },
+          {
+            "episode": 48,
+            "title": "The Oath in the Tunnel",
+            "absoluteEpisode": 48,
+            "airDate": "2010-03-14",
+            "rating": 8.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001358.jpg",
+            "duration": "25m",
+            "overview": "After investigating the twisted roots of the Bradley family tree, Mustang gathers his most loyal troops. Meanwhile, Ed and his allies continue fighting Selim, who shocks everyone by turning on his own kind."
+          },
+          {
+            "episode": 49,
+            "title": "Filial Affection",
+            "absoluteEpisode": 49,
+            "airDate": "2010-03-21",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001359.jpg",
+            "duration": "25m",
+            "overview": "With his father's help, Al takes incredible steps to contain the monstrous Pride. As the sun begins to rise on the Promised Day, the youngest Elric listens while the Homunculus ponders his very human mother."
+          },
+          {
+            "episode": 50,
+            "title": "Upheaval in Central",
+            "absoluteEpisode": 50,
+            "airDate": "2010-03-28",
+            "rating": 8.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001360.jpg",
+            "duration": "25m",
+            "overview": "Mustang leads a ragtag assault force of hardy northern troops - and welcome faces from the past - against Central's defenses. Victory seems certain until the military's most horrifying secret is revealed."
+          },
+          {
+            "episode": 51,
+            "title": "The Immortal Legion",
+            "absoluteEpisode": 51,
+            "airDate": "2010-04-04",
+            "rating": 8.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001362.jpg",
+            "duration": "25m",
+            "overview": "Ed's crew faces a horde of ravenous mannequins, abominations powered by human souls. The twisted creatures aren't the only unstoppable force on the battlefield - Pride, Sloth, and Envy are on the move."
+          },
+          {
+            "episode": 52,
+            "title": "Combined Strength",
+            "absoluteEpisode": 52,
+            "airDate": "2010-04-11",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001363.jpg",
+            "duration": "25m",
+            "overview": "With the philosopher stone in his possession, Alphonse fearlessly takes on pride and Kimble. Elsewhere, the Armstrongs find themselves trapped between Sloth's onslaught and the guns of Central's troops."
+          },
+          {
+            "episode": 53,
+            "title": "Flame of Vengeance",
+            "absoluteEpisode": 53,
+            "airDate": "2010-04-18",
+            "rating": 8.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001364.jpg",
+            "duration": "25m",
+            "overview": "After a startling radio broadcast grants Mustang's forces the advantage over Central's troops, the Flame Alchemist unleashes the brutal power of burning hatred in the battle against the killer of Maes Hughes."
+          },
+          {
+            "episode": 54,
+            "title": "Beyond the Inferno",
+            "absoluteEpisode": 54,
+            "airDate": "2010-04-25",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001365.jpg",
+            "duration": "25m",
+            "overview": "As Envy writhes within the firestorm unleashed by Mustang's vengeful rage, Hawkeye must take drastic measures to prevent the Flame Alchemist's hatred from going out of control."
+          },
+          {
+            "episode": 55,
+            "title": "The Adults' Way of Life",
+            "absoluteEpisode": 55,
+            "airDate": "2010-05-02",
+            "rating": 8.7,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001366.jpg",
+            "duration": "25m",
+            "overview": "A rebel victory is imminent and hope takes hold among Mustang and Armstrong's troops. Central's forces teeter on the brink of collapse - until their fallen leader returns to take control."
+          },
+          {
+            "episode": 56,
+            "title": "The Return of the Führer",
+            "absoluteEpisode": 56,
+            "airDate": "2010-05-09",
+            "rating": 8,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001367.jpg",
+            "duration": "25m",
+            "overview": "Central's forces fight with renewed vigor following Bradley's return, and the Führer himself enters the battle. His first opponent is an armored tank. His second foe is even tougher."
+          },
+          {
+            "episode": 57,
+            "title": "Eternal Leave",
+            "absoluteEpisode": 57,
+            "airDate": "2010-05-16",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001368.jpg",
+            "duration": "25m",
+            "overview": "The battle for a nation's soul descends into chaos. Bradley unleashes death on those who dare engage him. Beneath Central, the one responsible for the Führer's creation unleashes something far, far worse."
+          },
+          {
+            "episode": 58,
+            "title": "Sacrifices",
+            "absoluteEpisode": 58,
+            "airDate": "2010-05-23",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001369.jpg",
+            "duration": "25m",
+            "overview": "Mustang must make a difficult choice: will he break alchemy's greatest taboo? Or will he watch the person dearest to him die? Meanwhile, it grows ever more difficult to discern where Ling ends and Greed begins."
+          },
+          {
+            "episode": 59,
+            "title": "Lost Light",
+            "absoluteEpisode": 59,
+            "airDate": "2010-05-30",
+            "rating": 8.3,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001370.jpg",
+            "duration": "25m",
+            "overview": "As the light of the sun vanishes, Mustang learns the loss which comes from seeing the other side of the Gateway - and five sacrifices gather in the dark presence of the Father."
+          },
+          {
+            "episode": 60,
+            "title": "Eye of Heaven, Gateway of Earth",
+            "absoluteEpisode": 60,
+            "airDate": "2010-06-06",
+            "rating": 8.2,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001371.jpg",
+            "duration": "25m",
+            "overview": "The light is gone. Shadows swallow everything. As the planet quakes and the heavens tremble, the souls of heroes and villains alike vanish into darkness. The circle is complete."
+          },
+          {
+            "episode": 61,
+            "title": "He Who Would Swallow God",
+            "absoluteEpisode": 61,
+            "airDate": "2010-06-13",
+            "rating": 8.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001372.jpg",
+            "duration": "25m",
+            "overview": "Millions of lifeless bodies litter the landscape of Amestris, and a being with the power to create suns is unleashed upon the world. Unless Hohenheim has something amazing up his sleeve, all is surely lost."
+          },
+          {
+            "episode": 62,
+            "title": "A Fierce Counterattack",
+            "absoluteEpisode": 62,
+            "airDate": "2010-06-20",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001373.jpg",
+            "duration": "25m",
+            "overview": "A truly epic battle erupts when Edward, Mustang, Hawkeye, Greed, Izumi, and Armstrong attack the god-like Father. The odds are against the forces of good - until one brave boy makes a shocking sacrifice."
+          },
+          {
+            "episode": 63,
+            "title": "The Other Side of the Gateway",
+            "absoluteEpisode": 63,
+            "airDate": "2010-06-27",
+            "rating": 9,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001374.jpg",
+            "duration": "25m",
+            "overview": "Ed fights the original homunculus known as 'The father' trying to defeat him in order to get his and Al's body back."
+          },
+          {
+            "episode": 64,
+            "title": "Journey's End",
+            "absoluteEpisode": 64,
+            "airDate": "2010-07-04",
+            "rating": 8.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/400/1001375.jpg",
+            "duration": "25m",
+            "overview": "Ed and Al start a new adventure in searching for new and innovative ways of alchemy."
+          }
+        ]
+      }
+    ]
   }
 
 ];
