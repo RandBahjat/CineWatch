@@ -6721,13 +6721,13 @@ body.rtl-layout #homeFooter.cw-footer-v2 .footer-col {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: rgba(255, 255, 255, 0.84);
-  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
 }
 
 .details-meta-row .meta-views ion-icon {
   font-size: 0.98rem;
-  color: rgba(255, 255, 255, 0.68);
+  color: #ff3b47;
 }
 
 .cw-card-views-badge {
@@ -6741,17 +6741,17 @@ body.rtl-layout #homeFooter.cw-footer-v2 .footer-col {
   gap: 4px;
   padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(8, 10, 14, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.94), rgba(178, 7, 16, 0.94));
+  border: 1px solid rgba(255, 145, 150, 0.38);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #f3f4f6;
+  color: #ffffff;
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.01em;
   pointer-events: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 3px 12px rgba(229, 9, 20, 0.45);
 }
 
 .is-current-collection-card .cw-card-views-badge {
@@ -6761,7 +6761,7 @@ body.rtl-layout #homeFooter.cw-footer-v2 .footer-col {
 
 .cw-card-views-badge ion-icon {
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.82);
+  color: #ffffff;
 }
 
 .cw-card-views-badge.hidden {
