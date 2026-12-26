@@ -14612,7 +14612,7 @@ function cwRefreshAllViewBadges(targetId = null) {
     badge.classList.toggle("hidden", count <= 0);
   });
 
-  const activeDetailsId = state.currentDetailsMovie?.id;
+  const activeDetailsId = window._cwActiveDetailsViewId;
   if (activeDetailsId && (!targetId || String(targetId) === String(activeDetailsId))) {
     const detailsCountEl = document.getElementById("detailsViewsCount");
     if (detailsCountEl) {
@@ -14623,6 +14623,7 @@ function cwRefreshAllViewBadges(targetId = null) {
 
 async function cwUpdateDetailsViewsUI(movieId) {
   if (!movieId) return;
+  window._cwActiveDetailsViewId = String(movieId);
   const countEl = document.getElementById("detailsViewsCount");
   if (!countEl) return;
   countEl.textContent = cwFormatDetailsViews(cwGetMediaViewCount(movieId));
