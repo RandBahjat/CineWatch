@@ -1541,8 +1541,27 @@ function setupHeroBanner() {
       <div class="hero-slide ${idx === 0 ? 'active' : ''}">
         <div class="hero-bg-image">${bgMediaHtml}</div>
         <div class="hero-bg-overlay"></div>
+        <div class="cw-hero-backdrop-snow" aria-hidden="true"></div>
         <div class="hero-content">
-            <h1 class="hero-title notranslate" translate="no">${movie.title}</h1>
+            <h1 class="hero-title notranslate" translate="no">
+              <span class="cw-hero-title-inner">
+                <svg class="cw-hero-title-snowcap" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="cwSnowGrad${idx}" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="62%" stop-color="#eef6ff"/>
+                      <stop offset="100%" stop-color="#bfdbfe" stop-opacity="0.95"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M2,18 C12,6 32,7 48,14 C64,4 88,5 106,13 C124,3 148,5 166,13 C186,4 210,5 228,14 C246,6 270,5 290,13 C304,8 314,12 318,18 C314,22 308,21 302,19 C294,17 288,24 280,21 C270,17 260,23 250,20 C236,16 226,25 214,20 C200,15 186,22 172,19 C158,15 148,25 134,20 C120,15 108,23 94,19 C80,15 68,24 54,19 C40,15 28,22 16,19 C9,18 5,21 2,18 Z" fill="url(#cwSnowGrad${idx})"/>
+                  <circle cx="52" cy="8" r="1.4" fill="#ffffff" opacity="0.9"/>
+                  <circle cx="136" cy="7" r="1.2" fill="#ffffff" opacity="0.85"/>
+                  <circle cx="218" cy="8" r="1.5" fill="#ffffff" opacity="0.9"/>
+                  <circle cx="282" cy="9" r="1.2" fill="#ffffff" opacity="0.8"/>
+                </svg>
+                ${movie.title}
+              </span>
+            </h1>
             <div class="hero-meta">
                 <span class="meta-rating notranslate" translate="no"><span class="star-icon">&#9733;</span> ${formatRating(movie.rating)}</span>
                 <span class="meta-dot">&bull;</span>
