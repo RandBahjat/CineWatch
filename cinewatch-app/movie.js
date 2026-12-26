@@ -16624,7 +16624,7 @@ window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
       const copy = {
         tag: "Christmas at CineWatch",
         title: "Merry Christmas!",
-        body: "Wishing you a joyful Christmas filled with warm nights, great company, and unforgettable movies, series, and anime. Enjoy the snowfall — you can toggle it anytime from the corner.",
+        body: "We’ve updated CineWatch with a snowy Christmas vibe — complete with falling snow and festive lights for the season. Wishing you cozy nights with your favorite movies, series, and anime! (You can toggle the snow anytime from the corner.)",
         cta: "Start Watching"
       };
 
