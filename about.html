@@ -465,8 +465,27 @@
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(ellipse 74% 58% at 50% 105%, rgba(235, 16, 28, 0.88) 0%, rgba(196, 12, 24, 0.54) 30%, rgba(124, 10, 20, 0.24) 56%, transparent 78%),
-        radial-gradient(ellipse 96% 82% at 50% 100%, rgba(62, 22, 32, 0.45) 0%, rgba(28, 22, 32, 0.24) 50%, transparent 82%);
+        radial-gradient(ellipse 68% 58% at var(--cw-glow-x, 50%) var(--cw-glow-y, 105%), rgba(235, 16, 28, 0.9) 0%, rgba(196, 12, 24, 0.54) 30%, rgba(124, 10, 20, 0.24) 56%, transparent 78%),
+        radial-gradient(ellipse 96% 82% at var(--cw-glow-x, 50%) 100%, rgba(62, 22, 32, 0.45) 0%, rgba(28, 22, 32, 0.24) 50%, transparent 82%);
+    }
+
+    .cw-footer-glow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      background: radial-gradient(
+        circle 340px at var(--cw-cursor-x, 50%) var(--cw-cursor-y, 90%),
+        rgba(255, 36, 48, 0.24) 0%,
+        rgba(229, 9, 20, 0.1) 42%,
+        transparent 74%
+      );
+    }
+
+    .cw-footer-v2.is-glow-active .cw-footer-glow::after {
+      opacity: 1;
     }
 
     .footer-container {
@@ -854,6 +873,52 @@
           if (!wasOpen) item.classList.add('open');
         };
       });
+
+      if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        const footer = document.querySelector('.cw-footer-v2');
+        if (footer) {
+          let curX = 50, curY = 105, targetX = 50, targetY = 105;
+          let cursorX = 50, cursorY = 90, targetCursorX = 50, targetCursorY = 90;
+          let rafId = null;
+
+          const tick = () => {
+            curX += (targetX - curX) * 0.085;
+            curY += (targetY - curY) * 0.085;
+            cursorX += (targetCursorX - cursorX) * 0.14;
+            cursorY += (targetCursorY - cursorY) * 0.14;
+            footer.style.setProperty('--cw-glow-x', `${curX.toFixed(2)}%`);
+            footer.style.setProperty('--cw-glow-y', `${curY.toFixed(2)}%`);
+            footer.style.setProperty('--cw-cursor-x', `${cursorX.toFixed(2)}%`);
+            footer.style.setProperty('--cw-cursor-y', `${cursorY.toFixed(2)}%`);
+            if (Math.abs(targetX - curX) > 0.05 || Math.abs(targetY - curY) > 0.05 || Math.abs(targetCursorX - cursorX) > 0.05 || Math.abs(targetCursorY - cursorY) > 0.05) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = null;
+            }
+          };
+
+          footer.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            const rect = footer.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+            const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+            targetX = 12 + xPct * 0.76;
+            targetY = 94 + yPct * 0.16;
+            targetCursorX = xPct;
+            targetCursorY = yPct;
+            footer.classList.add('is-glow-active');
+            if (!rafId) rafId = requestAnimationFrame(tick);
+          }, { passive: true });
+
+          footer.addEventListener('pointerleave', () => {
+            targetX = 50;
+            targetY = 105;
+            footer.classList.remove('is-glow-active');
+            if (!rafId) rafId = requestAnimationFrame(tick);
+          });
+        }
+      }
     });
   </script>
 </body>

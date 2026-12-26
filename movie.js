@@ -16700,3 +16700,81 @@ window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
     setupSnowAndToggle();
   }
 })();
+
+/* ============================================================================
+   INTERACTIVE CURSOR-FOLLOWING CRIMSON GLOW FOR FOOTER
+   ============================================================================ */
+(function initFooterCursorGlow() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const attach = () => {
+    const footer = document.getElementById("homeFooter");
+    if (!footer || footer.dataset.cwGlowBound) return;
+    footer.dataset.cwGlowBound = "1";
+
+    let curX = 50, curY = 105;
+    let targetX = 50, targetY = 105;
+    let cursorX = 50, cursorY = 90;
+    let targetCursorX = 50, targetCursorY = 90;
+    let rafId = null;
+
+    const tick = () => {
+      curX += (targetX - curX) * 0.085;
+      curY += (targetY - curY) * 0.085;
+      cursorX += (targetCursorX - cursorX) * 0.14;
+      cursorY += (targetCursorY - cursorY) * 0.14;
+
+      footer.style.setProperty("--cw-glow-x", `${curX.toFixed(2)}%`);
+      footer.style.setProperty("--cw-glow-y", `${curY.toFixed(2)}%`);
+      footer.style.setProperty("--cw-cursor-x", `${cursorX.toFixed(2)}%`);
+      footer.style.setProperty("--cw-cursor-y", `${cursorY.toFixed(2)}%`);
+
+      const settled =
+        Math.abs(targetX - curX) < 0.05 &&
+        Math.abs(targetY - curY) < 0.05 &&
+        Math.abs(targetCursorX - cursorX) < 0.05 &&
+        Math.abs(targetCursorY - cursorY) < 0.05;
+
+      if (!settled) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const kick = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    footer.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      const rect = footer.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+
+      // Horizon glow tracks smoothly across 12%..88% horizontally and lifts slightly as cursor rises
+      targetX = 12 + xPct * 0.76;
+      targetY = 94 + yPct * 0.16;
+      targetCursorX = xPct;
+      targetCursorY = yPct;
+
+      footer.classList.add("is-glow-active");
+      kick();
+    }, { passive: true });
+
+    footer.addEventListener("pointerleave", () => {
+      targetX = 50;
+      targetY = 105;
+      footer.classList.remove("is-glow-active");
+      kick();
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attach);
+  } else {
+    attach();
+  }
+})();

@@ -6479,15 +6479,35 @@ body.rtl-layout .cw-ccb-link {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
-/* Smooth Atmospheric Dusk -> Deep CineWatch Red Horizon Glow Rising Higher From Bottom */
+/* Smooth Atmospheric Dusk -> Deep CineWatch Red Horizon Glow Rising Higher From Bottom (Cursor-Reactive) */
 #homeFooter.cw-footer-v2 .cw-footer-glow {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 74% 58% at 50% 105%, rgba(235, 16, 28, 0.88) 0%, rgba(196, 12, 24, 0.54) 30%, rgba(124, 10, 20, 0.24) 56%, transparent 78%),
-    radial-gradient(ellipse 96% 82% at 50% 100%, rgba(62, 22, 32, 0.45) 0%, rgba(28, 22, 32, 0.24) 50%, transparent 82%);
+    radial-gradient(ellipse 68% 58% at var(--cw-glow-x, 50%) var(--cw-glow-y, 105%), rgba(235, 16, 28, 0.9) 0%, rgba(196, 12, 24, 0.54) 30%, rgba(124, 10, 20, 0.24) 56%, transparent 78%),
+    radial-gradient(ellipse 96% 82% at var(--cw-glow-x, 50%) 100%, rgba(62, 22, 32, 0.45) 0%, rgba(28, 22, 32, 0.24) 50%, transparent 82%);
+  will-change: background;
+}
+
+#homeFooter.cw-footer-v2 .cw-footer-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(
+    circle 340px at var(--cw-cursor-x, 50%) var(--cw-cursor-y, 90%),
+    rgba(255, 36, 48, 0.24) 0%,
+    rgba(229, 9, 20, 0.1) 42%,
+    transparent 74%
+  );
+}
+
+#homeFooter.cw-footer-v2.is-glow-active .cw-footer-glow::after {
+  opacity: 1;
 }
 
 /* Main Footer Grid: Big Left Logo + 4 Evenly Spaced xAI Columns */
