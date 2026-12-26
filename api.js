@@ -807,6 +807,57 @@ window.CW_API = {
     } catch (e) {
       return { success: false, error: e.message };
     }
+  },
+
+  async getAllMediaViews() {
+    try {
+      const client = getSupabaseClient();
+      if (!client) return {};
+      const { data, error } = await client
+        .from('media_views')
+        .select('media_id, views');
+      if (error || !Array.isArray(data)) return {};
+      const map = {};
+      for (const row of data) {
+        if (row && row.media_id) {
+          map[String(row.media_id)] = Number(row.views) || 0;
+        }
+      }
+      return map;
+    } catch (e) {
+      return {};
+    }
+  },
+
+  async getMediaViews(movieId) {
+    try {
+      const client = getSupabaseClient();
+      if (!client || !movieId) return 0;
+      const { data, error } = await client
+        .from('media_views')
+        .select('views')
+        .eq('media_id', String(movieId))
+        .maybeSingle();
+      if (error || !data) return 0;
+      return Number(data.views) || 0;
+    } catch (e) {
+      return 0;
+    }
+  },
+
+  async recordMediaView(movieId) {
+    try {
+      const client = getSupabaseClient();
+      const id = String(movieId || '').trim();
+      if (!client || !id || id === '_episode_') return null;
+      const { data, error } = await client.rpc('increment_media_view', {
+        p_media_id: id
+      });
+      if (error) return null;
+      return Number(data) || 1;
+    } catch (e) {
+      return null;
+    }
   }
 };
 

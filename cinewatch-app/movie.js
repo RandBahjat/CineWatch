@@ -1759,12 +1759,15 @@ function createMovieCardHTML(movie, rank = null, forcePoster = false, cardOption
   const backdropImg = movie.backdrop || movie.poster || "";
   const desktopImg = cwOptimizeTmdbImg(forcePoster ? posterImg : backdropImg, forcePoster ? "w500" : "w780");
   const mobileImg = cwOptimizeTmdbImg(posterImg, "w500"); // Crisp w500 posters for Retina mobile screens
+  const viewCount = typeof cwGetMediaViewCount === "function" ? cwGetMediaViewCount(movie.id) : 0;
+  const viewBadgeHtml = `<span class="cw-card-views-badge notranslate${viewCount > 0 ? "" : " hidden"}" translate="no" data-views-id="${movie.id}" aria-label="${viewCount} views"><ion-icon name="eye-outline"></ion-icon><span>${cwFormatCompactViews(viewCount)}</span></span>`;
 
   return `
     <div class="movie-card ${forcePoster ? 'card-poster-mode' : ''}${extraCardClass}" data-id="${movie.id}">
       <div class="card-poster-wrap ${forcePoster ? 'force-poster-wrap' : ''}">
         ${rankHtml}
         ${extraBadgesHtml}
+        ${viewBadgeHtml}
         <picture>
           <source media="(max-width: 768px)" srcset="${mobileImg}">
           <source media="(min-width: 769px)" srcset="${desktopImg}">
@@ -7124,6 +7127,10 @@ function openDetailsModal(movieId, from4k = null) {
       titleEl.setAttribute("translate", "no");
     }
 
+    if (typeof cwUpdateDetailsViewsUI === "function") {
+      cwUpdateDetailsViewsUI(movie.id);
+    }
+
     if (document.getElementById("detailsGenres")) {
       document.getElementById("detailsGenres").innerHTML = movie.genres.map(translateGenre).join(" &bull; ");
     }
@@ -7788,6 +7795,9 @@ async function openVideoPlayerWithUrl(videoUrl, displayTitle, parentId = null, e
   state.currentPlayingMovie = { id: parentId || "_episode_", title: displayTitle, epData };
   if (parentId && parentId !== "_episode_") {
     recordWatchEvent(parentId);
+    if (typeof cwRecordMediaViewOnce === "function") {
+      cwRecordMediaViewOnce(parentId);
+    }
     if (state.user && epData && epData.season != null && epData.episode != null) {
       const prev = state.continueWatching[parentId] || state.continueWatching[String(parentId)];
       const sameEpisode = prev && prev.epData &&
@@ -14560,6 +14570,112 @@ function trackVisit() {
     .catch(err => console.error("Error tracking visit:", err));
 }
 
+
+// ==========================================
+// PUBLIC MEDIA VIEW COUNTER (Movies, Series & Anime)
+// ==========================================
+window._cwMediaViews = window._cwMediaViews || {};
+
+function cwGetMediaViewCount(movieId) {
+  if (!movieId) return 0;
+  return Number(window._cwMediaViews[String(movieId)] || 0);
+}
+
+function cwFormatCompactViews(count) {
+  const n = Math.max(0, Number(count) || 0);
+  if (n >= 1000000) return `${formatNumber((n / 1000000).toFixed(1).replace(/\.0$/, ""))}M`;
+  if (n >= 1000) return `${formatNumber((n / 1000).toFixed(1).replace(/\.0$/, ""))}K`;
+  return formatNumber(n.toLocaleString("en-US"));
+}
+
+function cwFormatDetailsViews(count) {
+  const n = Math.max(0, Number(count) || 0);
+  const cookies = document.cookie || "";
+  const isCkb = cookies.includes("googtrans=/en/ckb");
+  const isAr = cookies.includes("googtrans=/en/ar");
+  const numStr = n >= 10000 ? cwFormatCompactViews(n) : formatNumber(n.toLocaleString("en-US"));
+  if (isCkb) return `${numStr} بینین`;
+  if (isAr) return `${numStr} مشاهدة`;
+  return `${numStr} ${n === 1 ? "view" : "views"}`;
+}
+
+function cwRefreshAllViewBadges(targetId = null) {
+  const selector = targetId
+    ? `.cw-card-views-badge[data-views-id="${CSS.escape ? CSS.escape(String(targetId)) : String(targetId)}"]`
+    : ".cw-card-views-badge[data-views-id]";
+  document.querySelectorAll(selector).forEach((badge) => {
+    const id = badge.dataset.viewsId;
+    const count = cwGetMediaViewCount(id);
+    const span = badge.querySelector("span");
+    if (span) span.textContent = cwFormatCompactViews(count);
+    badge.setAttribute("aria-label", `${count} views`);
+    badge.classList.toggle("hidden", count <= 0);
+  });
+
+  const activeDetailsId = state.currentDetailsMovie?.id;
+  if (activeDetailsId && (!targetId || String(targetId) === String(activeDetailsId))) {
+    const detailsCountEl = document.getElementById("detailsViewsCount");
+    if (detailsCountEl) {
+      detailsCountEl.textContent = cwFormatDetailsViews(cwGetMediaViewCount(activeDetailsId));
+    }
+  }
+}
+
+async function cwUpdateDetailsViewsUI(movieId) {
+  if (!movieId) return;
+  const countEl = document.getElementById("detailsViewsCount");
+  if (!countEl) return;
+  countEl.textContent = cwFormatDetailsViews(cwGetMediaViewCount(movieId));
+
+  if (window.CW_API && typeof window.CW_API.getMediaViews === "function") {
+    const fresh = await window.CW_API.getMediaViews(movieId);
+    if (typeof fresh === "number" && fresh >= 0) {
+      window._cwMediaViews[String(movieId)] = Math.max(cwGetMediaViewCount(movieId), fresh);
+      cwRefreshAllViewBadges(movieId);
+    }
+  }
+}
+
+async function cwRecordMediaViewOnce(movieId) {
+  const id = String(movieId || "").trim();
+  if (!id || id === "_episode_") return;
+  try {
+    const viewedRaw = sessionStorage.getItem("cw_viewed_media");
+    const viewed = viewedRaw ? JSON.parse(viewedRaw) : {};
+    if (viewed[id]) return;
+    viewed[id] = 1;
+    sessionStorage.setItem("cw_viewed_media", JSON.stringify(viewed));
+  } catch (_) {}
+
+  window._cwMediaViews[id] = cwGetMediaViewCount(id) + 1;
+  cwRefreshAllViewBadges(id);
+
+  if (window.CW_API && typeof window.CW_API.recordMediaView === "function") {
+    const serverCount = await window.CW_API.recordMediaView(id);
+    if (typeof serverCount === "number" && serverCount > 0) {
+      window._cwMediaViews[id] = serverCount;
+      cwRefreshAllViewBadges(id);
+    }
+  }
+}
+
+async function cwLoadAllMediaViews() {
+  if (!window.CW_API || typeof window.CW_API.getAllMediaViews !== "function") return;
+  const map = await window.CW_API.getAllMediaViews();
+  if (map && typeof map === "object") {
+    window._cwMediaViews = { ...map, ...window._cwMediaViews };
+    for (const k of Object.keys(map)) {
+      window._cwMediaViews[k] = Math.max(Number(map[k]) || 0, Number(window._cwMediaViews[k]) || 0);
+    }
+    cwRefreshAllViewBadges();
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => setTimeout(cwLoadAllMediaViews, 300));
+} else {
+  setTimeout(cwLoadAllMediaViews, 300);
+}
 
 // ==========================================
 // RATINGS SYSTEM
