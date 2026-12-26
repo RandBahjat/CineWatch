@@ -7325,6 +7325,7 @@ function openDetailsModal(movieId, from4k = null) {
     }
 
       function getEpisodeUrl(ep, seasonData) {
+        if (ep.fourkVideoUrl) return ep.fourkVideoUrl;
         if (ep.videoUrl) return ep.videoUrl;
         const mediaId = movie.cinesrcId || movie.videoUrl;
         if (mediaId) {
@@ -7899,8 +7900,12 @@ async function openVideoPlayerWithUrl(videoUrl, displayTitle, parentId = null, e
     }
     window._cwQualities = null;
   } else {
-    // Normal movies view: preserve multi-quality HD stream (480p, 720p, 1080p)
-    if (parentMovie) {
+    // Normal movies / episodes view: preserve multi-quality HD stream unless episode carries a direct 4K stream
+    const epDirect4k = epData && (epData.fourkVideoUrl || (epData.is4k && typeof epData.videoUrl === 'string' && (epData.videoUrl.startsWith('http') || epData.videoUrl.includes('.mp4') || epData.videoUrl.includes('.mkv')) ? epData.videoUrl : null));
+    if (epDirect4k) {
+      videoUrl = epDirect4k;
+      window._cwQualities = null;
+    } else if (parentMovie) {
       parentMovie.is4k = false;
       parentMovie.from4kSection = false;
       if (parentMovie.qualities && parentMovie.qualities.length > 0) {
@@ -8083,7 +8088,7 @@ async function openVideoPlayer(movieId, startAtSec = 0, is4k = null) {
       const absEp = targetEpisode.absoluteEpisode || '';
       const aniId = movie.anilistId || '';
       openVideoPlayerWithUrl(
-        targetEpisode.videoUrl || `tv_embed:${tmdbId}:${targetSeason.season}:${targetEpisode.episode}:${absEp}:${aniId}`,
+        targetEpisode.fourkVideoUrl || targetEpisode.videoUrl || `tv_embed:${tmdbId}:${targetSeason.season}:${targetEpisode.episode}:${absEp}:${aniId}`,
         `${movie.title} - S${targetSeason.season} E${targetEpisode.episode}: ${targetEpisode.title || ''}`,
         mediaId,
         { ...targetEpisode, season: targetSeason.season }
@@ -8654,6 +8659,26 @@ function openDownloadModal(movie) {
     const tmdbId = movie.cinesrcId || movie.videoUrl || movie.id;
 
     if (isTv) {
+      const sObj = movie.seasons.find(s => Number(s.season) === Number(seasonNum));
+      const epObj = sObj?.episodes?.find(e => Number(e.episode) === Number(epNum));
+      const epDirect4k = epObj?.fourkVideoUrl ||
+        (epObj?.videoUrl && epObj.videoUrl.startsWith('http') && epObj.videoUrl.includes('.mp4') && (epObj.is4k || /4k|uhd|2160/i.test(epObj.videoUrl))
+          ? epObj.videoUrl
+          : null);
+
+      if (opt4kBtn) {
+        if (epDirect4k) {
+          const sPad = String(seasonNum).padStart(2, '0');
+          const ePad = String(epNum).padStart(2, '0');
+          opt4kBtn.classList.remove("hidden");
+          opt4kBtn.href = epDirect4k;
+          opt4kBtn.setAttribute("download", `${movie.title.replace(/[^a-zA-Z0-9_-]/g, '_')}_S${sPad}E${ePad}_4K.mp4`);
+          opt4kBtn.onclick = null;
+        } else {
+          opt4kBtn.classList.add("hidden");
+        }
+      }
+
       if (opt1080Btn) {
         opt1080Btn.href = `https://dl.vidsrc.vip/tv/${tmdbId}/${seasonNum}/${epNum}`;
         opt1080Btn.onclick = (e) => {
@@ -12785,7 +12810,18 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
 
 
 
-  if (!isFrom4kSession) {
+  const isEp4kStream = Boolean(
+    isTv && (
+      epData?.fourkVideoUrl ||
+      (epData?.is4k && typeof (epData?.videoUrl || rawVideoStr) === 'string' && ((epData?.videoUrl || rawVideoStr).startsWith('http') || (epData?.videoUrl || rawVideoStr).includes('.mp4'))) ||
+      (cleanUrl && cleanUrl.includes('.mp4') && /4k|uhd|2160/i.test(cleanUrl))
+    )
+  );
+  if (isEp4kStream) {
+    cleanUrl = epData?.fourkVideoUrl || cleanUrl;
+  }
+
+  if (!isFrom4kSession && !isEp4kStream) {
     if (ref) {
       ref.is4k = false;
       ref.from4kSection = false;
@@ -12840,9 +12876,9 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
     }
   }
 
-  const is4kStream = isFrom4kSession;
+  const is4kStream = isFrom4kSession || isEp4kStream;
   if (is4kStream) {
-    // 4K section and 4K titles stream exclusively in native 4K UHD with no quality selector
+    // 4K section, 4K titles, and 4K episodes stream exclusively in native 4K UHD with no quality selector
     window._cwQualities = null;
   }
 
@@ -14388,7 +14424,7 @@ function navigateToEpisode(offset) {
     const nextSeason = movie.seasons[sIdx];
     const nextEp = nextSeason.episodes[epIdx];
 
-    let epUrl = nextEp.videoUrl;
+    let epUrl = nextEp.fourkVideoUrl || nextEp.videoUrl;
     if (!epUrl) {
       const mediaId = movie.cinesrcId || movie.videoUrl;
       if (mediaId) {
