@@ -10,15 +10,26 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <script>
       // Anti-clickjacking frame guard: prevent malicious third-party sites from framing CineWatch
+      // Safely allow localhost dev servers and browser preview extensions (e.g. Chrome Mobile View)
       (function () {
         try {
           var host = window.location.hostname;
           var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '' || window.location.protocol === 'file:';
-          if (!isLocal && window.top !== window.self) {
+          var anc = window.location.ancestorOrigins;
+          var isExtFrame = false;
+          if (anc && anc.length > 0) {
+            for (var i = 0; i < anc.length; i++) {
+              if (/^(chrome|moz|safari|safari-web|edge|extension)(-extension)?:/i.test(String(anc[i]))) {
+                isExtFrame = true;
+                break;
+              }
+            }
+          }
+          if (!isLocal && !isExtFrame && window.top !== window.self) {
             window.top.location.replace(window.self.location.href);
           }
         } catch (e) {
-          document.documentElement.style.display = 'none';
+          // Do not hide page if framed by an isolated browser extension
         }
       })();
     </script>
