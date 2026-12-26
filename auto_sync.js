@@ -25,6 +25,7 @@ const NO_PUSH = process.argv.includes("--no-push");
 // Core web files kept in sync between root and cinewatch-app/
 const SYNCED_FILES = [
   "index.html",
+  "news.html",
   "movies-data.js",
   "series-data.js",
   "series-index.js",
