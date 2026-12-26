@@ -6461,93 +6461,44 @@ body.rtl-layout .cw-ccb-link {
 }
 
 /* ============================================================================
-   CINEWATCH FOOTER V2 — OBSIDIAN SURFACE WITH CRIMSON BOTTOM HORIZON GLOW
+   CINEWATCH FOOTER V2 — XAI-INSPIRED SOLAR-ORANGE HORIZON + BIG LEFT LOGO
    ============================================================================ */
 #homeFooter.site-footer.cw-footer-v2 {
   position: relative !important;
   width: 100% !important;
+  min-height: 430px !important;
   margin-top: 4rem !important;
-  padding: 4.5rem 2.5rem 2.4rem !important;
-  background: #07080c !important;
-  border-top: none !important;
+  padding: 5.25rem 3rem 2.6rem !important;
+  background: #050608 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
-/* Subtle Top Divider Shimmer */
-#homeFooter.cw-footer-v2 .cw-footer-top-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.1) 20%,
-    rgba(229, 9, 20, 0.45) 50%,
-    rgba(255, 255, 255, 0.1) 80%,
-    transparent 100%
-  );
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Crimson Red Horizon Glow Rising Up From The Bottom Edge */
+/* Smooth Atmospheric Dusk -> Solar-Orange Horizon Glow Rising From Bottom */
 #homeFooter.cw-footer-v2 .cw-footer-glow {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 72% 58% at 50% 108%, rgba(229, 9, 20, 0.46) 0%, rgba(190, 12, 22, 0.24) 34%, rgba(120, 8, 16, 0.08) 60%, transparent 80%),
-    radial-gradient(ellipse 40% 26% at 50% 102%, rgba(255, 42, 54, 0.36) 0%, transparent 72%);
+    radial-gradient(ellipse 64% 38% at 50% 108%, rgba(249, 115, 22, 0.86) 0%, rgba(217, 88, 24, 0.56) 28%, rgba(138, 52, 22, 0.24) 52%, transparent 74%),
+    radial-gradient(ellipse 92% 62% at 50% 100%, rgba(44, 52, 68, 0.55) 0%, rgba(26, 31, 42, 0.28) 48%, transparent 78%);
 }
 
-#homeFooter.cw-footer-v2 .cw-footer-glow::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 4%,
-    rgba(229, 9, 20, 0.55) 24%,
-    #ff3340 50%,
-    rgba(229, 9, 20, 0.55) 76%,
-    transparent 96%
-  );
-  box-shadow: 0 0 32px 8px rgba(229, 9, 20, 0.62);
-}
-
-/* Subtle Backlit Watermark Behind Content */
-#homeFooter.cw-footer-v2 .cw-footer-watermark {
-  position: absolute;
-  left: 50%;
-  bottom: -0.14em;
-  transform: translateX(-50%);
-  font-size: clamp(4.2rem, 12.5vw, 10.5rem);
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  line-height: 0.9;
-  color: rgba(255, 255, 255, 0.032);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  z-index: 1;
-}
-
-/* Main Footer Grid */
+/* Main Footer Grid: Big Left Logo + 4 Evenly Spaced xAI Columns */
 #homeFooter.cw-footer-v2 .footer-container {
   position: relative;
   z-index: 2;
-  max-width: 1240px !important;
-  margin: 0 auto 3.25rem !important;
+  width: 100% !important;
+  max-width: 1260px !important;
+  margin: 0 auto 5.5rem !important;
   display: grid !important;
-  grid-template-columns: minmax(260px, 1.25fr) minmax(0, 2fr) !important;
+  grid-template-columns: minmax(220px, 0.95fr) minmax(0, 2.4fr) !important;
   gap: 3.5rem !important;
   align-items: start !important;
 }
@@ -6556,83 +6507,61 @@ body.rtl-layout .cw-ccb-link {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
-  gap: 0.95rem !important;
-  max-width: 340px !important;
+  max-width: 100% !important;
 }
 
-.cw-footer-brand-row {
+.cw-footer-big-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
+  text-decoration: none !important;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.cw-footer-big-logo:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 
 .cw-footer-brand-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
   background: #e50914;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  box-shadow: 0 6px 20px rgba(229, 9, 20, 0.35);
+  font-size: 25px;
+  flex-shrink: 0;
+  box-shadow: 0 10px 28px rgba(229, 9, 20, 0.32);
 }
 
 #homeFooter.cw-footer-v2 .footer-logo {
-  font-size: 1.45rem !important;
+  font-size: 2.15rem !important;
   font-weight: 800 !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: -0.03em !important;
   color: #ffffff !important;
+  line-height: 1 !important;
   margin: 0 !important;
 }
 
-#homeFooter.cw-footer-v2 .footer-desc {
-  margin: 0 !important;
-  font-size: 0.88rem !important;
-  line-height: 1.65 !important;
-  color: #9ca3af !important;
-}
-
-.cw-footer-ig-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 4px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #e4e4e7;
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
-}
-
-.cw-footer-ig-pill:hover {
-  background: rgba(229, 9, 20, 0.16);
-  border-color: rgba(229, 9, 20, 0.45);
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-
-/* Link Columns */
+/* 4 Equal xAI-Style Link Columns */
 #homeFooter.cw-footer-v2 .footer-links {
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 2rem !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 2.25rem !important;
   width: 100% !important;
   justify-content: initial !important;
 }
 
 #homeFooter.cw-footer-v2 .footer-col h3 {
-  margin: 0 0 1rem !important;
-  font-size: 0.84rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.02em !important;
-  color: #f4f4f5 !important;
-  text-transform: none !important;
+  margin: 0 0 1.25rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  color: #7a808d !important;
+  text-transform: uppercase !important;
 }
 
 #homeFooter.cw-footer-v2 .footer-col ul {
@@ -6641,95 +6570,95 @@ body.rtl-layout .cw-ccb-link {
   padding: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 0.62rem !important;
+  gap: 0.85rem !important;
 }
 
 #homeFooter.cw-footer-v2 .footer-col a {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 7px !important;
-  font-size: 0.86rem !important;
-  color: #9ca3af !important;
+  display: inline-block !important;
+  font-size: 0.94rem !important;
+  font-weight: 400 !important;
+  color: #e6e7eb !important;
   text-decoration: none !important;
-  transition: color 0.16s ease, transform 0.16s ease !important;
+  transition: color 0.16s ease !important;
 }
 
 #homeFooter.cw-footer-v2 .footer-col a:hover {
   color: #ffffff !important;
-  transform: translateX(3px) !important;
+  transform: none !important;
 }
 
-body.rtl-layout #homeFooter.cw-footer-v2 .footer-col a:hover {
-  transform: translateX(-3px) !important;
-}
-
-/* Bottom Legal & Copyright Bar */
+/* Quietly Centered Copyright & Disclaimer Over the Solar-Orange Glow */
 #homeFooter.cw-footer-v2 .footer-bottom {
   position: relative;
   z-index: 2;
-  max-width: 1240px !important;
+  width: 100% !important;
+  max-width: 1260px !important;
   margin: 0 auto !important;
-  padding: 1.45rem 0 0 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 1.5rem 0 0 !important;
+  border-top: none !important;
 }
 
 .cw-footer-bottom-inner {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
 }
 
 #homeFooter.cw-footer-v2 .footer-copyright {
   font-size: 0.82rem !important;
   font-weight: 500 !important;
-  color: #d4d4d8 !important;
+  color: rgba(255, 255, 255, 0.78) !important;
   padding: 0 !important;
-  text-align: left !important;
+  text-align: center !important;
 }
 
 .cw-footer-disclaimer {
-  font-size: 0.78rem;
-  color: #8e93a0;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.56);
   line-height: 1.5;
+  max-width: 680px;
 }
 
 /* Responsive Tablet & Mobile */
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   #homeFooter.site-footer.cw-footer-v2 {
-    padding: 3.5rem 1.5rem 2.2rem !important;
+    padding: 4rem 1.75rem 2.4rem !important;
   }
 
   #homeFooter.cw-footer-v2 .footer-container {
     grid-template-columns: 1fr !important;
-    gap: 2.5rem !important;
+    gap: 2.75rem !important;
+    margin-bottom: 4rem !important;
   }
 
-  #homeFooter.cw-footer-v2 .footer-brand {
-    max-width: 100% !important;
+  #homeFooter.cw-footer-v2 .footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2rem 1.5rem !important;
   }
 }
 
 @media (max-width: 640px) {
   #homeFooter.site-footer.cw-footer-v2 {
-    padding: 3rem 1.25rem 6.2rem !important;
+    min-height: auto !important;
+    padding: 3.25rem 1.25rem 6.4rem !important;
   }
 
-  #homeFooter.cw-footer-v2 .footer-links {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 1.75rem 1.25rem !important;
+  .cw-footer-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    font-size: 21px;
   }
 
-  .cw-footer-bottom-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45rem;
+  #homeFooter.cw-footer-v2 .footer-logo {
+    font-size: 1.75rem !important;
   }
 
-  #homeFooter.cw-footer-v2 .cw-footer-watermark {
-    font-size: 3.6rem;
-    bottom: 2.6rem;
+  #homeFooter.cw-footer-v2 .footer-container {
+    margin-bottom: 3rem !important;
   }
 }
 
