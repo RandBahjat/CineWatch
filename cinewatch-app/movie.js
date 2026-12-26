@@ -16621,34 +16621,18 @@ window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
         if (localStorage.getItem(GREETING_KEY) === "1") return;
       } catch (_) {}
 
-      const cookies = document.cookie || "";
-      const isCkb = cookies.includes("googtrans=/en/ckb");
-      const isAr = cookies.includes("googtrans=/en/ar");
-
-      const copy = isCkb
-        ? {
-            tag: "کریسمس لە CineWatch",
-            title: "کریسمستان پیرۆز بێت!",
-            body: "هیوای کریسمسێکی پڕ لە خۆشی و شەوانی گەرم و کاتێکی نایابتان بۆ دەخوازین لەگەڵ باشترین فیلم، زنجیرە و ئەنیمێکان. چێژ لە بەفربارینەکە ببینن — هەر کاتێک دەتوانن لە گۆشەی شاشەوە دایبگیرسێنن یان بیکوژێننەوە.",
-            cta: "دەست بە سەیرکردن بکە"
-          }
-        : isAr
-          ? {
-              tag: "الكريسماس على CineWatch",
-              title: "عيد ميلاد مجيد!",
-              body: "نتمنى لكم كريسماس سعيداً وأمسيات دافئة ومشاهدة ممتعة لأفضل الأفلام والمسلسلات والأنمي. استمتعوا بتساقط الثلوج — ويمكنكم التحكم به في أي وقت من الزاوية.",
-              cta: "ابدأ المشاهدة"
-            }
-          : {
-              tag: "Christmas at CineWatch",
-              title: "Merry Christmas!",
-              body: "Wishing you a joyful Christmas filled with warm nights, great company, and unforgettable movies, series, and anime. Enjoy the snowfall — you can toggle it anytime from the corner.",
-              cta: "Start Watching"
-            };
+      const copy = {
+        tag: "Christmas at CineWatch",
+        title: "Merry Christmas!",
+        body: "Wishing you a joyful Christmas filled with warm nights, great company, and unforgettable movies, series, and anime. Enjoy the snowfall — you can toggle it anytime from the corner.",
+        cta: "Start Watching"
+      };
 
       const overlay = document.createElement("div");
       overlay.id = "cwXmasGreetingModal";
-      overlay.className = "cw-xmas-greeting-overlay";
+      overlay.className = "cw-xmas-greeting-overlay notranslate";
+      overlay.setAttribute("translate", "no");
+      overlay.setAttribute("dir", "ltr");
       overlay.setAttribute("role", "dialog");
       overlay.setAttribute("aria-modal", "true");
       overlay.setAttribute("aria-labelledby", "cwXmasGreetingTitle");
