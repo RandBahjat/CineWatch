@@ -1528,17 +1528,28 @@ function setupHeroBanner() {
     const text = String(rawTitle || "");
     const escHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const words = text.split(/(\s+)/);
+    // Find last visible non-space word index so only the final title character gets falling edge snow
+    let lastWordIdx = -1;
+    for (let wi = words.length - 1; wi >= 0; wi--) {
+      if (words[wi] && !/^\s+$/.test(words[wi])) {
+        lastWordIdx = wi;
+        break;
+      }
+    }
     let charIdx = 0;
 
-    return words.map((token) => {
+    return words.map((token, wi) => {
       if (!token) return "";
       if (/^\s+$/.test(token)) return token;
 
-      const charsHtml = Array.from(token).map((ch) => {
+      const tokenChars = Array.from(token);
+      const isFinalWord = wi === lastWordIdx;
+      const charsHtml = tokenChars.map((ch, ci) => {
         charIdx++;
+        const isLastTitleChar = isFinalWord && ci === tokenChars.length - 1;
         const safeCh = escHtml(ch);
         if (/^[:;.,!?'"\-–—\/\\()\[\]{}&+·]$/.test(ch)) {
-          return `<span class="cw-snow-char is-punct">${safeCh}</span>`;
+          return `<span class="cw-snow-char is-punct${isLastTitleChar ? " is-last-char" : ""}">${safeCh}${isLastTitleChar ? '<span class="cw-char-fall" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' : ""}</span>`;
         }
         const isCap = /^[A-Z0-9]$/.test(ch);
         const isAsc = /^[bdfhkl]$/.test(ch);
@@ -1553,9 +1564,10 @@ function setupHeroBanner() {
           heightCls,
           isNarrow ? "is-narrow" : "",
           isWide ? "is-wide" : "",
-          `is-v${variant}`
+          `is-v${variant}`,
+          isLastTitleChar ? "is-last-char" : ""
         ].filter(Boolean).join(" ");
-        return `<span class="${cls}">${safeCh}<span class="cw-char-cap" aria-hidden="true"></span></span>`;
+        return `<span class="${cls}">${safeCh}<span class="cw-char-cap" aria-hidden="true"></span>${isLastTitleChar ? '<span class="cw-char-fall" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' : ""}</span>`;
       }).join("");
 
       return `<span class="cw-snow-word">${charsHtml}</span>`;

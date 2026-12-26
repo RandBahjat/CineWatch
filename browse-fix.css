@@ -6973,9 +6973,94 @@ body.cw-xmas-active #heroTrack .hero-title {
 
 @media (prefers-reduced-motion: reduce) {
   .cw-hero-backdrop-snow::before,
-  .cw-hero-backdrop-snow::after {
+  .cw-hero-backdrop-snow::after,
+  .cw-char-fall i {
     animation: none !important;
   }
+}
+
+/* Gentle Snow Crumbs Shedding Off the End Character of Each Hero Title */
+.cw-char-fall {
+  display: none;
+  position: absolute;
+  top: 0.14em;
+  right: -0.18em;
+  width: 0.7em;
+  height: 1.55em;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cw-snow-char.is-cap .cw-char-fall,
+.cw-snow-char.is-asc .cw-char-fall {
+  top: 0.04em;
+}
+
+body.cw-xmas-active:not(.cw-xmas-paused) #heroTrack .hero-slide.active .cw-char-fall {
+  display: block;
+}
+
+.cw-char-fall i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 35%, #dbeafe 85%, transparent 100%);
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cw-char-fall i:nth-child(1) {
+  left: 0px;
+  width: 4.5px;
+  height: 4.5px;
+  animation: cwEdgeSnowDropA 2.6s ease-in infinite;
+}
+
+.cw-char-fall i:nth-child(2) {
+  left: 5px;
+  width: 3px;
+  height: 3px;
+  animation: cwEdgeSnowDropB 2.2s ease-in 0.7s infinite;
+}
+
+.cw-char-fall i:nth-child(3) {
+  left: 2px;
+  width: 3.8px;
+  height: 3.8px;
+  animation: cwEdgeSnowDropC 2.9s ease-in 1.35s infinite;
+}
+
+.cw-char-fall i:nth-child(4) {
+  left: 7px;
+  width: 2.6px;
+  height: 2.6px;
+  animation: cwEdgeSnowDropB 2.4s ease-in 1.9s infinite;
+}
+
+@keyframes cwEdgeSnowDropA {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.75); }
+  14%  { opacity: 0.95; transform: translate3d(2px, 6px, 0) scale(1); }
+  70%  { opacity: 0.7; transform: translate3d(5px, 34px, 0) scale(0.9); }
+  100% { opacity: 0; transform: translate3d(8px, 54px, 0) scale(0.5); }
+}
+
+@keyframes cwEdgeSnowDropB {
+  0%   { opacity: 0; transform: translate3d(-1px, 2px, 0) scale(0.7); }
+  18%  { opacity: 0.9; transform: translate3d(3px, 9px, 0) scale(1); }
+  75%  { opacity: 0.6; transform: translate3d(7px, 38px, 0) scale(0.85); }
+  100% { opacity: 0; transform: translate3d(10px, 58px, 0) scale(0.4); }
+}
+
+@keyframes cwEdgeSnowDropC {
+  0%   { opacity: 0; transform: translate3d(1px, 0, 0) scale(0.8); }
+  15%  { opacity: 0.92; transform: translate3d(-1px, 8px, 0) scale(1); }
+  72%  { opacity: 0.62; transform: translate3d(3px, 36px, 0) scale(0.88); }
+  100% { opacity: 0; transform: translate3d(5px, 52px, 0) scale(0.45); }
 }
 
 
