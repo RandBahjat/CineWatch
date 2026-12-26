@@ -16601,17 +16601,17 @@ window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
       return;
     }
 
+    const isElementVisible = (el) => {
+      if (!el) return false;
+      const cs = window.getComputedStyle(el);
+      return cs.display !== "none" && cs.visibility !== "hidden" && parseFloat(cs.opacity || "1") > 0.05;
+    };
+
     const canShowNow = () => {
-      const loader = document.getElementById("appLoader");
-      if (loader && !loader.classList.contains("hidden") && loader.style.display !== "none" && loader.style.opacity !== "0") {
-        return false;
-      }
-      const gate = document.getElementById("cwSecurityGatekeeper");
-      if (gate && !gate.classList.contains("hidden") && gate.style.display !== "none") {
-        return false;
-      }
-      const cookieModal = document.querySelector(".cw-welcome-overlay.visible, #cwWelcomeOverlay:not(.hidden)");
-      if (cookieModal) return false;
+      if (document.documentElement.classList.contains("cw-security-pending")) return false;
+      if (isElementVisible(document.getElementById("appLoader"))) return false;
+      if (isElementVisible(document.getElementById("cwSecurityGatekeeper"))) return false;
+      if (isElementVisible(document.querySelector(".cw-welcome-overlay.visible, #cwWelcomeOverlay"))) return false;
       return true;
     };
 
