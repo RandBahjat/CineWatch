@@ -16594,6 +16594,17 @@ window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
 
     resize();
     window.addEventListener("resize", resize, { passive: true });
+    const syncPlayerPauseState = () => {
+      document.body.classList.toggle("cw-xmas-paused", document.hidden || isVideoPlayingOverlayOpen());
+    };
+    const videoModalEl = document.getElementById("videoModal");
+    if (videoModalEl && typeof MutationObserver !== "undefined") {
+      new MutationObserver(syncPlayerPauseState).observe(videoModalEl, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    }
+    syncPlayerPauseState();
     applyState();
     scheduleHolidayGreetingOnce();
   }

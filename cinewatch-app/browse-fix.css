@@ -5947,8 +5947,19 @@ body.cw-xmas-active #navbar {
 }
 
 body:not(.cw-xmas-active) #cwChristmasSnow,
-body.cw-xmas-paused #cwChristmasSnow {
-  opacity: 0;
+body.cw-xmas-paused #cwChristmasSnow,
+body:has(#videoModal:not(.hidden)) #cwChristmasSnow {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Hide Snow Toggle Button completely whenever the video player (Artplayer / #videoModal) is open */
+body.cw-xmas-paused #cwSnowToggleBtn,
+body:has(#videoModal:not(.hidden)) #cwSnowToggleBtn {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  display: none !important;
 }
 
 /* Delicate Top Navbar Fairy Lights Strand */
