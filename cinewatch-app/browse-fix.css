@@ -6546,13 +6546,17 @@ body.rtl-layout .cw-ccb-link {
   margin: 0 !important;
 }
 
-/* 4 Equal xAI-Style Link Columns */
+/* 4 Equal xAI-Style Link Columns (Centered Text) */
 #homeFooter.cw-footer-v2 .footer-links {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 2.25rem !important;
   width: 100% !important;
-  justify-content: initial !important;
+  justify-items: center !important;
+}
+
+#homeFooter.cw-footer-v2 .footer-col {
+  text-align: center !important;
 }
 
 #homeFooter.cw-footer-v2 .footer-col h3 {
@@ -6562,6 +6566,7 @@ body.rtl-layout .cw-ccb-link {
   letter-spacing: 0.14em !important;
   color: #7a808d !important;
   text-transform: uppercase !important;
+  text-align: center !important;
 }
 
 #homeFooter.cw-footer-v2 .footer-col ul {
@@ -6570,6 +6575,7 @@ body.rtl-layout .cw-ccb-link {
   padding: 0 !important;
   display: flex !important;
   flex-direction: column !important;
+  align-items: center !important;
   gap: 0.85rem !important;
 }
 
