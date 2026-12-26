@@ -1523,57 +1523,6 @@ function setupHeroBanner() {
   const playText = isSorani ? 'سەیرکردن' : (isArabic ? 'تشغيل' : 'Play');
   const moreText = isSorani ? 'زیاتر ببینە' : (isArabic ? 'عرض المزيد' : 'See More');
 
-  // Build per-character frosted snow caps seated cleanly at each glyph's natural top (tall caps/ascenders vs lowercase x-height)
-  const buildSnowCappedHeroTitle = (rawTitle) => {
-    const text = String(rawTitle || "");
-    const escHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const words = text.split(/(\s+)/);
-    // Find last visible non-space word index so only the final title character gets falling edge snow
-    let lastWordIdx = -1;
-    for (let wi = words.length - 1; wi >= 0; wi--) {
-      if (words[wi] && !/^\s+$/.test(words[wi])) {
-        lastWordIdx = wi;
-        break;
-      }
-    }
-    let charIdx = 0;
-
-    return words.map((token, wi) => {
-      if (!token) return "";
-      if (/^\s+$/.test(token)) return token;
-
-      const tokenChars = Array.from(token);
-      const isFinalWord = wi === lastWordIdx;
-      const charsHtml = tokenChars.map((ch, ci) => {
-        charIdx++;
-        const isLastTitleChar = isFinalWord && ci === tokenChars.length - 1;
-        const safeCh = escHtml(ch);
-        if (/^[:;.,!?'"\-–—\/\\()\[\]{}&+·]$/.test(ch)) {
-          return `<span class="cw-snow-char is-punct${isLastTitleChar ? " is-last-char" : ""}">${safeCh}${isLastTitleChar ? '<span class="cw-char-fall" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' : ""}</span>`;
-        }
-        const isCap = /^[A-Z0-9]$/.test(ch);
-        const isAsc = /^[bdfhkl]$/.test(ch);
-        const isT = ch === 't';
-        const isDotted = /^[ij]$/.test(ch);
-        const isNarrow = /^[iIljft1]$/.test(ch);
-        const isWide = /^[MWmw]$/.test(ch);
-        const heightCls = isCap ? "is-cap" : (isAsc ? "is-asc" : (isT ? "is-t" : (isDotted ? "is-dotted" : "is-short")));
-        const variant = (charIdx % 4);
-        const cls = [
-          "cw-snow-char",
-          heightCls,
-          isNarrow ? "is-narrow" : "",
-          isWide ? "is-wide" : "",
-          `is-v${variant}`,
-          isLastTitleChar ? "is-last-char" : ""
-        ].filter(Boolean).join(" ");
-        return `<span class="${cls}">${safeCh}<span class="cw-char-cap" aria-hidden="true"></span>${isLastTitleChar ? '<span class="cw-char-fall" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' : ""}</span>`;
-      }).join("");
-
-      return `<span class="cw-snow-word">${charsHtml}</span>`;
-    }).join("");
-  };
-
   // Generate ALL slides dynamically from featured array (crisp original 4K on desktop, vertical poster on mobile)
   const isMobileHero = window.innerWidth <= 768;
   heroTrack.innerHTML = featured.map((movie, idx) => {
@@ -1592,9 +1541,8 @@ function setupHeroBanner() {
       <div class="hero-slide ${idx === 0 ? 'active' : ''}">
         <div class="hero-bg-image">${bgMediaHtml}</div>
         <div class="hero-bg-overlay"></div>
-        <div class="cw-hero-backdrop-snow" aria-hidden="true"></div>
         <div class="hero-content">
-            <h1 class="hero-title notranslate" translate="no">${buildSnowCappedHeroTitle(movie.title)}</h1>
+            <h1 class="hero-title notranslate" translate="no">${movie.title}</h1>
             <div class="hero-meta">
                 <span class="meta-rating notranslate" translate="no"><span class="star-icon">&#9733;</span> ${formatRating(movie.rating)}</span>
                 <span class="meta-dot">&bull;</span>
