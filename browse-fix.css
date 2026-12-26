@@ -6320,6 +6320,17 @@ body.rtl-layout .cw-cookie-corner-banner {
   color: #9ca3af;
 }
 
+.cw-ccb-privacy-link {
+  color: #e4e4e7;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.cw-ccb-privacy-link:hover {
+  color: #ffffff;
+}
+
 .cw-ccb-toggles {
   display: none;
   flex-direction: column;

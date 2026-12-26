@@ -16370,6 +16370,11 @@ window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
 
   async function sendEvent(eventType, extra = {}) {
     try {
+      if (window.__cwAnalyticsAllowed === false) return;
+      try {
+        const c = JSON.parse(localStorage.getItem("cw_cookie_consent_v2") || "null");
+        if (c && c.analytics === false) return;
+      } catch (_) {}
       const sb = window.CW_API && window.CW_API.supabase;
       if (!sb) return;
       if (!geoPromise) geoPromise = getGeoInfo();

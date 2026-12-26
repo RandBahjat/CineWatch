@@ -54,12 +54,14 @@
     // 1. Performance & Analytics Enforcement
     try {
       if (data.analytics === false) {
+        window.__cwAnalyticsAllowed = false;
         localStorage.setItem('umami.disabled', '1');
         if (window.umami) {
           window.umami.track = function () {};
           window.umami.identify = function () {};
         }
       } else {
+        window.__cwAnalyticsAllowed = true;
         localStorage.removeItem('umami.disabled');
       }
     } catch (e) {}
@@ -283,6 +285,65 @@
     }, 380);
   }
 
+  function getCookieCardCopy() {
+    const cookies = document.cookie || '';
+    const isCkb = cookies.includes('googtrans=/en/ckb');
+    const isAr = cookies.includes('googtrans=/en/ar');
+
+    if (isCkb) {
+      return {
+        isLocalized: true,
+        title: 'کوکی و تایبەتمەندێتی',
+        text: 'کوکییەکان بەکاردەهێنین بۆ پاراستنی لیستی بینین، ڕێکخستنی پەخش و ئەزموونێکی خۆشتر.',
+        privacy: 'سیاسەتی تایبەتمەندێتی',
+        essential: 'کوکییە سەرەکییەکان',
+        prefs: 'ڕێکخستنەکان (لیستی بینین و زمان)',
+        analytics: 'ئامار و شیکاری',
+        acceptAll: 'پەسەندکردنی هەمووان',
+        save: 'پاشەکەوتکردن',
+        essentialBtn: 'تەنها سەرەکی',
+        customize: 'ڕێکخستن',
+        toastAll: 'هەموو کوکییەکان پەسەندکران',
+        toastSaved: 'ڕێکخستنی کوکییەکان پاشەکەوت کرا',
+        toastEssential: 'تەنها کوکییە سەرەکییەکان چالاک کران'
+      };
+    }
+    if (isAr) {
+      return {
+        isLocalized: true,
+        title: 'ملفات الارتباط والخصوصية',
+        text: 'نستخدم ملفات تعريف الارتباط لحفظ قائمتك وإعدادات التشغيل وتحسين تجربتك.',
+        privacy: 'سياسة الخصوصية',
+        essential: 'ملفات أساسية',
+        prefs: 'التفضيلات (القائمة واللغة)',
+        analytics: 'التحليلات',
+        acceptAll: 'قبول الكل',
+        save: 'حفظ',
+        essentialBtn: 'الأساسية فقط',
+        customize: 'تخصيص',
+        toastAll: 'تم قبول جميع ملفات الارتباط',
+        toastSaved: 'تم حفظ تفضيلات الخصوصية',
+        toastEssential: 'تم تفعيل الملفات الأساسية فقط'
+      };
+    }
+    return {
+      isLocalized: false,
+      title: 'Cookies & Privacy',
+      text: 'We use cookies to keep your watchlist, playback settings, and site experience running smoothly.',
+      privacy: 'Privacy Policy',
+      essential: 'Essential Cookies',
+      prefs: 'Preferences (Watchlist & Language)',
+      analytics: 'Analytics',
+      acceptAll: 'Accept All',
+      save: 'Save',
+      essentialBtn: 'Essential',
+      customize: 'Customize',
+      toastAll: 'All cookies accepted',
+      toastSaved: 'Cookie preferences saved',
+      toastEssential: 'Essential cookies only enabled'
+    };
+  }
+
   function showCornerBanner(startExpanded = false) {
     const existing = document.getElementById('cwCookieCornerBanner');
     if (existing) {
@@ -291,37 +352,40 @@
     }
 
     const current = getStoredConsent() || DEFAULT_CONSENT;
+    const copy = getCookieCardCopy();
+    const ntAttr = copy.isLocalized ? ' class="notranslate" translate="no"' : '';
     const banner = document.createElement('div');
     banner.id = 'cwCookieCornerBanner';
-    banner.className = 'cw-cookie-corner-banner' + (startExpanded ? ' is-expanded' : '');
+    banner.className = 'cw-cookie-corner-banner' + (startExpanded ? ' is-expanded' : '') + (copy.isLocalized ? ' notranslate' : '');
+    if (copy.isLocalized) banner.setAttribute('translate', 'no');
     banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-label', 'Cookie preferences');
+    banner.setAttribute('aria-label', copy.title);
 
     banner.innerHTML = `
       <div class="cw-ccb-top">
-        <span class="cw-ccb-title">Cookies &amp; Privacy</span>
+        <span class="cw-ccb-title">${copy.title}</span>
         <button type="button" class="cw-ccb-close" id="cwCcbClose" aria-label="Close">&times;</button>
       </div>
-      <p class="cw-ccb-text">We use cookies to keep your watchlist, playback settings, and site experience running smoothly.</p>
+      <p class="cw-ccb-text">${copy.text} <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="cw-ccb-privacy-link">${copy.privacy}</a></p>
       <div class="cw-ccb-toggles" id="cwCcbToggles">
         <label class="cw-ccb-toggle-row is-locked">
-          <span>Essential Cookies</span>
+          <span${ntAttr}>${copy.essential}</span>
           <input type="checkbox" checked disabled>
         </label>
         <label class="cw-ccb-toggle-row">
-          <span>Preferences (Watchlist &amp; Language)</span>
+          <span${ntAttr}>${copy.prefs}</span>
           <input type="checkbox" id="cwCcbPrefCheck" ${current.preferences !== false ? 'checked' : ''}>
         </label>
         <label class="cw-ccb-toggle-row">
-          <span>Analytics</span>
+          <span${ntAttr}>${copy.analytics}</span>
           <input type="checkbox" id="cwCcbAnaCheck" ${current.analytics !== false ? 'checked' : ''}>
         </label>
       </div>
       <div class="cw-ccb-actions">
-        <button type="button" class="cw-ccb-btn cw-ccb-accept" id="cwCcbAccept">Accept All</button>
-        <button type="button" class="cw-ccb-btn cw-ccb-save" id="cwCcbSave">Save</button>
-        <button type="button" class="cw-ccb-btn cw-ccb-essential" id="cwCcbEssential">Essential</button>
-        <button type="button" class="cw-ccb-link" id="cwCcbCustomize">Customize</button>
+        <button type="button" class="cw-ccb-btn cw-ccb-accept" id="cwCcbAccept">${copy.acceptAll}</button>
+        <button type="button" class="cw-ccb-btn cw-ccb-save" id="cwCcbSave">${copy.save}</button>
+        <button type="button" class="cw-ccb-btn cw-ccb-essential" id="cwCcbEssential">${copy.essentialBtn}</button>
+        <button type="button" class="cw-ccb-link" id="cwCcbCustomize">${copy.customize}</button>
       </div>
     `;
 
@@ -332,7 +396,7 @@
 
     banner.querySelector('#cwCcbAccept').addEventListener('click', () => {
       saveConsent({ necessary: true, preferences: true, analytics: true });
-      notifyUser('All cookies accepted');
+      notifyUser(copy.toastAll);
       closeBanner();
     });
 
@@ -340,13 +404,13 @@
       const pref = Boolean(banner.querySelector('#cwCcbPrefCheck')?.checked);
       const ana = Boolean(banner.querySelector('#cwCcbAnaCheck')?.checked);
       saveConsent({ necessary: true, preferences: pref, analytics: ana });
-      notifyUser('Cookie preferences saved');
+      notifyUser(copy.toastSaved);
       closeBanner();
     });
 
     banner.querySelector('#cwCcbEssential').addEventListener('click', () => {
       saveConsent({ necessary: true, preferences: false, analytics: false });
-      notifyUser('Essential cookies only enabled');
+      notifyUser(copy.toastEssential);
       closeBanner();
     });
 
