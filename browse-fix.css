@@ -6320,6 +6320,64 @@ body.rtl-layout .cw-cookie-corner-banner {
   color: #9ca3af;
 }
 
+.cw-ccb-toggles {
+  display: none;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cw-cookie-corner-banner.is-expanded .cw-ccb-toggles {
+  display: flex;
+}
+
+.cw-ccb-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.77rem;
+  color: #e4e4e7;
+  cursor: pointer;
+}
+
+.cw-ccb-toggle-row.is-locked {
+  color: #9ca3af;
+  cursor: default;
+}
+
+.cw-ccb-toggle-row input[type="checkbox"] {
+  accent-color: #e50914;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.cw-ccb-save {
+  display: none;
+  border: none;
+  background: #e50914;
+  color: #ffffff;
+}
+
+.cw-ccb-save:hover {
+  background: #f40612;
+}
+
+.cw-cookie-corner-banner.is-expanded .cw-ccb-save {
+  display: inline-flex;
+  align-items: center;
+}
+
+.cw-cookie-corner-banner.is-expanded .cw-ccb-accept,
+.cw-cookie-corner-banner.is-expanded .cw-ccb-link {
+  display: none;
+}
+
 .cw-ccb-actions {
   display: flex;
   align-items: center;

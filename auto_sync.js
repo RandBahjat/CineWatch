@@ -67,7 +67,8 @@ const INDEX_VERSIONED_ASSETS = [
   "fourk-data.js",
   "movie.js",
   "browse-filters.js",
-  "ai-assistant.js"
+  "ai-assistant.js",
+  "welcome-disclaimer.js"
 ];
 
 // Extra tool files we also allow committing when changed

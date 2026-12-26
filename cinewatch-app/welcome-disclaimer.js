@@ -283,12 +283,17 @@
     }, 380);
   }
 
-  function showCornerBanner() {
-    if (document.getElementById('cwCookieCornerBanner')) return;
+  function showCornerBanner(startExpanded = false) {
+    const existing = document.getElementById('cwCookieCornerBanner');
+    if (existing) {
+      if (startExpanded) existing.classList.add('is-expanded');
+      return;
+    }
 
+    const current = getStoredConsent() || DEFAULT_CONSENT;
     const banner = document.createElement('div');
     banner.id = 'cwCookieCornerBanner';
-    banner.className = 'cw-cookie-corner-banner';
+    banner.className = 'cw-cookie-corner-banner' + (startExpanded ? ' is-expanded' : '');
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Cookie preferences');
 
@@ -298,8 +303,23 @@
         <button type="button" class="cw-ccb-close" id="cwCcbClose" aria-label="Close">&times;</button>
       </div>
       <p class="cw-ccb-text">We use cookies to keep your watchlist, playback settings, and site experience running smoothly.</p>
+      <div class="cw-ccb-toggles" id="cwCcbToggles">
+        <label class="cw-ccb-toggle-row is-locked">
+          <span>Essential Cookies</span>
+          <input type="checkbox" checked disabled>
+        </label>
+        <label class="cw-ccb-toggle-row">
+          <span>Preferences (Watchlist &amp; Language)</span>
+          <input type="checkbox" id="cwCcbPrefCheck" ${current.preferences !== false ? 'checked' : ''}>
+        </label>
+        <label class="cw-ccb-toggle-row">
+          <span>Analytics</span>
+          <input type="checkbox" id="cwCcbAnaCheck" ${current.analytics !== false ? 'checked' : ''}>
+        </label>
+      </div>
       <div class="cw-ccb-actions">
-        <button type="button" class="cw-ccb-btn cw-ccb-accept" id="cwCcbAccept">Accept</button>
+        <button type="button" class="cw-ccb-btn cw-ccb-accept" id="cwCcbAccept">Accept All</button>
+        <button type="button" class="cw-ccb-btn cw-ccb-save" id="cwCcbSave">Save</button>
         <button type="button" class="cw-ccb-btn cw-ccb-essential" id="cwCcbEssential">Essential</button>
         <button type="button" class="cw-ccb-link" id="cwCcbCustomize">Customize</button>
       </div>
@@ -312,22 +332,33 @@
 
     banner.querySelector('#cwCcbAccept').addEventListener('click', () => {
       saveConsent({ necessary: true, preferences: true, analytics: true });
+      notifyUser('All cookies accepted');
+      closeBanner();
+    });
+
+    banner.querySelector('#cwCcbSave').addEventListener('click', () => {
+      const pref = Boolean(banner.querySelector('#cwCcbPrefCheck')?.checked);
+      const ana = Boolean(banner.querySelector('#cwCcbAnaCheck')?.checked);
+      saveConsent({ necessary: true, preferences: pref, analytics: ana });
+      notifyUser('Cookie preferences saved');
       closeBanner();
     });
 
     banner.querySelector('#cwCcbEssential').addEventListener('click', () => {
       saveConsent({ necessary: true, preferences: false, analytics: false });
+      notifyUser('Essential cookies only enabled');
       closeBanner();
     });
 
     banner.querySelector('#cwCcbClose').addEventListener('click', () => {
-      saveConsent({ necessary: true, preferences: true, analytics: true });
+      if (!getStoredConsent()) {
+        saveConsent({ necessary: true, preferences: true, analytics: true });
+      }
       closeBanner();
     });
 
     banner.querySelector('#cwCcbCustomize').addEventListener('click', () => {
-      closeBanner();
-      showModal();
+      banner.classList.add('is-expanded');
     });
 
     document.body.appendChild(banner);
@@ -341,14 +372,14 @@
       applyConsent(stored);
     } else {
       applyConsent(DEFAULT_CONSENT);
-      setTimeout(showCornerBanner, 900);
+      setTimeout(() => showCornerBanner(false), 900);
     }
 
-    // Re-opening listeners for footer / settings buttons
+    // Re-opening listeners for footer / settings buttons -> open compact corner card
     document.querySelectorAll('#openCookieSettingsBtn, #openDisclaimerModalBtn, [data-open-cookie-settings], [data-open-disclaimer-modal]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        showModal();
+        showCornerBanner(true);
       });
     });
   }
@@ -361,26 +392,28 @@
 
   // Public controls
   window.CineWatchCookies = {
-    show: showModal,
-    openPreferences: showModal,
+    show: () => showCornerBanner(true),
+    openPreferences: () => showCornerBanner(true),
     getPreferences: getStoredConsent,
     acceptAll: () => {
       saveConsent({ necessary: true, preferences: true, analytics: true });
-      dismissModal(document.getElementById('cwDisclaimerModal'));
+      const b = document.getElementById('cwCookieCornerBanner');
+      if (b) b.remove();
       notifyUser('All cookies accepted');
     },
     acceptEssential: () => {
       saveConsent({ necessary: true, preferences: false, analytics: false });
-      dismissModal(document.getElementById('cwDisclaimerModal'));
+      const b = document.getElementById('cwCookieCornerBanner');
+      if (b) b.remove();
       notifyUser('Essential cookies only enabled');
     },
     reset: () => {
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      showModal();
+      showCornerBanner(false);
     },
     resetPreferences: () => {
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      showModal();
+      showCornerBanner(false);
     }
   };
 
