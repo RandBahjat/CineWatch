@@ -1540,13 +1540,17 @@ function setupHeroBanner() {
         if (/^[:;.,!?'"\-–—\/\\()\[\]{}&+·]$/.test(ch)) {
           return `<span class="cw-snow-char is-punct">${safeCh}</span>`;
         }
-        const isTall = /^[A-Z0-9bdfhklt]$/.test(ch);
+        const isCap = /^[A-Z0-9]$/.test(ch);
+        const isAsc = /^[bdfhkl]$/.test(ch);
+        const isT = ch === 't';
+        const isDotted = /^[ij]$/.test(ch);
         const isNarrow = /^[iIljft1]$/.test(ch);
         const isWide = /^[MWmw]$/.test(ch);
+        const heightCls = isCap ? "is-cap" : (isAsc ? "is-asc" : (isT ? "is-t" : (isDotted ? "is-dotted" : "is-short")));
         const variant = (charIdx % 4);
         const cls = [
           "cw-snow-char",
-          isTall ? "is-tall" : "is-short",
+          heightCls,
           isNarrow ? "is-narrow" : "",
           isWide ? "is-wide" : "",
           `is-v${variant}`

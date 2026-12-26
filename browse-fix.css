@@ -6850,37 +6850,79 @@ body.cw-xmas-active:not(.cw-xmas-paused) #heroBanner .cw-hero-backdrop-snow {
 .cw-char-cap {
   display: none;
   position: absolute;
-  left: -4%;
-  width: 108%;
-  height: 0.19em;
+  left: -3%;
+  width: 106%;
+  height: 0.18em;
   pointer-events: none;
   z-index: 3;
-  background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 58%, #bfdbfe 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 62%, #bfdbfe 100%);
   border-radius: 62% 52% 45% 55% / 85% 85% 32% 35%;
   box-shadow:
     inset 0 1px 1px #ffffff,
-    0 2px 5px rgba(147, 197, 253, 0.35),
-    0 2px 3px rgba(0, 0, 0, 0.65);
+    0 2px 4px rgba(147, 197, 253, 0.35),
+    0 2px 3px rgba(0, 0, 0, 0.72);
 }
 
-/* Tall uppercase / digits / ascenders vs shorter lowercase letters */
-.cw-snow-char.is-tall .cw-char-cap {
-  top: -0.02em;
+/* Soft organic secondary snow mound so every letter cap has a natural sculpted snow drift */
+.cw-char-cap::after {
+  content: "";
+  position: absolute;
+  top: -0.04em;
+  left: 14%;
+  width: 48%;
+  height: 0.11em;
+  border-radius: 60% 60% 35% 35%;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 100%);
+  pointer-events: none;
+}
+
+.cw-snow-char.is-v1 .cw-char-cap::after {
+  left: 38%;
+  width: 46%;
+}
+
+.cw-snow-char.is-v2 .cw-char-cap::after {
+  left: 24%;
+  width: 52%;
+  top: -0.05em;
+}
+
+.cw-snow-char.is-v3 .cw-char-cap::after {
+  left: 10%;
+  width: 42%;
+}
+
+/* Exact glyph-top alignment per character group */
+.cw-snow-char.is-cap .cw-char-cap {
+  top: 0.03em;
+}
+
+.cw-snow-char.is-asc .cw-char-cap {
+  top: 0.01em;
+}
+
+.cw-snow-char.is-t .cw-char-cap {
+  top: 0.09em;
+}
+
+.cw-snow-char.is-dotted .cw-char-cap {
+  top: 0.04em;
+  height: 0.14em;
 }
 
 .cw-snow-char.is-short .cw-char-cap {
-  top: 0.2em;
+  top: 0.21em;
 }
 
 .cw-snow-char.is-narrow .cw-char-cap {
-  left: -18%;
-  width: 136%;
-  height: 0.16em;
+  left: -14%;
+  width: 128%;
+  height: 0.15em;
 }
 
 .cw-snow-char.is-wide .cw-char-cap {
-  left: 0%;
-  width: 100%;
+  left: 1%;
+  width: 98%;
 }
 
 /* Natural per-character contour & tilt variety so adjacent letters never look identical */
