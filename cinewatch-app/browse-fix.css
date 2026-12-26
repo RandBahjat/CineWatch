@@ -6479,15 +6479,15 @@ body.rtl-layout .cw-ccb-link {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
-/* Smooth Atmospheric Dusk -> Solar-Orange Horizon Glow Rising From Bottom */
+/* Smooth Atmospheric Dusk -> Deep CineWatch Red Horizon Glow Rising Higher From Bottom */
 #homeFooter.cw-footer-v2 .cw-footer-glow {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 64% 38% at 50% 108%, rgba(249, 115, 22, 0.86) 0%, rgba(217, 88, 24, 0.56) 28%, rgba(138, 52, 22, 0.24) 52%, transparent 74%),
-    radial-gradient(ellipse 92% 62% at 50% 100%, rgba(44, 52, 68, 0.55) 0%, rgba(26, 31, 42, 0.28) 48%, transparent 78%);
+    radial-gradient(ellipse 74% 58% at 50% 105%, rgba(235, 16, 28, 0.88) 0%, rgba(196, 12, 24, 0.54) 30%, rgba(124, 10, 20, 0.24) 56%, transparent 78%),
+    radial-gradient(ellipse 96% 82% at 50% 100%, rgba(62, 22, 32, 0.45) 0%, rgba(28, 22, 32, 0.24) 50%, transparent 82%);
 }
 
 /* Main Footer Grid: Big Left Logo + 4 Evenly Spaced xAI Columns */
