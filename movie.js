@@ -16439,3 +16439,162 @@ window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
     }, 1500);
   });
 })();
+
+// ============================================================
+// CINEWATCH CHRISTMAS / WINTER EDITION (Snowfall + Fairy Lights)
+// Set CW_CHRISTMAS_MODE = false after the holidays to disable
+// ============================================================
+(function initCineWatchChristmas() {
+  const CW_CHRISTMAS_MODE = true;
+  if (!CW_CHRISTMAS_MODE || typeof window === "undefined") return;
+
+  const STORAGE_KEY = "cw_xmas_snow_enabled";
+  const reducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let enabled = true;
+  try {
+    if (localStorage.getItem(STORAGE_KEY) === "0") enabled = false;
+  } catch (_) {}
+
+  function buildFairyLights() {
+    const strand = document.getElementById("cwXmasLights");
+    if (!strand || strand.childElementCount > 0) return;
+    const count = window.innerWidth <= 640 ? 14 : 26;
+    const colors = ["c-red", "c-gold", "c-green", "c-ice"];
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const bulb = document.createElement("span");
+      bulb.className = `cw-xmas-bulb ${colors[i % colors.length]}`;
+      bulb.style.setProperty("--twinkle-dur", `${(2.2 + (i % 5) * 0.45).toFixed(2)}s`);
+      bulb.style.setProperty("--twinkle-delay", `${((i % 7) * 0.32).toFixed(2)}s`);
+      frag.appendChild(bulb);
+    }
+    strand.appendChild(frag);
+  }
+
+  function isVideoPlayingOverlayOpen() {
+    const vm = document.getElementById("videoModal");
+    return Boolean(vm && !vm.classList.contains("hidden"));
+  }
+
+  function setupSnowAndToggle() {
+    buildFairyLights();
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "cwChristmasSnow";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.id = "cwSnowToggleBtn";
+    toggleBtn.type = "button";
+    toggleBtn.title = "Toggle Winter Snow";
+    toggleBtn.setAttribute("aria-label", "Toggle Winter Snow");
+    toggleBtn.innerHTML =
+      '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg>';
+    document.body.appendChild(toggleBtn);
+
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+    let rafId = 0;
+    let lastTime = 0;
+
+    function createFlakes() {
+      const count = width <= 768 ? 28 : 56;
+      flakes = [];
+      for (let i = 0; i < count; i++) {
+        const depth = Math.random(); // 0 = far, 1 = close
+        flakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.1 + depth * 2.4,
+          vy: 18 + depth * 36,
+          vx: (Math.random() - 0.5) * 14,
+          swayAmp: 10 + depth * 18,
+          swayFreq: 0.4 + Math.random() * 0.7,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.25 + depth * 0.52
+        });
+      }
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (flakes.length === 0) createFlakes();
+    }
+
+    function applyState() {
+      document.body.classList.toggle("cw-xmas-active", enabled);
+      toggleBtn.classList.toggle("is-off", !enabled);
+      toggleBtn.title = enabled ? "Turn off snow & lights" : "Turn on snow & lights";
+      if (enabled && !reducedMotion && !rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      } else if ((!enabled || reducedMotion) && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        ctx.clearRect(0, 0, width, height);
+      }
+    }
+
+    function tick(now) {
+      if (!enabled || reducedMotion) {
+        rafId = 0;
+        return;
+      }
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const paused = document.hidden || isVideoPlayingOverlayOpen();
+      document.body.classList.toggle("cw-xmas-paused", paused);
+
+      if (!paused) {
+        ctx.clearRect(0, 0, width, height);
+        const t = now * 0.001;
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.vy * dt;
+          f.x += (f.vx + Math.sin(t * f.swayFreq + f.phase) * f.swayAmp) * dt;
+
+          if (f.y > height + f.r * 2) {
+            f.y = -f.r * 2;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 10) f.x = -10;
+          if (f.x < -10) f.x = width + 10;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 248, 255, ${f.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      enabled = !enabled;
+      try { localStorage.setItem(STORAGE_KEY, enabled ? "1" : "0"); } catch (_) {}
+      applyState();
+    });
+
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+    applyState();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupSnowAndToggle);
+  } else {
+    setupSnowAndToggle();
+  }
+})();

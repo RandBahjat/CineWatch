@@ -32,7 +32,7 @@
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
     <link rel="stylesheet" href="movie.css?v=20261221_132500">
-    <link rel="stylesheet" href="browse-fix.css?v=20261226_014037">
+    <link rel="stylesheet" href="browse-fix.css?v=20261226_141003">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300" media="print" onload="this.media='all'">
     <noscript>
@@ -164,7 +164,7 @@
     <script src="series-index.js?v=20261226_013146" defer></script>
     <script src="anime-index.js?v=20261226_013146" defer></script>
     <script src="fourk-data.js?v=20261220_180100" defer></script>
-    <script src="movie.js?v=20261226_013146" defer></script>
+    <script src="movie.js?v=20261226_141003" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261226_014037" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -500,6 +500,8 @@
 
     <!-- Fixed Navbar -->
     <header class="navbar" id="navbar">
+        <!-- Subtle Christmas Fairy Lights Garland -->
+        <div class="cw-xmas-lights" id="cwXmasLights" aria-hidden="true"></div>
         <div class="nav-container">
             <div class="nav-left">
                 <button class="mobile-menu-btn" id="mobileMenuBtn" style="display: none !important;" aria-hidden="true">
@@ -507,7 +509,15 @@
                 </button>
                 <!-- Brand Logo -->
                 <a href="#" class="brand-logo" id="logoBtn">
-                    <div class="brand-icon"><ion-icon name="ticket"></ion-icon></div>
+                    <div class="brand-icon cw-xmas-hat-anchor">
+                        <svg class="cw-xmas-hat" viewBox="0 0 36 28" aria-hidden="true">
+                            <path d="M5 21 C8 8, 20 3, 30 9 C25 11, 23 16, 24 21 Z" fill="#dc2626"/>
+                            <path d="M10 17 C13 9, 21 6, 29 9 C23 10, 20 13, 19 18 Z" fill="#b91c1c" opacity="0.45"/>
+                            <rect x="3" y="19" width="23" height="5.5" rx="2.75" fill="#f8fafc"/>
+                            <circle cx="31" cy="10" r="3.4" fill="#f8fafc"/>
+                        </svg>
+                        <ion-icon name="ticket"></ion-icon>
+                    </div>
                     <span class="brand-text notranslate" translate="no">Cine<span>Watch</span></span>
                 </a>
             </div>
