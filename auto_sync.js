@@ -26,6 +26,7 @@ const NO_PUSH = process.argv.includes("--no-push");
 const SYNCED_FILES = [
   "index.html",
   "news.html",
+  "about.html",
   "movies-data.js",
   "series-data.js",
   "series-index.js",

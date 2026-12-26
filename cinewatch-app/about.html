@@ -9,31 +9,29 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
-  <link rel="stylesheet" href="cookie-consent.css?v=20260918_1" />
-  <script src="cookie-consent.js?v=20260918_1" defer></script>
   <script src="movies-data.js" defer></script>
-  <script src="series-data.js" defer></script>
-  <script src="anime-data.js" defer></script>
+  <script src="series-index.js" defer></script>
+  <script src="anime-index.js" defer></script>
   <script src="fourk-data.js" defer></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --red: #e50914;
-      --red-bright: #ff3b44;
-      --red-soft: rgba(229, 9, 20, 0.14);
-      --bg: #05060a;
-      --surface: rgba(14, 17, 26, 0.78);
+      --red-hover: #f40612;
+      --bg: #07080c;
+      --surface: #101218;
+      --surface-elevated: #161922;
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.22);
-      --text: #f3f5fa;
-      --muted: #9aa4b8;
-      --dim: #667085;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --text: #f4f4f5;
+      --muted: #9aa0ae;
+      --dim: #6b7280;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html { scroll-behavior: smooth; }
@@ -46,19 +44,8 @@
       line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
-    }
-
-    .ambient-top {
-      position: fixed;
-      top: -180px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1150px, 100vw);
-      height: 560px;
-      background: radial-gradient(circle, rgba(229, 9, 20, 0.18) 0%, rgba(229, 9, 20, 0.03) 48%, transparent 72%);
-      filter: blur(90px);
-      pointer-events: none;
-      z-index: -1;
+      display: flex;
+      flex-direction: column;
     }
 
     /* ── Header ── */
@@ -67,14 +54,14 @@
       top: 0;
       z-index: 100;
       height: 68px;
-      padding: 0 clamp(16px, 4vw, 48px);
+      padding: 0 clamp(18px, 4vw, 48px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      background: rgba(6, 7, 12, 0.84);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      background: rgba(7, 8, 12, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -83,135 +70,113 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: #fff;
-      font-family: 'Poppins', 'Inter', sans-serif;
+      color: #ffffff;
       font-weight: 800;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
+      font-size: 1.25rem;
+      letter-spacing: -0.025em;
       flex-shrink: 0;
     }
 
     .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #ff3b44 0%, #e50914 100%);
-      display: flex;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--red);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-size: 1.2rem;
-      box-shadow: 0 4px 16px rgba(229, 9, 20, 0.42);
+      color: #ffffff;
+      font-size: 1.1rem;
     }
 
-    .brand-link span.red { color: var(--red-bright); }
+    .brand-link .red { color: var(--red); }
 
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .nav-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       padding: 7px 14px;
       border-radius: 999px;
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-      transition: all 0.22s var(--ease);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.18s ease, background 0.18s ease;
     }
 
     .nav-pill:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .nav-pill.active {
-      color: #fff;
-      background: rgba(229, 9, 20, 0.16);
-      border-color: rgba(229, 9, 20, 0.45);
-      box-shadow: 0 0 18px rgba(229, 9, 20, 0.22);
+      color: #ffffff;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.09);
     }
 
     .nav-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      margin-left: 8px;
       padding: 8px 16px;
       border-radius: 999px;
-      background: #fff;
-      color: #090a0f;
-      font-size: 0.88rem;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 0.85rem;
       font-weight: 700;
       text-decoration: none;
-      transition: transform 0.2s var(--ease), background 0.2s ease;
+      transition: background 0.18s ease, transform 0.15s ease;
     }
 
     .nav-cta:hover {
+      background: var(--red-hover);
       transform: translateY(-1px);
-      background: #f1f5f9;
     }
 
-    /* ── Page Shell ── */
+    /* ── Main Shell ── */
     .page-shell {
-      max-width: 1140px;
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 44px clamp(16px, 4vw, 36px) 76px;
+      padding: 56px clamp(18px, 4vw, 36px) 56px;
     }
 
-    .hero-card {
-      text-align: center;
-      padding: clamp(30px, 5vw, 58px) clamp(20px, 4vw, 48px);
-      border-radius: 26px;
-      background: linear-gradient(180deg, rgba(20, 24, 38, 0.85) 0%, rgba(12, 15, 23, 0.82) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
-      margin-bottom: 28px;
+    /* ── Editorial Hero ── */
+    .about-hero {
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
     }
 
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: var(--red-soft);
-      border: 1px solid rgba(229, 9, 20, 0.35);
-      color: #ff6b72;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    .hero-card h1 {
-      font-family: 'Poppins', 'Inter', sans-serif;
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
+    .about-hero h1 {
+      font-size: clamp(2.15rem, 4.5vw, 3.35rem);
       font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      color: #fff;
-      max-width: 780px;
-      margin: 0 auto 14px;
+      line-height: 1.1;
+      letter-spacing: -0.032em;
+      color: #ffffff;
+      max-width: 740px;
+      margin-bottom: 18px;
     }
 
-    .hero-card p {
+    .about-hero p {
       color: var(--muted);
-      max-width: 680px;
-      margin: 0 auto 24px;
-      font-size: 1rem;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      max-width: 640px;
+      margin-bottom: 28px;
     }
 
     .hero-actions {
       display: flex;
-      justify-content: center;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -219,230 +184,239 @@
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 11px 22px;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #ff3b44 0%, #e50914 100%);
-      color: #fff;
-      font-size: 0.92rem;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 0.9rem;
       font-weight: 700;
       text-decoration: none;
-      transition: transform 0.2s var(--ease), box-shadow 0.2s ease;
+      transition: background 0.16s ease, transform 0.15s ease;
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(229, 9, 20, 0.4);
+      background: var(--red-hover);
+      transform: translateY(-1px);
     }
 
     .btn-ghost {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 10px 20px;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-      font-size: 0.92rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--surface);
+      color: #f4f4f5;
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.16s ease, border-color 0.16s ease;
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.35);
+      background: var(--surface-elevated);
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
-    /* ── Stats Strip ── */
-    .stats-grid {
+    /* ── Architectural Live Stats Strip ── */
+    .stats-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 42px;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 56px;
     }
 
-    .stat-box {
-      padding: 20px;
-      border-radius: 18px;
+    .stat-cell {
       background: var(--surface);
-      border: 1px solid var(--border);
-      text-align: center;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .stat-num {
-      font-family: 'Poppins', 'Inter', sans-serif;
-      font-size: 1.85rem;
+      font-size: clamp(1.65rem, 2.8vw, 2.1rem);
       font-weight: 800;
-      color: #fff;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
       line-height: 1.15;
     }
 
     .stat-label {
       font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 4px;
       font-weight: 500;
     }
 
     /* ── Section Heading ── */
+    .section-block {
+      margin-bottom: 56px;
+    }
+
     .section-head {
-      margin-bottom: 18px;
+      margin-bottom: 24px;
     }
 
     .section-head h2 {
-      font-family: 'Poppins', 'Inter', sans-serif;
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
+      color: #ffffff;
     }
 
     .section-head p {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       margin-top: 4px;
     }
 
-    /* ── Features Grid ── */
+    /* ── Clean 2-Column Editorial Features ── */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-bottom: 44px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .feature-card {
-      padding: 22px;
-      border-radius: 18px;
+      padding: 24px;
+      border-radius: 16px;
       background: var(--surface);
       border: 1px solid var(--border);
-      transition: transform 0.22s var(--ease), border-color 0.22s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .feature-card:hover {
-      transform: translateY(-3px);
       border-color: var(--border-hover);
+      background: var(--surface-elevated);
     }
 
     .feature-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--red-soft);
-      border: 1px solid rgba(229, 9, 20, 0.3);
-      color: #ff5c64;
-      display: flex;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #e4e4e7;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 14px;
-    }
-
-    .feature-card h3 {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-
-    .feature-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.58;
-    }
-
-    /* ── Transparency / Notice Card ── */
-    .notice-card {
-      padding: 24px clamp(20px, 4vw, 32px);
-      border-radius: 20px;
-      background: rgba(229, 9, 20, 0.06);
-      border: 1px solid rgba(229, 9, 20, 0.25);
-      margin-bottom: 40px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .notice-card ion-icon {
-      font-size: 1.6rem;
-      color: #ff6b72;
+      font-size: 1.15rem;
       flex-shrink: 0;
       margin-top: 2px;
     }
 
-    .notice-card h3 {
-      font-size: 1.04rem;
+    .feature-card h3 {
+      font-size: 0.98rem;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .feature-card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── Transparency Notice ── */
+    .notice-bar {
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      margin-bottom: 56px;
+    }
+
+    .notice-bar h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffffff;
       margin-bottom: 6px;
     }
 
-    .notice-card p {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      line-height: 1.62;
+    .notice-bar p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
     }
 
-    /* ── FAQ Accordion ── */
+    /* ── Clean Hairline FAQ Accordion ── */
     .faq-list {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 42px;
+      border-top: 1px solid var(--border);
     }
 
     .faq-item {
-      border-radius: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      overflow: hidden;
+      border-bottom: 1px solid var(--border);
     }
 
     .faq-trigger {
       width: 100%;
-      padding: 16px 20px;
+      padding: 20px 4px;
       background: transparent;
       border: none;
-      color: #fff;
+      color: #f4f4f5;
       font-size: 0.96rem;
       font-weight: 600;
+      font-family: inherit;
       text-align: left;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       cursor: pointer;
+      transition: color 0.16s ease;
     }
 
+    .faq-trigger:hover { color: #ffffff; }
+
     .faq-trigger ion-icon {
-      color: var(--muted);
-      font-size: 1.15rem;
-      transition: transform 0.22s ease;
+      color: var(--dim);
+      font-size: 1.1rem;
+      transition: transform 0.22s var(--ease), color 0.18s ease;
       flex-shrink: 0;
     }
 
     .faq-item.open .faq-trigger ion-icon {
       transform: rotate(180deg);
-      color: #ff6b72;
+      color: #ffffff;
     }
 
     .faq-panel {
       display: none;
-      padding: 0 20px 18px;
+      padding: 0 4px 20px;
       color: var(--muted);
       font-size: 0.9rem;
-      line-height: 1.62;
+      line-height: 1.68;
+      max-width: 780px;
     }
 
-    .faq-item.open .faq-panel {
-      display: block;
+    .faq-item.open .faq-panel { display: block; }
+
+    .faq-panel a {
+      color: #f87171;
+      font-weight: 600;
+      text-decoration: none;
     }
 
-    /* ── Contact & Links Banner ── */
+    .faq-panel a:hover { text-decoration: underline; }
+
+    /* ── Support Strip ── */
     .support-card {
-      padding: 28px clamp(20px, 4vw, 34px);
-      border-radius: 22px;
+      padding: 28px 30px;
+      border-radius: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
       display: flex;
@@ -453,16 +427,15 @@
     }
 
     .support-card h3 {
-      font-family: 'Poppins', 'Inter', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
       margin-bottom: 4px;
     }
 
     .support-card p {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .support-actions {
@@ -471,46 +444,147 @@
       flex-wrap: wrap;
     }
 
-    /* ── Footer ── */
-    .cw-footer {
-      border-top: 1px solid var(--border);
-      padding: 32px clamp(16px, 4vw, 48px);
-      text-align: center;
-      color: var(--dim);
-      font-size: 0.85rem;
-    }
-
-    .cw-footer-links {
+    /* ── Unified CineWatch Crimson Horizon Footer ── */
+    .cw-footer-v2 {
+      position: relative;
+      width: 100%;
+      min-height: 380px;
+      margin-top: 3rem;
+      padding: 4.5rem 2.5rem 2.4rem;
+      background: #050608;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-bottom: 12px;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .cw-footer-links a {
-      color: var(--muted);
+    .cw-footer-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 74% 58% at 50% 105%, rgba(235, 16, 28, 0.88) 0%, rgba(196, 12, 24, 0.54) 30%, rgba(124, 10, 20, 0.24) 56%, transparent 78%),
+        radial-gradient(ellipse 96% 82% at 50% 100%, rgba(62, 22, 32, 0.45) 0%, rgba(28, 22, 32, 0.24) 50%, transparent 82%);
+    }
+
+    .footer-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto 4.5rem;
+      display: grid;
+      grid-template-columns: minmax(220px, 0.95fr) minmax(0, 2.4fr);
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .footer-brand { padding-top: 2rem; }
+
+    .cw-footer-big-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
       text-decoration: none;
-      font-weight: 500;
     }
 
-    .cw-footer-links a:hover { color: #fff; }
+    .cw-footer-brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--red);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .footer-logo {
+      font-size: 2.05rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .footer-logo .red { color: var(--red); }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2.25rem;
+    }
+
+    .footer-col h3 {
+      margin: 0 0 1.2rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: #7a808d;
+      text-transform: uppercase;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .footer-col a {
+      font-size: 0.92rem;
+      color: #e6e7eb;
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    .footer-col a:hover { color: #ffffff; }
+
+    .footer-bottom {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .footer-copyright {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .cw-footer-disclaimer {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.62);
+      max-width: 680px;
+    }
 
     @media (max-width: 900px) {
-      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-container { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-brand { padding-top: 0; }
+      .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 640px) {
       .cw-header { height: auto; padding: 12px 16px; flex-wrap: wrap; }
       .nav-cta { display: none; }
-      .features-grid { grid-template-columns: 1fr; }
+      .page-shell { padding: 36px 16px 40px; }
+      .cw-footer-v2 { padding: 3rem 1.25rem 2.4rem; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-top"></div>
-
   <header class="cw-header">
     <a href="index.html" class="brand-link" aria-label="CineWatch Home">
       <div class="brand-badge"><ion-icon name="ticket"></ion-icon></div>
@@ -522,109 +596,117 @@
       <a href="news.html" class="nav-pill">News</a>
       <a href="about.html" class="nav-pill active">About</a>
       <a href="download.html" class="nav-pill">Download</a>
+      <a href="index.html" class="nav-cta">
+        <ion-icon name="play"></ion-icon>
+        Open App
+      </a>
     </nav>
   </header>
 
   <main class="page-shell">
-    <section class="hero-card">
-      <div class="kicker">
-        <ion-icon name="film-outline"></ion-icon>
-        About CineWatch
-      </div>
-      <h1>Cinema Discovery, Built Without Friction</h1>
+    <section class="about-hero">
+      <h1>Cinema discovery, built without friction.</h1>
       <p>
-        CineWatch brings movies, series, anime, 4K showcases, and a global actors directory into one fast dark-glass streaming hub — available in English, Kurdish Sorani, and Arabic.
+        CineWatch brings movies, series, anime, 4K showcases, and a global actors directory into one fast streaming platform — crafted for desktop and mobile in English, Kurdish Sorani, and Arabic.
       </p>
       <div class="hero-actions">
         <a href="index.html" class="btn-primary">
-          <ion-icon name="play-circle-outline"></ion-icon>
+          <ion-icon name="play"></ion-icon>
           Start Watching
         </a>
         <a href="news.html" class="btn-ghost">
-          <ion-icon name="newspaper-outline"></ion-icon>
           Read Latest News
         </a>
       </div>
     </section>
 
-    <section class="stats-grid" aria-label="Catalog Overview">
-      <div class="stat-box">
+    <section class="stats-strip" aria-label="Catalog Overview">
+      <div class="stat-cell">
         <div class="stat-num" id="statMovies">--</div>
         <div class="stat-label">Movies Indexed</div>
       </div>
-      <div class="stat-box">
+      <div class="stat-cell">
         <div class="stat-num" id="statSeries">--</div>
         <div class="stat-label">TV Series</div>
       </div>
-      <div class="stat-box">
+      <div class="stat-cell">
         <div class="stat-num" id="statAnime">--</div>
         <div class="stat-label">Anime Titles</div>
       </div>
-      <div class="stat-box">
+      <div class="stat-cell">
         <div class="stat-num" id="statActors">--</div>
-        <div class="stat-label">Actors &amp; Cast Credits</div>
+        <div class="stat-label">Actors &amp; Cast</div>
       </div>
     </section>
 
-    <section>
+    <section class="section-block">
       <div class="section-head">
-        <h2>What Makes CineWatch Different</h2>
-        <p>Designed around speed, discovery, and multilingual accessibility across desktop and mobile.</p>
+        <h2>What makes CineWatch different</h2>
+        <p>Focused on speed, clean presentation, and effortless discovery across every device.</p>
       </div>
 
       <div class="features-grid">
         <article class="feature-card">
           <div class="feature-icon"><ion-icon name="videocam-outline"></ion-icon></div>
-          <h3>Curated Catalog &amp; 4K Showcase</h3>
-          <p>Explore trending blockbusters, episodic series, anime catalogs, and a dedicated 4K Ultra showcase updated continuously.</p>
+          <div>
+            <h3>Curated Catalog &amp; 4K Showcase</h3>
+            <p>Explore trending blockbusters, episodic series, subbed &amp; dubbed anime, and a dedicated 4K Ultra HD shelf updated continuously.</p>
+          </div>
         </article>
 
         <article class="feature-card">
           <div class="feature-icon"><ion-icon name="people-outline"></ion-icon></div>
-          <h3>Global Actors Directory</h3>
-          <p>Click any cast member on a title page or open Browse &rarr; Actors to view filmographies, portraits, and connected titles.</p>
+          <div>
+            <h3>Global Actors Directory</h3>
+            <p>Tap any cast member on a title page or open Browse &rarr; Actors to explore portraits and connected filmographies across the entire catalog.</p>
+          </div>
         </article>
 
         <article class="feature-card">
           <div class="feature-icon"><ion-icon name="language-outline"></ion-icon></div>
-          <h3>Kurdish, Arabic &amp; English</h3>
-          <p>Full right-to-left (RTL) layout adaptation and localized story overviews for Kurdish Sorani and Arabic viewers.</p>
+          <div>
+            <h3>Kurdish, Arabic &amp; English</h3>
+            <p>Full right-to-left (RTL) layout support, localized UI controls, and Kurdish Sorani synopses built directly into the experience.</p>
+          </div>
         </article>
 
         <article class="feature-card">
           <div class="feature-icon"><ion-icon name="chatbubbles-outline"></ion-icon></div>
-          <h3>Ask AI &amp; Smart Search</h3>
-          <p>Search cleanly by movie title, genre, year, or cast name, or ask the built-in AI assistant for mood-based recommendations.</p>
+          <div>
+            <h3>CineWatch Ask &amp; Smart Search</h3>
+            <p>Search by title, genre, year, or cast, or ask the built-in CineWatch Ask concierge for mood-based recommendations.</p>
+          </div>
         </article>
 
         <article class="feature-card">
           <div class="feature-icon"><ion-icon name="bookmark-outline"></ion-icon></div>
-          <h3>Watchlist &amp; Continue Watching</h3>
-          <p>Keep track of your favorite titles and resume movies or episodes seamlessly across signed-in sessions.</p>
+          <div>
+            <h3>Watchlist &amp; Continue Watching</h3>
+            <p>Sync your saved watchlist and resume movies, series, and anime seamlessly across signed-in devices with Passkey, GitHub, Discord, or email.</p>
+          </div>
         </article>
 
         <article class="feature-card">
-          <div class="feature-icon"><ion-icon name="laptop-outline"></ion-icon></div>
-          <h3>Web &amp; Desktop (Coming Soon)</h3>
-          <p>Stream directly in any modern browser today, with our native Windows desktop app currently in development.</p>
+          <div class="feature-icon"><ion-icon name="time-outline"></ion-icon></div>
+          <div>
+            <h3>Live Episode Countdowns</h3>
+            <p>Ongoing series and anime show live countdowns to the next episode right on the details page, with newly aired episodes added automatically.</p>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="notice-card" aria-label="Content Disclaimer">
-      <ion-icon name="shield-checkmark-outline"></ion-icon>
-      <div>
-        <h3>Transparency &amp; Non-Hosting Notice</h3>
-        <p>
-          CineWatch is a media discovery and index interface. CineWatch does not store, upload, or host any video files on its own servers — all playback streams and media assets are provided by non-affiliated third-party sources.
-        </p>
-      </div>
+    <section class="notice-bar" aria-label="Content Disclaimer">
+      <h3>Transparency &amp; Non-Hosting Notice</h3>
+      <p>
+        CineWatch is a media discovery and index interface. CineWatch does not store, upload, or host any video files on its own servers — all playback streams and media assets are provided by non-affiliated third-party sources.
+      </p>
     </section>
 
-    <section>
+    <section class="section-block">
       <div class="section-head">
         <h2>Frequently Asked Questions</h2>
-        <p>Quick answers about navigation, bug reports, and platform features.</p>
+        <p>Quick answers about navigation, issue reporting, and platform features.</p>
       </div>
 
       <div class="faq-list" id="faqList">
@@ -664,7 +746,7 @@
             <ion-icon name="chevron-down-outline"></ion-icon>
           </button>
           <div class="faq-panel">
-            Our dedicated Windows desktop client is currently in development (Coming Soon). Visit the <a href="download.html" style="color:#ff6b72; font-weight:600;">Download page</a> for updates, or stream directly in your browser right now.
+            Visit the <a href="download.html">Download page</a> for app availability and updates, or stream directly in any modern desktop or mobile browser right now.
           </div>
         </div>
       </div>
@@ -672,8 +754,8 @@
 
     <section class="support-card">
       <div>
-        <h3>Need Help or Want to Reach Out?</h3>
-        <p>Send feedback, request titles, follow updates on Instagram, or review our legal guidelines.</p>
+        <h3>Need help or want to reach out?</h3>
+        <p>Send feedback, request titles, or follow updates on Instagram.</p>
       </div>
       <div class="support-actions">
         <a href="index.html?report=1" class="btn-primary">
@@ -692,18 +774,53 @@
     </section>
   </main>
 
-  <footer class="cw-footer">
-    <div class="cw-footer-links">
-      <a href="index.html">Home</a>
-      <a href="index.html?section=movies">Movies</a>
-      <a href="index.html?section=series">Series</a>
-      <a href="index.html?section=actors">Actors</a>
-      <a href="news.html">News</a>
-      <a href="download.html">Download</a>
-      <a href="terms.html">Terms of Service</a>
-      <a href="privacy.html">Privacy Policy</a>
+  <footer class="cw-footer-v2">
+    <div class="cw-footer-glow" aria-hidden="true"></div>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="cw-footer-big-logo" aria-label="CineWatch Home">
+          <span class="cw-footer-brand-icon" aria-hidden="true"><ion-icon name="ticket"></ion-icon></span>
+          <span class="footer-logo">Cine<span class="red">Watch</span></span>
+        </a>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>EXPLORE</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html?section=movies">Movies</a></li>
+            <li><a href="index.html?section=series">Series</a></li>
+            <li><a href="index.html?section=anime">Anime</a></li>
+            <li><a href="index.html?section=actors">Actors</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>PLATFORM</h3>
+          <ul>
+            <li><a href="download.html">Download App</a></li>
+            <li><a href="news.html">News</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>CINEWATCH</h3>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="https://www.instagram.com/cinewatch.official" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>RESOURCES</h3>
+          <ul>
+            <li><a href="privacy.html" target="_blank">Privacy Policy</a></li>
+            <li><a href="terms.html" target="_blank">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <p>&copy; 2026 CineWatch. All rights reserved. Third-party streaming index.</p>
+    <div class="footer-bottom">
+      <div class="footer-copyright">&copy; 2026 CineWatch. All rights reserved.</div>
+      <div class="cw-footer-disclaimer">This site does not store any files on its server. All contents are provided by non-affiliated third parties.</div>
+    </div>
   </footer>
 
   <script>
