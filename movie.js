@@ -16594,7 +16594,7 @@ window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
   }
 
   function scheduleHolidayGreetingOnce() {
-    const GREETING_KEY = "cw_xmas_greeting_2026_seen";
+    const GREETING_KEY = "cw_xmas_greeting_2026_v2";
     try {
       if (localStorage.getItem(GREETING_KEY) === "1") return;
     } catch (_) {
@@ -16627,22 +16627,22 @@ window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
 
       const copy = isCkb
         ? {
-            tag: "پیرۆزبایی جەژن و زستان",
-            title: "جەژن و زستانتان پیرۆز لە CineWatch",
-            body: "هیوای شەوانی گەرم و کاتێکی نایابتان بۆ دەخوازین لەگەڵ باشترین فیلم، زنجیرە و ئەنیمێکان. چێژ لە بەفربارینە زستانییەکە ببینن — هەر کاتێک دەتوانن لە گۆشەی شاشەوە دایبگیرسێنن یان بیکوژێننەوە.",
+            tag: "کریسمس لە CineWatch",
+            title: "کریسمستان پیرۆز بێت!",
+            body: "هیوای کریسمسێکی پڕ لە خۆشی و شەوانی گەرم و کاتێکی نایابتان بۆ دەخوازین لەگەڵ باشترین فیلم، زنجیرە و ئەنیمێکان. چێژ لە بەفربارینەکە ببینن — هەر کاتێک دەتوانن لە گۆشەی شاشەوە دایبگیرسێنن یان بیکوژێننەوە.",
             cta: "دەست بە سەیرکردن بکە"
           }
         : isAr
           ? {
-              tag: "تحية الأعياد والشتاء",
-              title: "أعياد سعيدة من CineWatch",
-              body: "نتمنى لكم أمسيات دافئة ومشاهدة ممتعة لأفضل الأفلام والمسلسلات والأنمي طوال الموسم. استمتعوا بتساقط الثلوج — ويمكنكم التحكم به في أي وقت من الزاوية.",
+              tag: "الكريسماس على CineWatch",
+              title: "عيد ميلاد مجيد!",
+              body: "نتمنى لكم كريسماس سعيداً وأمسيات دافئة ومشاهدة ممتعة لأفضل الأفلام والمسلسلات والأنمي. استمتعوا بتساقط الثلوج — ويمكنكم التحكم به في أي وقت من الزاوية.",
               cta: "ابدأ المشاهدة"
             }
           : {
-              tag: "Season’s Greetings",
-              title: "Happy Holidays from CineWatch",
-              body: "Wishing you cozy nights, warm watchlists, and unforgettable movies, series, and anime all season long. Enjoy the snowfall — you can toggle it anytime from the corner.",
+              tag: "Christmas at CineWatch",
+              title: "Merry Christmas!",
+              body: "Wishing you a joyful Christmas filled with warm nights, great company, and unforgettable movies, series, and anime. Enjoy the snowfall — you can toggle it anytime from the corner.",
               cta: "Start Watching"
             };
 
