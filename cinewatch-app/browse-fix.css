@@ -6742,7 +6742,7 @@ body.rtl-layout #homeFooter.cw-footer-v2 .footer-col {
   padding: 3px 8px;
   border-radius: 999px;
   background: rgba(10, 12, 17, 0.76);
-  border: 1px solid rgba(229, 9, 20, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #f8fafc;
