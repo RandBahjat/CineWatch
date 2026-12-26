@@ -16590,6 +16590,119 @@ window.cwLoadNextEpisodeBanner = cwLoadNextEpisodeBanner;
     resize();
     window.addEventListener("resize", resize, { passive: true });
     applyState();
+    scheduleHolidayGreetingOnce();
+  }
+
+  function scheduleHolidayGreetingOnce() {
+    const GREETING_KEY = "cw_xmas_greeting_2026_seen";
+    try {
+      if (localStorage.getItem(GREETING_KEY) === "1") return;
+    } catch (_) {
+      return;
+    }
+
+    const canShowNow = () => {
+      const loader = document.getElementById("appLoader");
+      if (loader && !loader.classList.contains("hidden") && loader.style.display !== "none" && loader.style.opacity !== "0") {
+        return false;
+      }
+      const gate = document.getElementById("cwSecurityGatekeeper");
+      if (gate && !gate.classList.contains("hidden") && gate.style.display !== "none") {
+        return false;
+      }
+      const cookieModal = document.querySelector(".cw-welcome-overlay.visible, #cwWelcomeOverlay:not(.hidden)");
+      if (cookieModal) return false;
+      return true;
+    };
+
+    const showGreeting = () => {
+      if (document.getElementById("cwXmasGreetingModal")) return;
+      try {
+        if (localStorage.getItem(GREETING_KEY) === "1") return;
+      } catch (_) {}
+
+      const cookies = document.cookie || "";
+      const isCkb = cookies.includes("googtrans=/en/ckb");
+      const isAr = cookies.includes("googtrans=/en/ar");
+
+      const copy = isCkb
+        ? {
+            tag: "پیرۆزبایی جەژن و زستان",
+            title: "جەژن و زستانتان پیرۆز لە CineWatch",
+            body: "هیوای شەوانی گەرم و کاتێکی نایابتان بۆ دەخوازین لەگەڵ باشترین فیلم، زنجیرە و ئەنیمێکان. چێژ لە بەفربارینە زستانییەکە ببینن — هەر کاتێک دەتوانن لە گۆشەی شاشەوە دایبگیرسێنن یان بیکوژێننەوە.",
+            cta: "دەست بە سەیرکردن بکە"
+          }
+        : isAr
+          ? {
+              tag: "تحية الأعياد والشتاء",
+              title: "أعياد سعيدة من CineWatch",
+              body: "نتمنى لكم أمسيات دافئة ومشاهدة ممتعة لأفضل الأفلام والمسلسلات والأنمي طوال الموسم. استمتعوا بتساقط الثلوج — ويمكنكم التحكم به في أي وقت من الزاوية.",
+              cta: "ابدأ المشاهدة"
+            }
+          : {
+              tag: "Season’s Greetings",
+              title: "Happy Holidays from CineWatch",
+              body: "Wishing you cozy nights, warm watchlists, and unforgettable movies, series, and anime all season long. Enjoy the snowfall — you can toggle it anytime from the corner.",
+              cta: "Start Watching"
+            };
+
+      const overlay = document.createElement("div");
+      overlay.id = "cwXmasGreetingModal";
+      overlay.className = "cw-xmas-greeting-overlay";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-labelledby", "cwXmasGreetingTitle");
+
+      overlay.innerHTML = `
+        <div class="cw-xmas-greeting-card">
+          <button type="button" class="cw-xmas-greeting-close" id="cwXmasGreetingClose" aria-label="Close">&times;</button>
+          <div class="cw-xmas-greeting-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="2" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+              <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+            </svg>
+          </div>
+          <div class="cw-xmas-greeting-tag notranslate" translate="no">${copy.tag}</div>
+          <h2 class="cw-xmas-greeting-title notranslate" translate="no" id="cwXmasGreetingTitle">${copy.title}</h2>
+          <p class="cw-xmas-greeting-body notranslate" translate="no">${copy.body}</p>
+          <button type="button" class="cw-xmas-greeting-cta notranslate" translate="no" id="cwXmasGreetingCta">${copy.cta}</button>
+        </div>
+      `;
+
+      const dismiss = () => {
+        try { localStorage.setItem(GREETING_KEY, "1"); } catch (_) {}
+        overlay.classList.add("is-closing");
+        document.removeEventListener("keydown", onKeyDown);
+        setTimeout(() => overlay.remove(), 220);
+      };
+
+      const onKeyDown = (e) => {
+        if (e.key === "Escape") dismiss();
+      };
+
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) dismiss();
+      });
+      overlay.querySelector("#cwXmasGreetingClose").addEventListener("click", dismiss);
+      overlay.querySelector("#cwXmasGreetingCta").addEventListener("click", dismiss);
+      document.addEventListener("keydown", onKeyDown);
+
+      document.body.appendChild(overlay);
+      requestAnimationFrame(() => overlay.classList.add("is-visible"));
+    };
+
+    let attempts = 0;
+    const poll = setInterval(() => {
+      attempts++;
+      if (canShowNow()) {
+        clearInterval(poll);
+        setTimeout(showGreeting, 500);
+      } else if (attempts > 60) {
+        clearInterval(poll);
+      }
+    }, 500);
   }
 
   if (document.readyState === "loading") {

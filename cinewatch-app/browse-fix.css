@@ -6115,6 +6115,140 @@ body.rtl-layout #cwSnowToggleBtn {
   }
 }
 
+/* One-Time-Per-Device Holiday Welcome Modal */
+.cw-xmas-greeting-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 7, 11, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.cw-xmas-greeting-overlay.is-visible {
+  opacity: 1;
+}
+
+.cw-xmas-greeting-overlay.is-closing {
+  opacity: 0;
+}
+
+.cw-xmas-greeting-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 32px 28px 26px;
+  border-radius: 18px;
+  background:
+    radial-gradient(85% 60% at 50% 0%, rgba(229, 9, 20, 0.14) 0%, transparent 72%),
+    #111319;
+  border: 1px solid rgba(224, 242, 254, 0.14);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78), 0 2px 10px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  transform: translateY(10px) scale(0.98);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cw-xmas-greeting-overlay.is-visible .cw-xmas-greeting-card {
+  transform: translateY(0) scale(1);
+}
+
+.cw-xmas-greeting-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+body.rtl-layout .cw-xmas-greeting-close {
+  right: auto;
+  left: 12px;
+}
+
+.cw-xmas-greeting-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.cw-xmas-greeting-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  border-radius: 13px;
+  background: rgba(224, 242, 254, 0.08);
+  border: 1px solid rgba(224, 242, 254, 0.18);
+  color: #e0f2fe;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cw-xmas-greeting-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fca5a5;
+  margin-bottom: 6px;
+}
+
+.cw-xmas-greeting-title {
+  margin: 0 0 10px;
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f4f4f5;
+  line-height: 1.25;
+}
+
+.cw-xmas-greeting-body {
+  margin: 0 0 22px;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: #a1a1aa;
+}
+
+.cw-xmas-greeting-cta {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  background: #e50914;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.14s ease;
+}
+
+.cw-xmas-greeting-cta:hover {
+  background: #f40612;
+  transform: translateY(-1px);
+}
+
+.cw-xmas-greeting-cta:active {
+  transform: scale(0.98);
+}
+
+
 
 
 
