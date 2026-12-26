@@ -283,10 +283,66 @@
     }, 380);
   }
 
+  function showCornerBanner() {
+    if (document.getElementById('cwCookieCornerBanner')) return;
+
+    const banner = document.createElement('div');
+    banner.id = 'cwCookieCornerBanner';
+    banner.className = 'cw-cookie-corner-banner';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', 'Cookie preferences');
+
+    banner.innerHTML = `
+      <div class="cw-ccb-top">
+        <span class="cw-ccb-title">Cookies &amp; Privacy</span>
+        <button type="button" class="cw-ccb-close" id="cwCcbClose" aria-label="Close">&times;</button>
+      </div>
+      <p class="cw-ccb-text">We use cookies to keep your watchlist, playback settings, and site experience running smoothly.</p>
+      <div class="cw-ccb-actions">
+        <button type="button" class="cw-ccb-btn cw-ccb-accept" id="cwCcbAccept">Accept</button>
+        <button type="button" class="cw-ccb-btn cw-ccb-essential" id="cwCcbEssential">Essential</button>
+        <button type="button" class="cw-ccb-link" id="cwCcbCustomize">Customize</button>
+      </div>
+    `;
+
+    const closeBanner = () => {
+      banner.classList.remove('is-visible');
+      setTimeout(() => banner.remove(), 220);
+    };
+
+    banner.querySelector('#cwCcbAccept').addEventListener('click', () => {
+      saveConsent({ necessary: true, preferences: true, analytics: true });
+      closeBanner();
+    });
+
+    banner.querySelector('#cwCcbEssential').addEventListener('click', () => {
+      saveConsent({ necessary: true, preferences: false, analytics: false });
+      closeBanner();
+    });
+
+    banner.querySelector('#cwCcbClose').addEventListener('click', () => {
+      saveConsent({ necessary: true, preferences: true, analytics: true });
+      closeBanner();
+    });
+
+    banner.querySelector('#cwCcbCustomize').addEventListener('click', () => {
+      closeBanner();
+      showModal();
+    });
+
+    document.body.appendChild(banner);
+    requestAnimationFrame(() => banner.classList.add('is-visible'));
+  }
+
   function init() {
-    // Apply stored consent (or defaults silently without interrupting first visit)
+    // Apply stored consent (or show a compact non-blocking corner banner on first visit)
     const stored = getStoredConsent();
-    applyConsent(stored || DEFAULT_CONSENT);
+    if (stored) {
+      applyConsent(stored);
+    } else {
+      applyConsent(DEFAULT_CONSENT);
+      setTimeout(showCornerBanner, 900);
+    }
 
     // Re-opening listeners for footer / settings buttons
     document.querySelectorAll('#openCookieSettingsBtn, #openDisclaimerModalBtn, [data-open-cookie-settings], [data-open-disclaimer-modal]').forEach(btn => {
