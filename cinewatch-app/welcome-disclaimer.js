@@ -284,11 +284,9 @@
   }
 
   function init() {
-    // Check stored consent
+    // Apply stored consent (or defaults silently without interrupting first visit)
     const stored = getStoredConsent();
-    if (stored) {
-      applyConsent(stored);
-    }
+    applyConsent(stored || DEFAULT_CONSENT);
 
     // Re-opening listeners for footer / settings buttons
     document.querySelectorAll('#openCookieSettingsBtn, #openDisclaimerModalBtn, [data-open-cookie-settings], [data-open-disclaimer-modal]').forEach(btn => {
@@ -297,11 +295,6 @@
         showModal();
       });
     });
-
-    // If user has not chosen cookies yet, show immediately
-    if (!stored) {
-      showModal();
-    }
   }
 
   // Pre-flight enforcement
