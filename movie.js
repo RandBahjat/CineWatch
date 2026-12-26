@@ -598,7 +598,7 @@ async function cwEnsureFullCatalogFor(movie) {
   if (!movie || !movie._needsFullSeasons) return;
   const isAnime = Boolean(movie.isAnime || String(movie.type || "").toLowerCase() === "anime");
   if (isAnime && window._ANIME_INDEX_ONLY) {
-    await cwLoadScriptOnce("anime-data.js?v=20261226_013146");
+    await cwLoadScriptOnce("anime-data.js?v=20261226_205348");
     window._ANIME_INDEX_ONLY = false;
     const fullList = Array.isArray(window._ANIME_DATA) ? window._ANIME_DATA : [];
     const byKey = new Map();
@@ -619,7 +619,7 @@ async function cwEnsureFullCatalogFor(movie) {
       }
     });
   } else if (!isAnime && window._SERIES_INDEX_ONLY) {
-    await cwLoadScriptOnce("series-data.js?v=20261226_004026");
+    await cwLoadScriptOnce("series-data.js?v=20261226_205348");
     window._SERIES_INDEX_ONLY = false;
     const fullList = Array.isArray(window._SERIES_DATA) ? window._SERIES_DATA : [];
     const byKey = new Map();
