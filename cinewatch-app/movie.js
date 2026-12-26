@@ -598,7 +598,7 @@ async function cwEnsureFullCatalogFor(movie) {
   if (!movie || !movie._needsFullSeasons) return;
   const isAnime = Boolean(movie.isAnime || String(movie.type || "").toLowerCase() === "anime");
   if (isAnime && window._ANIME_INDEX_ONLY) {
-    await cwLoadScriptOnce("anime-data.js?v=20261226_171111");
+    await cwLoadScriptOnce("anime-data.js?v=20261226_205348");
     window._ANIME_INDEX_ONLY = false;
     const fullList = Array.isArray(window._ANIME_DATA) ? window._ANIME_DATA : [];
     const byKey = new Map();
@@ -619,7 +619,7 @@ async function cwEnsureFullCatalogFor(movie) {
       }
     });
   } else if (!isAnime && window._SERIES_INDEX_ONLY) {
-    await cwLoadScriptOnce("series-data.js?v=20261226_004026");
+    await cwLoadScriptOnce("series-data.js?v=20261226_205348");
     window._SERIES_INDEX_ONLY = false;
     const fullList = Array.isArray(window._SERIES_DATA) ? window._SERIES_DATA : [];
     const byKey = new Map();
@@ -1141,7 +1141,7 @@ function isFavorite(movieId) {
   return state.favorites.includes(movieId);
 }
 
-function updateContinueWatching(movieId, currentTime, duration) {
+function updateContinueWatching(movieId, currentTime, duration, epDataOverride = null) {
   if (!currentTime || currentTime < 5 || !duration) return;
 
   if (currentTime / duration > 0.95) {
@@ -1149,12 +1149,29 @@ function updateContinueWatching(movieId, currentTime, duration) {
     return;
   }
 
-  state.continueWatching[movieId] = {
+  const prev = state.continueWatching[movieId] || state.continueWatching[String(movieId)] || {};
+  const activeEp = epDataOverride ||
+    (state.currentPlayingMovie && String(state.currentPlayingMovie.id) === String(movieId) ? state.currentPlayingMovie.epData : null) ||
+    prev.epData ||
+    null;
+
+  const entry = {
     movieId,
     currentTime,
     duration,
     timestamp: Date.now(),
   };
+  if (activeEp && activeEp.season != null && activeEp.episode != null) {
+    entry.epData = {
+      season: activeEp.season,
+      episode: activeEp.episode,
+      title: activeEp.title || "",
+      id: activeEp.id || "",
+      absoluteEpisode: activeEp.absoluteEpisode || "",
+    };
+  }
+
+  state.continueWatching[movieId] = entry;
   localStorage.setItem(KEYS.CONTINUE, JSON.stringify(state.continueWatching));
   if (window.CW_API && state.user) {
     window.CW_API.syncData(state.favorites, state.continueWatching);
@@ -1912,9 +1929,12 @@ function renderContinueWatchingShelf() {
       const isAr = cookies.includes("googtrans=/en/ar");
       const inProgressText = isCkb ? "بەردەوام بە" : (isAr ? "قيد المشاهدة" : "In Progress");
       const leftText = isCkb ? "خولەک ماوە" : (isAr ? "دقيقة متبقية" : "m left");
+      const epTag = (item.epData && item.epData.season != null && item.epData.episode != null)
+        ? `S${item.epData.season} E${item.epData.episode}`
+        : "";
       const metaLabel = isIframe
-        ? `<span class="notranslate" translate="no">${inProgressText}</span>`
-        : `<span class="notranslate" translate="no">${formatNumber(Math.max(1, Math.round(((item.duration || 0) - (item.currentTime || 0)) / 60)))} ${leftText}</span><span class="notranslate" translate="no">${formatNumber(percent)}%</span>`;
+        ? `<span class="notranslate" translate="no">${epTag ? `${epTag} · ` : ""}${inProgressText}</span>`
+        : `<span class="notranslate" translate="no">${epTag ? `${epTag} · ` : ""}${formatNumber(Math.max(1, Math.round(((item.duration || 0) - (item.currentTime || 0)) / 60)))} ${leftText}</span><span class="notranslate" translate="no">${formatNumber(percent)}%</span>`;
 
       const posterImg = movie.poster || movie.backdrop || "";
       const backdropImg = movie.backdrop || movie.poster || "";
@@ -3188,7 +3208,11 @@ function renderContinueWatchingPage() {
       ? 45
       : Math.min(100, Math.max(4, Math.round(((item.currentTime || 0) / (item.duration || 1)) * 100)));
     const minsLeft = Math.max(1, Math.round(((item.duration || 0) - (item.currentTime || 0)) / 60));
-    const statusText = isIframe ? inProgressText : `${formatNumber(minsLeft)} ${leftText}`;
+    const epTag = (item.epData && item.epData.season != null && item.epData.episode != null)
+      ? `S${item.epData.season} E${item.epData.episode}`
+      : "";
+    const baseStatus = isIframe ? inProgressText : `${formatNumber(minsLeft)} ${leftText}`;
+    const statusText = epTag ? `${epTag} · ${baseStatus}` : baseStatus;
     const pctText = isIframe ? "" : `${formatNumber(percent)}%`;
     return { percent, statusText, pctText, resumeSec: isIframe ? 0 : (item.currentTime || 0) };
   };
@@ -7764,6 +7788,31 @@ async function openVideoPlayerWithUrl(videoUrl, displayTitle, parentId = null, e
   state.currentPlayingMovie = { id: parentId || "_episode_", title: displayTitle, epData };
   if (parentId && parentId !== "_episode_") {
     recordWatchEvent(parentId);
+    if (state.user && epData && epData.season != null && epData.episode != null) {
+      const prev = state.continueWatching[parentId] || state.continueWatching[String(parentId)];
+      const sameEpisode = prev && prev.epData &&
+        Number(prev.epData.season) === Number(epData.season) &&
+        Number(prev.epData.episode) === Number(epData.episode);
+      state.continueWatching[parentId] = {
+        movieId: parentId,
+        currentTime: sameEpisode && prev.currentTime ? prev.currentTime : 60,
+        duration: sameEpisode && prev.duration ? prev.duration : 7200,
+        isIframe: sameEpisode ? Boolean(prev.isIframe) : true,
+        timestamp: Date.now(),
+        epData: {
+          season: epData.season,
+          episode: epData.episode,
+          title: epData.title || "",
+          id: epData.id || "",
+          absoluteEpisode: epData.absoluteEpisode || "",
+        },
+      };
+      localStorage.setItem(KEYS.CONTINUE, JSON.stringify(state.continueWatching));
+      if (window.CW_API) {
+        window.CW_API.syncData(state.favorites, state.continueWatching);
+      }
+      renderContinueWatchingShelf();
+    }
   }
 
   const modal = document.getElementById("videoModal");
@@ -8003,20 +8052,31 @@ async function openVideoPlayer(movieId, startAtSec = 0, is4k = null) {
 
   recordWatchEvent(movie.id);
 
-  // If title has seasons (Anime or TV Series), start from S1 E1
+  const savedCw = state.continueWatching && (state.continueWatching[movie.id] || state.continueWatching[String(movie.id)]);
+  const resolvedStartSec = (startAtSec && startAtSec > 5)
+    ? startAtSec
+    : (savedCw && !savedCw.isIframe && savedCw.currentTime > 5 ? savedCw.currentTime : 0);
+  window._cwPendingSeekSec = resolvedStartSec;
+
+  // If title has seasons (Anime or TV Series), resume last-watched episode if saved, otherwise S1 E1
   if (movie.seasons && movie.seasons.length > 0) {
-    const firstSeason = movie.seasons[0];
-    const firstEpisode = firstSeason.episodes[0];
-    if (firstEpisode) {
+    const savedEp = savedCw && savedCw.epData;
+    const targetSeason = (savedEp && savedEp.season != null
+      ? movie.seasons.find(s => Number(s.season) === Number(savedEp.season))
+      : null) || movie.seasons[0];
+    const targetEpisode = (savedEp && savedEp.episode != null && targetSeason?.episodes
+      ? targetSeason.episodes.find(e => Number(e.episode) === Number(savedEp.episode))
+      : null) || targetSeason?.episodes?.[0];
+    if (targetEpisode) {
       const mediaId = movie.id || movie.videoUrl || movie.cinesrcId || movie.title;
       const tmdbId = movie.videoUrl || movie.cinesrcId || movie.id;
-      const absEp = firstEpisode.absoluteEpisode || '';
+      const absEp = targetEpisode.absoluteEpisode || '';
       const aniId = movie.anilistId || '';
       openVideoPlayerWithUrl(
-        firstEpisode.videoUrl || `tv_embed:${tmdbId}:${firstSeason.season}:${firstEpisode.episode}:${absEp}:${aniId}`,
-        `${movie.title} - S${firstSeason.season} E${firstEpisode.episode}: ${firstEpisode.title || ''}`,
+        targetEpisode.videoUrl || `tv_embed:${tmdbId}:${targetSeason.season}:${targetEpisode.episode}:${absEp}:${aniId}`,
+        `${movie.title} - S${targetSeason.season} E${targetEpisode.episode}: ${targetEpisode.title || ''}`,
         mediaId,
-        { ...firstEpisode, season: firstSeason.season }
+        { ...targetEpisode, season: targetSeason.season }
       );
       return;
     }
@@ -13946,6 +14006,37 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
     window.artPlayerInstance = new Artplayer(artOptions);
 
     window.artPlayerInstance.on('ready', () => {
+      // 0. Restore pending resume timestamp if resuming from Continue Watching
+      try {
+        const pendingSeek = Number(window._cwPendingSeekSec || 0);
+        if (pendingSeek > 5 && window.artPlayerInstance) {
+          const dur = window.artPlayerInstance.duration || 0;
+          if (!dur || pendingSeek < dur - 5) {
+            window.artPlayerInstance.currentTime = pendingSeek;
+          }
+          window._cwPendingSeekSec = 0;
+        }
+      } catch (e) {}
+
+      // 0b. Periodically save real playback progress + epData to Continue Watching
+      try {
+        let lastCwSaveAt = 0;
+        window.artPlayerInstance.on('video:timeupdate', () => {
+          const art = window.artPlayerInstance;
+          if (!art || !state.user) return;
+          const ct = art.currentTime || 0;
+          const dur = art.duration || 0;
+          if (ct < 5 || dur <= 0) return;
+          const now = Date.now();
+          if (now - lastCwSaveAt < 4000) return;
+          lastCwSaveAt = now;
+          const cwId = ref?.id || state.currentPlayingMovie?.id;
+          if (cwId && cwId !== "_episode_") {
+            updateContinueWatching(cwId, ct, dur, epData || state.currentPlayingMovie?.epData || null);
+          }
+        });
+      } catch (e) {}
+
       // 1. Remove ArtPlayer promo link
       try {
         if (window.artPlayerInstance && window.artPlayerInstance.contextmenu) {
