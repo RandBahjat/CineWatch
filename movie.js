@@ -8527,6 +8527,22 @@ function openAuthModal() {
   // Reset scroll position on auth panels
   document.querySelectorAll(".cw-au-panel").forEach((p) => { p.scrollTop = 0; });
 
+  // Render Auth Turnstile widgets lazily when Auth Modal opens
+  if (typeof window.turnstile !== "undefined" && typeof window.turnstile.render === "function") {
+    document.querySelectorAll(".cw-auth-turnstile").forEach((box) => {
+      if (!box.dataset.cwRendered) {
+        try {
+          window.turnstile.render(box, {
+            sitekey: box.dataset.sitekey || "0x4AAAAAAEYq2FBWTuFz8998",
+            theme: box.dataset.theme || "dark",
+            size: box.dataset.size || "flexible"
+          });
+          box.dataset.cwRendered = "1";
+        } catch (e) {}
+      }
+    });
+  }
+
   // Start continuous 5-movie backdrop slideshow
   startAuthSlideshow();
 }

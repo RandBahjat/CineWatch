@@ -44,7 +44,7 @@
     </script>
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
-    <link rel="stylesheet" href="movie.css?v=20261221_132500">
+    <link rel="stylesheet" href="movie.css?v=20261227_230822">
     <link rel="stylesheet" href="browse-fix.css?v=20261227_122137">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300" media="print" onload="this.media='all'">
@@ -177,7 +177,7 @@
     <script src="series-index.js?v=20261227_183120" defer></script>
     <script src="anime-index.js?v=20261227_183120" defer></script>
     <script src="fourk-data.js?v=20261227_181217" defer></script>
-    <script src="movie.js?v=20261227_203255" defer></script>
+    <script src="movie.js?v=20261227_230822" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261226_014037" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -189,6 +189,11 @@
       window.injectPopunders = function() {
         if (window._cwPopundersInjected) return;
         try {
+          var h = window.location.hostname;
+          if (h === 'localhost' || h === '127.0.0.1' || h === '' || window.location.protocol === 'file:') {
+            window._cwPopundersInjected = true;
+            return;
+          }
           if (localStorage.getItem('cw_is_vip') === 'true' || sessionStorage.getItem('cw_is_vip') === 'true') {
             window._cwPopundersInjected = true;
             return;
@@ -229,53 +234,60 @@
       } catch (e) {}
     </script>
 
-    <!-- OneSignal Web Push SDK -->
-    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <!-- OneSignal Web Push SDK (production domain only) -->
     <script>
       window.OneSignalDeferred = window.OneSignalDeferred || [];
-      OneSignalDeferred.push(async function(OneSignal) {
-        await OneSignal.init({
-          appId: "88a941ed-f1be-4f05-86ac-1828bd010eeb",
-          allowLocalhostAsSecureOrigin: true,
-          promptOptions: {
-            slidedown: {
-              prompts: [
-                {
-                  type: "push",
-                  autoPrompt: true,
-                  text: {
-                    actionMessage: "Allow notifications to receive instant VIP activation alerts and movie updates!",
-                    acceptButton: "Allow Notifications",
-                    cancelButton: "Later"
-                  },
-                  delay: {
-                    pageViews: 1,
-                    timeDelay: 1
+      (function() {
+        var h = window.location.hostname;
+        if (h === 'localhost' || h === '127.0.0.1' || h === '' || window.location.protocol === 'file:') return;
+        var s = document.createElement('script');
+        s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+        s.defer = true;
+        document.head.appendChild(s);
+        OneSignalDeferred.push(async function(OneSignal) {
+          await OneSignal.init({
+            appId: "88a941ed-f1be-4f05-86ac-1828bd010eeb",
+            allowLocalhostAsSecureOrigin: true,
+            promptOptions: {
+              slidedown: {
+                prompts: [
+                  {
+                    type: "push",
+                    autoPrompt: true,
+                    text: {
+                      actionMessage: "Allow notifications to receive instant VIP activation alerts and movie updates!",
+                      acceptButton: "Allow Notifications",
+                      cancelButton: "Later"
+                    },
+                    delay: {
+                      pageViews: 1,
+                      timeDelay: 1
+                    }
                   }
-                }
-              ]
-            }
-          }
-        });
-
-        // Trigger prompt if not subscribed yet
-        try {
-          setTimeout(async () => {
-            const hasSub = OneSignal.User?.PushSubscription?.id;
-            if (!hasSub && OneSignal.Slidedown) {
-              await OneSignal.Slidedown.promptPush({ force: true });
-            }
-          }, 1200);
-
-          const pushId = OneSignal.User?.PushSubscription?.id;
-          if (pushId) localStorage.setItem('cw_onesignal_push_id', pushId);
-          OneSignal.User?.PushSubscription?.addEventListener("change", (e) => {
-            if (e && e.current && e.current.id) {
-              localStorage.setItem('cw_onesignal_push_id', e.current.id);
+                ]
+              }
             }
           });
-        } catch(e) {}
-      });
+
+          // Trigger prompt if not subscribed yet
+          try {
+            setTimeout(async () => {
+              const hasSub = OneSignal.User?.PushSubscription?.id;
+              if (!hasSub && OneSignal.Slidedown) {
+                await OneSignal.Slidedown.promptPush({ force: true });
+              }
+            }, 1200);
+
+            const pushId = OneSignal.User?.PushSubscription?.id;
+            if (pushId) localStorage.setItem('cw_onesignal_push_id', pushId);
+            OneSignal.User?.PushSubscription?.addEventListener("change", (e) => {
+              if (e && e.current && e.current.id) {
+                localStorage.setItem('cw_onesignal_push_id', e.current.id);
+              }
+            });
+          } catch(e) {}
+        });
+      })();
     </script>
     <!-- Instant VIP Theme Color Loader (Zero Flicker) -->
     <script>
@@ -413,8 +425,6 @@
 
           if (isLocal || isVerified) {
             document.documentElement.classList.remove('cw-security-pending');
-            var gate = document.getElementById('cwSecurityGatekeeper');
-            if (gate) gate.remove();
           } else {
             document.documentElement.classList.add('cw-security-pending');
           }
@@ -488,6 +498,17 @@
 
     <script>
       (function() {
+        try {
+          var host = window.location.hostname;
+          var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '' || window.location.protocol === 'file:';
+          var isVerified = sessionStorage.getItem('cw_cf_verified') === 'true' ||
+            localStorage.getItem('cw_cf_verified') === 'true' ||
+            document.cookie.indexOf('cw_cf_verified=true') !== -1;
+          if (isLocal || isVerified) {
+            var gate = document.getElementById('cwSecurityGatekeeper');
+            if (gate) gate.remove();
+          }
+        } catch(e) {}
         var el = document.getElementById('cfRayCode');
         if (el) {
           var chars = '0123456789abcdef';
@@ -1117,7 +1138,8 @@
         <div class="cw-ad-slot cw-ad-banner" id="cwAdBannerTop" style="display:none;">
             <span class="cw-ad-label">Advertisement</span>
             <div class="cw-ad-inner">
-                <script>atOptions={'key':'aab2f5b837577d78c557c34438394794','format':'iframe','height':300,'width':160,'params':{}};</script><script src="https://www.highrevenueformat.com/aab2f5b837577d78c557c34438394794/invoke.js"></script>
+                <script>atOptions={'key':'aab2f5b837577d78c557c34438394794','format':'iframe','height':300,'width':160,'params':{}};</script>
+                <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h===''||location.protocol==='file:')return;var s=document.createElement('script');s.src='https://www.highrevenueformat.com/aab2f5b837577d78c557c34438394794/invoke.js';s.async=true;document.currentScript.parentNode.appendChild(s);})();</script>
             </div>
             <a href="#" class="cw-ad-upgrade-hint" onclick="openVipModal(); return false;">Go VIP &mdash; Remove Ads</a>
         </div>
@@ -1125,7 +1147,8 @@
         <div class="cw-ad-sticky" id="cwAdSticky" style="display:none;">
             <span class="cw-ad-label">Ad</span>
             <div class="cw-ad-sticky-inner">
-                <script>atOptions={'key':'aab2f5b837577d78c557c34438394794','format':'iframe','height':300,'width':160,'params':{}};</script><script src="https://www.highrevenueformat.com/aab2f5b837577d78c557c34438394794/invoke.js"></script>
+                <script>atOptions={'key':'aab2f5b837577d78c557c34438394794','format':'iframe','height':300,'width':160,'params':{}};</script>
+                <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h===''||location.protocol==='file:')return;var s=document.createElement('script');s.src='https://www.highrevenueformat.com/aab2f5b837577d78c557c34438394794/invoke.js';s.async=true;document.currentScript.parentNode.appendChild(s);})();</script>
             </div>
             <div style="display: flex; flex-direction: column; gap: 6px; margin-left: auto;">
                 <a href="#" class="cw-ad-sticky-close" onclick="document.getElementById('cwAdSticky').style.display='none'; return false;" title="Remove this Ad">Close Ad</a>
@@ -1651,7 +1674,8 @@
             <div class="cw-ad-slot cw-ad-banner" id="cwHomeAd1" style="display:none; margin: 20px auto; max-width: 1400px; padding: 0 5%;">
                 <span class="cw-ad-label">Advertisement</span>
                 <div class="cw-ad-inner">
-                    <script>atOptions={'key':'aab2f5b837577d78c557c34438394794','format':'iframe','height':300,'width':160,'params':{}};</script><script src="https://www.highrevenueformat.com/aab2f5b837577d78c557c34438394794/invoke.js"></script>
+                    <script>atOptions={'key':'aab2f5b837577d78c557c34438394794','format':'iframe','height':300,'width':160,'params':{}};</script>
+                    <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h===''||location.protocol==='file:')return;var s=document.createElement('script');s.src='https://www.highrevenueformat.com/aab2f5b837577d78c557c34438394794/invoke.js';s.async=true;document.currentScript.parentNode.appendChild(s);})();</script>
                 </div>
                 <a href="#" class="cw-ad-upgrade-hint" onclick="openVipModal(); return false;">Go VIP &mdash; Remove Ads</a>
             </div>
@@ -1676,7 +1700,8 @@
             <div class="cw-ad-slot cw-ad-banner" id="cwHomeAd2" style="display:none; margin: 20px auto; max-width: 1400px; padding: 0 5%;">
                 <span class="cw-ad-label">Advertisement</span>
                 <div class="cw-ad-inner">
-                    <script>atOptions={'key':'aab2f5b837577d78c557c34438394794','format':'iframe','height':300,'width':160,'params':{}};</script><script src="https://www.highrevenueformat.com/aab2f5b837577d78c557c34438394794/invoke.js"></script>
+                    <script>atOptions={'key':'aab2f5b837577d78c557c34438394794','format':'iframe','height':300,'width':160,'params':{}};</script>
+                    <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h===''||location.protocol==='file:')return;var s=document.createElement('script');s.src='https://www.highrevenueformat.com/aab2f5b837577d78c557c34438394794/invoke.js';s.async=true;document.currentScript.parentNode.appendChild(s);})();</script>
                 </div>
                 <a href="#" class="cw-ad-upgrade-hint" onclick="openVipModal(); return false;">Go VIP &mdash; Remove Ads</a>
             </div>
@@ -2164,7 +2189,7 @@
                                 <a href="#" id="showResetFormBtn" class="auth-forgot-link">Forgot password?</a>
                             </div>
 
-                            <div class="cf-turnstile" data-sitekey="0x4AAAAAAEYq2FBWTuFz8998" data-theme="dark" data-size="flexible"></div>
+                            <div class="cw-auth-turnstile" id="loginTurnstileContainer" data-sitekey="0x4AAAAAAEYq2FBWTuFz8998" data-theme="dark" data-size="flexible"></div>
 
                             <div class="form-alert hidden" id="loginAlert"></div>
 
@@ -2373,7 +2398,7 @@
                                 <div class="form-error" id="signupPasswordError"></div>
                             </div>
 
-                            <div class="cf-turnstile" data-sitekey="0x4AAAAAAEYq2FBWTuFz8998" data-theme="dark" data-size="flexible"></div>
+                            <div class="cw-auth-turnstile" id="signupTurnstileContainer" data-sitekey="0x4AAAAAAEYq2FBWTuFz8998" data-theme="dark" data-size="flexible"></div>
 
                             <div class="form-alert hidden" id="signupAlert"></div>
 
@@ -2540,132 +2565,224 @@
                 </div>
               </div>
 
-              <div class="plan-grid">
-                
+              <!--
+                From Uiverse.io by iconicchandu - https://uiverse.io/iconicchandu/slimy-pug-17
+                MIT License, Copyright (c) iconicchandu
+              -->
+              <div class="cw-tier-grid">
+
                 <!-- Basic Plan -->
-                <div class="plan-card palette-slate">
-                  <div class="plan-top">
-                    <div class="plan-blob-a"></div>
-                    <div class="plan-blob-b"></div>
-                    <svg class="plan-grain" xmlns="http://www.w3.org/2000/svg"><filter id="grain-basic"><feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain-basic)"/></svg>
-                    
-                    <div class="plan-content">
-                      <div class="plan-title">Basic</div>
-                      <div class="plan-desc">Free browsing with ads</div>
-                      
-                      <div class="plan-price-row">
-                        <span class="plan-price">$0</span>
-                      </div>
-                      
-                      <button class="plan-cta plan-cta-light" style="opacity:0.5; cursor:not-allowed;">Current Plan</button>
+                <div class="cw-tier-card cw-tier-card--basic">
+                  <div class="cw-tier-card__border" aria-hidden="true"></div>
+                  <div class="cw-tier-card__header">
+                    <div class="cw-tier-card__title-row">
+                      <span class="cw-tier-card__title">Basic</span>
+                    </div>
+                    <p class="cw-tier-card__desc">Free browsing with ads</p>
+                    <div class="cw-tier-card__price-row">
+                      <span class="cw-tier-card__price">$0</span>
+                      <span class="cw-tier-card__per">/ forever</span>
                     </div>
                   </div>
-                  
-                  <div class="plan-features">
-                    <ul class="plan-feature-list">
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> 720p / 1080p streaming</li>
-                      <li class="plan-feature-item"><ion-icon name="close-outline"></ion-icon> Ad-free site experience</li>
-                    </ul>
-                  </div>
+                  <hr class="cw-tier-card__line" />
+                  <ul class="cw-tier-card__list">
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">720p / 1080p streaming</span>
+                    </li>
+                    <li class="cw-tier-card__item cw-tier-card__item--muted">
+                      <span class="cw-tier-card__check cw-tier-card__check--off" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">Ad-free site experience</span>
+                    </li>
+                  </ul>
+                  <button type="button" class="cw-tier-card__cta cw-tier-card__cta--current" disabled>Current Plan</button>
                 </div>
 
                 <!-- Advanced Plan -->
-                <div class="plan-card palette-blue">
-                  <div class="plan-top">
-                    <div class="plan-blob-a"></div>
-                    <div class="plan-blob-b"></div>
-                    <svg class="plan-grain" xmlns="http://www.w3.org/2000/svg"><filter id="grain-advanced"><feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain-advanced)"/></svg>
-                    
-                    <div class="plan-content">
-                      <div class="plan-title">Advanced</div>
-                      <div class="plan-desc">Great for getting started</div>
-                      
-                      <div class="plan-price-row">
-                        <span class="plan-price">$<span id="vipAmountBronze">7.99</span></span>
-                        <span class="plan-per">/mo</span>
-                      </div>
-                      
-                      <button class="plan-cta plan-cta-light select-plan-btn" id="vipBtnBronze" data-tier="bronze" data-price="7.99" data-name="Advanced (Monthly)">Upgrade</button>
+                <div class="cw-tier-card">
+                  <div class="cw-tier-card__border" aria-hidden="true"></div>
+                  <div class="cw-tier-card__header">
+                    <div class="cw-tier-card__title-row">
+                      <span class="cw-tier-card__title">Advanced</span>
+                    </div>
+                    <p class="cw-tier-card__desc">Great for getting started</p>
+                    <div class="cw-tier-card__price-row">
+                      <span class="cw-tier-card__price">$<span id="vipAmountBronze">7.99</span></span>
+                      <span class="cw-tier-card__per" id="vipPeriodBronze">/ mo</span>
                     </div>
                   </div>
-                  
-                  <div class="plan-features">
-                    <ul class="plan-feature-list">
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> 720p / 1080p streaming</li>
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> Ad-free site experience</li>
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> VIP badge on profile</li>
-                      <li class="plan-feature-item" style="color:#fbbf24;"><ion-icon name="color-palette-outline"></ion-icon> Custom Accent Theme Colors</li>
-                    </ul>
-                  </div>
+                  <hr class="cw-tier-card__line" />
+                  <ul class="cw-tier-card__list">
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">720p / 1080p streaming</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">Ad-free site experience</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">VIP badge on profile</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text" style="color:#fbbf24;">Custom Accent Theme Colors</span>
+                    </li>
+                  </ul>
+                  <button type="button" class="cw-tier-card__cta select-plan-btn" id="vipBtnBronze" data-tier="bronze" data-price="7.99" data-name="Advanced (Monthly)">Upgrade to Advanced</button>
                 </div>
 
                 <!-- Pro Plan -->
-                <div class="plan-card palette-purple">
-                  <div class="plan-top">
-                    <div class="plan-blob-a"></div>
-                    <div class="plan-blob-b"></div>
-                    <svg class="plan-grain" xmlns="http://www.w3.org/2000/svg"><filter id="grain-pro"><feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain-pro)"/></svg>
-                    
-                    <div class="plan-content">
-                      <div>
-                        <span class="plan-badge">POPULAR</span>
-                      </div>
-                      <div class="plan-title">Pro</div>
-                      <div class="plan-desc">Everything you need</div>
-                      
-                      <div class="plan-price-row">
-                        <span class="plan-price">$<span id="vipAmountGold">14.99</span></span>
-                        <span class="plan-per">/mo</span>
-                      </div>
-                      
-                      <button class="plan-cta plan-cta-light select-plan-btn" id="vipBtnGold" data-tier="gold" data-price="14.99" data-name="Pro (Monthly)">Upgrade</button>
+                <div class="cw-tier-card cw-tier-card--popular">
+                  <div class="cw-tier-card__border" aria-hidden="true"></div>
+                  <div class="cw-tier-card__header">
+                    <div class="cw-tier-card__title-row">
+                      <span class="cw-tier-card__title">Pro</span>
+                      <span class="cw-tier-card__badge">POPULAR</span>
+                    </div>
+                    <p class="cw-tier-card__desc">Everything you need</p>
+                    <div class="cw-tier-card__price-row">
+                      <span class="cw-tier-card__price">$<span id="vipAmountGold">14.99</span></span>
+                      <span class="cw-tier-card__per" id="vipPeriodGold">/ mo</span>
                     </div>
                   </div>
-                  
-                  <div class="plan-features">
-                    <ul class="plan-feature-list">
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> 720p / 1080p streaming</li>
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> Ad-free site experience</li>
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> VIP badge on profile</li>
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> 4K Ultra HD section</li>
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> Download for offline</li>
-                    </ul>
-                  </div>
+                  <hr class="cw-tier-card__line" />
+                  <ul class="cw-tier-card__list">
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">720p / 1080p streaming</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">Ad-free site experience</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">VIP badge on profile</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">4K Ultra HD section</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">Download for offline</span>
+                    </li>
+                  </ul>
+                  <button type="button" class="cw-tier-card__cta select-plan-btn" id="vipBtnGold" data-tier="gold" data-price="14.99" data-name="Pro (Monthly)">Upgrade to Pro</button>
                 </div>
 
                 <!-- Ultimate Plan -->
-                <div class="plan-card palette-amber">
-                  <div class="plan-top">
-                    <div class="plan-blob-a"></div>
-                    <div class="plan-blob-b"></div>
-                    <svg class="plan-grain" xmlns="http://www.w3.org/2000/svg"><filter id="grain-ultimate"><feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain-ultimate)"/></svg>
-                    
-                    <div class="plan-content">
-                      <div>
-                        <span class="plan-badge" style="background: rgba(0,0,0,0.4);">BEST VALUE</span>
-                      </div>
-                      <div class="plan-title">Ultimate</div>
-                      <div class="plan-desc">The full experience</div>
-                      
-                      <div class="plan-price-row">
-                        <span class="plan-price">$<span id="vipAmountDiamond">19.99</span></span>
-                        <span class="plan-per">/mo</span>
-                      </div>
-                      
-                      <button class="plan-cta plan-cta-dark select-plan-btn" id="vipBtnDiamond" data-tier="diamond" data-price="19.99" data-name="Ultimate (Monthly)">Upgrade</button>
+                <div class="cw-tier-card cw-tier-card--best">
+                  <div class="cw-tier-card__border" aria-hidden="true"></div>
+                  <div class="cw-tier-card__header">
+                    <div class="cw-tier-card__title-row">
+                      <span class="cw-tier-card__title" id="diamondTitle">Ultimate</span>
+                      <span class="cw-tier-card__badge cw-tier-card__badge--gold" id="diamondBadge">BEST VALUE</span>
+                    </div>
+                    <p class="cw-tier-card__desc">The full experience</p>
+                    <div class="cw-tier-card__price-row">
+                      <span class="cw-tier-card__price">$<span id="vipAmountDiamond">19.99</span></span>
+                      <span class="cw-tier-card__per" id="vipPeriodDiamond">/ mo</span>
                     </div>
                   </div>
-                  
-                  <div class="plan-features">
-                    <ul class="plan-feature-list">
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> 720p / 1080p streaming</li>
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> Ad-free site experience</li>
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> VIP badge on profile</li>
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> 4K Ultra HD section</li>
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> Download for offline</li>
-                      <li class="plan-feature-item"><ion-icon name="checkmark-outline"></ion-icon> Request missing titles</li>
-                    </ul>
-                  </div>
+                  <hr class="cw-tier-card__line" />
+                  <ul class="cw-tier-card__list">
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">720p / 1080p streaming</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">Ad-free site experience</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">VIP badge on profile</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">4K Ultra HD section</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">Download for offline</span>
+                    </li>
+                    <li class="cw-tier-card__item">
+                      <span class="cw-tier-card__check" aria-hidden="true">
+                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
+                        </svg>
+                      </span>
+                      <span class="cw-tier-card__text">Request missing titles</span>
+                    </li>
+                  </ul>
+                  <button type="button" class="cw-tier-card__cta select-plan-btn" id="vipBtnDiamond" data-tier="diamond" data-price="19.99" data-name="Ultimate (Monthly)">Upgrade to Ultimate</button>
                 </div>
 
               </div>
@@ -4078,7 +4195,7 @@
             }
         });
     </script>
-    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
     <script>
         // Suppress Google Translate floating tooltip and top banner shift without killing the translation engine
         const suppressGoogleFloatingUI = () => {
@@ -4112,7 +4229,7 @@
             <!-- Adsterra banner ad inside the popup -->
             <div id="cwInterstitialAdInner" style="display:flex; align-items:center; justify-content:center; min-height:160px; margin-bottom:16px;">
                 <script>atOptions={'key':'aab2f5b837577d78c557c34438394794','format':'iframe','height':300,'width':160,'params':{}};</script>
-                <script src="https://www.highrevenueformat.com/aab2f5b837577d78c557c34438394794/invoke.js"></script>
+                <script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h===''||location.protocol==='file:')return;var s=document.createElement('script');s.src='https://www.highrevenueformat.com/aab2f5b837577d78c557c34438394794/invoke.js';s.async=true;document.currentScript.parentNode.appendChild(s);})();</script>
             </div>
             <p style="color:#888; font-size:0.82rem; margin-bottom:14px;">Support CineWatch by viewing this ad</p>
             <button id="cwContinueInterstitialBtn" style="background:#e50914; color:#fff; border:none; border-radius:8px; padding:10px 28px; font-size:0.95rem; font-weight:600; cursor:pointer; width:100%; margin-bottom:10px;">Continue to Next Page &#8594;</button>
