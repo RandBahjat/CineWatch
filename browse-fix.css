@@ -6105,15 +6105,32 @@ body.rtl-layout #cwSnowToggleBtn {
 
 @media (max-width: 768px) {
   #cwSnowToggleBtn {
-    bottom: 84px;
-    left: 14px;
-    width: 34px;
-    height: 34px;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    left: calc(1.25rem + env(safe-area-inset-left, 0px));
+    width: 46px;
+    height: 46px;
+  }
+
+  #cwSnowToggleBtn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .back-to-top {
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    right: calc(1.25rem + env(safe-area-inset-right, 0px));
+    width: 46px;
+    height: 46px;
   }
 
   body.rtl-layout #cwSnowToggleBtn {
     left: auto;
-    right: 14px;
+    right: calc(1.25rem + env(safe-area-inset-right, 0px));
+  }
+
+  body.rtl-layout .back-to-top {
+    right: auto;
+    left: calc(1.25rem + env(safe-area-inset-left, 0px));
   }
 }
 

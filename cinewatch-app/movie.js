@@ -1765,8 +1765,15 @@ function createMovieCardHTML(movie, rank = null, forcePoster = false, cardOption
   const backdropImg = movie.backdrop || movie.poster || "";
   const desktopImg = cwOptimizeTmdbImg(forcePoster ? posterImg : backdropImg, forcePoster ? "w500" : "w780");
   const mobileImg = cwOptimizeTmdbImg(posterImg, "w500"); // Crisp w500 posters for Retina mobile screens
-  const viewCount = typeof cwGetMediaViewCount === "function" ? cwGetMediaViewCount(movie.id) : 0;
-  const viewBadgeHtml = `<span class="cw-card-views-badge notranslate${viewCount > 0 ? "" : " hidden"}" translate="no" data-views-id="${movie.id}" aria-label="${viewCount} views"><ion-icon name="eye-outline"></ion-icon><span>${cwFormatCompactViews(viewCount)}</span></span>`;
+  const viewKey = typeof cwGetMediaViewKey === "function"
+    ? cwGetMediaViewKey(movie.id, !isSeriesOrAnime && (
+        (cardOptions && typeof cardOptions.is4kViews === "boolean")
+          ? cardOptions.is4kViews
+          : Boolean(force4kBadge || movie.from4kSection === true || state.activeView === '4k')
+      ))
+    : movie.id;
+  const viewCount = typeof cwGetMediaViewCount === "function" ? cwGetMediaViewCount(viewKey) : 0;
+  const viewBadgeHtml = `<span class="cw-card-views-badge notranslate${viewCount > 0 ? "" : " hidden"}" translate="no" data-views-id="${viewKey}" aria-label="${viewCount} views"><ion-icon name="eye-outline"></ion-icon><span>${cwFormatCompactViews(viewCount)}</span></span>`;
 
   return `
     <div class="movie-card ${forcePoster ? 'card-poster-mode' : ''}${extraCardClass}" data-id="${movie.id}">
@@ -3636,7 +3643,7 @@ function renderBrowseGrid(items, gridId, page) {
       grid.classList.remove("poster-view");
     }
 
-    grid.innerHTML = pageItems.map(m => createMovieCardHTML(m, null, isPoster)).join("");
+    grid.innerHTML = pageItems.map(m => createMovieCardHTML(m, null, isPoster, { is4kViews: gridId === "fourkGrid" })).join("");
     grid.querySelectorAll(".movie-card").forEach((card) => {
       card.onclick = (e) => {
         e.stopPropagation();
@@ -6785,6 +6792,7 @@ function renderMovieCollectionSection(movie, is4kContext = false) {
     `;
     return createMovieCardHTML(item, null, true, {
       force4kBadge: is4kContext,
+      is4kViews: Boolean(is4kContext),
       topBadgesHtml,
       extraCardClass: isCurrent ? "is-current-collection-card" : ""
     });
@@ -7126,15 +7134,17 @@ function openDetailsModal(movieId, from4k = null) {
       qualityBadge.style.cssText = isFrom4k
         ? "margin-left: 2px; font-weight: 700; font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(229,9,20,0.5); background: rgba(229,9,20,0.22); color: #ff5252;"
         : "margin-left: 2px; font-weight: 700; font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff;";
+
+      if (typeof cwUpdateDetailsViewsUI === "function") {
+        cwUpdateDetailsViewsUI(movie.id, isFrom4k);
+      }
+    } else if (typeof cwUpdateDetailsViewsUI === "function") {
+      cwUpdateDetailsViewsUI(movie.id, Boolean(is4kContext));
     }
     if (titleEl) {
       titleEl.textContent = movie.title;
       titleEl.classList.add("notranslate");
       titleEl.setAttribute("translate", "no");
-    }
-
-    if (typeof cwUpdateDetailsViewsUI === "function") {
-      cwUpdateDetailsViewsUI(movie.id);
     }
 
     if (document.getElementById("detailsGenres")) {
@@ -7802,9 +7812,6 @@ async function openVideoPlayerWithUrl(videoUrl, displayTitle, parentId = null, e
   state.currentPlayingMovie = { id: parentId || "_episode_", title: displayTitle, epData };
   if (parentId && parentId !== "_episode_") {
     recordWatchEvent(parentId);
-    if (typeof cwRecordMediaViewOnce === "function") {
-      cwRecordMediaViewOnce(parentId);
-    }
     if (state.user && epData && epData.season != null && epData.episode != null) {
       const prev = state.continueWatching[parentId] || state.continueWatching[String(parentId)];
       const sameEpisode = prev && prev.epData &&
@@ -7876,28 +7883,30 @@ async function openVideoPlayerWithUrl(videoUrl, displayTitle, parentId = null, e
       state.activeView === '4k' ||
       state.currentDetailsFrom4k === true ||
       (typeof window !== 'undefined' && window.location.search.includes('section=4k')) ||
-      parentMovie?.from4kSection === true
+      parentMovie?.from4kSection === true ||
+      epData?.from4kSection === true
     )
   );
+
+  if (parentId && parentId !== "_episode_" && typeof cwRecordMediaViewOnce === "function") {
+    cwRecordMediaViewOnce(parentId, is4kPlayback);
+  }
 
   if (is4kPlayback) {
     if (!parentMovie && fourkMeta) {
       parentMovie = { ...fourkMeta, from4kSection: true, is4k: true };
     } else if (parentMovie && fourkMeta) {
-      parentMovie.from4kSection = true;
-      parentMovie.is4k = true;
+      parentMovie = { ...parentMovie, from4kSection: true, is4k: true };
       if (fourkMeta.backdrop) parentMovie.backdrop = fourkMeta.backdrop;
       if (fourkMeta.poster) parentMovie.poster = fourkMeta.poster;
       if (fourkMeta.subtitles) parentMovie.subtitles = fourkMeta.subtitles;
       if (fourkMeta.audioUrl) parentMovie.audioUrl = fourkMeta.audioUrl;
     } else if (parentMovie && epData && (epData.is4k || epData.from4kSection)) {
-      parentMovie.from4kSection = true;
-      parentMovie.is4k = true;
+      parentMovie = { ...parentMovie, from4kSection: true, is4k: true };
       if (epData.backdrop) parentMovie.backdrop = epData.backdrop;
       if (epData.poster) parentMovie.poster = epData.poster;
     } else if (parentMovie) {
-      parentMovie.from4kSection = true;
-      parentMovie.is4k = true;
+      parentMovie = { ...parentMovie, from4kSection: true, is4k: true };
     }
     const validPassedUrl = (typeof videoUrl === 'string' && (videoUrl.startsWith('http') || videoUrl.includes('.mp4') || videoUrl.includes('.mkv')) && !videoUrl.startsWith('tv_embed:')) ? videoUrl : null;
     const direct4k = validPassedUrl || parentMovie?.fourkVideoUrl || fourkMeta?.videoUrl;
@@ -8050,7 +8059,7 @@ async function openVideoPlayer(movieId, startAtSec = 0, is4k = null) {
     )
   );
 
-  const movie = isFrom4k
+  let movie = isFrom4k
     ? (fourkCandidate || findMovieByIdOrTitle(targetId))
     : (findMovieByIdOrTitle(targetId) || fourkCandidate);
 
@@ -8059,14 +8068,15 @@ async function openVideoPlayer(movieId, startAtSec = 0, is4k = null) {
     await cwEnsureFullCatalogFor(movie).catch(() => {});
   }
 
-  if (isFrom4k && movie) {
+  movie = { ...movie };
+  if (isFrom4k) {
     movie.from4kSection = true;
     movie.is4k = true;
     if (fourkCandidate) {
       if (fourkCandidate.backdrop) movie.backdrop = fourkCandidate.backdrop;
       if (fourkCandidate.poster) movie.poster = fourkCandidate.poster;
     }
-  } else if (movie) {
+  } else {
     movie.from4kSection = false;
     movie.is4k = false;
   }
@@ -14618,9 +14628,17 @@ function trackVisit() {
 // ==========================================
 window._cwMediaViews = window._cwMediaViews || {};
 
-function cwGetMediaViewCount(movieId) {
-  if (!movieId) return 0;
-  return Number(window._cwMediaViews[String(movieId)] || 0);
+function cwGetMediaViewKey(movieId, is4k = false) {
+  const id = String(movieId || "").trim();
+  if (!id || id === "_episode_") return "";
+  if (is4k && !id.startsWith("4k:")) return `4k:${id}`;
+  return id;
+}
+
+function cwGetMediaViewCount(movieId, is4k = false) {
+  const key = cwGetMediaViewKey(movieId, is4k);
+  if (!key) return 0;
+  return Number(window._cwMediaViews[key] || 0);
 }
 
 function cwFormatCompactViews(count) {
@@ -14642,8 +14660,9 @@ function cwFormatDetailsViews(count) {
 }
 
 function cwRefreshAllViewBadges(targetId = null) {
+  const safeAttr = targetId ? String(targetId).replace(/["\\]/g, "\\$&") : "";
   const selector = targetId
-    ? `.cw-card-views-badge[data-views-id="${CSS.escape ? CSS.escape(String(targetId)) : String(targetId)}"]`
+    ? `.cw-card-views-badge[data-views-id="${safeAttr}"]`
     : ".cw-card-views-badge[data-views-id]";
   document.querySelectorAll(selector).forEach((badge) => {
     const id = badge.dataset.viewsId;
@@ -14663,25 +14682,26 @@ function cwRefreshAllViewBadges(targetId = null) {
   }
 }
 
-async function cwUpdateDetailsViewsUI(movieId) {
-  if (!movieId) return;
-  window._cwActiveDetailsViewId = String(movieId);
+async function cwUpdateDetailsViewsUI(movieId, is4k = false) {
+  const viewKey = cwGetMediaViewKey(movieId, is4k);
+  if (!viewKey) return;
+  window._cwActiveDetailsViewId = viewKey;
   const countEl = document.getElementById("detailsViewsCount");
   if (!countEl) return;
-  countEl.textContent = cwFormatDetailsViews(cwGetMediaViewCount(movieId));
+  countEl.textContent = cwFormatDetailsViews(cwGetMediaViewCount(viewKey));
 
   if (window.CW_API && typeof window.CW_API.getMediaViews === "function") {
-    const fresh = await window.CW_API.getMediaViews(movieId);
+    const fresh = await window.CW_API.getMediaViews(viewKey);
     if (typeof fresh === "number" && fresh >= 0) {
-      window._cwMediaViews[String(movieId)] = Math.max(cwGetMediaViewCount(movieId), fresh);
-      cwRefreshAllViewBadges(movieId);
+      window._cwMediaViews[viewKey] = Math.max(cwGetMediaViewCount(viewKey), fresh);
+      cwRefreshAllViewBadges(viewKey);
     }
   }
 }
 
-async function cwRecordMediaViewOnce(movieId) {
-  const id = String(movieId || "").trim();
-  if (!id || id === "_episode_") return;
+async function cwRecordMediaViewOnce(movieId, is4k = false) {
+  const id = cwGetMediaViewKey(movieId, is4k);
+  if (!id) return;
   try {
     const viewedRaw = sessionStorage.getItem("cw_viewed_media");
     const viewed = viewedRaw ? JSON.parse(viewedRaw) : {};
