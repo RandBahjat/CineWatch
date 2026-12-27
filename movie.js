@@ -1571,8 +1571,9 @@ function setupHeroBanner() {
   let hasMoved = false;
 
   const onDragStart = (e) => {
-    // Only capture primary mouse button or touch
+    // Only capture primary mouse button or touch, and skip clicks on hero controls/buttons
     if (e.type.includes("mouse") && e.button !== 0) return;
+    if (e.target && e.target.closest && e.target.closest("button, a, .hero-slide-counter")) return;
     isDragging = true;
     hasMoved = false;
     startX = e.type.includes("mouse") ? e.pageX : e.touches[0].clientX;
@@ -1609,17 +1610,22 @@ function setupHeroBanner() {
     const threshold = Math.min(100, bannerWidth * 0.1);
 
     const totalSlides = Math.max(1, getFeaturedMovies().length);
+    let slideChanged = false;
     if (hasMoved && Math.abs(effectiveDiffX) > threshold) {
       if (effectiveDiffX < 0) {
         // Dragged left -> next slide
         state.currentHeroIndex = (state.currentHeroIndex + 1) % totalSlides;
+        slideChanged = true;
       } else {
         // Dragged right -> previous slide
         state.currentHeroIndex = (state.currentHeroIndex - 1 + totalSlides) % totalSlides;
+        slideChanged = true;
       }
     }
 
-    updateHeroBanner();
+    if (slideChanged) {
+      updateHeroBanner();
+    }
     startHeroAutoplay();
   };
 
