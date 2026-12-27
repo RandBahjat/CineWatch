@@ -147,7 +147,7 @@ window._ANIME_DATA = [
             "title": "The God of Destruction of the Sixth Universe",
             "absoluteEpisode": 12,
             "airDate": "2026-12-27",
-            "thumbnail": "https://image.tmdb.org/t/p/original/8phLVFEXOe02JgFmH9ldn3j4tXW.jpg",
+            "thumbnail": "https://dragonball-super.com/img/story/st12-06.jpg",
             "duration": "24m",
             "overview": "Following the battle with Golden Frieza, Goku and Vegeta resume their intense training on Beerus's planet under Whis. Their routine is interrupted by the sudden arrival of Champa, Beerus's twin brother and the God of Destruction of Universe 6, alongside his attendant Vados—setting the stage for an inter-universal tournament with the Super Dragon Balls on the line."
           }
