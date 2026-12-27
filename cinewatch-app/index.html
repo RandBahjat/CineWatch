@@ -44,7 +44,7 @@
     </script>
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
-    <link rel="stylesheet" href="movie.css?v=20261227_230822">
+    <link rel="stylesheet" href="movie.css?v=20261227_235531">
     <link rel="stylesheet" href="browse-fix.css?v=20261227_122137">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300" media="print" onload="this.media='all'">
@@ -177,7 +177,7 @@
     <script src="series-index.js?v=20261227_183120" defer></script>
     <script src="anime-index.js?v=20261227_183120" defer></script>
     <script src="fourk-data.js?v=20261227_181217" defer></script>
-    <script src="movie.js?v=20261227_230822" defer></script>
+    <script src="movie.js?v=20261227_235531" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261226_014037" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -2561,7 +2561,7 @@
                     <button type="button" class="billing-btn" id="billingBtnQuarterly" data-period="quarterly" aria-checked="false" role="radio">3 Months</button>
                     <button type="button" class="billing-btn" id="billingBtnYearly" data-period="yearly" aria-checked="false" role="radio">Year</button>
                   </div>
-                  <span class="vip-fp-save-note">Save Best Value</span>
+                  <span class="vip-fp-save-note">50% OFF All Plans</span>
                 </div>
               </div>
 
@@ -2571,43 +2571,8 @@
               -->
               <div class="cw-tier-grid">
 
-                <!-- Basic Plan -->
-                <div class="cw-tier-card cw-tier-card--basic">
-                  <div class="cw-tier-card__border" aria-hidden="true"></div>
-                  <div class="cw-tier-card__header">
-                    <div class="cw-tier-card__title-row">
-                      <span class="cw-tier-card__title">Basic</span>
-                    </div>
-                    <p class="cw-tier-card__desc">Free browsing with ads</p>
-                    <div class="cw-tier-card__price-row">
-                      <span class="cw-tier-card__price">$0</span>
-                      <span class="cw-tier-card__per">/ forever</span>
-                    </div>
-                  </div>
-                  <hr class="cw-tier-card__line" />
-                  <ul class="cw-tier-card__list">
-                    <li class="cw-tier-card__item">
-                      <span class="cw-tier-card__check" aria-hidden="true">
-                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                          <path clip-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" fill-rule="evenodd"></path>
-                        </svg>
-                      </span>
-                      <span class="cw-tier-card__text">720p / 1080p streaming</span>
-                    </li>
-                    <li class="cw-tier-card__item cw-tier-card__item--muted">
-                      <span class="cw-tier-card__check cw-tier-card__check--off" aria-hidden="true">
-                        <svg class="cw-tier-card__check-svg" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z"></path>
-                        </svg>
-                      </span>
-                      <span class="cw-tier-card__text">Ad-free site experience</span>
-                    </li>
-                  </ul>
-                  <button type="button" class="cw-tier-card__cta cw-tier-card__cta--current" disabled>Current Plan</button>
-                </div>
-
                 <!-- Advanced Plan -->
-                <div class="cw-tier-card">
+                <div class="cw-tier-card cw-tier-card--advanced">
                   <div class="cw-tier-card__border" aria-hidden="true"></div>
                   <div class="cw-tier-card__header">
                     <div class="cw-tier-card__title-row">
@@ -2615,8 +2580,10 @@
                     </div>
                     <p class="cw-tier-card__desc">Great for getting started</p>
                     <div class="cw-tier-card__price-row">
-                      <span class="cw-tier-card__price">$<span id="vipAmountBronze">7.99</span></span>
+                      <span class="cw-tier-card__price">$<span id="vipAmountBronze">3.99</span></span>
+                      <span class="cw-tier-card__price-old">$<span id="vipOldBronze">7.99</span></span>
                       <span class="cw-tier-card__per" id="vipPeriodBronze">/ mo</span>
+                      <span class="cw-tier-card__discount">-50%</span>
                     </div>
                   </div>
                   <hr class="cw-tier-card__line" />
@@ -2654,7 +2621,7 @@
                       <span class="cw-tier-card__text" style="color:#fbbf24;">Custom Accent Theme Colors</span>
                     </li>
                   </ul>
-                  <button type="button" class="cw-tier-card__cta select-plan-btn" id="vipBtnBronze" data-tier="bronze" data-price="7.99" data-name="Advanced (Monthly)">Upgrade to Advanced</button>
+                  <button type="button" class="cw-tier-card__cta select-plan-btn" id="vipBtnBronze" data-tier="bronze" data-price="3.99" data-name="Advanced (Monthly)">Upgrade to Advanced</button>
                 </div>
 
                 <!-- Pro Plan -->
@@ -2667,8 +2634,10 @@
                     </div>
                     <p class="cw-tier-card__desc">Everything you need</p>
                     <div class="cw-tier-card__price-row">
-                      <span class="cw-tier-card__price">$<span id="vipAmountGold">14.99</span></span>
+                      <span class="cw-tier-card__price">$<span id="vipAmountGold">7.49</span></span>
+                      <span class="cw-tier-card__price-old">$<span id="vipOldGold">14.99</span></span>
                       <span class="cw-tier-card__per" id="vipPeriodGold">/ mo</span>
+                      <span class="cw-tier-card__discount">-50%</span>
                     </div>
                   </div>
                   <hr class="cw-tier-card__line" />
@@ -2714,7 +2683,7 @@
                       <span class="cw-tier-card__text">Download for offline</span>
                     </li>
                   </ul>
-                  <button type="button" class="cw-tier-card__cta select-plan-btn" id="vipBtnGold" data-tier="gold" data-price="14.99" data-name="Pro (Monthly)">Upgrade to Pro</button>
+                  <button type="button" class="cw-tier-card__cta select-plan-btn" id="vipBtnGold" data-tier="gold" data-price="7.49" data-name="Pro (Monthly)">Upgrade to Pro</button>
                 </div>
 
                 <!-- Ultimate Plan -->
@@ -2727,8 +2696,10 @@
                     </div>
                     <p class="cw-tier-card__desc">The full experience</p>
                     <div class="cw-tier-card__price-row">
-                      <span class="cw-tier-card__price">$<span id="vipAmountDiamond">19.99</span></span>
+                      <span class="cw-tier-card__price">$<span id="vipAmountDiamond">9.99</span></span>
+                      <span class="cw-tier-card__price-old">$<span id="vipOldDiamond">19.99</span></span>
                       <span class="cw-tier-card__per" id="vipPeriodDiamond">/ mo</span>
+                      <span class="cw-tier-card__discount">-50%</span>
                     </div>
                   </div>
                   <hr class="cw-tier-card__line" />
@@ -2782,7 +2753,7 @@
                       <span class="cw-tier-card__text">Request missing titles</span>
                     </li>
                   </ul>
-                  <button type="button" class="cw-tier-card__cta select-plan-btn" id="vipBtnDiamond" data-tier="diamond" data-price="19.99" data-name="Ultimate (Monthly)">Upgrade to Ultimate</button>
+                  <button type="button" class="cw-tier-card__cta select-plan-btn" id="vipBtnDiamond" data-tier="diamond" data-price="9.99" data-name="Ultimate (Monthly)">Upgrade to Ultimate</button>
                 </div>
 
               </div>
@@ -3073,12 +3044,12 @@
                             </div>
                             <div class="summary-row">
                                 <span class="summary-label">Amount</span>
-                                <span class="summary-value" id="checkoutPlanUsd">$20</span>
+                                <span class="summary-value" id="checkoutPlanUsd">$9.99</span>
                             </div>
                             <hr class="summary-divider">
                             <div class="summary-row total-row">
                                 <span class="summary-label">Total to Pay</span>
-                                <span class="summary-value total-price">$<span id="checkoutDueAmount">20</span></span>
+                                <span class="summary-value total-price">$<span id="checkoutDueAmount">9.99</span></span>
                             </div>
 
                             <div class="payment-instruction-box" id="walletDetailsBox">

@@ -13868,7 +13868,7 @@ From Uiverse.io by iconicchandu - https://uiverse.io/iconicchandu/slimy-pug-17
 MIT License, Copyright (c) iconicchandu
 */
 .plan-container {
-  max-width: 1260px;
+  max-width: 1020px;
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -13887,6 +13887,12 @@ MIT License, Copyright (c) iconicchandu
   --cw-tier-paragraph: hsl(0, 0%, 83%);
   --cw-tier-line: hsl(240, 9%, 17%);
   --cw-tier-primary: hsl(189, 92%, 58%);
+  --cw-tier-glow-1: hsl(189, 99%, 26%);
+  --cw-tier-glow-2: hsl(189, 97%, 36%);
+  --cw-tier-glow-3: hsl(188, 94%, 13%);
+  --cw-tier-beam: hsl(189, 100%, 50%);
+  --cw-tier-btn-top: hsl(189, 99%, 26%);
+  --cw-tier-btn-bot: hsl(189, 92%, 58%);
 
   position: relative;
   isolation: isolate;
@@ -13901,6 +13907,36 @@ MIT License, Copyright (c) iconicchandu
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.cw-tier-card--advanced {
+  --cw-tier-primary: hsl(354, 90%, 60%);
+  --cw-tier-glow-1: hsl(352, 88%, 22%);
+  --cw-tier-glow-2: hsl(354, 86%, 32%);
+  --cw-tier-glow-3: hsl(348, 86%, 12%);
+  --cw-tier-beam: hsl(354, 95%, 58%);
+  --cw-tier-btn-top: hsl(352, 88%, 28%);
+  --cw-tier-btn-bot: hsl(354, 86%, 52%);
+}
+
+.cw-tier-card--popular {
+  --cw-tier-primary: hsl(189, 92%, 58%);
+  --cw-tier-glow-1: hsl(189, 99%, 26%);
+  --cw-tier-glow-2: hsl(189, 97%, 36%);
+  --cw-tier-glow-3: hsl(188, 94%, 13%);
+  --cw-tier-beam: hsl(189, 100%, 50%);
+  --cw-tier-btn-top: hsl(189, 99%, 26%);
+  --cw-tier-btn-bot: hsl(189, 92%, 58%);
+}
+
+.cw-tier-card--best {
+  --cw-tier-primary: hsl(268, 94%, 72%);
+  --cw-tier-glow-1: hsl(268, 86%, 26%);
+  --cw-tier-glow-2: hsl(274, 82%, 38%);
+  --cw-tier-glow-3: hsl(264, 88%, 14%);
+  --cw-tier-beam: hsl(270, 100%, 66%);
+  --cw-tier-btn-top: hsl(268, 84%, 34%);
+  --cw-tier-btn-bot: hsl(272, 92%, 62%);
+}
+
 .cw-tier-card::before {
   content: "";
   position: absolute;
@@ -13913,9 +13949,9 @@ MIT License, Copyright (c) iconicchandu
     radial-gradient(at 88% 40%, hsla(240, 15%, 9%, 1) 0px, transparent 85%),
     radial-gradient(at 49% 30%, hsla(240, 15%, 9%, 1) 0px, transparent 85%),
     radial-gradient(at 14% 26%, hsla(240, 15%, 9%, 1) 0px, transparent 85%),
-    radial-gradient(at 0% 64%, hsl(189, 99%, 26%) 0px, transparent 85%),
-    radial-gradient(at 41% 94%, hsl(189, 97%, 36%) 0px, transparent 85%),
-    radial-gradient(at 100% 99%, hsl(188, 94%, 13%) 0px, transparent 85%);
+    radial-gradient(at 0% 64%, var(--cw-tier-glow-1) 0px, transparent 85%),
+    radial-gradient(at 41% 94%, var(--cw-tier-glow-2) 0px, transparent 85%),
+    radial-gradient(at 100% 99%, var(--cw-tier-glow-3) 0px, transparent 85%);
   box-shadow: 0px -16px 24px 0px rgba(255, 255, 255, 0.25) inset;
 }
 
@@ -13955,8 +13991,8 @@ MIT License, Copyright (c) iconicchandu
   background-image: linear-gradient(
     0deg,
     hsla(0, 0%, 100%, 0) 0%,
-    hsl(189, 100%, 50%) 40%,
-    hsl(189, 100%, 50%) 60%,
+    var(--cw-tier-beam) 40%,
+    var(--cw-tier-beam) 60%,
     hsla(0, 0%, 40%, 0) 100%
   );
   animation: cwTierBorderRotate 8s linear infinite;
@@ -14017,8 +14053,9 @@ MIT License, Copyright (c) iconicchandu
 
 .cw-tier-card__price-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: 0.4rem;
   margin-top: 0.35rem;
 }
 
@@ -14029,9 +14066,30 @@ MIT License, Copyright (c) iconicchandu
   color: var(--cw-tier-white);
 }
 
+.cw-tier-card__price-old {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.42);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
 .cw-tier-card__per {
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.55);
+}
+
+.cw-tier-card__discount {
+  margin-left: auto;
+  padding: 0.14rem 0.48rem;
+  border-radius: 9999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  white-space: nowrap;
 }
 
 .cw-tier-card__line {
@@ -14057,10 +14115,6 @@ MIT License, Copyright (c) iconicchandu
   gap: 0.55rem;
 }
 
-.cw-tier-card__item--muted {
-  opacity: 0.55;
-}
-
 .cw-tier-card__check {
   display: flex;
   justify-content: center;
@@ -14070,10 +14124,6 @@ MIT License, Copyright (c) iconicchandu
   height: 1.05rem;
   background-color: var(--cw-tier-primary);
   border-radius: 50%;
-}
-
-.cw-tier-card__check--off {
-  background-color: rgba(148, 163, 184, 0.35);
 }
 
 .cw-tier-card__check-svg {
@@ -14095,8 +14145,8 @@ MIT License, Copyright (c) iconicchandu
   width: 100%;
   background-image: linear-gradient(
     0deg,
-    hsl(189, 92%, 58%),
-    hsl(189, 99%, 26%) 100%
+    var(--cw-tier-btn-bot),
+    var(--cw-tier-btn-top) 100%
   );
   font-size: 0.82rem;
   font-weight: 700;
@@ -14110,14 +14160,6 @@ MIT License, Copyright (c) iconicchandu
 .cw-tier-card__cta:hover:not(:disabled) {
   filter: brightness(1.12);
   transform: translateY(-1px);
-}
-
-.cw-tier-card__cta--current {
-  background-image: none;
-  background-color: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.6);
-  cursor: not-allowed;
 }
 
 /* Worldwide Country Code Select Dropdown */

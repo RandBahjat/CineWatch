@@ -8866,22 +8866,22 @@ const VIP_TIER_CONFIG = {
   },
   bronze: {
     name: "Advanced",
-    monthly: { price: "7.99", iqd: "", period: "/ mo", btnText: "Upgrade to Advanced" },
-    quarterly: { price: "17.99", iqd: "", period: "/ 3 mo", btnText: "Upgrade to Advanced" },
-    yearly: { price: "99.99", iqd: "", period: "/ year", btnText: "Upgrade to Advanced" }
+    monthly: { price: "3.99", originalPrice: "7.99", iqd: "", period: "/ mo", btnText: "Upgrade to Advanced" },
+    quarterly: { price: "8.99", originalPrice: "17.99", iqd: "", period: "/ 3 mo", btnText: "Upgrade to Advanced" },
+    yearly: { price: "49.99", originalPrice: "99.99", iqd: "", period: "/ year", btnText: "Upgrade to Advanced" }
   },
   gold: {
     name: "Pro",
-    monthly: { price: "14.99", iqd: "", period: "/ mo", btnText: "Upgrade to Pro" },
-    quarterly: { price: "49.99", iqd: "", period: "/ 3 mo", btnText: "Upgrade to Pro" },
-    yearly: { price: "149.99", iqd: "", period: "/ year", btnText: "Upgrade to Pro" }
+    monthly: { price: "7.49", originalPrice: "14.99", iqd: "", period: "/ mo", btnText: "Upgrade to Pro" },
+    quarterly: { price: "24.99", originalPrice: "49.99", iqd: "", period: "/ 3 mo", btnText: "Upgrade to Pro" },
+    yearly: { price: "74.99", originalPrice: "149.99", iqd: "", period: "/ year", btnText: "Upgrade to Pro" }
   },
   diamond: {
     name: "Ultimate",
     yearlyName: "Ultimate 1-Year Pass",
-    monthly: { price: "19.99", iqd: "", period: "/ mo", btnText: "Upgrade to Ultimate" },
-    quarterly: { price: "99.99", iqd: "", period: "/ 3 mo", btnText: "Upgrade to Ultimate" },
-    yearly: { price: "199.99", iqd: "", period: "/ year", btnText: "Upgrade to Ultimate" }
+    monthly: { price: "9.99", originalPrice: "19.99", iqd: "", period: "/ mo", btnText: "Upgrade to Ultimate" },
+    quarterly: { price: "49.99", originalPrice: "99.99", iqd: "", period: "/ 3 mo", btnText: "Upgrade to Ultimate" },
+    yearly: { price: "99.99", originalPrice: "199.99", iqd: "", period: "/ year", btnText: "Upgrade to Ultimate" }
   }
 };
 
@@ -8890,7 +8890,7 @@ let currentVipBillingCycle = "monthly";
 let selectedVipTierData = {
   tier: "diamond",
   name: "Ultimate (Monthly)",
-  price: "19.99",
+  price: "9.99",
   iqd: ""
 };
 
@@ -8922,10 +8922,12 @@ function setVipBillingCycle(cycle) {
   // Update Bronze / Advanced
   const bronzeData = VIP_TIER_CONFIG.bronze[cycle] || VIP_TIER_CONFIG.bronze.monthly;
   const amtBronze = document.getElementById("vipAmountBronze");
+  const oldBronze = document.getElementById("vipOldBronze");
   const periodBronze = document.getElementById("vipPeriodBronze");
   const localBronze = document.getElementById("vipLocalBronze");
   const btnBronze = document.getElementById("vipBtnBronze");
   if (amtBronze) amtBronze.textContent = bronzeData.price;
+  if (oldBronze && bronzeData.originalPrice) oldBronze.textContent = bronzeData.originalPrice;
   if (periodBronze) periodBronze.textContent = bronzeData.period;
   if (localBronze) localBronze.textContent = "";
   if (btnBronze) {
@@ -8938,10 +8940,12 @@ function setVipBillingCycle(cycle) {
   // Update Gold / Pro
   const goldData = VIP_TIER_CONFIG.gold[cycle] || VIP_TIER_CONFIG.gold.monthly;
   const amtGold = document.getElementById("vipAmountGold");
+  const oldGold = document.getElementById("vipOldGold");
   const periodGold = document.getElementById("vipPeriodGold");
   const localGold = document.getElementById("vipLocalGold");
   const btnGold = document.getElementById("vipBtnGold");
   if (amtGold) amtGold.textContent = goldData.price;
+  if (oldGold && goldData.originalPrice) oldGold.textContent = goldData.originalPrice;
   if (periodGold) periodGold.textContent = goldData.period;
   if (localGold) localGold.textContent = "";
   if (btnGold) {
@@ -8954,6 +8958,7 @@ function setVipBillingCycle(cycle) {
   // Update Diamond / Ultimate
   const diamondData = VIP_TIER_CONFIG.diamond[cycle] || VIP_TIER_CONFIG.diamond.monthly;
   const amtDiamond = document.getElementById("vipAmountDiamond");
+  const oldDiamond = document.getElementById("vipOldDiamond");
   const periodDiamond = document.getElementById("vipPeriodDiamond");
   const localDiamond = document.getElementById("vipLocalDiamond");
   const btnDiamond = document.getElementById("vipBtnDiamond");
@@ -8962,6 +8967,7 @@ function setVipBillingCycle(cycle) {
   const diamondBadge = document.getElementById("diamondBadge");
 
   if (amtDiamond) amtDiamond.textContent = diamondData.price;
+  if (oldDiamond && diamondData.originalPrice) oldDiamond.textContent = diamondData.originalPrice;
   if (periodDiamond) periodDiamond.textContent = diamondData.period;
   if (localDiamond) localDiamond.textContent = "";
   if (diamondTitle) {
