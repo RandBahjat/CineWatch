@@ -30917,6 +30917,281 @@ window._ANIME_DATA = [
     ]
   },
   {
+    "id": "vampire-knight-2008",
+    "title": "Vampire Knight",
+    "type": "TV Show",
+    "isAnime": true,
+    "year": 2008,
+    "rating": "7.1",
+    "age": "TV-14",
+    "duration": "24m",
+    "genres": [
+      "Animation",
+      "Drama",
+      "Mystery",
+      "Romance",
+      "Supernatural"
+    ],
+    "tags": [
+      "Animation",
+      "Drama",
+      "Mystery",
+      "Romance",
+      "Supernatural",
+      "English Dub"
+    ],
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/573/1432851.jpg",
+    "backdrop": "https://artworks.thetvdb.com/banners/fanart/original/81816-3.jpg",
+    "videoUrl": "17149",
+    "trailerUrl": "https://www.youtube.com/watch?v=IAB2AKcjQQI",
+    "animeSlug": "vampire-knight",
+    "malId": 3457,
+    "anilistId": 3457,
+    "tmdbId": 17149,
+    "cinesrcId": "17149",
+    "overview": "Cross Academy is an elite boarding school divided into two strictly separate groups: the human Day Class and the secret vampire Night Class. As the adopted daughter of the academy's headmaster, Yuki Cross and fellow guardian Zero Kiryu work tirelessly to protect the school's fragile peace—until buried memories and a deadly pureblood threat shatter everything.",
+    "overviewKurdish": "لە قوتابخانەی بەناوبانگی «کرۆس»، خوێندکاران دابەش بوون بەسەر دوو پۆلدا: پۆلی ڕۆژ بۆ مرۆڤەکان و پۆلی شەو کە لە ڕاستیدا خوێنمژە نەجیبزادەکانن و نهێنییەکەیان بە تەواوی پارێزراوە. «یووکی کرۆس» و «زیرۆ کیریو» وەک چاودێری قوتابخانەکە پارێزگاری لەم هاوسەنگییە ناسکە و سەلامەتیی خوێندکاران دەکەن. کاتێک نهێنییە تاریکەکانی ڕابردوو و هەڕەشەی خوێنمژە ڕەسەنەکان سەرهەڵدەدەن، یووکی ناچار دەبێت ڕووبەڕووی چارەنووسێکی چاوەڕواننەکراو ببێتەوە.",
+    "director": "Kiyoko Sayama",
+    "cast": [
+      "Yui Horie",
+      "Mamoru Miyano",
+      "Daisuke Kishio",
+      "Mai Nakahara",
+      "Jun Fukuyama",
+      "Hiroki Yasumoto",
+      "Souichirou Hoshi"
+    ],
+    "trending": false,
+    "featured": false,
+    "is4k": false,
+    "seasons": [
+      {
+        "season": 1,
+        "title": "Vampire Knight",
+        "malId": 3457,
+        "anilistId": 3457,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Night of Vampires",
+            "airDate": "2008-04-08",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/362613.jpg",
+            "overview": "Cross Academy has two sessions, the Day Class and the Night Class; the latter consists of students who are beautiful, intelligent ... and vampires!"
+          },
+          {
+            "episode": 2,
+            "title": "Memories of Blood",
+            "airDate": "2008-04-15",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/362614.jpg",
+            "overview": "Yuki is busy patrolling the school grounds for Day Class girls who are trying to sneak chocolates to the Night Class boys for St. Xocolatl’s Day."
+          },
+          {
+            "episode": 3,
+            "title": "The Fang of Penitence",
+            "airDate": "2008-04-22",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/362615.jpg",
+            "overview": "When Zero suddenly leaves the school grounds, Yuki goes after him and roams the streets alone, until a mysterious mother and child appear before her."
+          },
+          {
+            "episode": 4,
+            "title": "Trigger of Condemnation",
+            "airDate": "2008-04-29",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/362616.jpg",
+            "overview": "Seeing the state Yuki is in, Kaname takes her from Zero, who is speechless when he realizes what he has done. Yuki cries, unaware of Zero’s secret."
+          },
+          {
+            "episode": 5,
+            "title": "Moonlight Festivities",
+            "airDate": "2008-05-06",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/362617.jpg",
+            "overview": "A new ethics teacher arrives at Cross Academy. His atypical looks are all the buzz among the Day Class; even Zero has lost his usual composure."
+          },
+          {
+            "episode": 6,
+            "title": "Their Choices",
+            "airDate": "2008-05-13",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/375650.jpg",
+            "overview": "Zero is tempted to sink his fangs into Yuki, and even though he's able to regain his composure, he finds himself the target of a teacher."
+          },
+          {
+            "episode": 7,
+            "title": "The Scarlet Maze",
+            "airDate": "2008-05-20",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/375651.jpg",
+            "overview": "Yuki makes a decision regarding Zero, who is determined to fight his affliction until the very end. Yuki feels guilty for betraying Kaname."
+          },
+          {
+            "episode": 8,
+            "title": "Gunshot of Sorrow",
+            "airDate": "2008-05-27",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/375652.jpg",
+            "overview": "There's a commotion in the Moon dormitory when the Night Class gets word that Takuma’s grandfather, a figure in the vampire world, will be visiting."
+          },
+          {
+            "episode": 9,
+            "title": "Crimson Gaze",
+            "airDate": "2008-06-03",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/375653.jpg",
+            "overview": "Day Class students are chasing after the Night Class due to the upcoming dance. Meanwhile, the Headmaster asks Yuki to show a transfer student around."
+          },
+          {
+            "episode": 10,
+            "title": "The Princess of Darkness",
+            "airDate": "2008-06-10",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/375654.jpg",
+            "overview": "Zero tutors Yuki for an exam, but all the while something is wrong with him. Meanwhile, at the Moon dormitory, Kaname confronts Maria in his room."
+          },
+          {
+            "episode": 11,
+            "title": "Consequence of Desire",
+            "airDate": "2008-06-17",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/375655.jpg",
+            "overview": "Maria’s masked servant reveals himself as a jealous figure from Zero's past whom Zero has not seen since their separation long ago."
+          },
+          {
+            "episode": 12,
+            "title": "Vow of the Pureblood",
+            "airDate": "2008-06-24",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/375656.jpg",
+            "overview": "Yuki learns Maria's true identity. With this new information, Yuki accepts a deal to offer her blood in order to save Zero."
+          },
+          {
+            "episode": 13,
+            "title": "Crimson Chains",
+            "airDate": "2008-07-01",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/375657.jpg",
+            "overview": "Shizuka suffers a wound. Meanwhile, Yuki and Zero try to find out where Shizuka may have gone, but Zero's constantly thwarted by his Level E seizures."
+          }
+        ]
+      },
+      {
+        "season": 2,
+        "title": "Vampire Knight Guilty",
+        "malId": 4752,
+        "anilistId": 4752,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Burden of Sinners",
+            "airDate": "2008-10-07",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/397703.jpg",
+            "overview": "After Shizuka Hio’s death, peace is restored at the academy. But when Zero returns, the vampires of the Senate accuse him of murder."
+          },
+          {
+            "episode": 2,
+            "title": "The Eternal Promise",
+            "airDate": "2008-10-14",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/397704.jpg",
+            "overview": "Yuki has a lot on her mind after almost being kissed by Zero. She asserts that she will not speak to Kaname until he admits to Zero’s innocence."
+          },
+          {
+            "episode": 3,
+            "title": "The Azure Portrait",
+            "airDate": "2008-10-21",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/397705.jpg",
+            "overview": "The Night Class goes to the Aido family’s vacation home during the long break, but Hanabusa decides to stay at the academy to investigate Kaname."
+          },
+          {
+            "episode": 4,
+            "title": "Devil`s Awakening",
+            "airDate": "2008-10-28",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/407828.jpg",
+            "overview": "While the Night Class is at the Aido family’s vacation home, Yuki, driven by her desire to stop hurting Zero, tries to regain her memory of the past."
+          },
+          {
+            "episode": 5,
+            "title": "The Subordinate`s Trap",
+            "airDate": "2008-11-04",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/fanart/original/81816-3.jpg",
+            "overview": "Yuki is continually haunted by visions of blood. Nevertheless, she is determined to find out about her past from Kaname."
+          },
+          {
+            "episode": 6,
+            "title": "The Fake Lovers",
+            "airDate": "2008-11-11",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/407830.jpg",
+            "overview": "Kaname asks Yuki to be his lover. The Night Class guards begin accompanying her everywhere, and Yuki cannot hide her embarrassment."
+          },
+          {
+            "episode": 7,
+            "title": "The Kiss of Thorns",
+            "airDate": "2008-11-18",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/fanart/original/81816-3.jpg",
+            "overview": "Senri returns to the Academy, but upon having a confidential talk with Ichiru, he becomes noticeably different from before."
+          },
+          {
+            "episode": 8,
+            "title": "Spiraling Recollections",
+            "airDate": "2008-11-25",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/407832.jpg",
+            "overview": "Yuki wakes up a vampire, and her memory of her childhood returns. She now remembers her father, her mother and her brother."
+          },
+          {
+            "episode": 9,
+            "title": "Revival of the Mad Emperor",
+            "airDate": "2008-12-02",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/407833.jpg",
+            "overview": "Yuki now understands who she really is. Worried about Zero, she sneaks out of her room to find him -- but he simply can't accept what she has become."
+          },
+          {
+            "episode": 10,
+            "title": "Prelude to the Battle",
+            "airDate": "2008-12-09",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/407834.jpg",
+            "overview": "The Headmaster calls for an emergency evacuation of the Day Class students, as Rido’s servant vampires begin attacking the students."
+          },
+          {
+            "episode": 11,
+            "title": "Two Souls",
+            "airDate": "2008-12-16",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/407835.jpg",
+            "overview": "In order to protect the academy, the Headmaster confronts the head of the Hunter Society while Rido is still on the rampage."
+          },
+          {
+            "episode": 12,
+            "title": "World`s End",
+            "airDate": "2008-12-23",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/416609.jpg",
+            "overview": "Yuki decides that as Guardian, she must protect all the students at the academy and fight Rido."
+          },
+          {
+            "episode": 13,
+            "title": "Vampire Knight",
+            "airDate": "2008-12-30",
+            "duration": "24m",
+            "thumbnail": "https://artworks.thetvdb.com/banners/episodes/81816/416610.jpg",
+            "overview": "All of Zero’s strength is not enough to kill Rido -- he will need Kaname's help. But the fight will leave Cross Academy devastated."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "title": "Yu-Gi-Oh! Duel Monsters",
     "type": "TV Show",
     "isAnime": true,
