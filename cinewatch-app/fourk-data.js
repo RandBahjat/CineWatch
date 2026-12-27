@@ -5,6 +5,63 @@
 window._FOURK_DATA = [
 
   {
+    id: "harry-potter-2026",
+    title: "Harry Potter",
+    type: "TV Show",
+    year: 2026,
+    rating: 7.1,
+    age: "TV-PG",
+    duration: "1 Season",
+    genres: ["Adventure", "Fantasy", "Drama", "Family", "Sci-Fi"],
+    poster: "https://www.themoviedb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/zxem83ZjhpssvmTTD81bl3bvTRW.jpg",
+    videoUrl: "224377",
+    trailerUrl: "https://www.youtube.com/watch?v=RIu4sFKGi6E",
+    overview: "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But with this new adventure comes great risk as Harry is forced to face a dangerous enemy from his past.",
+    overviewKurdish: "هیچ شتێکی تایبەت لەبارەی هاری پۆتەرەوە نییە - بەلایەنی کەمەوە ئەوەیە کە خاڵۆژن پێتونیا هەمیشە دەیڵێت. بەڵام لە یازدەیەمین ساڵیادی لەدایکبوونیدا، نامەیەکی وەرگیران بۆ قوتابخانەی هاگوارتز بۆ جادووگەری، دەروازەی جیهانێکی شاراوە بۆ هاری دەکاتەوە: پڕ لە خۆشی، هاوڕێیەتی و سیحر. بەڵام لەگەڵ ئەم سەرکێشییە نوێیەدا مەترسییەکی گەورە دێت، کاتێک هاری ناچار دەبێت ڕووبەڕووی دوژمنێکی مەترسیداری ڕابردووی خۆی ببێتەوە.",
+    director: "Mark Mylod",
+    cast: ["Dominic McLaughlin", "Arabella Stanton", "Alastair Stout", "John Lithgow", "Janet McTeer", "Paapa Essiedu", "Nick Frost"],
+    trending: true,
+    featured: true,
+    is4k: true,
+    seasons: [
+      {
+        season: 1,
+        episodes: [
+          {
+            episode: 1,
+            title: "The Boy Who Lived",
+            airDate: "2026-12-25",
+            duration: "62m",
+            overview: "Ten years after being placed with his relatives as a baby, Harry gets a mysterious letter containing an astonishing revelation.",
+            rating: 6.9,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/659/1648353.jpg",
+            fourkVideoUrl: "https://f005.backblazeb2.com/file/cinewatch/Harry_Potter_2026_S01E01_4K_ENG.mp4",
+            is4k: true,
+            subtitles: [
+              {
+                label: "English",
+                file: "https://f005.backblazeb2.com/file/cinewatch/Harry_Potter_2026_S01E01_English.vtt",
+                srclang: "en",
+                default: true
+              }
+            ]
+          },
+          {
+            episode: 2,
+            title: "The Sorting Hat",
+            airDate: "2026-12-25",
+            duration: "63m",
+            overview: "After a visit with Hagrid to Diagon Alley, Harry makes fast friends with Ron aboard the Hogwarts Express, while Hermione helps Neville.",
+            rating: 6.5,
+            thumbnail: "https://static.tvmaze.com/uploads/images/original_untouched/659/1648354.jpg"
+          }
+        ]
+      }
+    ]
+  },
+
+  {
     id: "the-man-with-the-bag-2026",
     title: "The Man with the Bag",
     type: "Movie",

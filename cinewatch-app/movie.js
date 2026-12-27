@@ -1751,7 +1751,10 @@ function createMovieCardHTML(movie, rank = null, forcePoster = false, cardOption
   const displayType = movie.isAnime ? "Anime" : (movie.type || (movie.seasons ? "TV Show" : "Movie"));
   const isSeriesOrAnime = movie.isAnime || displayType === 'Anime' || displayType === 'Series' || displayType === 'TV Show' || (Array.isArray(movie.seasons) && movie.seasons.length > 0) || movie.category === 'series' || movie.category === 'anime' || state.activeView === 'series' || state.activeView === 'anime';
   const force4kBadge = Boolean(cardOptions && cardOptions.force4kBadge);
-  const show4KBadge = !isSeriesOrAnime && (force4kBadge || state.activeView === '4k' || (movie.is4k && state.activeView === '4k'));
+  const is4kCardViews = (cardOptions && typeof cardOptions.is4kViews === "boolean")
+    ? cardOptions.is4kViews
+    : Boolean(force4kBadge || movie.from4kSection === true || state.activeView === '4k');
+  const show4KBadge = (!isSeriesOrAnime && (force4kBadge || state.activeView === '4k' || (movie.is4k && state.activeView === '4k'))) || is4kCardViews;
   const rankHtml = rank !== null ? `
     <div class="top10-rank-badge">
       <span class="top10-rank-text">TOP</span>
@@ -1766,11 +1769,7 @@ function createMovieCardHTML(movie, rank = null, forcePoster = false, cardOption
   const desktopImg = cwOptimizeTmdbImg(forcePoster ? posterImg : backdropImg, forcePoster ? "w500" : "w780");
   const mobileImg = cwOptimizeTmdbImg(posterImg, "w500"); // Crisp w500 posters for Retina mobile screens
   const viewKey = typeof cwGetMediaViewKey === "function"
-    ? cwGetMediaViewKey(movie.id, !isSeriesOrAnime && (
-        (cardOptions && typeof cardOptions.is4kViews === "boolean")
-          ? cardOptions.is4kViews
-          : Boolean(force4kBadge || movie.from4kSection === true || state.activeView === '4k')
-      ))
+    ? cwGetMediaViewKey(movie.id, is4kCardViews)
     : movie.id;
   const viewCount = typeof cwGetMediaViewCount === "function" ? cwGetMediaViewCount(viewKey) : 0;
   const viewBadgeHtml = `<span class="cw-card-views-badge notranslate${viewCount > 0 ? "" : " hidden"}" translate="no" data-views-id="${viewKey}" aria-label="${viewCount} views"><ion-icon name="eye-outline"></ion-icon><span>${cwFormatCompactViews(viewCount)}</span></span>`;
@@ -7120,10 +7119,10 @@ function openDetailsModal(movieId, from4k = null) {
     }
     if (qualityBadge) {
       const isSeriesOrAnime = movie.isAnime || movie.type === 'Series' || movie.type === 'TV Show' || movie.type === 'Anime' || (Array.isArray(movie.seasons) && movie.seasons.length > 0) || movie.category === 'series' || movie.category === 'anime' || state.activeView === 'series' || state.activeView === 'anime' || state.previousView === 'series' || state.previousView === 'anime';
-      const isFrom4k = !isSeriesOrAnime && Boolean(
+      const isFrom4k = Boolean(
         is4kContext ||
         movie.from4kSection === true ||
-        (movie.is4k && (
+        (!isSeriesOrAnime && movie.is4k && (
           state.activeView === '4k' ||
           state.previousView === '4k' ||
           state.currentDetailsFrom4k === true ||
@@ -7569,7 +7568,7 @@ function openDetailsModal(movieId, from4k = null) {
             const absNum = card.dataset.absEpisode ? parseInt(card.dataset.absEpisode) : epNum;
             const targetEp = seasonData.episodes.find(x => x.episode === epNum);
             const mediaId = movie.id || movie.videoUrl || movie.title;
-            openVideoPlayerWithUrl(videoUrl, epTitle, mediaId, { season: seasonData.season, episode: epNum, absoluteEpisode: absNum, ...targetEp });
+            openVideoPlayerWithUrl(videoUrl, epTitle, mediaId, { season: seasonData.season, episode: epNum, absoluteEpisode: absNum, from4kSection: Boolean(is4kContext), ...targetEp });
           };
         });
       }
@@ -7632,7 +7631,7 @@ function openDetailsModal(movieId, from4k = null) {
         if (epUrl) {
           const mediaId = movie.id || movie.videoUrl || movie.title;
           const epTitle = `${movie.title} - S${seasonData.season} E${firstEp.episode}: ${firstEp.title || ''}`;
-          openVideoPlayerWithUrl(epUrl, epTitle, mediaId, { season: seasonData.season, episode: firstEp.episode, ...firstEp });
+          openVideoPlayerWithUrl(epUrl, epTitle, mediaId, { season: seasonData.season, episode: firstEp.episode, from4kSection: Boolean(is4kContext), ...firstEp });
         }
       };
 
@@ -7888,8 +7887,16 @@ async function openVideoPlayerWithUrl(videoUrl, displayTitle, parentId = null, e
     )
   );
 
+  const is4kViewCount = Boolean(
+    is4kPlayback ||
+    state.activeView === '4k' ||
+    state.currentDetailsFrom4k === true ||
+    (typeof window !== 'undefined' && window.location.search.includes('section=4k')) ||
+    epData?.from4kSection === true
+  );
+
   if (parentId && parentId !== "_episode_" && typeof cwRecordMediaViewOnce === "function") {
-    cwRecordMediaViewOnce(parentId, is4kPlayback);
+    cwRecordMediaViewOnce(parentId, is4kViewCount);
   }
 
   if (is4kPlayback) {
