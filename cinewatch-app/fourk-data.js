@@ -18,8 +18,8 @@ window._FOURK_DATA = [
       "Family",
       "Sci-Fi"
     ],
-    "poster": "https://www.themoviedb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg",
-    "backdrop": "https://image.tmdb.org/t/p/original/zxem83ZjhpssvmTTD81bl3bvTRW.jpg",
+    "poster": "https://image.tmdb.org/t/p/original/r4Ilj6TENsp4ujbUYqA1z3mqjAr.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/original/e6G07YOrgTUeiZTfHvQg5dv8tZB.jpg",
     "videoUrl": "224377",
     "trailerUrl": "https://www.youtube.com/watch?v=RIu4sFKGi6E",
     "overview": "There is nothing special about Harry Potter - at least that's what his Aunt Petunia always says. On his 11th birthday, a letter of admittance to Hogwarts School of Witchcraft and Wizardry opens up a hidden world for Harry: one of fun, friendship and magic. But with this new adventure comes great risk as Harry is forced to face a dangerous enemy from his past.",
