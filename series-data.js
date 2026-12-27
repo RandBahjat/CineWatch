@@ -1322,7 +1322,17 @@ window._SERIES_DATA = [
             "duration": "62m",
             "overview": "Ten years after being placed with his relatives as a baby, Harry gets a mysterious letter containing an astonishing revelation.",
             "rating": 6.9,
-            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648353.jpg"
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648353.jpg",
+            "fourkVideoUrl": "https://f005.backblazeb2.com/file/cinewatch/Harry_Potter_2026_S01E01_4K_ENG.mp4",
+            "is4k": true,
+            "subtitles": [
+              {
+                "label": "English",
+                "file": "https://f005.backblazeb2.com/file/cinewatch/Harry_Potter_2026_S01E01_English.vtt",
+                "srclang": "en",
+                "default": true
+              }
+            ]
           },
           {
             "episode": 2,

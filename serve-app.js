@@ -417,7 +417,13 @@ const server = http.createServer((req, res) => {
 });
 
 function openBrowser(url) {
-  const startCmd = process.platform === 'win32' ? 'start ""' : process.platform === 'darwin' ? 'open' : 'xdg-open';
+  if (process.platform === 'win32') {
+    exec(`start "" chrome "${url}"`, (err) => {
+      if (err) exec(`start "" "${url}"`, () => {});
+    });
+    return;
+  }
+  const startCmd = process.platform === 'darwin' ? 'open' : 'xdg-open';
   exec(`${startCmd} "${url}"`, () => {});
 }
 
