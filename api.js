@@ -168,34 +168,47 @@ window.CW_API = {
 
   async signUp(name, email, password, turnstileToken) {
     try {
-      const { data: authData, error: authErr } = await supabaseClient.auth.signUp({
+      const client = getSupabaseClient();
+      if (!client) throw new Error("Authentication service is unavailable.");
+
+      const cleanName = String(name || "").trim();
+      const cleanUsername = cleanName.replace(/\s+/g, "").toLowerCase();
+
+      const { data: authData, error: authErr } = await client.auth.signUp({
         email,
         password,
         options: {
-          data: { name, username: name.replace(/\s+/g, '').toLowerCase() }
+          data: { name: cleanName, username: cleanUsername }
         }
       });
       if (authErr) throw authErr;
 
+      if (authData?.user && Array.isArray(authData.user.identities) && authData.user.identities.length === 0) {
+        return {
+          user: null,
+          needsConfirmation: false,
+          error: "An account with this email already exists. Please sign in or check your email to confirm."
+        };
+      }
+
+      // When email confirmation is enabled, session is null and the Postgres
+      // on_auth_user_created trigger already created the profiles row securely.
+      if (!authData?.session) {
+        return { user: null, needsConfirmation: true, error: null };
+      }
+
+      // Active session available immediately: ensure profile row exists cleanly
       if (authData.user) {
-        const { error: profileErr } = await supabaseClient.from('profiles').insert({
-          id: authData.user.id,
-          name: name,
-          username: name.replace(/\s+/g, '').toLowerCase(),
-          avatar: '🎬',
-          favorites: [],
-          continue_watching: {}
-        });
-        if (profileErr) throw profileErr;
+        await ensureOAuthProfile(client, authData.user);
       }
 
       const user = await this.getCurrentUser();
-      const cloudData = { favorites: [], continueWatching: {} };
+      const cloudData = { favorites: user?.favorites || [], continueWatching: user?.continueWatching || {} };
       window.dispatchEvent(new CustomEvent('cw:authChanged', { detail: { user, cloudData } }));
 
-      return { user, error: null };
+      return { user, needsConfirmation: false, error: null };
     } catch (error) {
-      return { user: null, error: error.message };
+      return { user: null, needsConfirmation: false, error: error.message };
     }
   },
 

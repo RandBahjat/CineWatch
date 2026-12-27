@@ -12058,7 +12058,7 @@ function bindEventListeners() {
     if (window.CW_API) {
       // Mark that this is a real sign-up action so cw:authChanged knows to reload
       sessionStorage.setItem("cw_loginPending", "1");
-      const { user, error } = await window.CW_API.signUp(name, email, pass, turnstileToken);
+      const { user, needsConfirmation, error } = await window.CW_API.signUp(name, email, pass, turnstileToken);
       if (error) {
         sessionStorage.removeItem("cw_loginPending"); // clear flag on error
         alertEl.textContent = error;
@@ -12067,13 +12067,19 @@ function bindEventListeners() {
         submitBtn.disabled = false;
         return;
       }
-      // Update UI immediately after successful signup
-      if (user) {
-        saveUser(user);
-        renderUserBadge();
-    if (typeof renderVipBadges === 'function') renderVipBadges();
-        updateWatchlistBadge();
+      if (needsConfirmation || !user) {
+        sessionStorage.removeItem("cw_loginPending");
+        closeAuthModal();
+        showToast(`Account created! Check ${email} to confirm your email, then sign in.`);
+        submitBtn.innerHTML = '<ion-icon name="person-add-outline"></ion-icon> Create Account';
+        submitBtn.disabled = false;
+        return;
       }
+      // Update UI immediately after successful signup
+      saveUser(user);
+      renderUserBadge();
+      if (typeof renderVipBadges === 'function') renderVipBadges();
+      updateWatchlistBadge();
       closeAuthModal();
       showToast(`Welcome to CineWatch ${name}!`);
     }
