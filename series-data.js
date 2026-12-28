@@ -440,6 +440,13 @@ window._SERIES_DATA = [
             "airDate": "2026-12-22",
             "duration": "75m",
             "overview": ""
+          },
+          {
+            "episode": 8,
+            "title": "Episode 8",
+            "airDate": "2026-12-28",
+            "duration": "75m",
+            "overview": ""
           }
         ]
       }
