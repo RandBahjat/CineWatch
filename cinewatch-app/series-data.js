@@ -1,4 +1,4 @@
-// CineWatch - Series Data (Auto-updated 2026-12-25)
+// CineWatch - Series Data (Auto-updated 2026-12-28)
 window._SERIES_DATA = [
   {
     "id": "maxton-hall-the-world-between-us-2024",
@@ -438,6 +438,13 @@ window._SERIES_DATA = [
             "episode": 7,
             "title": "Episode 7",
             "airDate": "2026-12-22",
+            "duration": "75m",
+            "overview": ""
+          },
+          {
+            "episode": 8,
+            "title": "Episode 8",
+            "airDate": "2026-12-28",
             "duration": "75m",
             "overview": ""
           }
@@ -116379,6 +116386,13 @@ window._SERIES_DATA = [
             "airDate": "2026-12-20",
             "duration": "30m",
             "overview": "Fresh out of jail and down on his luck, Fat Tony goes legit and becomes a \"Cultural Sensitivity Consultant\" for a mafia movie shooting in Springfield. But will he take his new position seriously, or go \"mob\" with power."
+          },
+          {
+            "episode": 13,
+            "title": "Lock, Stock and One Stupid Narrator",
+            "airDate": "2026-12-27",
+            "duration": "30m",
+            "overview": "One school. One scam. And one principal way over his head. Homer Simpson brings you the needlessly convoluted story of Lock, Stock and One Stupid Narrator."
           }
         ]
       }
