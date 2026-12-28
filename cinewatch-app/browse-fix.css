@@ -346,6 +346,7 @@
 #moviesGrid .card-poster-wrap,
 #seriesGrid .card-poster-wrap,
 #animeGrid .card-poster-wrap,
+#fourkGrid .card-poster-wrap,
 .browse-grid .card-poster-wrap {
   aspect-ratio: 16 / 9 !important;
   width: 100% !important;
@@ -355,7 +356,7 @@
   border-radius: 8px !important;
   background: #181818 !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
-  transition: box-shadow 0.3s ease !important;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease !important;
 }
 
 /* Mobile Screen (max-width: 768px): Show vertical posters with 2:3 ratio if no explicit view is chosen */
@@ -583,27 +584,32 @@
 #moviesGrid .movie-card:hover .card-poster-wrap,
 #seriesGrid .movie-card:hover .card-poster-wrap,
 #animeGrid .movie-card:hover .card-poster-wrap,
+#fourkGrid .movie-card:hover .card-poster-wrap,
 .browse-grid .movie-card:hover .card-poster-wrap {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.78), 0 0 22px var(--primary-glow) !important;
 }
 
 #moviesGrid .card-poster,
 #seriesGrid .card-poster,
 #animeGrid .card-poster,
+#fourkGrid .card-poster,
 .browse-grid .card-poster {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
   object-position: center !important;
   display: block !important;
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease !important;
 }
 
 #moviesGrid .movie-card:hover .card-poster,
 #seriesGrid .movie-card:hover .card-poster,
 #animeGrid .movie-card:hover .card-poster,
+#fourkGrid .movie-card:hover .card-poster,
 .browse-grid .movie-card:hover .card-poster {
-  transform: scale(1.05) !important;
+  transform: scale(1.07) !important;
+  filter: brightness(0.88) contrast(1.06) saturate(1.1) !important;
 }
 
 /* Card details & typography */

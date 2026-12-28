@@ -156,6 +156,135 @@ window._ANIME_DATA = [
     ]
   },
   {
+    "id": "release-that-witch-2026",
+    "title": "Release That Witch",
+    "type": "TV Show",
+    "isAnime": true,
+    "year": 2026,
+    "rating": 8.4,
+    "age": "TV-14",
+    "duration": "24m",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "tags": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Fantasy",
+      "Donghua",
+      "Chinese Audio"
+    ],
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/616/1540786.jpg",
+    "backdrop": "https://images.metahub.space/background/medium/tt40370555/img",
+    "videoUrl": "298026",
+    "trailerUrl": "https://www.youtube.com/watch?v=S4P2Mr_Cwys",
+    "animeSlug": "release-that-witch",
+    "malId": 62927,
+    "anilistId": 137662,
+    "tmdbId": 298026,
+    "cinesrcId": "298026",
+    "imdbId": "tt40370555",
+    "overview": "Roland, a modern engineer reborn as a prince in Border Town, rescues the witch Anna from execution and rallies persecuted witches to his side. Combining modern science and engineering with extraordinary magic, he crafts weapons, armies, and steam engines to fight off demonic beasts and spark an industrial revolution.",
+    "overviewKurdish": "دوای ئەوەی ئەندازیارێکی سەردەم لە جیهانێکی مەترسیداری سەدەی ناوەڕاستدا وەک شازادە «ڕۆلاند ویمبڵدۆن» لەدایک دەبێتەوە، جادووگەرەکانی وەک «ئانا» لە دەستی کڵێسا ڕزگار دەکات. «ڕۆلاند» بە تێکەڵکردنی زانست و ئەندازیاریی سەردەم لەگەڵ هێزی سەرسوڕهێنەری جادووگەرەکان، چەک و سوپا و بزوێنەری هەڵم دروست دەکات بۆ پاراستنی شارۆچکە سنوورییەکەی لە ئەهریمەنەکان. کاتێک پیلانگێڕی و هەڕەشەکان لە دەوری بنەماڵەکەی چڕ دەبنەوە، شۆڕشێک بەرپا دەکات بۆ پاراستنی هاوپەیمانەکانی و گۆڕینی جیهان.",
+    "director": "Sun Meng",
+    "cast": [
+      "Zhangtaikang Chen",
+      "Qiao Su",
+      "Guo Zhengjian",
+      "Bai Xinchan",
+      "Zhang Huilin"
+    ],
+    "trending": true,
+    "featured": false,
+    "is4k": false,
+    "seasons": [
+      {
+        "season": 1,
+        "title": "Release That Witch",
+        "malId": 62927,
+        "anilistId": 137662,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Episode 1",
+            "absoluteEpisode": 1,
+            "airDate": "2026-03-02",
+            "duration": "24m",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/619/1549523.jpg",
+            "overview": "Roland Wimbledon is the 4th Prince of Graycastle and halts the execution of Anna, a recently discovered witch."
+          },
+          {
+            "episode": 2,
+            "title": "Episode 2",
+            "absoluteEpisode": 2,
+            "airDate": "2026-03-09",
+            "duration": "24m",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/619/1549525.jpg",
+            "overview": "Roland asks Anna to help him create a new world that isn't bound by the Church, where witches can live freely."
+          },
+          {
+            "episode": 3,
+            "title": "Episode 3",
+            "absoluteEpisode": 3,
+            "airDate": "2026-03-16",
+            "duration": "24m",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/619/1549526.jpg",
+            "overview": "Roland recruits Karl to build a wall that can withstand the demonic beasts, and meets Nana, another witch."
+          },
+          {
+            "episode": 4,
+            "title": "Episode 4",
+            "absoluteEpisode": 4,
+            "airDate": "2026-03-23",
+            "duration": "24m",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/619/1549527.jpg",
+            "overview": "Roland discusses future plans for Border Town with the Longsong Stronghold Ambassador."
+          },
+          {
+            "episode": 5,
+            "title": "Episode 5",
+            "absoluteEpisode": 5,
+            "airDate": "2026-03-30",
+            "duration": "24m",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/619/1549842.jpg",
+            "overview": "Nightingale wants to take Anna and Nana back to the Witch Cooperation Association, but Anna refuses to leave."
+          },
+          {
+            "episode": 6,
+            "title": "Episode 6",
+            "absoluteEpisode": 6,
+            "airDate": "2026-04-06",
+            "duration": "24m",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/621/1552548.jpg",
+            "overview": "Despite having misgivings about Roland's methods of training, Carter oversees the training of the militia."
+          },
+          {
+            "episode": 7,
+            "title": "Episode 7",
+            "absoluteEpisode": 7,
+            "airDate": "2026-04-13",
+            "duration": "24m",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/621/1554333.jpg",
+            "overview": "Nightingale foils a plot to burn the winter provisions for the Months of Demons and to assassinate Roland."
+          },
+          {
+            "episode": 8,
+            "title": "Episode 8",
+            "absoluteEpisode": 8,
+            "airDate": "2026-04-20",
+            "duration": "24m",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/644/1611414.jpg",
+            "overview": "Roland invents the steam engine, and recruits Nana's father, Tigui Pine, to fight for him."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "one-piece-1999",
     "title": "One Piece",
     "type": "TV Show",
