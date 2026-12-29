@@ -5489,7 +5489,8 @@ body.auth-modal-open::-webkit-scrollbar {
   z-index: 10000;
 }
 
-#reportModal .report-modal-card {
+#reportModal .report-modal-card,
+#requestTitleModal .report-modal-card {
   max-width: 500px;
   width: 100%;
   margin: auto;
@@ -5502,7 +5503,8 @@ body.auth-modal-open::-webkit-scrollbar {
   max-height: 92vh;
 }
 
-#reportModal .report-close-btn {
+#reportModal .report-close-btn,
+#requestTitleModal .report-close-btn {
   top: 1rem;
   right: 1rem;
   width: 34px;
@@ -5512,9 +5514,123 @@ body.auth-modal-open::-webkit-scrollbar {
   font-size: 1.35rem;
 }
 
-#reportModal .report-close-btn:hover {
+#reportModal .report-close-btn:hover,
+#requestTitleModal .report-close-btn:hover {
   background: var(--primary);
   border-color: var(--primary);
+}
+
+.cw-request-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.cw-request-select {
+  color: #ffffff;
+  background-color: #141721 !important;
+  cursor: pointer;
+}
+
+.cw-request-select option {
+  background-color: #141721;
+  color: #ffffff;
+}
+
+.cw-request-textarea {
+  min-height: 84px;
+}
+
+.cw-request-panel-icon {
+  background: rgba(229, 9, 20, 0.14) !important;
+  color: #ff4d5a !important;
+}
+
+.cw-my-requests {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cw-my-requests-head {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+  margin-bottom: 0.65rem;
+}
+
+.cw-my-requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.cw-my-req-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cw-my-req-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cw-my-req-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f3f4f6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cw-my-req-meta {
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.cw-my-req-status {
+  flex-shrink: 0;
+  padding: 0.16rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.cw-my-req-status--pending {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.cw-my-req-status--added {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.cw-my-req-status--rejected {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+@media (max-width: 560px) {
+  .cw-request-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 
 .report-header {

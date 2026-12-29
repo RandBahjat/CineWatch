@@ -871,6 +871,63 @@ window.CW_API = {
     } catch (e) {
       return null;
     }
+  },
+
+  async submitTitleRequest(payload = {}) {
+    const client = getSupabaseClient();
+    if (!client) throw new Error('Supabase client is not ready.');
+    const { data: userData, error: userErr } = await client.auth.getUser();
+    const authUser = userData?.user;
+    if (userErr || !authUser) {
+      throw new Error('Please sign in first to submit a title request.');
+    }
+
+    const cleanTitle = String(payload.title || '').trim();
+    if (!cleanTitle) throw new Error('Please enter the title you want to request.');
+
+    const allowedTypes = ['Movie', 'TV Series', 'Anime', '4K'];
+    const mediaType = allowedTypes.includes(payload.mediaType) ? payload.mediaType : 'Movie';
+
+    const row = {
+      user_id: authUser.id,
+      username: payload.username || authUser.user_metadata?.username || authUser.user_metadata?.name || null,
+      user_email: authUser.email || payload.userEmail || null,
+      title: cleanTitle.slice(0, 200),
+      media_type: mediaType,
+      release_year: payload.releaseYear ? String(payload.releaseYear).trim().slice(0, 20) : null,
+      reference_link: payload.referenceLink ? String(payload.referenceLink).trim().slice(0, 500) : null,
+      notes: payload.notes ? String(payload.notes).trim().slice(0, 1000) : null,
+      vip_tier: payload.vipTier || 'Free',
+      status: 'pending'
+    };
+
+    const { data, error } = await client
+      .from('title_requests')
+      .insert(row)
+      .select('id, title, media_type, status, created_at')
+      .single();
+
+    if (error) throw new Error(error.message || 'Could not submit title request.');
+    return data;
+  },
+
+  async getMyTitleRequests() {
+    try {
+      const client = getSupabaseClient();
+      if (!client) return [];
+      const { data: userData } = await client.auth.getUser();
+      if (!userData?.user) return [];
+      const { data, error } = await client
+        .from('title_requests')
+        .select('id, title, media_type, release_year, status, created_at')
+        .eq('user_id', userData.user.id)
+        .order('created_at', { ascending: false })
+        .limit(8);
+      if (error || !Array.isArray(data)) return [];
+      return data;
+    } catch (e) {
+      return [];
+    }
   }
 };
 

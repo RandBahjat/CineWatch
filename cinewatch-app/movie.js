@@ -5339,8 +5339,14 @@ function renderUserBadge() {
       cookies.includes('googtrans=/en/ar') ? 'ar' : 'en';
 
     let uploadAvatarText = "Upload avatar";
-    if (currentLang === 'ckb') uploadAvatarText = "وێنەی پڕۆفایل";
-    else if (currentLang === 'ar') uploadAvatarText = "تغيير الصورة";
+    let requestTitleText = "Request a Title";
+    if (currentLang === 'ckb') {
+      uploadAvatarText = "وێنەی پڕۆفایل";
+      requestTitleText = "داواکردنی فیلم و زنجیرە";
+    } else if (currentLang === 'ar') {
+      uploadAvatarText = "تغيير الصورة";
+      requestTitleText = "طلب فيلم أو مسلسل";
+    }
 
     if (container) {
       // Render only the avatar icon button in the navbar
@@ -5489,6 +5495,14 @@ function renderUserBadge() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
               </div>
               <span class="panel-btn-text">Passkeys &amp; 2FA</span>
+              <ion-icon name="chevron-forward-outline" class="panel-btn-arrow"></ion-icon>
+            </button>
+
+            <button class="account-panel-action-btn" id="requestTitlePanelBtn">
+              <div class="panel-btn-icon cw-request-panel-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="12" y1="7" x2="12" y2="13"></line><line x1="9" y1="10" x2="15" y2="10"></line></svg>
+              </div>
+              <span class="panel-btn-text notranslate" translate="no">${requestTitleText}</span>
               <ion-icon name="chevron-forward-outline" class="panel-btn-arrow"></ion-icon>
             </button>
 
@@ -5694,6 +5708,14 @@ function renderUserBadge() {
       securityPanelBtn.onclick = () => {
         closePanel();
         if (typeof openSecurityModal === "function") openSecurityModal();
+      };
+    }
+
+    const requestTitlePanelBtn = document.getElementById("requestTitlePanelBtn");
+    if (requestTitlePanelBtn) {
+      requestTitlePanelBtn.onclick = () => {
+        closePanel();
+        if (typeof openRequestTitleModal === "function") openRequestTitleModal();
       };
     }
 
@@ -8657,6 +8679,54 @@ function closeReportModal() {
   if (modal) modal.classList.add("hidden");
 }
 
+async function refreshMyTitleRequestsUI() {
+  const wrap = document.getElementById("myTitleRequestsWrap");
+  const listEl = document.getElementById("myTitleRequestsList");
+  if (!wrap || !listEl || !window.CW_API || typeof window.CW_API.getMyTitleRequests !== "function") return;
+  const rows = await window.CW_API.getMyTitleRequests();
+  if (!rows.length) {
+    wrap.classList.add("hidden");
+    listEl.innerHTML = "";
+    return;
+  }
+  wrap.classList.remove("hidden");
+  listEl.innerHTML = rows.map((r) => {
+    const safeTitle = String(r.title || "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "\"": "&quot;" }[c]));
+    const statusCls = r.status === "added" ? "added" : r.status === "rejected" ? "rejected" : "pending";
+    const statusLabel = r.status === "added" ? "Added" : r.status === "rejected" ? "Declined" : "Pending";
+    return `<div class="cw-my-req-row"><div class="cw-my-req-main"><span class="cw-my-req-title notranslate" translate="no">${safeTitle}</span><span class="cw-my-req-meta">${r.media_type || "Movie"}${r.release_year ? ` · ${r.release_year}` : ""}</span></div><span class="cw-my-req-status cw-my-req-status--${statusCls}">${statusLabel}</span></div>`;
+  }).join("");
+}
+
+function openRequestTitleModal(prefillTitle = "") {
+  if (!state.user) {
+    if (typeof showToast === "function") showToast("Please sign in to request a missing title.");
+    if (typeof openAuthModal === "function") openAuthModal();
+    return;
+  }
+  const modal = document.getElementById("requestTitleModal");
+  const alertEl = document.getElementById("requestTitleSuccessAlert");
+  const titleInput = document.getElementById("requestTitleInput");
+  if (alertEl) alertEl.style.display = "none";
+  if (titleInput && prefillTitle) titleInput.value = prefillTitle;
+  if (modal) {
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    if (titleInput) setTimeout(() => titleInput.focus(), 60);
+    refreshMyTitleRequestsUI();
+  }
+}
+window.openRequestTitleModal = openRequestTitleModal;
+
+function closeRequestTitleModal() {
+  const modal = document.getElementById("requestTitleModal");
+  if (modal) {
+    modal.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+}
+window.closeRequestTitleModal = closeRequestTitleModal;
+
 function openDownloadModal(movie) {
   if (!movie) return;
   const modal = document.getElementById("downloadModal");
@@ -10942,6 +11012,68 @@ function bindEventListeners() {
     };
   }
 
+  // Request Missing Title Modal Handlers
+  const requestTitleModal = document.getElementById("requestTitleModal");
+  const closeRequestTitleBtn = document.getElementById("closeRequestTitleBtn");
+  const requestTitleForm = document.getElementById("requestTitleForm");
+  if (closeRequestTitleBtn) closeRequestTitleBtn.onclick = () => closeRequestTitleModal();
+  if (requestTitleModal) {
+    requestTitleModal.onclick = (e) => {
+      if (e.target.id === "requestTitleModal") closeRequestTitleModal();
+    };
+  }
+  if (requestTitleForm) {
+    requestTitleForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById("submitRequestTitleBtn");
+      const btnText = document.getElementById("submitRequestTitleText");
+      const successBox = document.getElementById("requestTitleSuccessAlert");
+      const titleEl = document.getElementById("requestTitleInput");
+      const typeEl = document.getElementById("requestMediaType");
+      const yearEl = document.getElementById("requestReleaseYear");
+      const linkEl = document.getElementById("requestRefLink");
+      const notesEl = document.getElementById("requestNotes");
+
+      const titleVal = titleEl ? titleEl.value.trim() : "";
+      if (!titleVal) {
+        showToast("Please enter the title you want to request.");
+        if (titleEl) titleEl.focus();
+        return;
+      }
+      if (!window.CW_API || typeof window.CW_API.submitTitleRequest !== "function") {
+        showToast("Request service unavailable right now.");
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnText) btnText.textContent = "Sending...";
+      try {
+        const vipTier = typeof getUserVipTierName === "function"
+          ? (getUserVipTierName() || (typeof isUserVip === "function" && isUserVip() ? "VIP" : "Free"))
+          : "Free";
+        await window.CW_API.submitTitleRequest({
+          title: titleVal,
+          mediaType: typeEl ? typeEl.value : "Movie",
+          releaseYear: yearEl ? yearEl.value.trim() : "",
+          referenceLink: linkEl ? linkEl.value.trim() : "",
+          notes: notesEl ? notesEl.value.trim() : "",
+          username: state.user?.username || state.user?.name || "",
+          userEmail: state.user?.email || "",
+          vipTier
+        });
+        requestTitleForm.reset();
+        if (successBox) successBox.style.display = "flex";
+        showToast("Title request sent! Admin received your message.");
+        await refreshMyTitleRequestsUI();
+      } catch (err) {
+        showToast(err?.message || "Could not send request. Please try again.");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnText) btnText.textContent = "Send Request";
+      }
+    };
+  }
+
   // Offline Download Modal Handlers
   const closeDlBtn = document.getElementById("closeDownloadModalBtn");
   const dlModal = document.getElementById("downloadModal");
@@ -12277,10 +12409,17 @@ function bindEventListeners() {
       return true;
     }
 
-    // 5. If Report modal is open, close it
+    // 5. If Report or Request Title modal is open, close it
     const reportModal = document.getElementById("reportModal");
     if (reportModal && !reportModal.classList.contains("hidden")) {
       reportModal.classList.add("hidden");
+      document.body.style.overflow = "";
+      return true;
+    }
+
+    const requestTitleModal = document.getElementById("requestTitleModal");
+    if (requestTitleModal && !requestTitleModal.classList.contains("hidden")) {
+      requestTitleModal.classList.add("hidden");
       document.body.style.overflow = "";
       return true;
     }

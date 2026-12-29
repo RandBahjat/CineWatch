@@ -44,7 +44,7 @@
     </script>
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
-    <link rel="stylesheet" href="movie.css?v=20261229_000817">
+    <link rel="stylesheet" href="movie.css?v=20261229_103628">
     <link rel="stylesheet" href="browse-fix.css?v=20261229_000817">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300" media="print" onload="this.media='all'">
@@ -172,12 +172,12 @@
         rel="stylesheet">
     <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-    <script src="api.js?v=20261227_203255" defer></script>
+    <script src="api.js?v=20261229_103628" defer></script>
     <script src="movies-data.js?v=20261225_232317" defer></script>
     <script src="series-index.js?v=20261229_000825" defer></script>
     <script src="anime-index.js?v=20261229_000825" defer></script>
     <script src="fourk-data.js?v=20261228_003724" defer></script>
-    <script src="movie.js?v=20261229_000825" defer></script>
+    <script src="movie.js?v=20261229_103628" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261226_014037" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -3394,6 +3394,76 @@
                         <ion-icon name="paper-plane-outline"></ion-icon> <span id="submitReportText">Submit Report</span>
                     </button>
                 </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Missing Title Modal -->
+    <div class="modal-overlay hidden" id="requestTitleModal">
+        <div class="modal-card report-modal-card cw-request-modal-card" onclick="event.stopPropagation()">
+            <button class="modal-close-btn report-close-btn" id="closeRequestTitleBtn" type="button" aria-label="Close request dialog">&times;</button>
+
+            <div class="report-modal-body">
+                <div class="report-header">
+                    <div class="report-badge-icon cw-request-badge-icon" aria-hidden="true">
+                        <ion-icon name="sparkles-outline"></ion-icon>
+                    </div>
+                    <h2 class="report-title">Request a Title</h2>
+                    <p class="report-subtitle">Looking for a movie, series, anime, or 4K release? Send it straight to our team.</p>
+                </div>
+
+                <div id="requestTitleSuccessAlert" class="report-success-box" style="display: none;">
+                    <ion-icon name="checkmark-circle" style="font-size: 1.25rem; flex-shrink: 0; color: #10b981;"></ion-icon>
+                    <span id="requestTitleSuccessText">Request sent! We'll review and add it soon.</span>
+                </div>
+
+                <form id="requestTitleForm" class="report-form" novalidate>
+                    <div class="form-group">
+                        <label for="requestTitleInput">Movie / Series / Anime Title</label>
+                        <div class="input-with-icon">
+                            <ion-icon name="film-outline"></ion-icon>
+                            <input type="text" id="requestTitleInput" class="form-control" placeholder="e.g. Solo Leveling Season 2, Interstellar 4K..." maxlength="200" required>
+                        </div>
+                    </div>
+
+                    <div class="cw-request-grid-2">
+                        <div class="form-group">
+                            <label for="requestMediaType">Category</label>
+                            <select id="requestMediaType" class="form-control cw-request-select">
+                                <option value="Movie">Movie</option>
+                                <option value="TV Series">TV Series</option>
+                                <option value="Anime">Anime</option>
+                                <option value="4K">4K Ultra HD</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="requestReleaseYear">Year (Optional)</label>
+                            <input type="text" id="requestReleaseYear" class="form-control" placeholder="e.g. 2026" maxlength="20">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requestRefLink">IMDb / MyAnimeList Link (Optional)</label>
+                        <div class="input-with-icon">
+                            <ion-icon name="link-outline"></ion-icon>
+                            <input type="url" id="requestRefLink" class="form-control" placeholder="https://www.imdb.com/title/... or myanimelist.net/..." maxlength="500">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requestNotes">Notes / Details (Optional)</label>
+                        <textarea id="requestNotes" class="form-control report-textarea cw-request-textarea" rows="3" placeholder="Mention season/episode, Kurdish subtitles, dub preference, or any message..." maxlength="1000"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block report-submit-btn" id="submitRequestTitleBtn">
+                        <ion-icon name="paper-plane-outline"></ion-icon> <span id="submitRequestTitleText">Send Request</span>
+                    </button>
+                </form>
+
+                <div id="myTitleRequestsWrap" class="cw-my-requests hidden">
+                    <div class="cw-my-requests-head">Your Recent Requests</div>
+                    <div id="myTitleRequestsList" class="cw-my-requests-list"></div>
+                </div>
             </div>
         </div>
     </div>
