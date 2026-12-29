@@ -38,16 +38,16 @@ let FEATURED_TITLES = [
   
 ];
 let TOP_10_TRENDING_TODAY = [
+  "The Hunger Games: Sunrise on the Reaping",
+  "Digger",
   "Harry Potter",
   "Avengers: Doomsday",
+  "Ebenezer",
   "Dune: Part Three",
-  "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
-  "Mission: Cross 2",
   "Spider-Man: Brand New Day",
   "The Odyssey",
-  "Dexter: Resurrection",
-  "I Play Rocky",
-  "Tulsa King"
+  "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+  "Jumanji: Open World"
 ];
 let TRENDING_THIS_WEEK_MOVIES = [
   "The Man with the Bag",
