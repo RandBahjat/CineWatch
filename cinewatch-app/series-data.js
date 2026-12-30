@@ -1,4 +1,4 @@
-// CineWatch - Series Data (Auto-updated 2026-12-28)
+// CineWatch - Series Data (Auto-updated 2026-12-30)
 window._SERIES_DATA = [
   {
     "id": "maxton-hall-the-world-between-us-2024",
@@ -133265,6 +133265,15 @@ window._SERIES_DATA = [
             "duration": "47m",
             "overview": "As Yancy continues his quest to find the killer, Caitlin is on the run—and Spencer puts a target on Yancy.",
             "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1647902.jpg"
+          },
+          {
+            "episode": 5,
+            "title": "Get Yancy",
+            "airDate": "2026-12-30",
+            "duration": "49m",
+            "overview": "Yancy learns more about Ronnie Boone. Scott helps Rosa with her investigation.",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1649389.jpg"
           }
         ]
       }
