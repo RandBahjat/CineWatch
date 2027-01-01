@@ -1787,7 +1787,11 @@ function createMovieCardHTML(movie, rank = null, forcePoster = false, cardOption
         </picture>
         <div class="card-gradient"></div>
         <div class="card-overlay">
-
+          <span class="card-center-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="cw-play-svg" fill="currentColor" aria-hidden="true">
+              <path d="M8.5 6.3a1 1 0 0 1 1.52-.85l8.35 5.7a1 1 0 0 1 0 1.7l-8.35 5.7a1 1 0 0 1-1.52-.85V6.3z"/>
+            </svg>
+          </span>
         </div>
       </div>
       <div class="card-details">

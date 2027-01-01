@@ -1843,7 +1843,7 @@ window._MOVIES_DATA = [
     age: "PG-13",
     duration: "2h 30m",
     genres: ["Action", "Animation", "Sci-Fi"],
-    poster: "https://www.themoviedb.org/t/p/w1280/hMotqODyfCeyKCgZSrjAskZ10zt.jpg",
+    poster: "https://www.themoviedb.org/t/p/w1280/bh2OuKvq19jBHsloUVCfPSZZw81.jpg",
     backdrop: "https://image.tmdb.org/t/p/original/dIoB6tKstVISdwtBRIV846wFgK4.jpg",
     videoUrl: "1003596",
     trailerUrl: "https://youtu.be/Wb8Tq_HD4E8",
