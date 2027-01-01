@@ -1,4 +1,4 @@
-// CineWatch - Series Data (Auto-updated 2026-12-28)
+// CineWatch - Series Data (Auto-updated 2027-01-01)
 window._SERIES_DATA = [
   {
     "id": "maxton-hall-the-world-between-us-2024",
@@ -1280,6 +1280,14 @@ window._SERIES_DATA = [
             "overview": "Dexter races to stay ahead of both the NYPD and the Five Borough Killer as multiple investigations collide. Harrison wrestles with tough choices while long-buried secrets begin to surface.",
             "rating": 9,
             "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1647778.jpg"
+          },
+          {
+            "episode": 10,
+            "title": "Now You See Me",
+            "airDate": "2027-01-01",
+            "duration": "53m",
+            "overview": "A surprise confronts Dexter Morgan with uncertainty. Season finale.",
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1648683.jpg"
           }
         ]
       }
@@ -121559,6 +121567,13 @@ window._SERIES_DATA = [
             "thumbnail": "",
             "duration": "42m",
             "overview": "While Teddy expands their delivery business, Lee finds Frisco full of untapped opportunities ripe for the taking. But as Dwight demands results, Lee discovers that in a town where everyone has a hustle, staying ahead is never as easy as it looks."
+          },
+          {
+            "episode": 4,
+            "title": "Where Dreams Come",
+            "airDate": "2027-01-01",
+            "duration": "39m",
+            "overview": "As Lee expands his operation an unexpected face from the past reappears."
           }
         ]
       }
@@ -133265,6 +133280,15 @@ window._SERIES_DATA = [
             "duration": "47m",
             "overview": "As Yancy continues his quest to find the killer, Caitlin is on the run—and Spencer puts a target on Yancy.",
             "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1647902.jpg"
+          },
+          {
+            "episode": 5,
+            "title": "Get Yancy",
+            "airDate": "2026-12-30",
+            "duration": "49m",
+            "overview": "Yancy learns more about Ronnie Boone. Scott helps Rosa with her investigation.",
+            "rating": 7.5,
+            "thumbnail": "https://static.tvmaze.com/uploads/images/original_untouched/659/1649389.jpg"
           }
         ]
       }
