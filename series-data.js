@@ -1307,7 +1307,7 @@ window._SERIES_DATA = [
       "Family",
       "Sci-Fi"
     ],
-    "poster": "https://www.themoviedb.org/t/p/w1280/zqhAvZvEQ51ocWegraztkwAEucN.jpg",
+    "poster": "https://image.tmdb.org/t/p/original/eEBCVNgOjJM7m63Nn1anCtOGKlp.jpg",
     "backdrop": "https://image.tmdb.org/t/p/original/zxem83ZjhpssvmTTD81bl3bvTRW.jpg",
     "videoUrl": "224377",
     "trailerUrl": "https://www.youtube.com/watch?v=RIu4sFKGi6E",
