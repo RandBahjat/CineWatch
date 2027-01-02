@@ -1665,7 +1665,7 @@ window._MOVIES_DATA = [
     duration: "2h 25m",
     genres: ["Action", "Adventure", "Sci-Fi"],
     poster: "https://www.themoviedb.org/t/p/w600_and_h900_face/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
-    backdrop: "https://image.tmdb.org/t/p/original/wBOaUo33L0qcojND0knX93SsUp3.jpg",
+    backdrop: "https://image.tmdb.org/t/p/original/o2Zkh90lpNR3OEcM4n09mJCRIy8.jpg",
     videoUrl: "969681",
     trailerUrl: "https://www.youtube.com/watch?v=daXaTug8rL4",
     tmdbId: "969681",
