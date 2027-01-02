@@ -44,8 +44,8 @@
     </script>
     <!-- Umami Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="f9fef952-87bf-467a-90bc-eca154a5fafc"></script>
-    <link rel="stylesheet" href="movie.css?v=20270101_191219">
-    <link rel="stylesheet" href="browse-fix.css?v=20261229_000817">
+    <link rel="stylesheet" href="movie.css?v=20270102_133319">
+    <link rel="stylesheet" href="browse-fix.css?v=20270102_133319">
     <link rel="stylesheet" href="welcome-disclaimer.css?v=20261130_13280" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="browse-filters.css?v=20261207_194300" media="print" onload="this.media='all'">
     <noscript>
@@ -173,11 +173,11 @@
     <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="api.js?v=20261229_103628" defer></script>
-    <script src="movies-data.js?v=20270101_191219" defer></script>
+    <script src="movies-data.js?v=20270102_133319" defer></script>
     <script src="series-index.js?v=20270101_191346" defer></script>
     <script src="anime-index.js?v=20270101_191346" defer></script>
     <script src="fourk-data.js?v=20261228_003724" defer></script>
-    <script src="movie.js?v=20270101_191346" defer></script>
+    <script src="movie.js?v=20270102_133319" defer></script>
     <script src="browse-filters.js?v=20261207_194300" defer></script>
     <script src="ai-assistant.js?v=20261226_014037" defer></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
@@ -556,13 +556,30 @@
                 </a>
             </div>
 
-            <div class="nav-right">
-                <!-- Home Link -->
+            <!-- Separated Primary Section Links (Desktop Frosted Capsule) -->
+            <nav class="nav-links" id="navLinksContainer" aria-label="Primary sections">
                 <a href="#" class="nav-link nav-home-link active" data-view="home" id="navHomeBtn">
                     <ion-icon name="home-outline"></ion-icon>
                     <span id="navHome1" class="notranslate" translate="no">Home</span>
                 </a>
+                <a href="#" class="nav-link" data-view="movies" id="navMoviesBtn">
+                    <ion-icon name="film-outline"></ion-icon>
+                    <span id="navMoviesText" class="notranslate" translate="no">Movies</span>
+                </a>
+                <a href="#" class="nav-link" data-view="series" id="navSeriesBtn">
+                    <ion-icon name="tv-outline"></ion-icon>
+                    <span id="navSeriesText" class="notranslate" translate="no">Series</span>
+                </a>
+                <a href="#" class="nav-link" data-view="anime" id="navAnimeBtn">
+                    <svg class="nav-anime-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 3L13.2 8.2L18 9L13.2 9.8L12 15L10.8 9.8L6 9L10.8 8.2L12 3Z" fill="currentColor"/>
+                        <path d="M18 15L18.6 17.4L21 18L18.6 18.6L18 21L17.4 18.6L15 18L17.4 17.4L18 15Z" fill="currentColor"/>
+                    </svg>
+                    <span id="navAnimeText" class="notranslate" translate="no">Anime</span>
+                </a>
+            </nav>
 
+            <div class="nav-right">
                 <!-- Repositioned Browse Pill Button & Cineby-style Mega Dropdown -->
                 <div class="nav-browse-item" id="navBrowseItem">
                     <button class="nav-browse-pill-btn" id="navBrowseTrigger" type="button" aria-haspopup="true">

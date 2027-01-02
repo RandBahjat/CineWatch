@@ -5938,7 +5938,7 @@ body.rtl-layout #aiModal .cw-ai-redesign .ai-input-form {
    CINEWATCH CHRISTMAS / WINTER EDITION (Snowfall, Fairy Lights, Logo Hat)
    ============================================================================ */
 body.cw-xmas-active #navbar {
-  border-bottom: 1px solid rgba(224, 242, 254, 0.11);
+  border: none !important;
 }
 
 /* Fullscreen Snowfall Canvas */
@@ -5972,8 +5972,8 @@ body:has(#videoModal:not(.hidden)) #cwSnowToggleBtn {
 .cw-xmas-lights {
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
+  left: 28px;
+  right: 28px;
   height: 16px;
   display: flex;
   justify-content: space-around;

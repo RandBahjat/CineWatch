@@ -4947,7 +4947,7 @@ function _performSwitchView(viewName) {
   const browseTrigger = document.getElementById("navBrowseTrigger");
   const browseCards = document.querySelectorAll(".nav-dropdown-card");
   const homeBtn = document.getElementById("navHomeBtn");
-  const isBrowseSubView = (viewName === 'movies' || viewName === 'series' || viewName === 'anime' || viewName === 'actors' || viewName === 'continue' || viewName === 'watchlist' || viewName === '4k');
+  const isBrowseSubView = (viewName === 'actors' || viewName === 'continue' || viewName === 'watchlist' || viewName === '4k');
 
   if (browseTrigger) {
     if (isBrowseSubView) {
@@ -7760,6 +7760,14 @@ function cwRemoveFallbackSwitch() {
   if (old) old.remove();
 }
 
+function cwEnableExternalPlayerOverlays(ctx) {
+  const wmLogo = document.getElementById('playerWatermarkLogo');
+  if (wmLogo) wmLogo.style.display = '';
+  if (typeof cwResetCustomSubtitleControls === 'function') {
+    cwResetCustomSubtitleControls();
+  }
+}
+
 function cwApplyFallbackIframe(iframe, primaryUrl, ctx) {
   if (!iframe || !primaryUrl) return;
   ctx = ctx || {};
@@ -7781,6 +7789,7 @@ function cwApplyFallbackIframe(iframe, primaryUrl, ctx) {
   iframe.setAttribute('allowfullscreen', '');
   iframe.src = servers[0].url;
   iframe.classList.remove('hidden');
+  cwEnableExternalPlayerOverlays(ctx);
 }
 
 function syncServerPillsUI(server) {
@@ -8046,6 +8055,7 @@ async function openVideoPlayerWithUrl(videoUrl, displayTitle, parentId = null, e
 
   const videoUrlStr = String(videoUrl || "");
   const ytVideoId = extractYouTubeId(videoUrlStr);
+  if (typeof cwResetCustomSubtitleControls === "function") cwResetCustomSubtitleControls();
   if (ytVideoId) {
     if (video) { video.classList.add("hidden"); video.pause(); video.src = ""; }
     if (iframe) {
@@ -8054,6 +8064,8 @@ async function openVideoPlayerWithUrl(videoUrl, displayTitle, parentId = null, e
     }
     if (controlsBar) controlsBar.classList.add("hidden");
     if (centerOverlay) centerOverlay.style.display = "none";
+    const wmLogo = document.getElementById("playerWatermarkLogo");
+    if (wmLogo) wmLogo.style.display = "none";
     if (modal) modal.classList.remove("hidden");
     const playerModal = document.getElementById("playerModal");
     if (playerModal) playerModal.classList.remove("hidden");
@@ -8335,6 +8347,7 @@ function closeVideoPlayer() {
   video.load();
 
   if (iframe) iframe.src = "";
+  if (typeof cwResetCustomSubtitleControls === "function") cwResetCustomSubtitleControls();
   state.currentPlayingMovie = null;
   modal.classList.add("hidden");
   document.body.style.overflow = ""; // restore scroll
@@ -13220,8 +13233,8 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
     } catch (e) {}
   }
 
-  // 2b. Direct stream from custom server endpoints (for Movies, TV Series, or Anime fallback)
-  if (!cleanUrl && tmdbId && !is4kStream && !isFrom4kSession) {
+  // 2b. Custom ArtPlayer stream resolver disabled for Movies & TV Series — route directly to VidAPI external server
+  if (isAnime && !cleanUrl && tmdbId && !is4kStream && !isFrom4kSession) {
     const isLocal3000 = (window.location.origin && window.location.origin.includes(':3000'));
     const isTvOrAnime = isTv || isAnime;
     const tvQuery = isTvOrAnime ? `&season=${season}&episode=${epNum}` : '';
@@ -13382,13 +13395,22 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
         )
   );
 
+  const fallbackCtx = {
+    title: (movie && movie.title) || (parentMovie && parentMovie.title) || (state.currentPlayingMovie && state.currentPlayingMovie.title) || '',
+    tmdbId,
+    isTv,
+    isAnime,
+    season,
+    epNum,
+  };
+
   const activateExternalFallback = () => {
     if (!isMiraculousS6 && fallbackEmbedUrl && iframe) {
       if (artContainer) {
         artContainer.innerHTML = "";
         artContainer.classList.add("hidden");
       }
-      cwApplyFallbackIframe(iframe, fallbackEmbedUrl, { tmdbId, isTv, isAnime, season, epNum });
+      cwApplyFallbackIframe(iframe, fallbackEmbedUrl, fallbackCtx);
       return true;
     }
     return false;
@@ -13449,6 +13471,7 @@ async function initArtPlayerForAnime(videoUrl, movie, parentMovie, epData) {
       artContainer.innerHTML = "";
       artContainer.classList.add("hidden");
     }
+    cwEnableExternalPlayerOverlays(fallbackCtx);
     return;
   }
 
@@ -15804,6 +15827,28 @@ const subClock = {
     }
 };
 
+function cwResetCustomSubtitleControls() {
+    const overlay = document.getElementById('customSubtitleOverlay');
+    const toggleBtn = document.getElementById('kurdishSubToggleBtn');
+    const syncWrap = document.getElementById('kurdishSubSyncWrap');
+    const diagModal = document.getElementById('kurdishSubDialogModal');
+    if (overlay) {
+        overlay.style.display = 'none';
+        overlay.innerHTML = '';
+    }
+    if (toggleBtn) toggleBtn.style.display = 'none';
+    if (syncWrap) syncWrap.style.display = 'none';
+    if (diagModal) diagModal.style.display = 'none';
+    isKurdishSubEnabled = false;
+    currentParsedSubs = [];
+    currentShowingSubId = null;
+    currentShowingSince = 0;
+    if (subtitleSyncLoop) {
+        clearInterval(subtitleSyncLoop);
+        subtitleSyncLoop = null;
+    }
+}
+
 function loadCustomSubtitles(title, type, season, ep) {
     const overlay = document.getElementById('customSubtitleOverlay');
     const toggleBtn = document.getElementById('kurdishSubToggleBtn');
@@ -16224,17 +16269,20 @@ async function fetchAndParseSubtitles() {
     if (customSubParams.ep) qs += '&ep=' + customSubParams.ep;
     if (currentSubTrackIndex > 0) qs += '&track=' + currentSubTrackIndex;
     
-    const candidates = [
-        CW_API_BASE + '/api/movie-sub?' + qs,
-        'http://127.0.0.1:3000/api/movie-sub?' + qs,
-        'http://localhost:3000/api/movie-sub?' + qs,
-        '/api/movie-sub?' + qs
-    ];
+    const isLocalExpress = typeof window !== 'undefined' && (window.location.port === '3000');
+    const candidates = isLocalExpress
+        ? [
+            '/api/movie-sub?' + qs,
+            CW_API_BASE + '/api/movie-sub?' + qs
+          ]
+        : [
+            CW_API_BASE + '/api/movie-sub?' + qs
+          ];
     
     let vttText = null;
     for (const url of candidates) {
         try {
-            const res = await fetch(url);
+            const res = await fetch(url, { signal: AbortSignal.timeout(4500) });
             if (res.ok) {
                 const totalTracksHeader = res.headers.get('X-Subtitle-Total-Tracks');
                 if (totalTracksHeader) {

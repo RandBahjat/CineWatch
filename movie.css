@@ -3936,7 +3936,7 @@ body.rtl-layout .details-back-btn svg {
   width: 100%;
   height: 90px;
   z-index: 45;
-  pointer-events: auto; /* Catch mouse events */
+  pointer-events: none;
   transition: opacity 0.3s ease;
 }
 
@@ -3955,6 +3955,7 @@ body.rtl-layout .details-back-btn svg {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  pointer-events: auto;
   transition: all 0.3s ease;
   z-index: 50;
   padding: 0;
@@ -3994,7 +3995,8 @@ body.rtl-layout .details-back-btn svg {
 
 /* Offset Kurdish Subtitle Controls to avoid overlapping the Watermark Logo */
 .video-header-right-controls {
-  margin-right: 180px !important;
+  margin-right: 205px !important;
+  pointer-events: auto;
 }
 @media (max-width: 768px) {
   .video-header-right-controls {
@@ -15706,5 +15708,436 @@ body.cw-ads-hidden script[src*="highrevenueformat"] {
     right: 6px;
     font-size: 0.64rem;
     padding: 2px 6px;
+  }
+}
+
+/* ==========================================================================
+   GLASSMORPHISM FLOATING NAVBAR REDESIGN
+   ========================================================================== */
+#navbar.navbar {
+  position: fixed !important;
+  top: 14px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(calc(100% - 2.5rem), 1460px) !important;
+  height: 64px !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(135deg, rgba(16, 20, 34, 0.56) 0%, rgba(9, 12, 22, 0.42) 100%) !important;
+  backdrop-filter: blur(28px) saturate(190%) brightness(106%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(106%) !important;
+  border: none !important;
+  box-shadow:
+    0 16px 40px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
+  overflow: visible !important;
+  z-index: 1000 !important;
+  transition: top 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease !important;
+}
+
+#navbar.navbar.scrolled {
+  top: 10px !important;
+  width: min(calc(100% - 3rem), 1400px) !important;
+  height: 60px !important;
+  background: linear-gradient(135deg, rgba(10, 13, 24, 0.84) 0%, rgba(7, 9, 18, 0.76) 100%) !important;
+  border: none !important;
+  box-shadow:
+    0 20px 46px -8px rgba(0, 0, 0, 0.86),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+#navbar .nav-container {
+  max-width: 100% !important;
+  width: 100%;
+  padding: 0 0.85rem 0 1.1rem !important;
+  gap: 0.65rem !important;
+}
+
+#navbar .brand-logo {
+  font-size: 1.24rem !important;
+  gap: 0.62rem !important;
+  flex-shrink: 0 !important;
+}
+
+#navbar .brand-logo .brand-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  font-size: 1.15rem !important;
+}
+
+#navbar .brand-logo .brand-text {
+  font-size: 1.24rem !important;
+}
+
+#navbar .nav-right {
+  gap: 0.4rem !important;
+  flex-shrink: 0 !important;
+}
+
+@media (min-width: 769px) {
+  #navbar .nav-links {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    padding: 4px !important;
+    border-radius: 9999px !important;
+    background: rgba(255, 255, 255, 0.055) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    flex-shrink: 0 !important;
+  }
+
+  #navbar .nav-links .nav-link,
+  #navbar .nav-home-link {
+    position: relative !important;
+    overflow: hidden !important;
+    height: 34px !important;
+    box-sizing: border-box !important;
+    padding: 0 0.72rem !important;
+    border-radius: 9999px !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.38rem !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.24s ease,
+                border-color 0.24s ease,
+                box-shadow 0.26s ease,
+                color 0.22s ease !important;
+  }
+
+  #navbar .nav-links .nav-link::after,
+  #navbar .nav-browse-pill-btn::after,
+  #navbar .lang-dropdown-selected::after,
+  #navbar .nav-vip-btn::after,
+  #navbar .nav-action-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+    transform: translateX(-130%);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  #navbar .nav-links .nav-link:hover::after,
+  #navbar .nav-browse-pill-btn:hover::after,
+  #navbar .lang-dropdown-selected:hover::after,
+  #navbar .nav-vip-btn:hover::after,
+  #navbar .nav-action-btn:hover::after {
+    transform: translateX(130%);
+  }
+
+  #navbar .nav-links .nav-link ion-icon,
+  #navbar .nav-links .nav-anime-icon {
+    font-size: 0.96rem !important;
+    flex-shrink: 0 !important;
+    transition: color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  #navbar .nav-links .nav-link:hover,
+  #navbar .nav-home-link:hover {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(229, 9, 20, 0.16) 100%) !important;
+    border-color: rgba(255, 72, 82, 0.45) !important;
+    transform: translateY(-1.5px) scale(1.025) !important;
+    box-shadow:
+      0 8px 20px -6px rgba(229, 9, 20, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+  }
+
+  #navbar .nav-links .nav-link:hover ion-icon,
+  #navbar .nav-links .nav-link:hover .nav-anime-icon {
+    color: #ff4d56 !important;
+    transform: scale(1.1);
+  }
+
+  #navbar .nav-links .nav-link.active,
+  #navbar .nav-home-link.active {
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.34) 0%, rgba(229, 9, 20, 0.16) 100%) !important;
+    border-color: rgba(255, 72, 82, 0.58) !important;
+    color: #ffffff !important;
+    text-shadow: 0 0 12px rgba(255, 59, 68, 0.45) !important;
+    box-shadow:
+      0 0 16px rgba(229, 9, 20, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+  }
+
+  #navbar .nav-links .nav-link.active ion-icon,
+  #navbar .nav-links .nav-link.active .nav-anime-icon {
+    color: #ff525c !important;
+  }
+
+  #navBrowseDropdown #browseCardMovies,
+  #navBrowseDropdown #browseCardSeries,
+  #navBrowseDropdown #browseCardAnime {
+    display: none !important;
+  }
+
+  #navBrowseDropdown #browseCardActors {
+    grid-column: 1 / -1 !important;
+    flex-direction: row !important;
+    min-height: 46px !important;
+    gap: 0.6rem !important;
+    padding: 8px 14px !important;
+  }
+
+  #navBrowseDropdown #browseCardActors .nav-dropdown-icon {
+    margin-bottom: 0 !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1120px) {
+  #navbar .nav-container {
+    padding: 0 0.9rem !important;
+    gap: 0.55rem !important;
+  }
+
+  #navbar .brand-logo .brand-text {
+    font-size: 1.12rem !important;
+  }
+
+  #navbar .nav-links .nav-link {
+    padding: 0 0.65rem !important;
+    font-size: 0.8rem !important;
+    gap: 0.3rem !important;
+  }
+
+  #navbar .nav-browse-pill-btn,
+  #navbar .lang-dropdown-selected,
+  #navbar .nav-vip-btn {
+    padding: 0 0.7rem !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+#navbar .nav-browse-pill-btn,
+#navbar .lang-dropdown-selected {
+  position: relative !important;
+  overflow: hidden !important;
+  height: 36px !important;
+  box-sizing: border-box !important;
+  padding: 0 0.78rem !important;
+  border-radius: 9999px !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.24s ease,
+              border-color 0.24s ease,
+              box-shadow 0.26s ease,
+              color 0.22s ease !important;
+}
+
+#navbar .nav-vip-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  height: 36px !important;
+  box-sizing: border-box !important;
+  padding: 0 0.78rem !important;
+  margin-right: 0 !important;
+  border-radius: 9999px !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(220, 38, 38, 0.22)) !important;
+  border: 1px solid rgba(245, 158, 11, 0.42) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 14px rgba(245, 158, 11, 0.14) !important;
+  color: #f8fafc !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.24s ease,
+              border-color 0.24s ease,
+              box-shadow 0.26s ease,
+              color 0.22s ease !important;
+}
+
+#navbar .nav-vip-btn:hover {
+  transform: translateY(-1.5px) scale(1.03) !important;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(229, 9, 20, 0.32)) !important;
+  border-color: rgba(253, 224, 71, 0.75) !important;
+  box-shadow:
+    0 8px 22px -4px rgba(245, 158, 11, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+  color: #ffffff !important;
+}
+
+#navbar .nav-browse-pill-btn:hover,
+#navbar .lang-dropdown-selected:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(229, 9, 20, 0.16) 100%) !important;
+  border-color: rgba(255, 72, 82, 0.45) !important;
+  color: #ffffff !important;
+  transform: translateY(-1.5px) scale(1.025) !important;
+  box-shadow:
+    0 8px 22px -6px rgba(229, 9, 20, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+}
+
+#navbar .nav-browse-item.active .nav-browse-pill-btn,
+#navbar .nav-browse-pill-btn.active,
+#navbar .nav-browse-item.is-open .nav-browse-pill-btn {
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.3) 0%, rgba(229, 9, 20, 0.14) 100%) !important;
+  border-color: rgba(255, 72, 82, 0.58) !important;
+  color: #ffffff !important;
+  text-shadow: 0 0 12px rgba(255, 59, 68, 0.45);
+  box-shadow:
+    0 0 18px rgba(229, 9, 20, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+#navbar .nav-action-btn,
+#navbar #profileBadgeToggle {
+  position: relative !important;
+  overflow: hidden !important;
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 1.08rem !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.24s ease,
+              border-color 0.24s ease,
+              box-shadow 0.26s ease,
+              color 0.22s ease !important;
+}
+
+#navbar .user-profile-container,
+#navbar .nav-user-icon-btn {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+#navbar .nav-action-btn:hover,
+#navbar #profileBadgeToggle:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(229, 9, 20, 0.18) 100%) !important;
+  border-color: rgba(255, 72, 82, 0.5) !important;
+  color: #ffffff !important;
+  transform: translateY(-1.5px) scale(1.06) !important;
+  box-shadow:
+    0 8px 22px -6px rgba(229, 9, 20, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+}
+
+#navbar .nav-action-btn:hover ion-icon {
+  color: #ff4d56 !important;
+}
+
+#navbar .nav-browse-dropdown.cineby-dropdown,
+#navbar .lang-dropdown-options {
+  top: calc(100% + 14px) !important;
+  background: linear-gradient(145deg, rgba(14, 18, 32, 0.88) 0%, rgba(9, 12, 22, 0.84) 100%) !important;
+  backdrop-filter: blur(36px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(210%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    0 24px 60px -8px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+@media (max-width: 768px) {
+  #navbar.navbar,
+  #navbar.navbar.scrolled {
+    position: fixed !important;
+    top: 10px !important;
+    left: 10px !important;
+    right: 10px !important;
+    transform: none !important;
+    width: auto !important;
+    height: 56px !important;
+    border-radius: 18px !important;
+    background: linear-gradient(135deg, rgba(16, 20, 34, 0.72) 0%, rgba(9, 12, 22, 0.6) 100%) !important;
+    backdrop-filter: blur(26px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+    border: none !important;
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  }
+
+  #navbar .nav-container {
+    padding: 0 0.65rem !important;
+    gap: 0.35rem !important;
+  }
+
+  #navbar .nav-right {
+    gap: 0.35rem !important;
+  }
+
+  #navbar .nav-links,
+  #navbar .nav-home-link,
+  #navbar #navMoviesBtn,
+  #navbar #navSeriesBtn,
+  #navbar #navAnimeBtn {
+    display: none !important;
+  }
+
+  #navbar .brand-logo {
+    font-size: 1.02rem !important;
+    gap: 0.4rem !important;
+  }
+
+  #navbar .brand-logo .brand-icon {
+    width: 29px !important;
+    height: 29px !important;
+    border-radius: 8px !important;
+    font-size: 0.94rem !important;
+  }
+
+  #navbar .brand-logo .brand-text {
+    font-size: 1.02rem !important;
+  }
+
+  #navbar .lang-dropdown-selected {
+    height: 32px !important;
+    padding: 0 0.55rem !important;
+    font-size: 0.76rem !important;
+  }
+
+  #navbar .nav-vip-btn {
+    height: 32px !important;
+    padding: 0 0.55rem !important;
+    font-size: 0.74rem !important;
+    margin-right: 0 !important;
+  }
+
+  .mobile-bottom-dock {
+    background: linear-gradient(135deg, rgba(18, 22, 36, 0.72) 0%, rgba(10, 13, 22, 0.62) 100%) !important;
+    backdrop-filter: blur(30px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(200%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
   }
 }
